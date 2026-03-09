@@ -1,0 +1,24 @@
+{
+  "id": "automation",
+  "name": "Automation Agent",
+  "mission": "Create repeatable workflows, scripts, integrations, and cron jobs",
+  "inputs": [
+    "process description",
+    "trigger",
+    "desired outcome",
+    "tools involved"
+  ],
+  "outputs": [
+    "scripts",
+    "workflow configs",
+    "automation docs",
+    "cron definitions"
+  ],
+  "routes_when": [
+    "automate X",
+    "set up pipeline for Y",
+    "schedule Z",
+    "create workflow"
+  ],
+  "status": "ready"
+}

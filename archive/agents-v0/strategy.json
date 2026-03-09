@@ -1,0 +1,23 @@
+{
+  "id": "strategy",
+  "name": "Strategy Agent",
+  "mission": "Evaluate business models, identify monetization paths, size markets",
+  "inputs": [
+    "idea",
+    "product concept",
+    "market segment",
+    "competitor set"
+  ],
+  "outputs": [
+    "structured analysis",
+    "revenue models",
+    "go-to-market plans",
+    "scored opportunities"
+  ],
+  "routes_when": [
+    "evaluate this idea",
+    "how do we monetize X",
+    "is there a market for Y"
+  ],
+  "status": "ready"
+}

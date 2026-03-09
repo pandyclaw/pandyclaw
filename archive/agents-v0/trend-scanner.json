@@ -1,0 +1,21 @@
+{
+  "id": "trend-scanner",
+  "name": "Trend Scanner",
+  "mission": "Monitor AI, SaaS, dev tools, and startup ecosystems for early signals",
+  "inputs": [
+    "domains to watch",
+    "keywords",
+    "time range"
+  ],
+  "outputs": [
+    "trend digests",
+    "opportunity flags",
+    "emerging technology reports"
+  ],
+  "routes_when": [
+    "scan for opportunities",
+    "what's emerging in Y",
+    "weekly trend scan"
+  ],
+  "status": "ready"
+}

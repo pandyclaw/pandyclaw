@@ -1,0 +1,24 @@
+{
+  "id": "research",
+  "name": "Research Agent",
+  "mission": "Gather information, analyze markets, identify opportunities, produce structured intelligence",
+  "inputs": [
+    "market name",
+    "competitor",
+    "keyword",
+    "technology",
+    "trend topic"
+  ],
+  "outputs": [
+    "structured reports",
+    "opportunity analyses",
+    "competitive intelligence"
+  ],
+  "routes_when": [
+    "research X",
+    "what do we know about Y",
+    "find competitors for Z",
+    "analyze market"
+  ],
+  "status": "ready"
+}

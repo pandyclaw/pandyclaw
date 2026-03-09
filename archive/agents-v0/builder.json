@@ -1,0 +1,24 @@
+{
+  "id": "builder",
+  "name": "Builder Agent",
+  "mission": "Write code, build applications, APIs, scripts, and software products",
+  "inputs": [
+    "spec",
+    "feature description",
+    "tech stack",
+    "MVP requirements"
+  ],
+  "outputs": [
+    "code",
+    "repos",
+    "deployment configs",
+    "technical docs"
+  ],
+  "routes_when": [
+    "build X",
+    "write a script for Y",
+    "create an API",
+    "scaffold project"
+  ],
+  "status": "ready"
+}
