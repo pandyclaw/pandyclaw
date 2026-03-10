@@ -1,9 +1,0 @@
-2026-03-09T23:11:30.854Z [INFO    ] ═══════════════════════════════════════════════════════
-2026-03-09T23:11:30.855Z [INFO    ]   TRADE GUARDIAN — Dead Man's Switch v1.0.0
-2026-03-09T23:11:30.855Z [INFO    ]   User: test
-2026-03-09T23:11:30.855Z [INFO    ]   Accounts: 1 enabled
-2026-03-09T23:11:30.856Z [INFO    ]   Market close CT: 15:10
-2026-03-09T23:11:30.856Z [INFO    ]   Dry run: false
-2026-03-09T23:11:30.856Z [INFO    ] ═══════════════════════════════════════════════════════
-2026-03-09T23:11:30.857Z [INFO    ] Authenticating with ProjectX REST API...
-2026-03-09T23:11:31.219Z [ERROR   ] [CRITICAL] STARTUP FAILURE: Authentication failed: Auth response missing token: {"token":null,"success":false,"errorCode":3,"errorMessage":null}

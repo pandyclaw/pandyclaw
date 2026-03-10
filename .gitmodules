@@ -1,0 +1,6 @@
+[submodule "app"]
+	path = app
+	url = https://github.com/pandyclaw/mission-control.git
+[submodule "data"]
+	path = data
+	url = https://github.com/pandyclaw/pandyclaw-data.git

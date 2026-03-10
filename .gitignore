@@ -1,1 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+dist/
+
+# OpenClaw symlink (points to ~/.openclaw — never push)
+openclaw/
+
+# Secrets
+.env.local
 .env.secrets
+secrets.json
+
+# Databases & vector stores
+*.sqlite
+mem0/data/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
+__pycache__/
