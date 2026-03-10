@@ -1,0 +1,20 @@
+{
+  "accounts": [
+    {
+      "name": "50K-Combine-1",
+      "accountId": null,
+      "accountSize": 50000,
+      "mll": 2000,
+      "dailyStopPct": 0.50,
+      "mllBufferPct": 0.10,
+      "enabled": true
+    }
+  ],
+  "marketCloseWarningMinutes": 5,
+  "marketCloseCT": "15:10",
+  "heartbeatIntervalMs": 10000,
+  "reconnectIntervalMs": 5000,
+  "timezone": "America/Chicago",
+  "logLevel": "info",
+  "dryRun": false
+}

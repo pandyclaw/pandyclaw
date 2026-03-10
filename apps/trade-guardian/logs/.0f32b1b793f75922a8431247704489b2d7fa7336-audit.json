@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 30
+    },
+    "auditLog": "/Users/pandy/PandyClaw/apps/trade-guardian/logs/.0f32b1b793f75922a8431247704489b2d7fa7336-audit.json",
+    "files": [
+        {
+            "date": 1773097890817,
+            "name": "/Users/pandy/PandyClaw/apps/trade-guardian/logs/guardian-2026-03-09.log",
+            "hash": "4d48d6728e46c26329e19fbb90a5939efd25852d55c8383c39c3736460672e72"
+        }
+    ],
+    "hashType": "sha256"
+}

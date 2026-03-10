@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.pandyclaw.trade-guardian</string>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/pandy/PandyClaw/apps/trade-guardian</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>. /Users/pandy/PandyClaw/data/config/trade-guardian-env.sh &amp;&amp; exec /opt/homebrew/opt/node@22/bin/node /Users/pandy/PandyClaw/apps/trade-guardian/dist/index.js</string>
+  </array>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+
+  <key>StandardOutPath</key>
+  <string>/Users/pandy/PandyClaw/apps/trade-guardian/logs/launchd.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/pandy/PandyClaw/apps/trade-guardian/logs/launchd.err.log</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Users/pandy</string>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>NODE_ENV</key>
+    <string>production</string>
+  </dict>
+</dict>
+</plist>
