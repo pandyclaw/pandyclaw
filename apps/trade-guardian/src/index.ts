@@ -63,11 +63,19 @@ async function main(): Promise<void> {
       logger.warn(`Could not pre-fetch accounts: ${(err as Error).message}`);
     }
 
-    // 3. Connect WebSocket
+    // 3. Connect WebSocket (with REST fallback)
     try {
       await client.connectWebSocket();
     } catch (err) {
-      throw new Error(`WebSocket connection failed: ${(err as Error).message}`);
+      logger.warn(`WebSocket connection failed: ${(err as Error).message} — falling back to REST polling`);
+      client.startRestPolling(10000);
+    }
+
+    // If WebSocket connects but drops, also start REST polling as backup
+    // The guardian heartbeat will show 'ok' as long as REST polling works
+    if (!client.isConnected()) {
+      logger.warn('WebSocket not connected after start — enabling REST polling fallback');
+      client.startRestPolling(10000);
     }
 
     // 4. Start guardian monitoring

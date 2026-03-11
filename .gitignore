@@ -11,7 +11,9 @@ openclaw/
 # Secrets
 .env.local
 .env.secrets
+.env
 secrets.json
+.backup-passphrase
 
 # Databases & vector stores
 *.sqlite

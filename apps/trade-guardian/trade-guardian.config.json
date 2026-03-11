@@ -1,10 +1,55 @@
 {
   "accounts": [
     {
-      "name": "50K-Combine-1",
-      "accountId": null,
-      "accountSize": 50000,
-      "mll": 2000,
+      "name": "Practice",
+      "accountId": 19999047,
+      "accountSize": 150000,
+      "mll": 3000,
+      "dailyStopPct": 0.50,
+      "mllBufferPct": 0.10,
+      "enabled": true
+    },
+    {
+      "name": "100K-Combine-1",
+      "accountId": 17515379,
+      "accountSize": 100000,
+      "mll": 3000,
+      "dailyStopPct": 0.50,
+      "mllBufferPct": 0.10,
+      "enabled": true
+    },
+    {
+      "name": "100K-Combine-2",
+      "accountId": 17515624,
+      "accountSize": 100000,
+      "mll": 3000,
+      "dailyStopPct": 0.50,
+      "mllBufferPct": 0.10,
+      "enabled": true
+    },
+    {
+      "name": "100K-Combine-3",
+      "accountId": 17515739,
+      "accountSize": 100000,
+      "mll": 3000,
+      "dailyStopPct": 0.50,
+      "mllBufferPct": 0.10,
+      "enabled": true
+    },
+    {
+      "name": "100K-Combine-4",
+      "accountId": 17516157,
+      "accountSize": 100000,
+      "mll": 3000,
+      "dailyStopPct": 0.50,
+      "mllBufferPct": 0.10,
+      "enabled": true
+    },
+    {
+      "name": "100K-Combine-5",
+      "accountId": 17517300,
+      "accountSize": 100000,
+      "mll": 3000,
       "dailyStopPct": 0.50,
       "mllBufferPct": 0.10,
       "enabled": true

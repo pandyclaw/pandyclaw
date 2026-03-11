@@ -2,7 +2,7 @@
 # Auto-commit all dirty agent workspaces
 # Runs periodically via launchd to ensure no work is lost
 
-WORKSPACES=(cleo build research markets strategy operations reporter trader)
+WORKSPACES=(cleo build research markets strategy operations reporter trader ai-research concierge quant)
 COMMITTED=0
 
 for ws in "${WORKSPACES[@]}"; do

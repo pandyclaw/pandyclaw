@@ -111,6 +111,7 @@ export class ProjectXClient {
       .withUrl(WS_HUB, {
         accessTokenFactory: () => this.token!,
         transport: signalR.HttpTransportType.WebSockets,
+        skipNegotiation: true,
       })
       .withAutomaticReconnect({
         nextRetryDelayInMilliseconds: () => config.reconnectIntervalMs,
@@ -118,8 +119,8 @@ export class ProjectXClient {
       .configureLogging(signalR.LogLevel.Warning)
       .build();
 
-    // Position updates
-    this.hub.on('GotPosition', (data: Position | Position[]) => {
+    // Position updates (GatewayUserPosition per official ProjectX SignalR docs)
+    this.hub.on('GatewayUserPosition', (data: Position | Position[]) => {
       try {
         const positions = Array.isArray(data) ? data : [data];
         for (const pos of positions) {
@@ -143,8 +144,8 @@ export class ProjectXClient {
       }
     });
 
-    // Balance updates
-    this.hub.on('GotAccount', (data: Balance) => {
+    // Balance/account updates (GatewayUserAccount per official ProjectX SignalR docs)
+    this.hub.on('GatewayUserAccount', (data: Balance) => {
       try {
         this.state.balances.set(data.accountId, data);
         this.state.lastUpdate = new Date();
@@ -172,6 +173,8 @@ export class ProjectXClient {
       if (!this.stopping) {
         logCritical(`WebSocket CLOSED unexpectedly: ${err?.message ?? 'unknown'} — scheduling reconnect`);
         this.scheduleReconnect();
+        // Start REST polling as fallback if not already running
+        this.startRestPolling(10000);
       }
       this.onUpdate(this.state);
     });
@@ -179,12 +182,21 @@ export class ProjectXClient {
     await this.hub.start();
     this.state.connected = true;
 
-    // Subscribe to account updates
+    // Subscribe to account updates per official ProjectX SignalR docs
+    // SubscribeAccounts() takes no params — subscribes to all accounts for this user
+    try {
+      await this.hub.invoke('SubscribeAccounts');
+      logger.info('Subscribed to all account updates');
+    } catch (err) {
+      logCritical('Failed to subscribe to accounts', { err });
+    }
+
+    // SubscribePositions and SubscribeOrders take a single accountId
     for (const acct of this.state.accounts) {
       try {
-        await this.hub.invoke('SubscribeAccounts', [acct.id]);
-        await this.hub.invoke('SubscribePositions', [acct.id]);
-        logger.info(`Subscribed to account ${acct.name} (${acct.id})`);
+        await this.hub.invoke('SubscribePositions', acct.id);
+        await this.hub.invoke('SubscribeOrders', acct.id);
+        logger.info(`Subscribed to positions/orders for ${acct.name} (${acct.id})`);
       } catch (err) {
         logCritical(`Failed to subscribe to account ${acct.id}`, { err });
       }
@@ -226,26 +238,32 @@ export class ProjectXClient {
       return { success: true, closedCount: openPositions.length };
     }
 
-    let success = true;
     let closedCount = 0;
 
     for (let attempt = 1; attempt <= 3; attempt++) {
+      closedCount = 0;
       try {
-        const resp = await fetchWithTimeout(`${REST_BASE}/Position/close`, {
-          method: 'POST',
-          headers: this.authHeaders(),
-          body: JSON.stringify({ accountId }),
-        }, 10000);
-
-        if (resp.ok) {
-          closedCount = openPositions.length;
+        // Close each position using /Position/closeContract { accountId, contractId }
+        for (const pos of openPositions) {
+          const closeResp = await fetchWithTimeout(`${REST_BASE}/Position/closeContract`, {
+            method: 'POST',
+            headers: this.authHeaders(),
+            body: JSON.stringify({ accountId, contractId: pos.contractId }),
+          }, 10000);
+          if (closeResp.ok) {
+            closedCount++;
+            logger.warn(`Closed position on contract ${pos.contractId} for account ${accountId}`);
+          } else {
+            const body = await closeResp.text();
+            logger.error(`Failed to close contract ${pos.contractId}: HTTP ${closeResp.status} — ${body}`);
+          }
+        }
+        if (closedCount === openPositions.length) {
           logger.warn(`Flatten SUCCESS on account ${accountId} — ${closedCount} position(s) closed`);
           return { success: true, closedCount };
-        } else {
-          const body = await resp.text();
-          logger.error(`Flatten attempt ${attempt}/3 FAILED: HTTP ${resp.status} — ${body}`);
-          if (attempt < 3) await sleep(2000);
         }
+        logger.error(`Flatten attempt ${attempt}/3: closed ${closedCount}/${openPositions.length}`);
+        if (attempt < 3) await sleep(2000);
       } catch (err) {
         logger.error(`Flatten attempt ${attempt}/3 EXCEPTION: ${(err as Error).message}`);
         if (attempt < 3) await sleep(2000);
@@ -253,8 +271,7 @@ export class ProjectXClient {
     }
 
     logEmergency(`FLATTEN FAILED after 3 attempts on account ${accountId} — MANUAL INTERVENTION REQUIRED`);
-    success = false;
-    return { success, closedCount };
+    return { success: false, closedCount };
   }
 
   /* ── Helpers ── */
@@ -270,12 +287,60 @@ export class ProjectXClient {
   }
 
   isConnected(): boolean {
-    return this.state.connected && this.hub?.state === signalR.HubConnectionState.Connected;
+    // Connected via WebSocket OR REST polling is active
+    return (this.state.connected && this.hub?.state === signalR.HubConnectionState.Connected)
+      || this.restPollingActive;
+  }
+
+  /* ── REST Polling Fallback ── */
+  private restPollTimer: ReturnType<typeof setInterval> | null = null;
+  private restPollingActive = false;
+
+  startRestPolling(intervalMs: number = 10000): void {
+    if (this.restPollTimer) return;
+    logger.info(`Starting REST polling fallback (every ${intervalMs / 1000}s)`);
+    this.restPollingActive = true;
+
+    const poll = async () => {
+      try {
+        // Re-auth if needed
+        if (!this.token) await this.authenticate();
+
+        // Poll positions for all known accounts
+        for (const acct of this.state.accounts) {
+          try {
+            const resp = await fetchWithTimeout(`${REST_BASE}/Position/searchOpen`, {
+              method: 'POST',
+              headers: this.authHeaders(),
+              body: JSON.stringify({ accountId: acct.id }),
+            }, 8000);
+            if (resp.ok) {
+              const data = await resp.json() as { positions?: Position[] };
+              const positions = data.positions ?? [];
+              this.state.positions.set(acct.id, positions);
+            }
+          } catch {
+            // Non-fatal per account
+          }
+        }
+        this.state.lastUpdate = new Date();
+        this.restPollingActive = true;
+        this.onUpdate(this.state);
+      } catch (err) {
+        logger.error(`REST poll error: ${(err as Error).message}`);
+        this.restPollingActive = false;
+      }
+    };
+
+    // Immediate first poll
+    void poll();
+    this.restPollTimer = setInterval(() => void poll(), intervalMs);
   }
 
   async stop(): Promise<void> {
     this.stopping = true;
     if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
+    if (this.restPollTimer) clearInterval(this.restPollTimer);
     try {
       await this.hub?.stop();
     } catch {
