@@ -1,0 +1,1 @@
+{"name":"stock-scanner","version":"0.1.0","scripts":{"scan":"python3 src/scanner.py","test":"python3 src/backtest.py"}}

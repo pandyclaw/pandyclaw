@@ -1,0 +1,48 @@
+{
+  "date": "2026-03-20",
+  "regime": {
+    "regime": "BEAR",
+    "spy": 648.57,
+    "vix": 26.8
+  },
+  "top_sectors": [
+    [
+      "XLE",
+      14.0
+    ],
+    [
+      "XLU",
+      2.3
+    ],
+    [
+      "XLC",
+      2.01
+    ]
+  ],
+  "vcp_candidates": [
+    {
+      "ticker": "NET",
+      "price": 215.42,
+      "rs_rank": 75.0,
+      "vol_dryup_score": "4/5",
+      "dist_to_breakout": "4.7%",
+      "score": "80"
+    },
+    {
+      "ticker": "LRCX",
+      "price": 228.36,
+      "rs_rank": 100.0,
+      "vol_dryup_score": "3/5",
+      "dist_to_breakout": "9.1%",
+      "score": "55"
+    },
+    {
+      "ticker": "KLAC",
+      "price": 1498.67,
+      "rs_rank": 87.5,
+      "vol_dryup_score": "4/5",
+      "dist_to_breakout": "12.3%",
+      "score": "55"
+    }
+  ]
+}
