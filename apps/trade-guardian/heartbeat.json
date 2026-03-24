@@ -1,9 +1,9 @@
 {
-  "ts": "2026-03-21T08:07:10.598Z",
-  "status": "ok",
+  "ts": "2026-03-24T18:10:51.493Z",
+  "status": "stopped",
   "connected": true,
   "positions": 0,
-  "accounts": 6,
+  "accounts": 11,
   "dryRun": false,
-  "lastUpdate": "2026-03-21T08:07:01.279Z"
+  "lastUpdate": "2026-03-24T18:10:42.843Z"
 }

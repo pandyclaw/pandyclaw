@@ -1,9 +1,23 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import * as os from 'os';
 import { toZonedTime, format as formatTZ } from 'date-fns-tz';
 import { logger, logCritical, logFlatten } from './logger';
 import { ProjectXClient } from './projectx-client';
 import { config, AccountConfig } from './config';
+
+// Tradovate cumulative P&L file (written by tradovate-pnl-tracker.ts)
+const TRADOVATE_PNL_FILE = path.join(os.homedir(), 'PandyClaw', 'data', 'trading', 'tradovate-pnl.json');
+
+function readTradovateCumulativePnl(): { cumulative_pnl: number; halted: boolean } {
+  try {
+    if (!fs.existsSync(TRADOVATE_PNL_FILE)) return { cumulative_pnl: 0, halted: false };
+    const d = JSON.parse(fs.readFileSync(TRADOVATE_PNL_FILE, 'utf-8'));
+    return { cumulative_pnl: d.cumulative_pnl ?? 0, halted: d.halted ?? false };
+  } catch {
+    return { cumulative_pnl: 0, halted: false };
+  }
+}
 
 const HEARTBEAT_PATH = path.join(__dirname, '..', 'heartbeat.json');
 
@@ -104,25 +118,55 @@ export class Guardian {
 
         if (!balance) continue; // no balance data yet
 
-        // ── Trigger 2: Daily Loss Stop ──
-        const dailyPnL = balance.closedPnL + balance.openPnL;
-        const dailyLossLimit = -(acctConfig.mll * acctConfig.dailyStopPct);
-        if (dailyPnL <= dailyLossLimit) {
-          const reason = `Daily P&L ${dailyPnL.toFixed(2)} hit daily stop ${dailyLossLimit.toFixed(2)} (${(acctConfig.dailyStopPct * 100).toFixed(0)}% of MLL ${acctConfig.mll})`;
-          this.executeFlatten(accountId, acctConfig, 'DAILY_LOSS_STOP', reason);
-          continue;
-        }
+        // ── Platform-specific risk rules ──────────────────────────────────
+        if (acctConfig.platform === 'tradovate') {
+          // Tradovate $10K virtual equity rules — detection by PLATFORM not balance
+          const tdRules = acctConfig.tradovate ?? {
+            virtual_equity: 10_000,
+            daily_loss_limit: 300,
+            cumulative_alert: -2_000,
+            cumulative_halt: -5_000,
+            max_contracts_mgc: 1,
+          };
 
-        // ── Trigger 3: MLL Proximity ──
-        const startBalance = acctConfig.accountSize;
-        const mllBalance = startBalance - acctConfig.mll;
-        const bufferDollars = acctConfig.mll * acctConfig.mllBufferPct;
-        const bufferThreshold = mllBalance + bufferDollars;
+          // Trigger 2a: Tradovate daily loss limit ($300 = 3% of $10K)
+          const dailyPnL = balance.closedPnL + balance.openPnL;
+          if (dailyPnL <= -Math.abs(tdRules.daily_loss_limit)) {
+            const reason = `[Tradovate] Daily P&L $${dailyPnL.toFixed(2)} hit $10K daily limit (-$${tdRules.daily_loss_limit})`;
+            this.executeFlatten(accountId, acctConfig, 'DAILY_LOSS_STOP', reason);
+            continue;
+          }
 
-        if (balance.balance <= bufferThreshold) {
-          const reason = `Balance ${balance.balance.toFixed(2)} within ${(acctConfig.mllBufferPct * 100).toFixed(0)}% buffer of MLL (MLL floor: ${mllBalance.toFixed(2)}, threshold: ${bufferThreshold.toFixed(2)})`;
-          this.executeFlatten(accountId, acctConfig, 'MLL_PROXIMITY', reason);
-          continue;
+          // Trigger 2b: Tradovate cumulative halt (-$5K = 50% of virtual equity)
+          const cumState = readTradovateCumulativePnl();
+          if (cumState.halted || cumState.cumulative_pnl <= tdRules.cumulative_halt) {
+            const reason = `[Tradovate] Cumulative P&L $${cumState.cumulative_pnl.toFixed(0)} hit halt threshold ($${tdRules.cumulative_halt}) — virtual equity protection`;
+            this.executeFlatten(accountId, acctConfig, 'DAILY_LOSS_STOP', reason);
+            continue;
+          }
+
+        } else {
+          // TopStep rules (unchanged)
+          // ── Trigger 2: Daily Loss Stop ──
+          const dailyPnL = balance.closedPnL + balance.openPnL;
+          const dailyLossLimit = -(acctConfig.mll * acctConfig.dailyStopPct);
+          if (dailyPnL <= dailyLossLimit) {
+            const reason = `Daily P&L ${dailyPnL.toFixed(2)} hit daily stop ${dailyLossLimit.toFixed(2)} (${(acctConfig.dailyStopPct * 100).toFixed(0)}% of MLL ${acctConfig.mll})`;
+            this.executeFlatten(accountId, acctConfig, 'DAILY_LOSS_STOP', reason);
+            continue;
+          }
+
+          // ── Trigger 3: MLL Proximity ──
+          const startBalance = acctConfig.accountSize;
+          const mllBalance = startBalance - acctConfig.mll;
+          const bufferDollars = acctConfig.mll * acctConfig.mllBufferPct;
+          const bufferThreshold = mllBalance + bufferDollars;
+
+          if (balance.balance <= bufferThreshold) {
+            const reason = `Balance ${balance.balance.toFixed(2)} within ${(acctConfig.mllBufferPct * 100).toFixed(0)}% buffer of MLL (MLL floor: ${mllBalance.toFixed(2)}, threshold: ${bufferThreshold.toFixed(2)})`;
+            this.executeFlatten(accountId, acctConfig, 'MLL_PROXIMITY', reason);
+            continue;
+          }
         }
 
         // Periodic status log (every ~60s via counter trick in caller)

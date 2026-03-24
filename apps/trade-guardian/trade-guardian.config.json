@@ -5,54 +5,78 @@
       "accountId": 19999047,
       "accountSize": 150000,
       "mll": 3000,
-      "dailyStopPct": 0.50,
-      "mllBufferPct": 0.10,
-      "enabled": true
+      "dailyStopPct": 0.5,
+      "mllBufferPct": 0.1,
+      "enabled": true,
+      "platform": "topstep"
     },
     {
       "name": "100K-Combine-1",
       "accountId": 17515379,
       "accountSize": 100000,
       "mll": 3000,
-      "dailyStopPct": 0.50,
-      "mllBufferPct": 0.10,
-      "enabled": true
+      "dailyStopPct": 0.5,
+      "mllBufferPct": 0.1,
+      "enabled": true,
+      "platform": "topstep"
     },
     {
       "name": "100K-Combine-2",
       "accountId": 17515624,
       "accountSize": 100000,
       "mll": 3000,
-      "dailyStopPct": 0.50,
-      "mllBufferPct": 0.10,
-      "enabled": true
+      "dailyStopPct": 0.5,
+      "mllBufferPct": 0.1,
+      "enabled": true,
+      "platform": "topstep"
     },
     {
       "name": "100K-Combine-3",
       "accountId": 17515739,
       "accountSize": 100000,
       "mll": 3000,
-      "dailyStopPct": 0.50,
-      "mllBufferPct": 0.10,
-      "enabled": true
+      "dailyStopPct": 0.5,
+      "mllBufferPct": 0.1,
+      "enabled": true,
+      "platform": "topstep"
     },
     {
       "name": "100K-Combine-4",
       "accountId": 17516157,
       "accountSize": 100000,
       "mll": 3000,
-      "dailyStopPct": 0.50,
-      "mllBufferPct": 0.10,
-      "enabled": true
+      "dailyStopPct": 0.5,
+      "mllBufferPct": 0.1,
+      "enabled": true,
+      "platform": "topstep"
     },
     {
       "name": "100K-Combine-5",
       "accountId": 17517300,
       "accountSize": 100000,
       "mll": 3000,
-      "dailyStopPct": 0.50,
-      "mllBufferPct": 0.10,
-      "enabled": true
+      "dailyStopPct": 0.5,
+      "mllBufferPct": 0.1,
+      "enabled": true,
+      "platform": "topstep"
+    },
+    {
+      "name": "Tradovate-Sim",
+      "accountId": null,
+      "platform": "tradovate",
+      "accountSize": 50000,
+      "mll": 5000,
+      "dailyStopPct": 0.06,
+      "mllBufferPct": 0.1,
+      "enabled": false,
+      "_note": "Risk sized vs VIRTUAL_EQUITY=$10K, not accountSize. Platform=tradovate applies 10K rules.",
+      "tradovate": {
+        "virtual_equity": 10000,
+        "daily_loss_limit": 300,
+        "cumulative_alert": -2000,
+        "cumulative_halt": -5000,
+        "max_contracts_mgc": 1
+      }
     }
   ],
   "marketCloseWarningMinutes": 5,
