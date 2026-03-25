@@ -2,18 +2,19 @@
   "name": "@pandyclaw/voice",
   "version": "1.0.0",
   "description": "TTS engine with multiple backends for browser and server-side audio generation",
-  "main": "src/index.ts",
-  "module": "src/index.ts",
-  "types": "src/index.ts",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./src/index.ts",
-      "require": "./src/index.ts",
-      "types": "./src/index.ts"
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
     }
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "tsup src/index.ts --format cjs,esm --dts --external react --external react-dom"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"
@@ -23,7 +24,12 @@
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^5.5.0",
+    "tsup": "^8.0.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "files": [
+    "dist",
+    "src"
+  ]
 }

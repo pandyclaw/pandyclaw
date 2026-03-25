@@ -1,0 +1,16 @@
+{
+  "name": "pandyclaw",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/marketbrief",
+    "apps/mcpguard",
+    "apps/reviewbot",
+    "apps/signalbridge",
+    "apps/contextkit",
+    "apps/pulse-news"
+  ],
+  "scripts": {
+    "build:packages": "npm --workspace=packages/ui run build && npm --workspace=packages/auth run build"
+  }
+}
