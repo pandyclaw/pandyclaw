@@ -5,21 +5,29 @@ struct ContentView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            Tab("Feed", systemImage: "rectangle.stack.fill", value: 0) {
-                NavigationStack {
-                    FeedView()
-                }
+            NavigationStack {
+                FeedView()
             }
-            Tab("Saved", systemImage: "bookmark.fill", value: 1) {
-                NavigationStack {
-                    SavedView()
-                }
+            .tabItem {
+                Label("Feed", systemImage: "rectangle.stack.fill")
             }
-            Tab("Profile", systemImage: "person.fill", value: 2) {
-                NavigationStack {
-                    ProfileView()
-                }
+            .tag(0)
+
+            NavigationStack {
+                SavedView()
             }
+            .tabItem {
+                Label("Saved", systemImage: "bookmark.fill")
+            }
+            .tag(1)
+
+            NavigationStack {
+                ProfileView()
+            }
+            .tabItem {
+                Label("Profile", systemImage: "person.fill")
+            }
+            .tag(2)
         }
         .tint(Color("Emerald"))
     }

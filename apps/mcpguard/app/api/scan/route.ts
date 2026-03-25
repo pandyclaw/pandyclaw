@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { createRateLimiter } from "@/app/lib/rate-limit";
 import { checkForSSRF } from "@/app/lib/ssrf-check";
+import { probeURL } from "@/app/lib/probe";
 
 /* ── Rate limiter: 3 scans/min per IP ──────────────────────────────── */
 
@@ -56,14 +57,17 @@ function hashURL(url: string): number {
 
 /**
  * Generate realistic simulated findings based on URL characteristics.
- * Does NOT probe external servers — all results are locally generated.
+ * Probes external servers via HEAD request to analyze security headers + TLS.
  */
-function generateFindings(url: string): {
+async function generateFindings(url: string): Promise<{
   findings: Finding[];
   checklist: ChecklistItem[];
   score: number;
-} {
+}> {
   const parsed = new URL(url);
+  // Real probe: fetch the URL and analyze response
+  const probe = await probeURL(url);
+  
   const isHTTPS = parsed.protocol === "https:";
   const hostname = parsed.hostname;
   const hash = hashURL(url);
@@ -263,6 +267,20 @@ function generateFindings(url: string): {
   };
   findings.sort((a, b) => severityRank[a.severity] - severityRank[b.severity]);
 
+  // Real probe findings from actual URL fetch
+  if (probe.reachable) {
+    const sh = probe.securityHeaders;
+    if (!sh.hasCSP) { findings.push({ title: "Missing CSP", description: "No Content-Security-Policy header.", severity: "high", remediation: "Add CSP header." }); score -= 8; }
+    if (!sh.hasHSTS) { findings.push({ title: "Missing HSTS", description: "No Strict-Transport-Security.", severity: "medium", remediation: "Add HSTS header." }); score -= 5; }
+    if (sh.hasCORS && sh.corsValue === "*") { findings.push({ title: "Wildcard CORS", description: "Origin * allows any site.", severity: "critical", remediation: "Restrict CORS."}); score -= 15; }
+    if (sh.serverHeader) { findings.push({ title: "Server exposed", description: "Server: " + sh.serverHeader, severity: "low", remediation: "Remove Server header."}); score -= 2; }
+    checklist.push({ name: "Server reachable", passed: true });
+    checklist.push({ name: "CSP header", passed: sh.hasCSP });
+    checklist.push({ name: "HSTS header", passed: sh.hasHSTS });
+  } else if (probe.error) {
+    findings.push({ title: "Unreachable", description: probe.error, severity: "info", remediation: "Check URL." });
+  }
+
   return { findings, checklist, score };
 }
 
@@ -316,7 +334,7 @@ export async function POST(request: NextRequest) {
   const sanitizedUrl = url.replace(/[^\x20-\x7E]/g, "");
 
   // Generate simulated findings
-  const { findings, checklist, score } = generateFindings(sanitizedUrl);
+  const { findings, checklist, score } = await generateFindings(sanitizedUrl);
 
   return Response.json({
     url: sanitizedUrl,
