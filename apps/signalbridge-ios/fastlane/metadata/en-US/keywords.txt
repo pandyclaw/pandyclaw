@@ -1,0 +1,1 @@
+trading,signals,alerts,stocks,crypto,aggregator,realtime,finance

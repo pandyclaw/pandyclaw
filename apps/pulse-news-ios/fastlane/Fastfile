@@ -1,0 +1,19 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Build PulseNews"
+  lane :build do
+    build_app(scheme: "PulseNews", clean: true,
+      export_method: "app-store")
+  end
+
+  lane :beta do
+    build_app(scheme: "PulseNews")
+    upload_to_testflight
+  end
+
+  lane :release do
+    build_app(scheme: "PulseNews")
+    upload_to_app_store
+  end
+end

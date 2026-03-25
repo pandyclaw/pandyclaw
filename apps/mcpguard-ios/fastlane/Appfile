@@ -1,0 +1,3 @@
+app_identifier("com.pandyclaw.mcpguard")
+# apple_id("your@email.com")  # set when ready
+# team_id("")  # operator provides Team ID

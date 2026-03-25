@@ -1,0 +1,1 @@
+Real-time trading signal aggregator. Consolidate alerts from multiple sources into one unified feed with smart filtering.

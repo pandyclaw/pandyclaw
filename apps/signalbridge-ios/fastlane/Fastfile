@@ -1,0 +1,19 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Build SignalBridge"
+  lane :build do
+    build_app(scheme: "SignalBridge", clean: true,
+      export_method: "app-store")
+  end
+
+  lane :beta do
+    build_app(scheme: "SignalBridge")
+    upload_to_testflight
+  end
+
+  lane :release do
+    build_app(scheme: "SignalBridge")
+    upload_to_app_store
+  end
+end

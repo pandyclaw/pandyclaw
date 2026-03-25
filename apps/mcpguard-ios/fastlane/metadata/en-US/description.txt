@@ -1,0 +1,1 @@
+Security scanner for MCP (Model Context Protocol) servers. Audit AI tool endpoints for vulnerabilities, auth issues, and compliance.
