@@ -17,6 +17,19 @@ export const metadata: Metadata = {
   title: "ContextKit — Optimized Context for AI Coding",
   description:
     "Pack your codebase, docs, and architecture into optimized context windows for AI coding assistants.",
+  openGraph: {
+    title: "ContextKit — Optimized Context for AI Coding",
+    description:
+      "Pack your codebase, docs, and architecture into optimized context windows for AI coding assistants.",
+    type: "website",
+    url: "https://contextkit.pandyclaw.com",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ContextKit — Optimized Context for AI Coding",
+    description:
+      "Pack your codebase, docs, and architecture into optimized context windows for AI coding assistants.",
+  },
 };
 
 const navLinks = [
@@ -67,9 +80,29 @@ export default function RootLayout({
         </nav>
         <main className="flex-1">{children}</main>
         <footer className="border-t border-zinc-800/60 py-8 text-center text-sm text-zinc-500">
-          <div className="max-w-6xl mx-auto px-6">
-            ContextKit &mdash; Open source context optimization for AI coding
-            assistants.
+          <div className="max-w-6xl mx-auto px-6 space-y-3">
+            <div className="flex items-center justify-center gap-4">
+              <Link
+                href="/privacy"
+                className="hover:text-emerald-400 transition-colors"
+              >
+                Privacy
+              </Link>
+              <span className="text-zinc-700">&middot;</span>
+              <Link
+                href="/terms"
+                className="hover:text-emerald-400 transition-colors"
+              >
+                Terms
+              </Link>
+            </div>
+            <p>
+              ContextKit &mdash; Open source context optimization for AI coding
+              assistants.
+            </p>
+            <p className="text-zinc-600">
+              &copy; {new Date().getFullYear()} PandyClaw. All rights reserved.
+            </p>
           </div>
         </footer>
       </body>

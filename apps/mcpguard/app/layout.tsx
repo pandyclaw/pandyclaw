@@ -18,6 +18,19 @@ export const metadata: Metadata = {
   description:
     "Scan your Model Context Protocol servers for security vulnerabilities. Check authentication, TLS, rate limiting, input validation, and more.",
   keywords: ["MCP", "Model Context Protocol", "security", "scanner", "vulnerability"],
+  openGraph: {
+    title: "MCPGuard — MCP Server Security Scanner",
+    description:
+      "Scan your Model Context Protocol servers for security vulnerabilities. Check authentication, TLS, rate limiting, input validation, and more.",
+    type: "website",
+    url: "https://mcpguard.pandyclaw.com",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MCPGuard — MCP Server Security Scanner",
+    description:
+      "Scan your Model Context Protocol servers for security vulnerabilities. Check authentication, TLS, rate limiting, input validation, and more.",
+  },
 };
 
 function Nav() {
@@ -56,6 +69,19 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-gray-950 text-white">
         <Nav />
         <main className="flex-1">{children}</main>
+        <footer className="border-t border-gray-800 py-6">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 text-sm text-gray-500 sm:px-6">
+            <span>&copy; 2026 PandyClaw. All rights reserved.</span>
+            <div className="flex items-center gap-4">
+              <Link href="/privacy" className="transition hover:text-emerald-400">
+                Privacy
+              </Link>
+              <Link href="/terms" className="transition hover:text-emerald-400">
+                Terms
+              </Link>
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   );
