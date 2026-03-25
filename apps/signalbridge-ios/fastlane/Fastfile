@@ -17,3 +17,12 @@ platform :ios do
     upload_to_app_store
   end
 end
+
+  lane :screenshots do
+    snapshot(
+      scheme: "SignalBridge",
+      devices: ["iPhone 16 Pro Max", "iPhone 16 Pro"],
+      output_directory: "./fastlane/screenshots",
+      clear_previous_screenshots: true,
+    )
+  end

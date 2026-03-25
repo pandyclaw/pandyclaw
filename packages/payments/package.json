@@ -1,0 +1,17 @@
+{
+  "name": "@pandyclaw/payments",
+  "version": "1.0.0",
+  "description": "Stripe payment integration scaffold",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "stripe": "^17.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  }
+}
