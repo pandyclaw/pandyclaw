@@ -1,0 +1,281 @@
+[
+  {
+    "id": 1,
+    "topicId": "markets",
+    "category": "Markets & Stocks",
+    "headline": "S&P 500 breaks 5,800 as rate cut bets surge after soft CPI print",
+    "summary": "Core inflation came in at 2.8% YoY, below the 2.9% consensus. Fed futures now pricing in 3 cuts by year-end, pushing equities to fresh all-time highs.",
+    "source": "Reuters",
+    "timeAgo": "2h ago",
+    "sentiment": "bullish",
+    "imageUrl": null,
+    "fullArticle": "The S&P 500 surged past 5,800 for the first time in history after October's CPI report showed inflation continuing to cool. Core CPI rose just 2.8% year-over-year, coming in below the 2.9% consensus estimate and marking the lowest reading since March 2021.\n\nFed funds futures immediately repriced, with markets now expecting three 25-basis-point cuts by the end of 2024. The 10-year Treasury yield fell 12 basis points to 4.05%, while the 2-year dropped 18 bps.\n\nTech stocks led the rally with the Nasdaq gaining 2.1%. Mega-caps Apple, Microsoft, and Nvidia each gained over 2%. Small caps outperformed with the Russell 2000 jumping 3.2%, as lower rates disproportionately benefit smaller companies with floating-rate debt.\n\nTrading volume was the highest since the September Fed meeting, with over 14 billion shares changing hands across all exchanges.",
+    "whyItMatters": "Three rate cuts would bring the federal funds rate to 4.50-4.75%, potentially reigniting the housing market and reducing borrowing costs for businesses. This CPI print significantly reduces the chance of a 'higher for longer' scenario that had worried markets.",
+    "relatedIds": [4, 7],
+    "visual": {
+      "type": "chart",
+      "config": {
+        "chartType": "area",
+        "data": [
+          {"label": "Jan", "value": 4770, "color": null},
+          {"label": "Mar", "value": 5100, "color": null},
+          {"label": "May", "value": 5300, "color": null},
+          {"label": "Jul", "value": 5450, "color": null},
+          {"label": "Sep", "value": 5650, "color": null},
+          {"label": "Oct", "value": 5800, "color": null}
+        ],
+        "xLabel": "2024",
+        "yLabel": "S&P 500",
+        "accentColor": "#34d399"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "topicId": "crypto",
+    "category": "Crypto & Web3",
+    "headline": "Bitcoin ETF inflows hit $1.2B in single day — institutional FOMO accelerating",
+    "summary": "BlackRock's IBIT alone pulled in $780M yesterday. Total spot BTC ETF AUM now exceeds $58B as Bitcoin holds above $72K.",
+    "source": "CoinDesk",
+    "timeAgo": "4h ago",
+    "sentiment": "bullish",
+    "imageUrl": null,
+    "fullArticle": "Spot Bitcoin ETFs recorded their largest single-day inflow since launching in January, with $1.2 billion flowing in across all funds. BlackRock's iShares Bitcoin Trust (IBIT) captured the lion's share at $780 million, followed by Fidelity's FBTC at $210 million.\n\nThe surge comes as Bitcoin trades above $72,000, just 3% below its all-time high. Institutional adoption continues to accelerate, with pension funds and endowments now reportedly allocating 1-2% of portfolios to Bitcoin exposure through these regulated vehicles.\n\nTotal assets under management across all spot Bitcoin ETFs now exceed $58 billion, making Bitcoin one of the fastest-growing ETF categories in history. IBIT alone has gathered more assets in 10 months than most ETFs accumulate in a decade.\n\nAnalysts at Standard Chartered have raised their year-end Bitcoin price target to $100,000, citing ETF demand and the upcoming halving's supply reduction.",
+    "whyItMatters": "Institutional-grade Bitcoin products are fundamentally changing crypto's market structure. Unlike previous bull runs driven by retail speculation, this rally is backed by regulated financial products and institutional capital — suggesting more sustainable price support.",
+    "relatedIds": [5],
+    "visual": {
+      "type": "chart",
+      "config": {
+        "chartType": "bar",
+        "data": [
+          {"label": "IBIT", "value": 780, "color": "#60a5fa"},
+          {"label": "FBTC", "value": 210, "color": "#c084fc"},
+          {"label": "ARKB", "value": 95, "color": "#f97316"},
+          {"label": "BITB", "value": 65, "color": "#34d399"},
+          {"label": "Other", "value": 50, "color": "#71717a"}
+        ],
+        "xLabel": "Fund",
+        "yLabel": "Inflows ($M)",
+        "accentColor": "#c084fc"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "topicId": "ai",
+    "category": "AI & Technology",
+    "headline": "Claude 4.6 Opus ships with 1M context — agents can now read entire codebases",
+    "summary": "Anthropic's latest model achieves 94% accuracy on needle-in-haystack tests at 800K tokens. Developer tools ecosystem exploding with new agentic frameworks.",
+    "source": "TechCrunch",
+    "timeAgo": "6h ago",
+    "sentiment": null,
+    "imageUrl": null,
+    "fullArticle": "Anthropic has released Claude 4.6 Opus with a groundbreaking 1 million token context window, enabling AI agents to process entire codebases, legal document sets, and research papers in a single conversation. The model achieves 94% accuracy on needle-in-haystack retrieval tests even at 800,000 tokens.\n\nThe release is particularly significant for developer tooling. Claude Code, Anthropic's coding agent, can now understand and modify projects with hundreds of files without losing context. Early benchmarks show a 40% improvement in complex refactoring tasks compared to the previous version.\n\nThird-party developers are already building agentic workflows that leverage the extended context. Notable examples include code review systems that analyze entire pull request histories, and research assistants that can synthesize information across dozens of academic papers.\n\nThe model also introduces improved instruction following and reduced hallucination rates, with Anthropic reporting a 60% decrease in factual errors on their internal evaluation suite.",
+    "whyItMatters": "The jump from 200K to 1M context isn't just incremental — it's a phase change. AI agents can now hold an entire startup's codebase in memory, understand all the relationships, and make coordinated changes. This fundamentally changes what's possible with AI-assisted development.",
+    "relatedIds": [8],
+    "visual": {
+      "type": "infographic",
+      "config": {
+        "layout": "comparison",
+        "title": "Context Window Evolution",
+        "items": [
+          {"icon": "🔵", "label": "GPT-4", "value": "128K", "highlight": false},
+          {"icon": "🟣", "label": "Claude 3.5", "value": "200K", "highlight": false},
+          {"icon": "🟢", "label": "Gemini 1.5", "value": "1M", "highlight": false},
+          {"icon": "⭐", "label": "Claude 4.6", "value": "1M", "highlight": true}
+        ],
+        "accentColor": "#60a5fa"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "topicId": "markets",
+    "category": "Markets & Stocks",
+    "headline": "NVIDIA earnings crush estimates — $28B revenue, data center up 427% YoY",
+    "summary": "Revenue beat consensus by $2.4B. Data center segment alone generated $22.6B. Forward guidance raised 15% above Street expectations.",
+    "source": "Bloomberg",
+    "timeAgo": "1d ago",
+    "sentiment": "bullish",
+    "imageUrl": null,
+    "fullArticle": "NVIDIA reported fiscal Q3 earnings that exceeded even the most bullish Wall Street estimates, with revenue of $28.1 billion against a consensus of $25.7 billion. The data center segment was the standout performer at $22.6 billion, representing a staggering 427% year-over-year increase.\n\nCEO Jensen Huang highlighted insatiable demand for the company's H100 and upcoming H200 GPUs, noting that every major cloud provider has expanded their NVIDIA infrastructure commitments. The company's new Blackwell architecture chips are already sold out for the next several quarters.\n\nGross margins expanded to 75.5%, up from 70% a year ago, demonstrating NVIDIA's pricing power in the AI accelerator market. Forward guidance of $31-32 billion for Q4 came in 15% above consensus, sending shares up 8% in after-hours trading.\n\nThe results reinforce NVIDIA's dominant position in AI infrastructure, with an estimated 80-90% market share in data center AI training chips.",
+    "whyItMatters": "NVIDIA's results are a proxy for global AI infrastructure spending. The 427% data center growth confirms that the AI investment cycle is accelerating, not slowing. Their guidance suggests enterprise AI adoption is still in early innings, with significant runway ahead.",
+    "relatedIds": [1, 3],
+    "visual": {
+      "type": "chart",
+      "config": {
+        "chartType": "bar",
+        "data": [
+          {"label": "Q1'23", "value": 7.2, "color": "#52525b"},
+          {"label": "Q2'23", "value": 13.5, "color": "#52525b"},
+          {"label": "Q3'23", "value": 18.1, "color": "#71717a"},
+          {"label": "Q4'23", "value": 22.1, "color": "#a1a1aa"},
+          {"label": "Q1'24", "value": 28.1, "color": "#34d399"}
+        ],
+        "xLabel": "Quarter",
+        "yLabel": "Revenue ($B)",
+        "accentColor": "#34d399"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "topicId": "crypto",
+    "category": "Crypto & Web3",
+    "headline": "Ethereum restaking TVL passes $15B — EigenLayer mainnet goes live",
+    "summary": "Over 200K validators have opted into restaking, earning 8-12% APY. EigenLayer's mainnet launch marks a new era for Ethereum's security model.",
+    "source": "The Block",
+    "timeAgo": "8h ago",
+    "sentiment": "neutral",
+    "imageUrl": null,
+    "fullArticle": "EigenLayer's mainnet launch has catalyzed a surge in Ethereum restaking, with total value locked (TVL) across all restaking protocols surpassing $15 billion. The protocol allows Ethereum validators to 'restake' their ETH to secure additional services, earning extra yield on top of standard staking rewards.\n\nEigenLayer itself accounts for $8.2 billion of the total, with liquid restaking protocols like Renzo ($2.8 billion), EtherFi ($2.1 billion), and Puffer ($1.9 billion) capturing the remainder. Validators are reporting combined APYs of 8-12%, compared to 4-5% for standard Ethereum staking.\n\nThe mainnet launch enables Actively Validated Services (AVS) — middleware applications that can leverage Ethereum's security without running their own validator sets. Launch partners include oracle networks, data availability layers, and cross-chain bridges.\n\nCritics have raised concerns about systemic risk, arguing that restaking creates correlated slashing conditions. EigenLayer has implemented risk isolation mechanisms, but the long-term implications remain debated.",
+    "whyItMatters": "Restaking could redefine Ethereum's economic model by making validator capital more efficient. If successful, it creates a security marketplace where new protocols can bootstrap trust without building from scratch — potentially accelerating innovation across the entire ecosystem.",
+    "relatedIds": [2],
+    "visual": {
+      "type": "chart",
+      "config": {
+        "chartType": "donut",
+        "data": [
+          {"label": "EigenLayer", "value": 8200000000, "color": "#c084fc"},
+          {"label": "Renzo", "value": 2800000000, "color": "#60a5fa"},
+          {"label": "EtherFi", "value": 2100000000, "color": "#34d399"},
+          {"label": "Puffer", "value": 1900000000, "color": "#fbbf24"}
+        ],
+        "xLabel": null,
+        "yLabel": null,
+        "accentColor": "#c084fc"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "topicId": "business",
+    "category": "Business & Startups",
+    "headline": "Stripe launches AI billing — auto-generates invoices, handles disputes with GPT-4",
+    "summary": "New AI features auto-resolve 73% of payment disputes without human intervention. Billing AI included free in all Stripe plans starting today.",
+    "source": "TechCrunch",
+    "timeAgo": "3h ago",
+    "sentiment": null,
+    "imageUrl": null,
+    "fullArticle": "Stripe has unveiled its most ambitious AI integration to date: an intelligent billing system that auto-generates invoices, handles payment disputes, and optimizes pricing — all powered by GPT-4. The feature launches today and is included free in all Stripe plans.\n\nThe dispute resolution system is the headline feature. In beta testing with over 10,000 merchants, the AI successfully resolved 73% of payment disputes without any human intervention. It analyzes transaction data, customer communication history, and merchant evidence to craft compelling dispute responses.\n\nAuto-invoicing generates professional, localized invoices by analyzing past billing patterns and customer preferences. The system handles multi-currency conversion, tax compliance across 40+ jurisdictions, and automatic payment reminders with optimized timing.\n\nStripe CEO Patrick Collison noted that billing complexity is the #1 reason startups delay launching paid products. By automating these workflows, Stripe aims to reduce time-to-revenue for new businesses from weeks to hours.",
+    "whyItMatters": "Stripe processes over $1 trillion in annual payments. Adding AI to this infrastructure doesn't just help Stripe — it raises the baseline for what every business can do. A solo founder now has access to the same billing intelligence as Fortune 500 companies.",
+    "relatedIds": [3, 8],
+    "visual": {
+      "type": "infographic",
+      "config": {
+        "layout": "features",
+        "title": "Stripe AI Billing Features",
+        "items": [
+          {"icon": "📄", "label": "Auto Invoices", "value": "AI-generated, localized to 40+ jurisdictions", "highlight": true},
+          {"icon": "🛡️", "label": "Dispute AI", "value": "73% auto-resolution rate in beta", "highlight": true},
+          {"icon": "🔄", "label": "Reconciliation", "value": "Real-time matching across all payment methods", "highlight": false},
+          {"icon": "💰", "label": "Smart Pricing", "value": "ML-optimized pricing recommendations", "highlight": false}
+        ],
+        "accentColor": "#fbbf24"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "topicId": "world",
+    "category": "World News",
+    "headline": "EU passes landmark AI Act enforcement rules — $38M max fines begin July",
+    "summary": "Strictest AI regulation globally now has teeth. Bans social scoring and emotion recognition in workplaces. US tech giants scrambling to comply before deadline.",
+    "source": "Reuters",
+    "timeAgo": "5h ago",
+    "sentiment": null,
+    "imageUrl": null,
+    "fullArticle": "The European Union has finalized enforcement rules for its AI Act, the world's most comprehensive artificial intelligence regulation. Maximum fines of €35 million ($38M) or 7% of global annual revenue — whichever is higher — will take effect in July 2024.\n\nThe enforcement framework bans several AI applications outright: social scoring systems, emotion recognition in workplaces and schools, and predictive policing based on profiling. High-risk AI systems used in hiring, credit scoring, and healthcare must undergo mandatory conformity assessments.\n\nUS tech companies including OpenAI, Google, Meta, and Microsoft are rushing to establish compliance teams in Brussels. The regulation applies to any AI system used by EU residents, regardless of where the company is headquartered — similar to GDPR's extraterritorial reach.\n\nThe AI Office, a new EU body with 140 staff members, will oversee enforcement. Member states must establish national AI supervisory authorities by January 2025. Early indications suggest France and Germany are taking the most aggressive enforcement positions.",
+    "whyItMatters": "Just as GDPR became the de facto global privacy standard, the AI Act could set the template for worldwide AI regulation. Companies building AI products now face a choice: build to EU standards globally, or maintain separate systems for different markets — a costly proposition.",
+    "relatedIds": [3, 6],
+    "visual": {
+      "type": "map",
+      "config": {
+        "center": [50.85, 4.35],
+        "zoom": 15,
+        "markers": [
+          {"lat": 50.85, "lng": 4.35, "label": "Brussels", "color": "#fb7185"},
+          {"lat": 48.86, "lng": 2.35, "label": "Paris", "color": "#60a5fa"},
+          {"lat": 52.52, "lng": 13.4, "label": "Berlin", "color": "#fbbf24"},
+          {"lat": 41.9, "lng": 12.5, "label": "Rome", "color": "#34d399"},
+          {"lat": 40.42, "lng": -3.7, "label": "Madrid", "color": "#fb923c"}
+        ]
+      }
+    }
+  },
+  {
+    "id": 8,
+    "topicId": "ai",
+    "category": "AI & Technology",
+    "headline": "GitHub Copilot X now writes and merges its own PRs — 40% of repos opt in",
+    "summary": "Autonomous coding agent writes code, runs CI, and auto-merges after tests pass. Average time-to-merge reduced 34% in early adoption data.",
+    "source": "The Verge",
+    "timeAgo": "1d ago",
+    "sentiment": null,
+    "imageUrl": null,
+    "fullArticle": "GitHub has launched the autonomous agent capabilities for Copilot X, allowing the AI to not just suggest code but write complete pull requests, run CI/CD pipelines, and auto-merge when all checks pass. Within 48 hours of launch, 40% of repositories with Copilot enabled have opted into the autonomous mode.\n\nThe system works by accepting natural language task descriptions in GitHub Issues. Copilot X creates a branch, writes the implementation, adds tests, and opens a PR with a detailed description. If CI passes and the code meets configurable quality thresholds, it merges automatically.\n\nEarly data from beta testers shows a 34% reduction in average time-to-merge, with the biggest gains in routine tasks like dependency updates, bug fixes with clear reproduction steps, and boilerplate code generation. More complex features still require human review.\n\nGitHub CEO Thomas Dohmke emphasized that the feature includes extensive guardrails: mandatory test coverage thresholds, automatic rollback on production errors, and a 'human-in-the-loop' mode for sensitive repositories. Enterprise customers can configure approval requirements by file path and risk level.",
+    "whyItMatters": "This is a glimpse of the future software factory: AI agents that don't just assist developers but independently complete tasks end-to-end. The 40% opt-in rate suggests developers are more comfortable with autonomous AI than many predicted — and that velocity gains outweigh concerns.",
+    "relatedIds": [3],
+    "visual": {
+      "type": "stat",
+      "config": {
+        "bigNumber": "40%",
+        "label": "Repos Opted In",
+        "sublabel": "Within 48 hours of launch",
+        "trend": "up",
+        "comparison": null,
+        "accentColor": "#60a5fa"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "topicId": "health",
+    "category": "Health & Science",
+    "headline": "Ozempic linked to 24% reduction in Alzheimer's risk in massive 2M-patient study",
+    "summary": "GLP-1 receptor agonists show unexpected neuroprotective effects. Novo Nordisk funding dedicated Phase 3 neurological trials.",
+    "source": "Nature Medicine",
+    "timeAgo": "12h ago",
+    "sentiment": null,
+    "imageUrl": null,
+    "fullArticle": "A landmark observational study of 2 million patients published in Nature Medicine has found that GLP-1 receptor agonists like semaglutide (Ozempic/Wegovy) are associated with a 24% reduction in Alzheimer's disease risk. The study tracked patients over 5 years across 12 countries.\n\nResearchers found that the neuroprotective effect was independent of weight loss and diabetes management, suggesting a direct mechanism of action in the brain. GLP-1 receptors are expressed throughout the central nervous system, and the drugs appear to reduce neuroinflammation and improve insulin signaling in brain tissue.\n\nNovo Nordisk has announced dedicated Phase 3 clinical trials specifically studying semaglutide's effects on cognitive decline, with enrollment beginning in Q1 2025. The trials will include both Alzheimer's patients and at-risk populations with mild cognitive impairment.\n\nThe findings add to a growing list of unexpected benefits from GLP-1 drugs, which have also shown promise in reducing cardiovascular events, kidney disease progression, and even addiction behaviors.",
+    "whyItMatters": "Alzheimer's affects 55 million people worldwide with no effective treatment for disease progression. If GLP-1 drugs prove neuroprotective in controlled trials, it would be the first pharmaceutical approach to meaningfully alter Alzheimer's trajectory — using drugs that are already FDA-approved and in mass production.",
+    "relatedIds": [],
+    "visual": {
+      "type": "stat",
+      "config": {
+        "bigNumber": "24%",
+        "label": "Alzheimer's Risk Reduction",
+        "sublabel": "2M-patient observational study",
+        "trend": "down",
+        "comparison": null,
+        "accentColor": "#2dd4bf"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "topicId": "sidehustles",
+    "category": "Side Hustles",
+    "headline": "AI-generated coloring books earning $3-8K/month on Amazon KDP — zero art skills needed",
+    "summary": "Creators using Midjourney + Amazon KDP report consistent passive income. Top sellers maintain 50+ book catalog. $0 upfront cost to start.",
+    "source": "Side Hustle Nation",
+    "timeAgo": "1d ago",
+    "sentiment": null,
+    "imageUrl": null,
+    "fullArticle": "A growing community of entrepreneurs is generating $3,000-8,000 per month in passive income by creating AI-generated coloring books and selling them through Amazon's Kindle Direct Publishing (KDP) platform. The business model requires zero traditional art skills and virtually no upfront investment.\n\nThe workflow is straightforward: creators use AI image generators like Midjourney to produce line art suitable for coloring, compile 30-50 images into a book using free tools like Canva, and publish directly to Amazon KDP. The platform handles printing, shipping, and customer service — creators only need to upload the PDF.\n\nTop performers maintain catalogs of 50+ books across popular niches: mandalas, animals, fantasy scenes, and holiday themes. Revenue typically starts at $500-1,000/month with 10 books and scales linearly with catalog size. The key success factors are niche selection, keyword optimization, and consistent publishing cadence.\n\nCritics note increasing competition and Amazon's evolving policies on AI-generated content. However, successful creators emphasize that curation, prompt engineering, and market research provide sustainable differentiation. The average book takes 2-3 hours to produce from concept to publication.",
+    "whyItMatters": "This represents a new category of AI-enabled micro-businesses where the creator's value isn't in production skill but in market insight and curation. As AI tools improve, the barrier to entry for digital product businesses continues to drop — creating opportunities for anyone willing to learn the ecosystem.",
+    "relatedIds": [],
+    "visual": {
+      "type": "stat",
+      "config": {
+        "bigNumber": "$3-8K",
+        "label": "Monthly Revenue",
+        "sublabel": "Per creator on Amazon KDP",
+        "trend": "up",
+        "comparison": null,
+        "accentColor": "#facc15"
+      }
+    }
+  }
+]

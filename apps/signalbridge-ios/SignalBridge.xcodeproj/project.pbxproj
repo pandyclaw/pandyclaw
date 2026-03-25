@@ -1,0 +1,475 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D9C5418CBF33539E4C7CF28 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C8D9950A30EF6E538443E4 /* Theme.swift */; };
+		15B2F6C526AD74C8E121BE3E /* StockSignalRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A056E8CA93367CFDEDF1BB0 /* StockSignalRow.swift */; };
+		32C17B6341A6BB1961B8C455 /* Signal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7087B863F54B16EF895E0AAF /* Signal.swift */; };
+		3DD2D4F8FE7E2C9B1BEA469C /* WatchlistStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33CC4E941B0A5A2F2AC943C /* WatchlistStore.swift */; };
+		5C5ACC211F36854919A44A23 /* TrendIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 899E176AB6807EDDFC8444B7 /* TrendIndicator.swift */; };
+		5DB75E763FC02BF171968D28 /* AlertConfigSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E739A201A6CC9E4DC10706C /* AlertConfigSheet.swift */; };
+		6B09702A9A00393205B865AE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4614BAE3DCAD30BE2005465F /* ContentView.swift */; };
+		7034120169C7A4223CA70384 /* DirectionBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0D457CFD682ED9C9C6DDBFE /* DirectionBadge.swift */; };
+		7B1192E7D1A9FE1FE05B5789 /* OddsChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AA5EA02AC2108F237A8FC05 /* OddsChartView.swift */; };
+		7BA42223907F58DEE00F82F2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D8860FCAF7FCC8117FF58CC /* SettingsView.swift */; };
+		7DC6B3519CE4FD2D1E68A886 /* StrengthGauge.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED83C0E55520974EF2D0CC53 /* StrengthGauge.swift */; };
+		830AB4E60A70324F7EEE0ADF /* WatchlistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 793DA73AA05077E35CB9D057 /* WatchlistView.swift */; };
+		885BAB4CE930ED96EB4CADAD /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 632B8BBC6FFF8D1E3892DC0B /* DashboardView.swift */; };
+		8A899E7DCE9B2442EB2649AD /* PredictionMarketRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D93617DB3AF190EE518957E2 /* PredictionMarketRow.swift */; };
+		9440D8A946A50A2D7ADAD253 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1AAAFFE2519CAAF3EE8D2D32 /* Assets.xcassets */; };
+		9512DBBE9BA6D9F450C4D92B /* SignalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C364AAF24D2DED3DCAE3C23F /* SignalStore.swift */; };
+		A1617AE6698A55269789B78F /* ConfidenceBreakdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CABC747F64BE1DAE22081476 /* ConfidenceBreakdownView.swift */; };
+		A1B00F1C23ED4E93414E385B /* SignalBridgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3698DF6B8DA6D752CC2A1D1E /* SignalBridgeApp.swift */; };
+		A4BE57E6689D986B761FE9E6 /* ConvergenceEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E678C5AA486D68EA3E166BC3 /* ConvergenceEngine.swift */; };
+		C91EA577BC6889503EB732BE /* SignalTypeBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = E66E375675A427E2F6FA6B08 /* SignalTypeBadge.swift */; };
+		D670DF0F84CA5A243EBFBB22 /* ConfidenceBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34AD94D1DD88CADA6FA605E0 /* ConfidenceBar.swift */; };
+		DB69DF53674DFB784756C4CC /* CatalystTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62F7DA11E4CFDE65DD46EEAB /* CatalystTimelineView.swift */; };
+		E9F91BB4C57DD57C9ABB3807 /* SignalDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C28F695BD994021BA215F90 /* SignalDetailView.swift */; };
+		FB192AC71F2EC2B8B0565E32 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1886C456CC3502F8DB2EC54E /* MockData.swift */; };
+		FF692AFB1EAB6C2BC6D82FA3 /* ConvergenceAlertBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89294CF592EA56E335290E04 /* ConvergenceAlertBanner.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		08509A60847BDE03743F3653 /* SignalBridge.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SignalBridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1886C456CC3502F8DB2EC54E /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
+		1AAAFFE2519CAAF3EE8D2D32 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2A056E8CA93367CFDEDF1BB0 /* StockSignalRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockSignalRow.swift; sourceTree = "<group>"; };
+		2C28F695BD994021BA215F90 /* SignalDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalDetailView.swift; sourceTree = "<group>"; };
+		34AD94D1DD88CADA6FA605E0 /* ConfidenceBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfidenceBar.swift; sourceTree = "<group>"; };
+		3698DF6B8DA6D752CC2A1D1E /* SignalBridgeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalBridgeApp.swift; sourceTree = "<group>"; };
+		3E739A201A6CC9E4DC10706C /* AlertConfigSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertConfigSheet.swift; sourceTree = "<group>"; };
+		4614BAE3DCAD30BE2005465F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4D8860FCAF7FCC8117FF58CC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		62F7DA11E4CFDE65DD46EEAB /* CatalystTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalystTimelineView.swift; sourceTree = "<group>"; };
+		632B8BBC6FFF8D1E3892DC0B /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		7087B863F54B16EF895E0AAF /* Signal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Signal.swift; sourceTree = "<group>"; };
+		793DA73AA05077E35CB9D057 /* WatchlistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistView.swift; sourceTree = "<group>"; };
+		89294CF592EA56E335290E04 /* ConvergenceAlertBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConvergenceAlertBanner.swift; sourceTree = "<group>"; };
+		899E176AB6807EDDFC8444B7 /* TrendIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrendIndicator.swift; sourceTree = "<group>"; };
+		9AA5EA02AC2108F237A8FC05 /* OddsChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OddsChartView.swift; sourceTree = "<group>"; };
+		A5C8D9950A30EF6E538443E4 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		B0D457CFD682ED9C9C6DDBFE /* DirectionBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectionBadge.swift; sourceTree = "<group>"; };
+		C364AAF24D2DED3DCAE3C23F /* SignalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalStore.swift; sourceTree = "<group>"; };
+		CABC747F64BE1DAE22081476 /* ConfidenceBreakdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfidenceBreakdownView.swift; sourceTree = "<group>"; };
+		D33CC4E941B0A5A2F2AC943C /* WatchlistStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistStore.swift; sourceTree = "<group>"; };
+		D93617DB3AF190EE518957E2 /* PredictionMarketRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PredictionMarketRow.swift; sourceTree = "<group>"; };
+		E66E375675A427E2F6FA6B08 /* SignalTypeBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalTypeBadge.swift; sourceTree = "<group>"; };
+		E678C5AA486D68EA3E166BC3 /* ConvergenceEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConvergenceEngine.swift; sourceTree = "<group>"; };
+		ED83C0E55520974EF2D0CC53 /* StrengthGauge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrengthGauge.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		12C52CF34E108575601F39A5 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				89294CF592EA56E335290E04 /* ConvergenceAlertBanner.swift */,
+				632B8BBC6FFF8D1E3892DC0B /* DashboardView.swift */,
+				D93617DB3AF190EE518957E2 /* PredictionMarketRow.swift */,
+				2A056E8CA93367CFDEDF1BB0 /* StockSignalRow.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		1CFA8E85F1DF1B2E51447430 = {
+			isa = PBXGroup;
+			children = (
+				7E33345CB942D346EC30A7F1 /* SignalBridge */,
+				568B5C1516C282E6AA92071F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4A084BECE2C18FFC73353B22 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C31F6C7C7954CA67936062AA /* Components */,
+				12C52CF34E108575601F39A5 /* Dashboard */,
+				FCDEDC9051470187F44D84AA /* Detail */,
+				D4ECEB8BBC510D52E2A372FF /* Settings */,
+				D73969ABDEB81BA3D694D717 /* Watchlist */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		568B5C1516C282E6AA92071F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				08509A60847BDE03743F3653 /* SignalBridge.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7E33345CB942D346EC30A7F1 /* SignalBridge */ = {
+			isa = PBXGroup;
+			children = (
+				823E2314D2DC13C21E74DA51 /* Models */,
+				DFACB8290C5FF4D3002E3B22 /* Services */,
+				DE7D7BAB220C0CAAE4D6FF3B /* Theme */,
+				4A084BECE2C18FFC73353B22 /* Views */,
+				1AAAFFE2519CAAF3EE8D2D32 /* Assets.xcassets */,
+				4614BAE3DCAD30BE2005465F /* ContentView.swift */,
+				3698DF6B8DA6D752CC2A1D1E /* SignalBridgeApp.swift */,
+			);
+			path = SignalBridge;
+			sourceTree = "<group>";
+		};
+		823E2314D2DC13C21E74DA51 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				1886C456CC3502F8DB2EC54E /* MockData.swift */,
+				7087B863F54B16EF895E0AAF /* Signal.swift */,
+				D33CC4E941B0A5A2F2AC943C /* WatchlistStore.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C31F6C7C7954CA67936062AA /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				34AD94D1DD88CADA6FA605E0 /* ConfidenceBar.swift */,
+				B0D457CFD682ED9C9C6DDBFE /* DirectionBadge.swift */,
+				E66E375675A427E2F6FA6B08 /* SignalTypeBadge.swift */,
+				ED83C0E55520974EF2D0CC53 /* StrengthGauge.swift */,
+				899E176AB6807EDDFC8444B7 /* TrendIndicator.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		D4ECEB8BBC510D52E2A372FF /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				4D8860FCAF7FCC8117FF58CC /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		D73969ABDEB81BA3D694D717 /* Watchlist */ = {
+			isa = PBXGroup;
+			children = (
+				3E739A201A6CC9E4DC10706C /* AlertConfigSheet.swift */,
+				793DA73AA05077E35CB9D057 /* WatchlistView.swift */,
+			);
+			path = Watchlist;
+			sourceTree = "<group>";
+		};
+		DE7D7BAB220C0CAAE4D6FF3B /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				A5C8D9950A30EF6E538443E4 /* Theme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		DFACB8290C5FF4D3002E3B22 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				E678C5AA486D68EA3E166BC3 /* ConvergenceEngine.swift */,
+				C364AAF24D2DED3DCAE3C23F /* SignalStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		FCDEDC9051470187F44D84AA /* Detail */ = {
+			isa = PBXGroup;
+			children = (
+				62F7DA11E4CFDE65DD46EEAB /* CatalystTimelineView.swift */,
+				CABC747F64BE1DAE22081476 /* ConfidenceBreakdownView.swift */,
+				9AA5EA02AC2108F237A8FC05 /* OddsChartView.swift */,
+				2C28F695BD994021BA215F90 /* SignalDetailView.swift */,
+			);
+			path = Detail;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E2BF779A8CFDAD5652B604D6 /* SignalBridge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FDD0F8597D6A230E40B2C825 /* Build configuration list for PBXNativeTarget "SignalBridge" */;
+			buildPhases = (
+				4B42B9FB6DBF24796BC20C61 /* Sources */,
+				F7623CA29D0A4A438BA8BAFE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SignalBridge;
+			packageProductDependencies = (
+			);
+			productName = SignalBridge;
+			productReference = 08509A60847BDE03743F3653 /* SignalBridge.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2979D35FBF13CD1A40D3B659 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = A219B49D0B3DE670A6D2A9ED /* Build configuration list for PBXProject "SignalBridge" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1CFA8E85F1DF1B2E51447430;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 568B5C1516C282E6AA92071F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E2BF779A8CFDAD5652B604D6 /* SignalBridge */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F7623CA29D0A4A438BA8BAFE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9440D8A946A50A2D7ADAD253 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4B42B9FB6DBF24796BC20C61 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5DB75E763FC02BF171968D28 /* AlertConfigSheet.swift in Sources */,
+				DB69DF53674DFB784756C4CC /* CatalystTimelineView.swift in Sources */,
+				D670DF0F84CA5A243EBFBB22 /* ConfidenceBar.swift in Sources */,
+				A1617AE6698A55269789B78F /* ConfidenceBreakdownView.swift in Sources */,
+				6B09702A9A00393205B865AE /* ContentView.swift in Sources */,
+				FF692AFB1EAB6C2BC6D82FA3 /* ConvergenceAlertBanner.swift in Sources */,
+				A4BE57E6689D986B761FE9E6 /* ConvergenceEngine.swift in Sources */,
+				885BAB4CE930ED96EB4CADAD /* DashboardView.swift in Sources */,
+				7034120169C7A4223CA70384 /* DirectionBadge.swift in Sources */,
+				FB192AC71F2EC2B8B0565E32 /* MockData.swift in Sources */,
+				7B1192E7D1A9FE1FE05B5789 /* OddsChartView.swift in Sources */,
+				8A899E7DCE9B2442EB2649AD /* PredictionMarketRow.swift in Sources */,
+				7BA42223907F58DEE00F82F2 /* SettingsView.swift in Sources */,
+				32C17B6341A6BB1961B8C455 /* Signal.swift in Sources */,
+				A1B00F1C23ED4E93414E385B /* SignalBridgeApp.swift in Sources */,
+				E9F91BB4C57DD57C9ABB3807 /* SignalDetailView.swift in Sources */,
+				9512DBBE9BA6D9F450C4D92B /* SignalStore.swift in Sources */,
+				C91EA577BC6889503EB732BE /* SignalTypeBadge.swift in Sources */,
+				15B2F6C526AD74C8E121BE3E /* StockSignalRow.swift in Sources */,
+				7DC6B3519CE4FD2D1E68A886 /* StrengthGauge.swift in Sources */,
+				0D9C5418CBF33539E4C7CF28 /* Theme.swift in Sources */,
+				5C5ACC211F36854919A44A23 /* TrendIndicator.swift in Sources */,
+				3DD2D4F8FE7E2C9B1BEA469C /* WatchlistStore.swift in Sources */,
+				830AB4E60A70324F7EEE0ADF /* WatchlistView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		43F06F98DA3C3628AF9965F3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pandyclaw.SignalBridge;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7BEDB5473BF31555C3D900BA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pandyclaw.SignalBridge;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		96E0C014AB36C1B34FDD939C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		EEC3581C48EAFA93237B0742 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A219B49D0B3DE670A6D2A9ED /* Build configuration list for PBXProject "SignalBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EEC3581C48EAFA93237B0742 /* Debug */,
+				96E0C014AB36C1B34FDD939C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FDD0F8597D6A230E40B2C825 /* Build configuration list for PBXNativeTarget "SignalBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7BEDB5473BF31555C3D900BA /* Debug */,
+				43F06F98DA3C3628AF9965F3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2979D35FBF13CD1A40D3B659 /* Project object */;
+}
