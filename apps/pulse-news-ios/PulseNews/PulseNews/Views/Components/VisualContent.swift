@@ -233,7 +233,13 @@ struct MapVisualView: View {
             longitude: config.center[1]
         )
 
-        Map {
+        Map(initialPosition: .region(MKCoordinateRegion(
+            center: center,
+            span: MKCoordinateSpan(
+                latitudeDelta: Double(config.zoom),
+                longitudeDelta: Double(config.zoom)
+            )
+        ))) {
             ForEach(config.markers) { marker in
                 Annotation(marker.label, coordinate: CLLocationCoordinate2D(
                     latitude: marker.lat,
@@ -257,13 +263,6 @@ struct MapVisualView: View {
             }
         }
         .mapStyle(.imagery(elevation: .flat))
-        .mapCameraPosition(.constant(.region(MKCoordinateRegion(
-            center: center,
-            span: MKCoordinateSpan(
-                latitudeDelta: Double(config.zoom),
-                longitudeDelta: Double(config.zoom)
-            )
-        ))))
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .allowsHitTesting(!compact)
     }

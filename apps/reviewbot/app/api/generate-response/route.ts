@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { createRateLimiter } from "@/app/lib/rate-limit";
 import { stripHtml } from "@/app/lib/sanitize";
+import { generateAIResponse } from "@/app/lib/ai-response";
 
 interface GenerateRequest {
   review_text: string;
@@ -289,9 +290,12 @@ export async function POST(request: NextRequest) {
     // Simulate slight delay like a real API call
     await new Promise((resolve) => setTimeout(resolve, 800));
 
-    const response = generateResponse(body);
+    // Try AI generation first, fall back to templates
+    const aiResult = await generateAIResponse(body.review_text, body.rating, body.business_name, body.tone);
+    const response = aiResult?.response ?? generateResponse(body);
+    const source = aiResult?.source ?? "template";
 
-    return Response.json({ response });
+    return Response.json({ response, source });
   } catch {
     return Response.json({ error: "Invalid request body" }, { status: 400 });
   }
