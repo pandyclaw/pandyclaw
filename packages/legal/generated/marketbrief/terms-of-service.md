@@ -38,4 +38,4 @@ These terms are governed by the laws of the State of California, USA.
 
 ## Contact
 
-PandyClaw | pandyclaw16@gmail.com
+Axis Technologies LLC | axistechsupport@gmail.com

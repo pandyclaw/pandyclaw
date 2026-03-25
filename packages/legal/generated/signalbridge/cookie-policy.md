@@ -26,4 +26,4 @@ Help us understand how you use SignalBridge.
 
 ## Contact
 
-PandyClaw | pandyclaw16@gmail.com
+Axis Technologies LLC | axistechsupport@gmail.com

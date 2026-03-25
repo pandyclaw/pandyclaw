@@ -21,4 +21,4 @@ THE DEVELOPER SHALL NOT BE LIABLE FOR ANY DAMAGES ARISING FROM USE OF THE APP.
 This EULA is between you and PandyClaw, not Apple. Apple has no obligation to provide maintenance or support.
 
 ## Contact
-PandyClaw | pandyclaw16@gmail.com | California, USA
+Axis Technologies LLC | axistechsupport@gmail.com | California, USA

@@ -1,6 +1,6 @@
 # End User License Agreement — {{APP_NAME}}
 
-This End User License Agreement ("EULA") governs your use of {{APP_NAME}} ("App") provided by PandyClaw ("Developer").
+This End User License Agreement ("EULA") governs your use of {{APP_NAME}} ("App") provided by Axis Technologies LLC ("Developer").
 
 ## License Grant
 The Developer grants you a limited, non-exclusive, non-transferable license to use the App on Apple-branded devices you own or control.
@@ -18,7 +18,7 @@ THE APP IS PROVIDED "AS IS." THE DEVELOPER DISCLAIMS ALL WARRANTIES.
 THE DEVELOPER SHALL NOT BE LIABLE FOR ANY DAMAGES ARISING FROM USE OF THE APP.
 
 ## Apple Terms
-This EULA is between you and PandyClaw, not Apple. Apple has no obligation to provide maintenance or support.
+This EULA is between you and Axis Technologies LLC, not Apple. Apple has no obligation to provide maintenance or support.
 
 ## Contact
-PandyClaw | pandyclaw16@gmail.com | California, USA
+Axis Technologies LLC | axistechsupport@gmail.com | California, USA

@@ -26,4 +26,4 @@ Help us understand how you use ReviewBot.
 
 ## Contact
 
-PandyClaw | pandyclaw16@gmail.com
+Axis Technologies LLC | axistechsupport@gmail.com

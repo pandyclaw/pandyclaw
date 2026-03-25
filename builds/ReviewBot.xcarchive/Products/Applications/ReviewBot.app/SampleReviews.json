@@ -1,0 +1,162 @@
+[
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567801",
+    "authorName": "Sarah M.",
+    "text": "Absolutely fantastic experience! The staff was incredibly attentive and the food was outstanding. We'll definitely be back.",
+    "rating": 5,
+    "platform": "Google",
+    "date": "2026-03-24T18:30:00Z",
+    "response": "Thank you so much, Sarah! We're thrilled you enjoyed your visit and we can't wait to welcome you back!",
+    "status": "Published"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567802",
+    "authorName": "Mike R.",
+    "text": "Good food but the wait was too long. Over 45 minutes for a table even with a reservation. Management needs to sort this out.",
+    "rating": 3,
+    "platform": "Yelp",
+    "date": "2026-03-23T14:15:00Z",
+    "response": null,
+    "status": "Pending"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567803",
+    "authorName": "Jessica L.",
+    "text": "The worst dining experience I've ever had. Cold food, rude server, and they got my order wrong twice. Never coming back.",
+    "rating": 1,
+    "platform": "Google",
+    "date": "2026-03-22T20:45:00Z",
+    "response": null,
+    "status": "Pending"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567804",
+    "authorName": "David K.",
+    "text": "Great ambiance and decent menu. The pasta was a bit overcooked but the dessert made up for it. Would give 4.5 if I could.",
+    "rating": 4,
+    "platform": "TripAdvisor",
+    "date": "2026-03-21T12:00:00Z",
+    "response": "Thanks David! We'll pass along the pasta feedback to our kitchen team. Glad the dessert was a hit!",
+    "status": "Approved"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567805",
+    "authorName": "Emily W.",
+    "text": "Perfect brunch spot! The avocado toast is to die for and the mimosas are bottomless. 10/10 would recommend to everyone.",
+    "rating": 5,
+    "platform": "Yelp",
+    "date": "2026-03-20T10:30:00Z",
+    "response": null,
+    "status": "Pending"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567806",
+    "authorName": "Tom H.",
+    "text": "Mediocre at best. Nothing special about the food or the service. Overpriced for what you get. Won't be rushing back.",
+    "rating": 2,
+    "platform": "Google",
+    "date": "2026-03-19T19:00:00Z",
+    "response": null,
+    "status": "Pending"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567807",
+    "authorName": "Amanda C.",
+    "text": "We celebrated our anniversary here and it was magical. The special tasting menu was incredible and the sommelier was so knowledgeable.",
+    "rating": 5,
+    "platform": "TripAdvisor",
+    "date": "2026-03-18T21:00:00Z",
+    "response": "Happy anniversary, Amanda! So glad we could be part of your special celebration. The sommelier will love hearing this!",
+    "status": "Published"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567808",
+    "authorName": "Chris P.",
+    "text": "Solid lunch option for the area. Quick service, fresh ingredients, fair prices. The turkey club is my go-to order every time.",
+    "rating": 4,
+    "platform": "Yelp",
+    "date": "2026-03-17T12:45:00Z",
+    "response": null,
+    "status": "Pending"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567809",
+    "authorName": "Rachel N.",
+    "text": "Found a hair in my soup. Manager apologized and comped the meal, but still left a bad taste (literally). Hygiene is non-negotiable.",
+    "rating": 2,
+    "platform": "Google",
+    "date": "2026-03-16T13:30:00Z",
+    "response": "We sincerely apologize, Rachel. We've addressed this with our kitchen staff and implemented additional hygiene protocols.",
+    "status": "Drafted"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567810",
+    "authorName": "James B.",
+    "text": "The new seasonal menu is a hit! Loved the butternut squash risotto and the pear tart. Chef really outdid themselves this time.",
+    "rating": 5,
+    "platform": "TripAdvisor",
+    "date": "2026-03-15T19:15:00Z",
+    "response": null,
+    "status": "Pending"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567811",
+    "authorName": "Lisa T.",
+    "text": "Nice place but not worth the hype on social media. The portions are small and the noise level is way too high for conversation.",
+    "rating": 3,
+    "platform": "Yelp",
+    "date": "2026-03-14T18:00:00Z",
+    "response": null,
+    "status": "Pending"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567812",
+    "authorName": "Kevin O.",
+    "text": "Brought my family here for Sunday dinner. Kids loved the mac and cheese, adults loved the steaks. Everyone left happy and full!",
+    "rating": 5,
+    "platform": "Google",
+    "date": "2026-03-13T17:30:00Z",
+    "response": "Thanks Kevin! We love hosting families. The mac and cheese is definitely a crowd-pleaser. See you next Sunday!",
+    "status": "Published"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567813",
+    "authorName": "Priya S.",
+    "text": "Vegetarian options are limited but what they have is delicious. The mushroom risotto is a standout. Would love to see more plant-based choices.",
+    "rating": 4,
+    "platform": "TripAdvisor",
+    "date": "2026-03-12T20:00:00Z",
+    "response": null,
+    "status": "Pending"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567814",
+    "authorName": "Mark D.",
+    "text": "Terrible. Waited 20 minutes just to be seated, another 30 for food. And they charged extra for bread. Never again.",
+    "rating": 1,
+    "platform": "Yelp",
+    "date": "2026-03-11T21:00:00Z",
+    "response": null,
+    "status": "Pending"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567815",
+    "authorName": "Natalie F.",
+    "text": "The cocktail program here is seriously impressive. The bartender made a custom drink based on my preferences. So cool and creative!",
+    "rating": 5,
+    "platform": "Google",
+    "date": "2026-03-10T22:30:00Z",
+    "response": null,
+    "status": "Pending"
+  },
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567816",
+    "authorName": "Alex G.",
+    "text": "Decent enough for a quick bite. Nothing memorable but nothing offensive either. Standard neighborhood restaurant fare.",
+    "rating": 3,
+    "platform": "TripAdvisor",
+    "date": "2026-03-09T13:00:00Z",
+    "response": "Thanks for stopping by, Alex! We hope to wow you on your next visit with some of our seasonal specials.",
+    "status": "Approved"
+  }
+]

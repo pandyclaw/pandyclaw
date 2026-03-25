@@ -1,7 +1,7 @@
 # Privacy Policy — ContextKit
 
 **Effective Date:** 2026-03-25
-**Contact:** pandyclaw16@gmail.com
+**Contact:** axistechsupport@gmail.com
 
 ## Information We Collect
 
@@ -26,7 +26,7 @@ ContextKit collects:
 
 ## Data Retention
 
-We retain your data while your account is active. You may request deletion at any time via https://contextkit.vercel.app/account/delete or by emailing pandyclaw16@gmail.com.
+We retain your data while your account is active. You may request deletion at any time via https://contextkit.vercel.app/account/delete or by emailing axistechsupport@gmail.com.
 
 ## Your Rights
 
@@ -42,4 +42,4 @@ We use essential cookies for functionality and optional analytics cookies. See o
 
 ## Contact
 
-PandyClaw | pandyclaw16@gmail.com | California, USA
+Axis Technologies LLC | axistechsupport@gmail.com | California, USA
