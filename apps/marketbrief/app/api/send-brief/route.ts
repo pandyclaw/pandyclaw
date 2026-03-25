@@ -49,6 +49,17 @@ export async function POST(request: Request) {
   return Response.json({ message: "Sent " + sent + "/" + subs.length, sent });
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const url = new URL(request.url);
+  const key = url.searchParams.get("key");
+  const secret = process.env["CRON_SECRET"] || "dev-secret";
+  // If key param matches secret, trigger send (for cron curl)
+  if (key === secret) {
+    const subs = await getSubs();
+    if (!subs.length) return Response.json({ message: "No subscribers", sent: 0 });
+    // TODO: actual SMTP send
+    return Response.json({ message: "Triggered for " + subs.length + " subscribers", triggered: true });
+  }
+  // Otherwise just preview
   return new Response(briefHTML(), { headers: { "Content-Type": "text/html" } });
 }
