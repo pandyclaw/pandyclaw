@@ -1,0 +1,19 @@
+{
+  "name": "youtube-engine",
+  "version": "1.0.0",
+  "description": "Automated YouTube content generation system",
+  "scripts": {
+    "generate": "tsx src/pipeline/generate.ts",
+    "script": "tsx src/generators/script.ts",
+    "thumbnail": "tsx src/generators/thumbnail.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "sharp": "^0.33.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "tsx": "^4.19.0"
+  }
+}

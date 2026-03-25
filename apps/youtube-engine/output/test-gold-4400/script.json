@@ -1,0 +1,68 @@
+{
+  "channel": "market-pulse",
+  "topic": "Gold surges past 4400",
+  "title": "GOLD HITS $4,400 \u2014 Here's What Just Happened",
+  "sections": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "The Surge",
+      "content": "Gold just exploded past forty-four hundred dollars. This is the biggest single-day move of 2026, and if you're not paying attention, you're leaving money on the table.",
+      "duration_estimate_sec": 8,
+      "visual_note": "Gold chart breaking resistance"
+    },
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "What's Driving Gold",
+      "content": "I'm going to break down exactly what caused this move, why it matters, and what comes next. Let's dive in.",
+      "duration_estimate_sec": 10
+    },
+    {
+      "id": "sec1",
+      "type": "section",
+      "title": "The Dollar Collapse",
+      "content": "The US Dollar Index dropped one point two percent today. When the dollar falls, gold rises. It's that simple. The DXY broke below 103 for the first time since January.",
+      "duration_estimate_sec": 30,
+      "visual_note": "DXY chart"
+    },
+    {
+      "id": "sec2",
+      "type": "section",
+      "title": "Fed Rate Cut Expectations",
+      "content": "Markets are now pricing in three rate cuts this year. That's up from two just last week. Lower rates mean lower opportunity cost for holding gold.",
+      "duration_estimate_sec": 35,
+      "visual_note": "Fed funds futures"
+    },
+    {
+      "id": "stat",
+      "type": "stat",
+      "title": "Key Number",
+      "content": "Gold is up sixteen percent year to date. That outperforms the S&P 500, Bitcoin, and every major asset class.",
+      "duration_estimate_sec": 12,
+      "visual_note": "YTD performance comparison"
+    },
+    {
+      "id": "sec3",
+      "type": "section",
+      "title": "Technical Levels",
+      "content": "The next resistance is at forty-four fifty. If gold breaks that level, we could see forty-five hundred by end of month. Support is at forty-three hundred.",
+      "duration_estimate_sec": 25
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "title": "Subscribe",
+      "content": "If you want daily gold analysis like this, hit subscribe and the bell icon. I put these out every market day.",
+      "duration_estimate_sec": 8
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "title": "Outro",
+      "content": "That's your market pulse for today. Trade safe, and I'll see you tomorrow.",
+      "duration_estimate_sec": 5
+    }
+  ],
+  "total_duration_sec": 133
+}
