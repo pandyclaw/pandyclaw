@@ -45,6 +45,7 @@
 		B10015 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
 		B10016 /* MCPGuard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MCPGuard.entitlements; sourceTree = "<group>"; };
 		B10017 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		B10018 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
 		C10001 /* MCPGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MCPGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -126,6 +127,7 @@
 				E10009 /* Learn */,
 				E10011 /* Paywall */,
 				E10010 /* Settings */,
+				E10012 /* Support */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -170,6 +172,14 @@
 				B10017 /* PaywallView.swift */,
 			);
 			path = Paywall;
+			sourceTree = "<group>";
+		};
+		E10012 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				B10018 /* SupportView.swift */,
+			);
+			path = Support;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -262,6 +272,7 @@
 				A10014 /* SupabaseManager.swift in Sources */,
 				A10015 /* AuthViewModel.swift in Sources */,
 				A10016 /* PaywallView.swift in Sources */,
+				A10017 /* SupportView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

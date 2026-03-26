@@ -93,6 +93,14 @@ struct SettingsView: View {
                     }
                 }
 
+                Section("Help") {
+                    NavigationLink {
+                        SupportView()
+                    } label: {
+                        Label("Contact Support", systemImage: "envelope")
+                    }
+                }
+
                 Section("About") {
                     HStack {
                         Text("Version")

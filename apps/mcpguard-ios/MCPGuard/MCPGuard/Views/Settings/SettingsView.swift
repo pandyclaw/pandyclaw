@@ -111,6 +111,15 @@ struct SettingsView: View {
                     Text("About")
                 }
 
+                // Help
+                Section("Help") {
+                    NavigationLink {
+                        SupportView()
+                    } label: {
+                        Label("Contact Support", systemImage: "envelope")
+                    }
+                }
+
                 // Data
                 Section {
                     Button(role: .destructive) {

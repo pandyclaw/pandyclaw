@@ -36,6 +36,7 @@
 		FB192AC71F2EC2B8B0565E32 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1886C456CC3502F8DB2EC54E /* MockData.swift */; };
 		FF692AFB1EAB6C2BC6D82FA3 /* ConvergenceAlertBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89294CF592EA56E335290E04 /* ConvergenceAlertBanner.swift */; };
 		AA11BB22CC33DD44EE55FF66 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB22CC33DD44EE55FF667788 /* PaywallView.swift */; };
+		DD22EE33FF44001122334455 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC11DD22EE33FF4400112233 /* SupportView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -68,6 +69,7 @@
 		B2C3D4E5F6071829A3B4C5D6 /* SupabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseManager.swift; sourceTree = "<group>"; };
 		D4E5F60718293A4BC5D6E7F8 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
 		BB22CC33DD44EE55FF667788 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		CC11DD22EE33FF4400112233 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -117,6 +119,7 @@
 				FCDEDC9051470187F44D84AA /* Detail */,
 				CC44DD55EE66FF7788990011 /* Paywall */,
 				D4ECEB8BBC510D52E2A372FF /* Settings */,
+				EE33FF440011223344556677 /* Support */,
 				D73969ABDEB81BA3D694D717 /* Watchlist */,
 			);
 			path = Views;
@@ -172,6 +175,14 @@
 				4D8860FCAF7FCC8117FF58CC /* SettingsView.swift */,
 			);
 			path = Settings;
+			sourceTree = "<group>";
+		};
+		EE33FF440011223344556677 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				CC11DD22EE33FF4400112233 /* SupportView.swift */,
+			);
+			path = Support;
 			sourceTree = "<group>";
 		};
 		D73969ABDEB81BA3D694D717 /* Watchlist */ = {
@@ -312,6 +323,7 @@
 				A1B2C3D4E5F60718293A4B5C /* SupabaseManager.swift in Sources */,
 				C3D4E5F607182939B4C5D6E7 /* AuthViewModel.swift in Sources */,
 				AA11BB22CC33DD44EE55FF66 /* PaywallView.swift in Sources */,
+				DD22EE33FF44001122334455 /* SupportView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

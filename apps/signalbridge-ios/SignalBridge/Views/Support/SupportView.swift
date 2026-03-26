@@ -46,7 +46,7 @@ struct SupportView: View {
                 }
             }
             .onAppear {
-                if let userEmail = auth.user?.email { email = userEmail }
+                if let userEmail = auth.userEmail { email = userEmail }
             }
         }
     }
@@ -63,7 +63,7 @@ struct SupportView: View {
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         let body: [String: Any] = [
             "email": email, "subject": subject, "message": message,
-            "userId": auth.user?.id.uuidString ?? "", "appVersion": version, "deviceInfo": device
+            "userId": auth.userEmail ?? "", "appVersion": version, "deviceInfo": device
         ]
         req.httpBody = try? JSONSerialization.data(withJSONObject: body)
         

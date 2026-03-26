@@ -133,6 +133,20 @@ struct SettingsView: View {
                         .foregroundStyle(Theme.zinc400)
                 }
                 .listRowBackground(Theme.cardBackground)
+
+                // Help
+                Section {
+                    NavigationLink {
+                        SupportView()
+                    } label: {
+                        Label("Contact Support", systemImage: "envelope")
+                            .foregroundStyle(Theme.zinc100)
+                    }
+                } header: {
+                    Text("Help")
+                        .foregroundStyle(Theme.zinc400)
+                }
+                .listRowBackground(Theme.cardBackground)
             }
             .scrollContentBackground(.hidden)
             .background(Theme.background)

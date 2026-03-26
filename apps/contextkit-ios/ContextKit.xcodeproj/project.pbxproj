@@ -38,6 +38,7 @@
 		FB62E050DC4FB797D70B7D92 /* PlaygroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83155307DDC908FD032D3B5 /* PlaygroundView.swift */; };
 		E3F4A5B6C7D8E9F0A1B2C3D4 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = C1D2E3F4A5B6C7D8E9F0A1B2 /* Supabase */; };
 		F1A2B3C4D5E6F7A8B9C0D1E2 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F2A3B4C5D6E7F8A9B0C1D2 /* PaywallView.swift */; };
+		03C3D4E5F6A7B8C9D0E1F2A3 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E5F6A7B8C9D0E1F2A3B4C5 /* SupportView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -72,6 +73,7 @@
 		FA9CE612E348EF06718A614D /* DocSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocSection.swift; sourceTree = "<group>"; };
 		FDBF355179B2C23483E39C7F /* CLICommandsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLICommandsView.swift; sourceTree = "<group>"; };
 		E1F2A3B4C5D6E7F8A9B0C1D2 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		D4E5F6A7B8C9D0E1F2A3B4C5 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -112,6 +114,7 @@
 				D1E2F3A4B5C6D7E8F9A0B1C2 /* Paywall */,
 				DF3755FD1AF216431FCFDA24 /* Playground */,
 				7E9B40C2F7DAC2058C0F17A0 /* Settings */,
+				E2F3A4B5C6D7E8F9A0B1C2D3 /* Support */,
 				BD5A1ADCF0B2CE21929B816E /* Templates */,
 			);
 			path = Views;
@@ -198,6 +201,14 @@
 				A8C520A4056A4D1E2A7AA2A7 /* IntegrationsView.swift */,
 			);
 			path = Docs;
+			sourceTree = "<group>";
+		};
+		E2F3A4B5C6D7E8F9A0B1C2D3 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				D4E5F6A7B8C9D0E1F2A3B4C5 /* SupportView.swift */,
+			);
+			path = Support;
 			sourceTree = "<group>";
 		};
 		D81A628F03978C66A67B89C2 /* ContextKit */ = {
@@ -321,6 +332,7 @@
 				A75D1C59935945F109BE9528 /* SectionHeader.swift in Sources */,
 				B2939678B1FA57F9A3BBACCD /* SettingsView.swift in Sources */,
 				EFD23DC2FDE020CCFFADC446 /* StrategyPicker.swift in Sources */,
+				03C3D4E5F6A7B8C9D0E1F2A3 /* SupportView.swift in Sources */,
 				02B2C3D4E5F6A7B8C9D0E1F2 /* SupabaseManager.swift in Sources */,
 				3B921EA93397C2189FF736A3 /* TemplateCard.swift in Sources */,
 				CEFFAA68FCA4E39D3694C229 /* TemplateDetailView.swift in Sources */,
