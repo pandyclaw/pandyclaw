@@ -10,7 +10,7 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-zinc-950 text-gray-300">
       <div className="max-w-4xl mx-auto px-6 py-16">
         <h1 className="text-4xl font-bold text-white mb-2">Privacy Notice</h1>
-        <p className="text-gray-400 mb-12">Last updated: March 25, 2026</p>
+        <p className="text-gray-400 mb-12">Last updated: March 26, 2026</p>
 
         <p className="text-gray-300 leading-relaxed mb-4">
           This Privacy Notice for <strong className="text-white">AXIS TECHNOLOGIES LLC</strong> (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) describes how and why we might collect, store, use, and/or share (&quot;process&quot;) your information when you use our services (&quot;Services&quot;), such as when you:
@@ -24,6 +24,20 @@ export default function PrivacyPage() {
           <strong className="text-white">Questions or concerns?</strong> Reading this Privacy Notice will help you understand your privacy rights and choices. If you do not agree with our policies and practices, please do not use our Services. If you still have any questions or concerns, please contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
         </p>
 
+        <h2 className="text-2xl font-semibold text-white mt-12 mb-4">Summary of Key Points</h2>
+        <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> This summary provides key points from our Privacy Notice, but you should read the full notice for complete details.</p>
+        <ul className="list-disc list-inside space-y-2 mb-8 text-gray-300">
+          <li>We collect personal information that you voluntarily provide to us, as well as information automatically collected when you use our Services.</li>
+          <li>We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law.</li>
+          <li>We use artificial intelligence technologies including AI-curated news summaries and personalized content recommendations.</li>
+          <li>We may receive information from social media platforms if you choose to register using social login.</li>
+          <li>We share personal information only in specific situations and with specific third parties as described in this notice.</li>
+          <li>Your information may be transferred internationally to servers operated by Vercel and Stripe.</li>
+          <li>We retain your information only as long as necessary to fulfill the purposes outlined in this notice.</li>
+          <li>We do not knowingly collect data from or market to children under 18 years of age.</li>
+          <li>You have rights regarding your personal information depending on where you are located.</li>
+        </ul>
+
         <h2 className="text-2xl font-semibold text-white mt-12 mb-4">Table of Contents</h2>
         <ol className="list-decimal list-inside space-y-2 mb-4 text-blue-400">
           <li><a href="#section-1" className="hover:text-blue-300 underline">WHAT INFORMATION DO WE COLLECT?</a></li>
@@ -33,15 +47,16 @@ export default function PrivacyPage() {
           <li><a href="#section-5" className="hover:text-blue-300 underline">DO WE USE COOKIES AND OTHER TRACKING TECHNOLOGIES?</a></li>
           <li><a href="#section-6" className="hover:text-blue-300 underline">DO WE OFFER ARTIFICIAL INTELLIGENCE-BASED PRODUCTS?</a></li>
           <li><a href="#section-7" className="hover:text-blue-300 underline">HOW DO WE HANDLE YOUR SOCIAL LOGINS?</a></li>
-          <li><a href="#section-8" className="hover:text-blue-300 underline">HOW LONG DO WE KEEP YOUR INFORMATION?</a></li>
-          <li><a href="#section-9" className="hover:text-blue-300 underline">HOW DO WE KEEP YOUR INFORMATION SAFE?</a></li>
-          <li><a href="#section-10" className="hover:text-blue-300 underline">DO WE COLLECT INFORMATION FROM MINORS?</a></li>
-          <li><a href="#section-11" className="hover:text-blue-300 underline">WHAT ARE YOUR PRIVACY RIGHTS?</a></li>
-          <li><a href="#section-12" className="hover:text-blue-300 underline">CONTROLS FOR DO-NOT-TRACK FEATURES</a></li>
-          <li><a href="#section-13" className="hover:text-blue-300 underline">DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</a></li>
-          <li><a href="#section-14" className="hover:text-blue-300 underline">DO WE MAKE UPDATES TO THIS NOTICE?</a></li>
-          <li><a href="#section-15" className="hover:text-blue-300 underline">HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</a></li>
-          <li><a href="#section-16" className="hover:text-blue-300 underline">HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?</a></li>
+          <li><a href="#section-8" className="hover:text-blue-300 underline">IS YOUR INFORMATION TRANSFERRED INTERNATIONALLY?</a></li>
+          <li><a href="#section-9" className="hover:text-blue-300 underline">HOW LONG DO WE KEEP YOUR INFORMATION?</a></li>
+          <li><a href="#section-10" className="hover:text-blue-300 underline">HOW DO WE KEEP YOUR INFORMATION SAFE?</a></li>
+          <li><a href="#section-11" className="hover:text-blue-300 underline">DO WE COLLECT INFORMATION FROM MINORS?</a></li>
+          <li><a href="#section-12" className="hover:text-blue-300 underline">WHAT ARE YOUR PRIVACY RIGHTS?</a></li>
+          <li><a href="#section-13" className="hover:text-blue-300 underline">CONTROLS FOR DO-NOT-TRACK FEATURES</a></li>
+          <li><a href="#section-14" className="hover:text-blue-300 underline">DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</a></li>
+          <li><a href="#section-15" className="hover:text-blue-300 underline">DO WE MAKE UPDATES TO THIS NOTICE?</a></li>
+          <li><a href="#section-16" className="hover:text-blue-300 underline">HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</a></li>
+          <li><a href="#section-17" className="hover:text-blue-300 underline">HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?</a></li>
         </ol>
 
         {/* Section 1 */}
@@ -112,13 +127,13 @@ export default function PrivacyPage() {
           <li><strong className="text-white">To fulfill and manage your orders.</strong> We may process your information to fulfill and manage your orders, payments, returns, and exchanges made through the Services.</li>
           <li><strong className="text-white">To enable user-to-user communications.</strong> We may process your information if you choose to use any of our offerings that allow for communication with another user.</li>
           <li><strong className="text-white">To request feedback.</strong> We may process your information when necessary to request feedback and to contact you about your use of our Services.</li>
-          <li><strong className="text-white">To send you marketing and promotional communications.</strong> We may process the personal information you send to us for our marketing purposes, if this is in accordance with your marketing preferences. You can opt out of our marketing emails at any time. For more information, see &quot;<a href="#section-11" className="text-blue-400 hover:text-blue-300 underline">WHAT ARE YOUR PRIVACY RIGHTS?</a>&quot; below.</li>
+          <li><strong className="text-white">To send you marketing and promotional communications.</strong> We may process the personal information you send to us for our marketing purposes, if this is in accordance with your marketing preferences. You can opt out of our marketing emails at any time. For more information, see &quot;<a href="#section-12" className="text-blue-400 hover:text-blue-300 underline">WHAT ARE YOUR PRIVACY RIGHTS?</a>&quot; below.</li>
           <li><strong className="text-white">To deliver targeted advertising to you.</strong> We may process your information to develop and display personalized content and advertising tailored to your interests, location, and more.</li>
           <li><strong className="text-white">To protect our Services.</strong> We may process your information as part of our efforts to keep our Services safe and secure, including fraud monitoring and prevention.</li>
           <li><strong className="text-white">To identify usage trends.</strong> We may process information about how you use our Services to better understand how they are being used so we can improve them.</li>
           <li><strong className="text-white">To determine the effectiveness of our marketing and promotional campaigns.</strong> We may process your information to better understand how to provide marketing and promotional campaigns that are most relevant to you.</li>
           <li><strong className="text-white">To save or protect an individual&apos;s vital interest.</strong> We may process your information when necessary to save or protect an individual&apos;s vital interest, such as to prevent harm.</li>
-          <li><strong className="text-white">To generate AI-powered news summaries and audio narration.</strong> We may process your information, including your reading preferences and interaction history, to generate personalized AI news summaries and produce audio narration of news content using text-to-speech AI models.</li>
+          <li><strong className="text-white">To power AI-based features and personalization.</strong> We may process your information, including your interaction history and preferences, to provide AI-curated news summaries and personalized content recommendations.</li>
         </ul>
 
         {/* Section 3 */}
@@ -130,16 +145,16 @@ export default function PrivacyPage() {
           The General Data Protection Regulation (GDPR) and UK GDPR require us to explain the valid legal bases we rely on in order to process your personal information. As such, we may rely on the following legal bases to process your personal information:
         </p>
         <ul className="list-disc list-inside space-y-2 mb-4 text-gray-300">
-          <li><strong className="text-white">Consent.</strong> We may process your information if you have given us permission (i.e., consent) to use your personal information for a specific purpose. You can withdraw your consent at any time. Learn more about <a href="#section-11" className="text-blue-400 hover:text-blue-300 underline">withdrawing your consent</a>.</li>
+          <li><strong className="text-white">Consent.</strong> We may process your information if you have given us permission (i.e., consent) to use your personal information for a specific purpose. You can withdraw your consent at any time. Learn more about <a href="#section-12" className="text-blue-400 hover:text-blue-300 underline">withdrawing your consent</a>.</li>
           <li><strong className="text-white">Performance of a Contract.</strong> We may process your personal information when we believe it is necessary to fulfill our contractual obligations to you, including providing our Services or at your request prior to entering into a contract with you.</li>
-          <li><strong className="text-white">Legitimate Interests.</strong> We may process your information when we believe it is reasonably necessary to achieve our legitimate business interests and those interests do not outweigh your interests and fundamental rights and freedoms. For example, we may process your personal information for some of the purposes described in order to analyze how our Services are used so we can improve them, provide personalized AI news summaries, send you marketing communications, and detect and prevent fraud.</li>
+          <li><strong className="text-white">Legitimate Interests.</strong> We may process your information when we believe it is reasonably necessary to achieve our legitimate business interests and those interests do not outweigh your interests and fundamental rights and freedoms. For example, we may process your personal information for some of the purposes described in order to analyze how our Services are used so we can improve them, provide AI-curated news summaries and personalized content recommendations, send you marketing communications, and detect and prevent fraud.</li>
           <li><strong className="text-white">Legal Obligations.</strong> We may process your information where we believe it is necessary for compliance with our legal obligations, such as to cooperate with a law enforcement body or regulatory agency, exercise or defend our legal rights, or disclose your information as evidence in litigation in which we are involved.</li>
           <li><strong className="text-white">Vital Interests.</strong> We may process your information where we believe it is necessary to protect your vital interests or the vital interests of a third party, such as situations involving potential threats to the safety of any person.</li>
         </ul>
 
         <h3 className="text-xl font-semibold text-white mt-8 mb-3">If you are located in Canada</h3>
         <p className="text-gray-300 leading-relaxed mb-4">
-          We may process your information if you have given us specific permission (i.e., express consent) to use your personal information for a specific purpose, or in situations where your permission can be inferred (i.e., implied consent). You can <a href="#section-11" className="text-blue-400 hover:text-blue-300 underline">withdraw your consent</a> at any time.
+          We may process your information if you have given us specific permission (i.e., express consent) to use your personal information for a specific purpose, or in situations where your permission can be inferred (i.e., implied consent). You can <a href="#section-12" className="text-blue-400 hover:text-blue-300 underline">withdraw your consent</a> at any time.
         </p>
         <p className="text-gray-300 leading-relaxed mb-4">
           In some exceptional cases, we may be legally permitted under applicable law to process your information without your consent, including, for example:
@@ -169,7 +184,7 @@ export default function PrivacyPage() {
           <li><strong className="text-white">Google Maps Platform APIs.</strong> We may share your information with certain Google Maps Platform APIs (e.g., Google Maps API, Places API). We obtain and store on your device (&quot;cache&quot;) your location. You may revoke your consent anytime by contacting us at the contact details provided at the end of this document.</li>
           <li><strong className="text-white">Affiliates.</strong> We may share your information with our affiliates, in which case we will require those affiliates to honor this Privacy Notice. Affiliates include our parent company and any subsidiaries, joint venture partners, or other companies that we control or that are under common control with us.</li>
           <li><strong className="text-white">Business Partners.</strong> We may share your information with our business partners to offer you certain products, services, or promotions.</li>
-          <li><strong className="text-white">AI Service Providers.</strong> We may share your information with third-party AI service providers who assist us in generating news summaries, producing audio narration, and delivering personalized content. These providers process your data solely on our behalf and are contractually obligated to protect your information.</li>
+          <li><strong className="text-white">AI Service Providers.</strong> We may share your information with third-party AI service providers who assist us in delivering AI-powered features. These providers process your data solely on our behalf and are contractually obligated to protect your information.</li>
         </ul>
 
         {/* Section 5 */}
@@ -185,14 +200,14 @@ export default function PrivacyPage() {
           Specific information about how we use such technologies and how you can refuse certain cookies is set out in our Cookie Notice. To the extent that information collected by cookies or similar technologies constitutes personal information, or is combined with personal information, it shall be handled in accordance with this Privacy Notice.
         </p>
         <p className="text-gray-300 leading-relaxed mb-4">
-          For information about how you can opt out of the sale or sharing of your personal information, see &quot;<a href="#section-13" className="text-blue-400 hover:text-blue-300 underline">DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</a>&quot; below.
+          For information about how you can opt out of the sale or sharing of your personal information, see &quot;<a href="#section-14" className="text-blue-400 hover:text-blue-300 underline">DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</a>&quot; below.
         </p>
 
         {/* Section 6 */}
         <h2 id="section-6" className="text-2xl font-semibold text-white mt-12 mb-4">6. DO WE OFFER ARTIFICIAL INTELLIGENCE-BASED PRODUCTS?</h2>
         <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> We use AI-based technologies to enhance your experience. We are committed to using AI responsibly and transparently.</p>
         <p className="text-gray-300 leading-relaxed mb-4">
-          As part of our Services, we offer products and features powered by artificial intelligence, machine learning, or similar technologies. These features are designed to enhance your news reading experience by providing intelligent content processing and personalization.
+          As part of our Services, we offer products and features powered by artificial intelligence, machine learning, or similar technologies. These features are designed to enhance your experience by providing AI-curated news summaries and personalized content recommendations.
         </p>
         <p className="text-gray-300 leading-relaxed mb-4">
           Our AI-powered features include:
@@ -207,7 +222,7 @@ export default function PrivacyPage() {
 
         <h3 className="text-xl font-semibold text-white mt-8 mb-3">Accuracy and Limitations</h3>
         <p className="text-gray-300 leading-relaxed mb-4">
-          While we strive to provide accurate and reliable AI-generated content, AI technologies may occasionally produce inaccurate, incomplete, or outdated information. AI-generated news summaries may not fully capture the nuances of the original articles, and audio narration may contain pronunciation variations. We encourage you to verify important information from original sources and not rely solely on AI-generated summaries for critical decisions.
+          While we strive to provide accurate and reliable AI-generated content, AI technologies may occasionally produce inaccurate, incomplete, or outdated information. We encourage you to verify important information from original sources and not rely solely on AI-generated content for critical decisions.
         </p>
 
         <h3 className="text-xl font-semibold text-white mt-8 mb-3">Third-Party AI Services</h3>
@@ -217,12 +232,12 @@ export default function PrivacyPage() {
 
         <h3 className="text-xl font-semibold text-white mt-8 mb-3">Data Processing by AI Systems</h3>
         <p className="text-gray-300 leading-relaxed mb-4">
-          Our AI systems may process your reading history, interaction patterns, and content preferences to personalize your experience. This processing helps us deliver more relevant news summaries and content recommendations. The data used for AI processing is handled in accordance with this Privacy Notice and applicable data protection laws.
+          Our AI systems may process your interaction patterns and content preferences to personalize your experience. This processing helps us deliver more relevant content and recommendations. The data used for AI processing is handled in accordance with this Privacy Notice and applicable data protection laws.
         </p>
 
         <h3 className="text-xl font-semibold text-white mt-8 mb-3">Opting Out</h3>
         <p className="text-gray-300 leading-relaxed mb-4">
-          You can opt out of AI-powered personalization features through your account settings within the Pulse News application. If you opt out, you will still have access to our core news services, but some personalized features may be limited. You may also contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a> to request that your data no longer be processed by our AI systems.
+          You can opt out of AI-powered personalization features through your account settings within the Pulse News application. If you opt out, you will still have access to our core services, but some personalized features may be limited. You may also contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a> to request that your data no longer be processed by our AI systems.
         </p>
 
         {/* Section 7 */}
@@ -236,7 +251,31 @@ export default function PrivacyPage() {
         </p>
 
         {/* Section 8 */}
-        <h2 id="section-8" className="text-2xl font-semibold text-white mt-12 mb-4">8. HOW LONG DO WE KEEP YOUR INFORMATION?</h2>
+        <h2 id="section-8" className="text-2xl font-semibold text-white mt-12 mb-4">8. IS YOUR INFORMATION TRANSFERRED INTERNATIONALLY?</h2>
+        <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> We may transfer, store, and process your information in countries other than your own, and we take steps to ensure your data is protected.</p>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          Our servers are located in the United States. If you are accessing our Services from outside the United States, please be aware that your information may be transferred to, stored, and processed by us in our facilities and by those third parties with whom we may share your personal information (see &quot;<a href="#section-4" className="text-blue-400 hover:text-blue-300 underline">WHEN AND WITH WHOM DO WE SHARE YOUR PERSONAL INFORMATION?</a>&quot; above), in the United States and other countries.
+        </p>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a resident in the European Economic Area (EEA), United Kingdom (UK), or Switzerland, then these countries may not necessarily have data protection laws or other similar laws as comprehensive as those in your country. However, we will take all necessary measures to protect your personal information in accordance with this Privacy Notice and applicable law.
+        </p>
+
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">European Commission Standard Contractual Clauses</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          We have implemented measures to protect your personal information, including by using the European Commission&apos;s Standard Contractual Clauses (SCCs) for transfers of personal information between our group companies and between us and our third-party providers. These clauses require all recipients to protect all personal information that they process originating from the EEA or UK in accordance with European data protection laws and regulations. We have implemented similar appropriate safeguards with our third-party service providers and partners, and further details can be provided upon request.
+        </p>
+
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Service Providers Involved in International Transfers</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          The following third-party service providers may process your data internationally:
+        </p>
+        <ul className="list-disc list-inside space-y-2 mb-4 text-gray-300">
+          <li><strong className="text-white">Vercel Inc.</strong> — Our website and application hosting provider. Vercel may process and store your data on servers located in the United States and other regions to deliver our Services with optimal performance. Vercel maintains appropriate data protection agreements and complies with applicable data transfer requirements.</li>
+          <li><strong className="text-white">Stripe, Inc.</strong> — Our payment processing provider. Stripe may process your payment information on servers located in the United States and other countries to facilitate payment transactions. Stripe is certified under the EU-US Data Privacy Framework and maintains Standard Contractual Clauses for international data transfers.</li>
+        </ul>
+
+        {/* Section 9 */}
+        <h2 id="section-9" className="text-2xl font-semibold text-white mt-12 mb-4">9. HOW LONG DO WE KEEP YOUR INFORMATION?</h2>
         <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> We retain your personal information only as long as necessary to fulfill the purposes outlined in this Privacy Notice.</p>
         <p className="text-gray-300 leading-relaxed mb-4">
           We will only keep your personal information for as long as it is necessary for the purposes set out in this Privacy Notice, unless a longer retention period is required or permitted by law (such as tax, accounting, or other legal requirements). No purpose in this notice will require us keeping your personal information for longer than the period of time in which users have an account with us.
@@ -245,25 +284,25 @@ export default function PrivacyPage() {
           When we have no ongoing legitimate business need to process your personal information, we will either delete or anonymize such information, or, if this is not possible (for example, because your personal information has been stored in backup archives), then we will securely store your personal information and isolate it from any further processing until deletion is possible.
         </p>
 
-        {/* Section 9 */}
-        <h2 id="section-9" className="text-2xl font-semibold text-white mt-12 mb-4">9. HOW DO WE KEEP YOUR INFORMATION SAFE?</h2>
+        {/* Section 10 */}
+        <h2 id="section-10" className="text-2xl font-semibold text-white mt-12 mb-4">10. HOW DO WE KEEP YOUR INFORMATION SAFE?</h2>
         <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> We implement technical and organizational security measures to protect your personal information, though no method of transmission over the Internet is 100% secure.</p>
         <p className="text-gray-300 leading-relaxed mb-4">
           We have implemented appropriate and reasonable technical and organizational security measures designed to protect the security of any personal information we process. However, despite our safeguards and efforts to secure your information, no electronic transmission over the Internet or information storage technology can be guaranteed to be 100% secure, so we cannot promise or guarantee that hackers, cybercriminals, or other unauthorized third parties will not be able to defeat our security and improperly collect, access, steal, or modify your information. Although we will do our best to protect your personal information, transmission of personal information to and from our Services is at your own risk. You should only access the Services within a secure environment.
         </p>
 
-        {/* Section 10 */}
-        <h2 id="section-10" className="text-2xl font-semibold text-white mt-12 mb-4">10. DO WE COLLECT INFORMATION FROM MINORS?</h2>
+        {/* Section 11 */}
+        <h2 id="section-11" className="text-2xl font-semibold text-white mt-12 mb-4">11. DO WE COLLECT INFORMATION FROM MINORS?</h2>
         <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> We do not knowingly collect data from or market to children under 18 years of age.</p>
         <p className="text-gray-300 leading-relaxed mb-4">
           We do not knowingly collect, solicit data from, or market to children under 18 years of age, nor do we knowingly sell such personal information. By using the Services, you represent that you are at least 18 or that you are the parent or guardian of such a minor and consent to such minor dependent&apos;s use of the Services. If we learn that personal information from users less than 18 years of age has been collected, we will deactivate the account and take reasonable measures to promptly delete such data from our records. If you become aware of any data we may have collected from children under age 18, please contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
         </p>
 
-        {/* Section 11 */}
-        <h2 id="section-11" className="text-2xl font-semibold text-white mt-12 mb-4">11. WHAT ARE YOUR PRIVACY RIGHTS?</h2>
+        {/* Section 12 */}
+        <h2 id="section-12" className="text-2xl font-semibold text-white mt-12 mb-4">12. WHAT ARE YOUR PRIVACY RIGHTS?</h2>
         <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> Depending on your location, you may have certain rights regarding your personal information, including the right to access, correct, or delete it.</p>
         <p className="text-gray-300 leading-relaxed mb-4">
-          In some regions (like the EEA, UK, Switzerland, and Canada), you have certain rights under applicable data protection laws. These may include the right (i) to request access and obtain a copy of your personal information, (ii) to request rectification or erasure, (iii) to restrict the processing of your personal information, (iv) if applicable, to data portability, and (v) not to be subject to automated decision-making. In certain circumstances, you may also have the right to object to the processing of your personal information. You can make such a request by contacting us using the contact details provided in the section &quot;<a href="#section-15" className="text-blue-400 hover:text-blue-300 underline">HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</a>&quot; below.
+          In some regions (like the EEA, UK, Switzerland, and Canada), you have certain rights under applicable data protection laws. These may include the right (i) to request access and obtain a copy of your personal information, (ii) to request rectification or erasure, (iii) to restrict the processing of your personal information, (iv) if applicable, to data portability, and (v) not to be subject to automated decision-making. In certain circumstances, you may also have the right to object to the processing of your personal information. You can make such a request by contacting us using the contact details provided in the section &quot;<a href="#section-16" className="text-blue-400 hover:text-blue-300 underline">HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</a>&quot; below.
         </p>
         <p className="text-gray-300 leading-relaxed mb-4">
           We will consider and act upon any request in accordance with applicable data protection laws.
@@ -277,12 +316,12 @@ export default function PrivacyPage() {
 
         <h3 className="text-xl font-semibold text-white mt-8 mb-3">Withdrawing Your Consent</h3>
         <p className="text-gray-300 leading-relaxed mb-4">
-          If we are relying on your consent to process your personal information, which may be express and/or implied consent depending on the applicable law, you have the right to withdraw your consent at any time. You can withdraw your consent at any time by contacting us using the contact details provided in the section &quot;<a href="#section-15" className="text-blue-400 hover:text-blue-300 underline">HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</a>&quot; below. However, please note that this will not affect the lawfulness of the processing before its withdrawal nor, when applicable law allows, will it affect the processing of your personal information conducted in reliance on lawful processing grounds other than consent.
+          If we are relying on your consent to process your personal information, which may be express and/or implied consent depending on the applicable law, you have the right to withdraw your consent at any time. You can withdraw your consent at any time by contacting us using the contact details provided in the section &quot;<a href="#section-16" className="text-blue-400 hover:text-blue-300 underline">HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</a>&quot; below. However, please note that this will not affect the lawfulness of the processing before its withdrawal nor, when applicable law allows, will it affect the processing of your personal information conducted in reliance on lawful processing grounds other than consent.
         </p>
 
         <h3 className="text-xl font-semibold text-white mt-8 mb-3">Opting Out of Marketing and Promotional Communications</h3>
         <p className="text-gray-300 leading-relaxed mb-4">
-          You can unsubscribe from our marketing and promotional communications at any time by clicking on the unsubscribe link in the emails that we send, or by contacting us using the details provided in the section &quot;<a href="#section-15" className="text-blue-400 hover:text-blue-300 underline">HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</a>&quot; below. You will then be removed from the marketing lists. However, we may still communicate with you — for example, to send you service-related messages that are necessary for the administration and use of your account, to respond to service requests, or for other non-marketing purposes.
+          You can unsubscribe from our marketing and promotional communications at any time by clicking on the unsubscribe link in the emails that we send, or by contacting us using the details provided in the section &quot;<a href="#section-16" className="text-blue-400 hover:text-blue-300 underline">HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</a>&quot; below. You will then be removed from the marketing lists. However, we may still communicate with you — for example, to send you service-related messages that are necessary for the administration and use of your account, to respond to service requests, or for other non-marketing purposes.
         </p>
 
         <h3 className="text-xl font-semibold text-white mt-8 mb-3">Account Information</h3>
@@ -297,8 +336,8 @@ export default function PrivacyPage() {
           Upon your request to terminate your account, we will deactivate or delete your account and information from our active databases. However, we may retain some information in our files to prevent fraud, troubleshoot problems, assist with any investigations, enforce our legal terms and/or comply with applicable legal requirements.
         </p>
 
-        {/* Section 12 */}
-        <h2 id="section-12" className="text-2xl font-semibold text-white mt-12 mb-4">12. CONTROLS FOR DO-NOT-TRACK FEATURES</h2>
+        {/* Section 13 */}
+        <h2 id="section-13" className="text-2xl font-semibold text-white mt-12 mb-4">13. CONTROLS FOR DO-NOT-TRACK FEATURES</h2>
         <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> We do not currently respond to Do-Not-Track signals, as no uniform standard for such signals has been finalized.</p>
         <p className="text-gray-300 leading-relaxed mb-4">
           Most web browsers and some mobile operating systems and mobile applications include a Do-Not-Track (&quot;DNT&quot;) feature or setting you can activate to signal your privacy preference not to have data about your online browsing activities monitored and collected. At this stage, no uniform technology standard for recognizing and implementing DNT signals has been finalized. As such, we do not currently respond to DNT browser signals or any other mechanism that automatically communicates your choice not to be tracked online. If a standard for online tracking is adopted that we must follow in the future, we will inform you about that practice in a revised version of this Privacy Notice.
@@ -307,11 +346,11 @@ export default function PrivacyPage() {
           California law requires us to let you know how we respond to web browser DNT signals. Because there currently is not an industry or legal standard for recognizing or honoring DNT signals, we do not respond to them at this time.
         </p>
 
-        {/* Section 13 */}
-        <h2 id="section-13" className="text-2xl font-semibold text-white mt-12 mb-4">13. DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</h2>
-        <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> If you are a California resident or resident of certain other US states, you have additional privacy rights regarding your personal information.</p>
+        {/* Section 14 */}
+        <h2 id="section-14" className="text-2xl font-semibold text-white mt-12 mb-4">14. DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?</h2>
+        <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> If you are a resident of certain US states, you have additional privacy rights regarding your personal information.</p>
         <p className="text-gray-300 leading-relaxed mb-4">
-          If you are a resident of California, Colorado, Connecticut, Delaware, Florida, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Tennessee, Texas, Utah, or Virginia, you may have the right to request access to and receive details about the personal information we maintain about you and how we have processed it, correct inaccuracies, get a copy of, or delete your personal information. You may also have the right to withdraw your consent to our processing of your personal information. These rights may be limited in some circumstances by applicable law.
+          If you are a resident of California, Colorado, Connecticut, Delaware, Florida, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Rhode Island, Tennessee, Texas, Utah, Virginia, you may have the right to request access to and receive details about the personal information we maintain about you and how we have processed it, correct inaccuracies, get a copy of, or delete your personal information. You may also have the right to withdraw your consent to our processing of your personal information. These rights may be limited in some circumstances by applicable law.
         </p>
 
         <h3 className="text-xl font-semibold text-white mt-8 mb-3">Categories of Personal Information We Collect</h3>
@@ -335,8 +374,8 @@ export default function PrivacyPage() {
                 <td className="p-3 font-semibold text-green-400">YES</td>
               </tr>
               <tr className="border-b border-gray-800">
-                <td className="p-3 font-medium">B. Personal information (CA Civil Code &sect;1798.80)</td>
-                <td className="p-3">Name, contact information, business contact details</td>
+                <td className="p-3 font-medium">B. Personal information (CA Civil Code §1798.80)</td>
+                <td className="p-3">Name, contact information, education, employment, financial information</td>
                 <td className="p-3">NO</td>
               </tr>
               <tr className="border-b border-gray-800">
@@ -356,8 +395,8 @@ export default function PrivacyPage() {
               </tr>
               <tr className="border-b border-gray-800">
                 <td className="p-3 font-medium">F. Internet or other similar network activity</td>
-                <td className="p-3">Browsing history, search history, interaction data</td>
-                <td className="p-3">NO</td>
+                <td className="p-3">Browsing history, search history, interaction data with our website or application</td>
+                <td className="p-3 font-semibold text-green-400">YES</td>
               </tr>
               <tr className="border-b border-gray-800">
                 <td className="p-3 font-medium">G. Geolocation data</td>
@@ -381,12 +420,12 @@ export default function PrivacyPage() {
               </tr>
               <tr className="border-b border-gray-800">
                 <td className="p-3 font-medium">K. Inferences drawn from collected personal information</td>
-                <td className="p-3">Inferences drawn from AI-generated content preferences and reading habits</td>
-                <td className="p-3 font-semibold text-green-400">YES</td>
+                <td className="p-3">Inferences drawn from any of the collected personal information to create a profile about preferences and characteristics</td>
+                <td className="p-3">NO</td>
               </tr>
               <tr className="border-b border-gray-800">
                 <td className="p-3 font-medium">L. Sensitive personal information</td>
-                <td className="p-3">Financial account information, trading preferences</td>
+                <td className="p-3">Financial account information, account credentials</td>
                 <td className="p-3">NO</td>
               </tr>
             </tbody>
@@ -448,45 +487,96 @@ export default function PrivacyPage() {
           In accordance with California regulations, we will publish annual metrics regarding the requests we receive, including the number of requests to know, delete, and opt out, along with our response rate and median response time.
         </p>
 
-        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Minnesota Residents</h3>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">California Residents</h3>
         <p className="text-gray-300 leading-relaxed mb-4">
-          If you are a Minnesota resident, you have the right to know what personal data we collect, request access to and deletion of your data, and opt out of the sale or sharing of your personal data. You may exercise these rights by contacting us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+          If you are a California resident, you have rights under the California Consumer Privacy Act (CCPA) and the California Privacy Rights Act (CPRA), including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
         </p>
-
-        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Delaware Residents</h3>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Colorado Residents</h3>
         <p className="text-gray-300 leading-relaxed mb-4">
-          If you are a Delaware resident, you have the right to access, correct, delete, and obtain a copy of your personal data. You also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+          If you are a Colorado resident, you have rights under the Colorado Privacy Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
         </p>
-
-        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Maryland Residents</h3>
-        <p className="text-gray-300 leading-relaxed mb-4">
-          If you are a Maryland resident, you have rights under the Maryland Online Consumer Protection Act, including the right to access, correct, and delete your personal data. You may also opt out of the sale or sharing of your personal data. Contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a> to exercise your rights.
-        </p>
-
-        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Oregon Residents</h3>
-        <p className="text-gray-300 leading-relaxed mb-4">
-          If you are an Oregon resident, you have the right to know what personal data we collect about you, request corrections, request deletion, and obtain a copy of your data. You may also opt out of the processing of your data for targeted advertising or the sale of personal data. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
-        </p>
-
         <h3 className="text-xl font-semibold text-white mt-8 mb-3">Connecticut Residents</h3>
         <p className="text-gray-300 leading-relaxed mb-4">
-          If you are a Connecticut resident, you have the right to access, correct, delete, and obtain a copy of your personal data under the Connecticut Data Privacy Act. You may also opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>. You may also appeal our decision regarding your request by contacting us at the same email address.
+          If you are a Connecticut resident, you have rights under the Connecticut Data Privacy Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
         </p>
-
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Delaware Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Delaware resident, you have rights under the Delaware Personal Data Privacy Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
         <h3 className="text-xl font-semibold text-white mt-8 mb-3">Florida Residents</h3>
         <p className="text-gray-300 leading-relaxed mb-4">
-          If you are a Florida resident, you have certain rights under the Florida Digital Bill of Rights. These include the right to access, correct, and delete your personal data, as well as the right to opt out of the sale of personal data and targeted advertising. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+          If you are a Florida resident, you have rights under the Florida Digital Bill of Rights, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Indiana Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Indiana resident, you have rights under the Indiana Consumer Data Protection Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Iowa Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Iowa resident, you have rights under the Iowa Consumer Data Protection Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Kentucky Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Kentucky resident, you have rights under the Kentucky Consumer Data Protection Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Maryland Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Maryland resident, you have rights under the Maryland Online Consumer Protection Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Minnesota Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Minnesota resident, you have rights under the Minnesota Consumer Data Privacy Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Montana Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Montana resident, you have rights under the Montana Consumer Data Privacy Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Nebraska Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Nebraska resident, you have rights under the Nebraska Data Privacy Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">New Hampshire Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a New Hampshire resident, you have rights under the New Hampshire Privacy Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">New Jersey Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a New Jersey resident, you have rights under the New Jersey Data Privacy Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Oregon Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Oregon resident, you have rights under the Oregon Consumer Privacy Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Rhode Island Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Rhode Island resident, you have rights under the Rhode Island Data Transparency and Privacy Protection Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Tennessee Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Tennessee resident, you have rights under the Tennessee Information Protection Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Texas Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Texas resident, you have rights under the Texas Data Privacy and Security Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Utah Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Utah resident, you have rights under the Utah Consumer Privacy Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
+        </p>
+        <h3 className="text-xl font-semibold text-white mt-8 mb-3">Virginia Residents</h3>
+        <p className="text-gray-300 leading-relaxed mb-4">
+          If you are a Virginia resident, you have rights under the Virginia Consumer Data Protection Act, including the right to access, correct, delete, and obtain a copy of your personal data. You may also have the right to opt out of the processing of your personal data for targeted advertising, the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects. To exercise your rights, contact us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a>.
         </p>
 
-        {/* Section 14 */}
-        <h2 id="section-14" className="text-2xl font-semibold text-white mt-12 mb-4">14. DO WE MAKE UPDATES TO THIS NOTICE?</h2>
+        {/* Section 15 */}
+        <h2 id="section-15" className="text-2xl font-semibold text-white mt-12 mb-4">15. DO WE MAKE UPDATES TO THIS NOTICE?</h2>
         <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> We may update this Privacy Notice periodically. We will notify you of material changes by updating the date at the top of this notice.</p>
         <p className="text-gray-300 leading-relaxed mb-4">
           We may update this Privacy Notice from time to time. The updated version will be indicated by an updated &quot;Last updated&quot; date at the top of this Privacy Notice. If we make material changes to this Privacy Notice, we may notify you either by prominently posting a notice of such changes or by directly sending you a notification. We encourage you to review this Privacy Notice frequently to be informed of how we are protecting your information.
         </p>
 
-        {/* Section 15 */}
-        <h2 id="section-15" className="text-2xl font-semibold text-white mt-12 mb-4">15. HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</h2>
+        {/* Section 16 */}
+        <h2 id="section-16" className="text-2xl font-semibold text-white mt-12 mb-4">16. HOW CAN YOU CONTACT US ABOUT THIS NOTICE?</h2>
         <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> If you have questions or concerns about this Privacy Notice, you may contact us by email or postal mail.</p>
         <p className="text-gray-300 leading-relaxed mb-4">
           If you have questions or comments about this notice, you may email us at <a href="mailto:axistechsupport@gmail.com" className="text-blue-400 hover:text-blue-300 underline">axistechsupport@gmail.com</a> or contact us by post at:
@@ -498,8 +588,8 @@ export default function PrivacyPage() {
           United States
         </p>
 
-        {/* Section 16 */}
-        <h2 id="section-16" className="text-2xl font-semibold text-white mt-12 mb-4">16. HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?</h2>
+        {/* Section 17 */}
+        <h2 id="section-17" className="text-2xl font-semibold text-white mt-12 mb-4">17. HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?</h2>
         <p className="italic text-gray-400 mb-4"><strong className="text-white not-italic">In Short:</strong> You have the right to request access to, update, or delete the personal information we hold about you.</p>
         <p className="text-gray-300 leading-relaxed mb-4">
           Based on the applicable laws of your country or state of residence in the US, you may have the right to request access to the personal information we collect from you, details about how we have processed it, correct inaccuracies, or delete your personal information. You may also have the right to withdraw your consent to our processing of your personal information. These rights may be limited in some circumstances by applicable law. To request to review, update, or delete your personal information, please visit: <a href="https://pulse-news.vercel.app/support" className="text-blue-400 hover:text-blue-300 underline">https://pulse-news.vercel.app/support</a>.
