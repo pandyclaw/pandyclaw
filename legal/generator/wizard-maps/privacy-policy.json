@@ -1,0 +1,644 @@
+{
+  "document_type": "privacy-policy",
+  "title_default": "Privacy Policy",
+  "questions": [
+    {
+      "id": "platform_type",
+      "label": "What type of platform do you operate?",
+      "type": "select",
+      "options": ["website", "mobile", "facebook"],
+      "default": "website",
+      "clauses": {
+        "website": ["intro_website"],
+        "mobile": ["intro_mobile"],
+        "facebook": ["intro_facebook"]
+      }
+    },
+    {
+      "id": "english_preference",
+      "label": "Which English dialect should the policy use?",
+      "type": "select",
+      "options": ["american", "british"],
+      "default": "american",
+      "clauses": {}
+    },
+    {
+      "id": "product_description",
+      "label": "Do you want to include a product/service description?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["product_description"],
+        "false": []
+      }
+    },
+    {
+      "id": "user_locations",
+      "label": "Where are your users located?",
+      "type": "multi_select",
+      "options": ["US", "EU", "Canada"],
+      "default": ["US"],
+      "clauses": {
+        "US": ["us_state_laws", "ccpa_categories", "ccpa_rights"],
+        "EU": ["gdpr", "legal_bases"],
+        "Canada": ["pipeda"]
+      }
+    },
+    {
+      "id": "user_accounts",
+      "label": "Can users create accounts on your platform?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["user_accounts"],
+        "false": []
+      }
+    },
+    {
+      "id": "target_under_18",
+      "label": "Is your service directed at users under 18?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["minors_coppa"],
+        "false": ["no_minors"]
+      }
+    },
+    {
+      "id": "personal_info",
+      "label": "What personal information do you collect?",
+      "type": "multi_select",
+      "options": [
+        "names",
+        "emails",
+        "phones",
+        "addresses",
+        "usernames",
+        "passwords",
+        "contact_preferences",
+        "billing_addresses",
+        "debit_credit_numbers",
+        "auth_data"
+      ],
+      "default": ["names", "emails"],
+      "clauses": {
+        "names": ["info_collect"],
+        "emails": ["info_collect"],
+        "phones": ["info_collect"],
+        "addresses": ["info_collect"],
+        "usernames": ["info_collect"],
+        "passwords": ["info_collect"],
+        "contact_preferences": ["info_collect"],
+        "billing_addresses": ["info_collect"],
+        "debit_credit_numbers": ["info_collect"],
+        "auth_data": ["info_collect"]
+      }
+    },
+    {
+      "id": "sensitive_info",
+      "label": "Do you collect any sensitive personal information?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["sensitive_info"],
+        "false": []
+      }
+    },
+    {
+      "id": "social_media_registration",
+      "label": "Can users register or log in using social media accounts?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["social_login"],
+        "false": []
+      }
+    },
+    {
+      "id": "derivative_data",
+      "label": "Do you automatically collect derivative data (e.g., IP address, browser type)?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["auto_collected"],
+        "false": []
+      }
+    },
+    {
+      "id": "geolocation",
+      "label": "Do you collect geolocation data?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["geolocation"],
+        "false": []
+      }
+    },
+    {
+      "id": "device_features",
+      "label": "Do you access device features (camera, microphone, contacts, etc.)?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["device_features"],
+        "false": []
+      }
+    },
+    {
+      "id": "device_info",
+      "label": "Do you collect device information (model, OS, unique identifiers)?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["device_info"],
+        "false": []
+      }
+    },
+    {
+      "id": "push_notifications",
+      "label": "Do you send push notifications?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["push_notifications"],
+        "false": []
+      }
+    },
+    {
+      "id": "offer_wall",
+      "label": "Do you use an offer wall for third-party advertising?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["offer_wall"],
+        "false": []
+      }
+    },
+    {
+      "id": "google_api",
+      "label": "Does your application use Google API services?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["google_api"],
+        "false": []
+      }
+    },
+    {
+      "id": "info_other_sources",
+      "label": "Do you collect information from other public sources?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["other_sources"],
+        "false": []
+      }
+    },
+    {
+      "id": "eu_legal_bases",
+      "label": "Do you need to disclose EU/UK legal bases for processing?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["legal_bases"],
+        "false": []
+      }
+    },
+    {
+      "id": "service_provision",
+      "label": "Do you process data for service provision / contract performance?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["service_provision_basis"],
+        "false": []
+      }
+    },
+    {
+      "id": "legitimate_interests",
+      "label": "Do you rely on legitimate interests as a legal basis?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["legitimate_interests_basis"],
+        "false": []
+      }
+    },
+    {
+      "id": "marketing_communications",
+      "label": "Do you send marketing communications to users?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["marketing", "can_spam"],
+        "false": []
+      }
+    },
+    {
+      "id": "third_party_sharing",
+      "label": "Do you share personal information with third parties?",
+      "type": "select",
+      "options": ["disclose_only", "disclose_and_sell", "no"],
+      "default": "no",
+      "clauses": {
+        "disclose_only": ["third_party_disclose"],
+        "disclose_and_sell": ["third_party_disclose", "third_party_sell"],
+        "no": []
+      }
+    },
+    {
+      "id": "ai_services",
+      "label": "Do you use AI or machine learning services to process user data?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["ai_services"],
+        "false": []
+      }
+    },
+    {
+      "id": "online_payments",
+      "label": "Do you process online payments?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["payment_processors"],
+        "false": []
+      }
+    },
+    {
+      "id": "user_posting",
+      "label": "Can users post content on your platform?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["ugc"],
+        "false": []
+      }
+    },
+    {
+      "id": "third_party_advertisers",
+      "label": "Do you use third-party advertisers on your platform?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["advertisers"],
+        "false": []
+      }
+    },
+    {
+      "id": "business_affiliates",
+      "label": "Do you share data with business affiliates?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["affiliates"],
+        "false": []
+      }
+    },
+    {
+      "id": "business_partners",
+      "label": "Do you share data with business partners?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["partners"],
+        "false": []
+      }
+    },
+    {
+      "id": "data_retention",
+      "label": "How long do you retain user data?",
+      "type": "select",
+      "options": ["account_duration", "months_after_terminated", "months_after_idle"],
+      "default": "account_duration",
+      "clauses": {
+        "account_duration": ["retention", "retention_account"],
+        "months_after_terminated": ["retention", "retention_months_terminated"],
+        "months_after_idle": ["retention", "retention_months_idle"]
+      }
+    },
+    {
+      "id": "security_measures",
+      "label": "Do you want to include a section on security measures?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["security"],
+        "false": []
+      }
+    },
+    {
+      "id": "tracking_tech",
+      "label": "What tracking technologies do you use?",
+      "type": "select",
+      "options": ["cookies", "google_maps", "both", "neither"],
+      "default": "cookies",
+      "clauses": {
+        "cookies": ["tracking_cookies", "tracking_web_beacons"],
+        "google_maps": ["tracking_google_maps"],
+        "both": ["tracking_cookies", "tracking_web_beacons", "tracking_google_maps"],
+        "neither": []
+      }
+    },
+    {
+      "id": "cookie_policy_link",
+      "label": "Do you have a separate cookie policy to link to?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["cookie_policy_link"],
+        "false": []
+      }
+    },
+    {
+      "id": "google_analytics",
+      "label": "Do you use Google Analytics?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["google_analytics"],
+        "false": []
+      }
+    },
+    {
+      "id": "us_state_laws",
+      "label": "Which US state privacy laws apply to your users?",
+      "type": "select",
+      "options": ["all", "choose"],
+      "default": "all",
+      "clauses": {
+        "all": ["us_state_laws"],
+        "choose": ["us_state_laws"]
+      }
+    },
+    {
+      "id": "us_state_specific",
+      "label": "Select specific US states whose privacy laws apply",
+      "type": "multi_select",
+      "options": [
+        "california",
+        "virginia",
+        "colorado",
+        "connecticut",
+        "utah",
+        "iowa",
+        "indiana",
+        "tennessee",
+        "montana",
+        "texas",
+        "oregon",
+        "delaware",
+        "florida",
+        "new_hampshire",
+        "new_jersey",
+        "kentucky",
+        "nebraska",
+        "minnesota",
+        "maryland",
+        "rhode_island"
+      ],
+      "default": ["california"],
+      "show_if": { "us_state_laws": "choose" },
+      "clauses": {
+        "california": ["ccpa_categories", "ccpa_rights"]
+      }
+    },
+    {
+      "id": "ccpa_categories",
+      "label": "CCPA data categories — indicate which are collected and/or disclosed",
+      "type": "multi_select",
+      "options": [
+        "identifiers",
+        "protected_characteristics",
+        "commercial_information",
+        "biometric_information",
+        "internet_activity",
+        "geolocation_data",
+        "audio_visual",
+        "professional_information",
+        "education_information",
+        "inferences",
+        "sensitive_personal_information"
+      ],
+      "default": ["identifiers", "internet_activity"],
+      "clauses": {
+        "identifiers": ["ccpa_categories"],
+        "protected_characteristics": ["ccpa_categories"],
+        "commercial_information": ["ccpa_categories"],
+        "biometric_information": ["ccpa_categories"],
+        "internet_activity": ["ccpa_categories"],
+        "geolocation_data": ["ccpa_categories"],
+        "audio_visual": ["ccpa_categories"],
+        "professional_information": ["ccpa_categories"],
+        "education_information": ["ccpa_categories"],
+        "inferences": ["ccpa_categories"],
+        "sensitive_personal_information": ["ccpa_categories"]
+      }
+    },
+    {
+      "id": "financial_incentives",
+      "label": "Do you offer financial incentives in exchange for personal information?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["financial_incentives"],
+        "false": []
+      }
+    },
+    {
+      "id": "eea_uk_representative",
+      "label": "Have you appointed a representative in the EEA or UK?",
+      "type": "select",
+      "options": ["eea", "uk", "both", "neither"],
+      "default": "neither",
+      "clauses": {
+        "eea": ["gdpr_eea_rep"],
+        "uk": ["gdpr_uk_rep"],
+        "both": ["gdpr_eea_rep", "gdpr_uk_rep"],
+        "neither": []
+      }
+    },
+    {
+      "id": "international_transfers",
+      "label": "Do you transfer personal data internationally?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["international_transfers"],
+        "false": []
+      }
+    },
+    {
+      "id": "data_privacy_framework",
+      "label": "Are you certified under the EU-US Data Privacy Framework?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["data_privacy_framework"],
+        "false": []
+      }
+    },
+    {
+      "id": "dpo_appointed",
+      "label": "Have you appointed a Data Protection Officer (DPO)?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["dpo"],
+        "false": []
+      }
+    },
+    {
+      "id": "account_consent_preferences",
+      "label": "Can users manage consent preferences through their account settings?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["account_consent"],
+        "false": []
+      }
+    },
+    {
+      "id": "dsar_service",
+      "label": "How do you handle data subject access requests (DSARs)?",
+      "type": "select",
+      "options": ["own", "termly"],
+      "default": "own",
+      "clauses": {
+        "own": ["dsar_own"],
+        "termly": ["dsar_termly"]
+      }
+    },
+    {
+      "id": "global_privacy_control",
+      "label": "Do you honor Global Privacy Control (GPC) signals?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["gpc"],
+        "false": []
+      }
+    },
+    {
+      "id": "additional_regions",
+      "label": "Do you have users in any of these additional regions?",
+      "type": "multi_select",
+      "options": ["australia", "new_zealand", "south_africa", "brazil"],
+      "default": [],
+      "clauses": {
+        "australia": ["region_australia"],
+        "new_zealand": ["region_new_zealand"],
+        "south_africa": ["region_south_africa"],
+        "brazil": ["region_brazil"]
+      }
+    },
+    {
+      "id": "additional_clause",
+      "label": "Do you want to add a custom additional clause?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["additional_clause"],
+        "false": []
+      }
+    },
+    {
+      "id": "dba_name",
+      "label": "Does your company operate under a DBA (doing business as) name?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["dba"],
+        "false": []
+      }
+    },
+    {
+      "id": "privacy_email",
+      "label": "Do you have a dedicated privacy email address?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["privacy_email"],
+        "false": []
+      }
+    },
+    {
+      "id": "policy_title",
+      "label": "What title should appear on the policy?",
+      "type": "text",
+      "default": "Privacy Policy",
+      "clauses": {}
+    }
+  ],
+  "base_clauses": ["intro", "info_use", "changes", "contact"],
+  "clause_order": [
+    "intro",
+    "intro_website",
+    "intro_mobile",
+    "intro_facebook",
+    "product_description",
+    "dba",
+    "info_collect",
+    "sensitive_info",
+    "social_login",
+    "auto_collected",
+    "geolocation",
+    "device_features",
+    "device_info",
+    "push_notifications",
+    "offer_wall",
+    "google_api",
+    "other_sources",
+    "info_use",
+    "legal_bases",
+    "service_provision_basis",
+    "legitimate_interests_basis",
+    "marketing",
+    "can_spam",
+    "third_party_disclose",
+    "third_party_sell",
+    "ai_services",
+    "payment_processors",
+    "ugc",
+    "advertisers",
+    "affiliates",
+    "partners",
+    "user_accounts",
+    "retention",
+    "retention_account",
+    "retention_months_terminated",
+    "retention_months_idle",
+    "security",
+    "minors_coppa",
+    "no_minors",
+    "tracking_cookies",
+    "tracking_google_maps",
+    "tracking_web_beacons",
+    "cookie_policy_link",
+    "google_analytics",
+    "us_state_laws",
+    "ccpa_categories",
+    "ccpa_rights",
+    "financial_incentives",
+    "gdpr",
+    "gdpr_eea_rep",
+    "gdpr_uk_rep",
+    "international_transfers",
+    "data_privacy_framework",
+    "dpo",
+    "pipeda",
+    "account_consent",
+    "dsar_own",
+    "dsar_termly",
+    "gpc",
+    "region_australia",
+    "region_new_zealand",
+    "region_south_africa",
+    "region_brazil",
+    "additional_clause",
+    "privacy_email",
+    "changes",
+    "contact"
+  ]
+}

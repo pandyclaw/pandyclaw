@@ -1,0 +1,17 @@
+[
+  {
+    "name": "React Component",
+    "language": "TypeScript",
+    "code": "import React, { useState, useEffect } from 'react';\n\ninterface UserProfile {\n  id: string;\n  name: string;\n  email: string;\n  role: 'admin' | 'user';\n}\n\nexport function UserCard({ userId }: { userId: string }) {\n  const [user, setUser] = useState<UserProfile | null>(null);\n\n  useEffect(() => {\n    fetch(`/api/users/${userId}`)\n      .then(res => res.json())\n      .then(setUser);\n  }, [userId]);\n\n  if (!user) return <div>Loading...</div>;\n\n  return (\n    <div className=\"card\">\n      <h3>{user.name}</h3>\n      <p>{user.email}</p>\n    </div>\n  );\n}"
+  },
+  {
+    "name": "Python API",
+    "language": "Python",
+    "code": "from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float\n    category: str\n\nitems: List[Item] = []\n\n@app.get('/items')\nasync def list_items(category: str | None = None):\n    if category:\n        return [i for i in items if i.category == category]\n    return items\n\n@app.post('/items', status_code=201)\nasync def create_item(item: Item):\n    items.append(item)\n    return item"
+  },
+  {
+    "name": "Rust Handler",
+    "language": "Rust",
+    "code": "use axum::{extract::State, Json};\nuse serde::{Deserialize, Serialize};\nuse sqlx::PgPool;\n\n#[derive(Serialize, Deserialize)]\npub struct Task {\n    pub id: i64,\n    pub title: String,\n    pub done: bool,\n}\n\npub async fn list_tasks(\n    State(pool): State<PgPool>,\n) -> Result<Json<Vec<Task>>, AppError> {\n    let tasks = sqlx::query_as!(Task, \"SELECT * FROM tasks\")\n        .fetch_all(&pool)\n        .await?;\n    Ok(Json(tasks))\n}"
+  }
+]

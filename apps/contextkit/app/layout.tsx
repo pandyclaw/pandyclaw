@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { Providers } from "./providers";
+import { UserAuthButton } from "./components/user-auth-button";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -49,6 +51,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#0a0a0b] text-zinc-100">
+        <Providers>
         <nav className="sticky top-0 z-50 border-b border-zinc-800/60 bg-[#0a0a0b]/80 backdrop-blur-md">
           <div className="flex items-center justify-between max-w-6xl mx-auto px-6 py-4">
             <Link
@@ -75,6 +78,7 @@ export default function RootLayout({
               >
                 GitHub
               </a>
+              <UserAuthButton />
             </div>
           </div>
         </nav>
@@ -105,6 +109,7 @@ export default function RootLayout({
             </p>
           </div>
         </footer>
+        </Providers>
       </body>
     </html>
   );

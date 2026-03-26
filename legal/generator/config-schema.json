@@ -1,0 +1,406 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Legal Document Generator Config",
+  "description": "Configuration schema for the PandyClaw legal document generator. Defines company information and per-document wizard answers that drive clause assembly.",
+  "type": "object",
+  "required": ["company", "documents"],
+  "properties": {
+    "company": {
+      "type": "object",
+      "description": "Company or organization details used across all generated documents.",
+      "required": ["name", "address", "contact_email", "website_url"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Legal entity name of the company."
+        },
+        "address": {
+          "type": "string",
+          "description": "Primary business address."
+        },
+        "contact_email": {
+          "type": "string",
+          "format": "email",
+          "description": "General contact email address."
+        },
+        "website_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Primary website URL."
+        },
+        "app_name": {
+          "type": "string",
+          "description": "Name of the application or product (if different from company name)."
+        },
+        "dba_name": {
+          "type": "string",
+          "description": "Doing-business-as name, if applicable."
+        },
+        "privacy_email": {
+          "type": "string",
+          "format": "email",
+          "description": "Dedicated privacy-related email address."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Company phone number."
+        },
+        "vat_number": {
+          "type": "string",
+          "description": "VAT registration number, if applicable."
+        },
+        "registered_address": {
+          "type": "string",
+          "description": "Registered office address, if different from business address."
+        },
+        "governing_law_state": {
+          "type": "string",
+          "description": "State or province whose laws govern agreements."
+        },
+        "governing_law_country": {
+          "type": "string",
+          "description": "Country whose laws govern agreements."
+        },
+        "governing_law_county": {
+          "type": "string",
+          "description": "County or jurisdiction for legal venue purposes."
+        },
+        "payment_processor": {
+          "type": "string",
+          "description": "Name of the primary payment processor (e.g., Stripe, PayPal)."
+        },
+        "copyright_agent_name": {
+          "type": "string",
+          "description": "Name of the designated DMCA/copyright agent."
+        },
+        "copyright_agent_address": {
+          "type": "string",
+          "description": "Mailing address of the DMCA/copyright agent."
+        },
+        "copyright_agent_email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the DMCA/copyright agent."
+        },
+        "dpo_name": {
+          "type": "string",
+          "description": "Name of the appointed Data Protection Officer."
+        },
+        "dpo_email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the Data Protection Officer."
+        },
+        "eea_rep_name": {
+          "type": "string",
+          "description": "Name of the EEA representative."
+        },
+        "eea_rep_address": {
+          "type": "string",
+          "description": "Address of the EEA representative."
+        },
+        "eea_rep_email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the EEA representative."
+        },
+        "uk_rep_name": {
+          "type": "string",
+          "description": "Name of the UK representative."
+        },
+        "uk_rep_address": {
+          "type": "string",
+          "description": "Address of the UK representative."
+        },
+        "uk_rep_email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the UK representative."
+        }
+      },
+      "additionalProperties": true
+    },
+    "date": {
+      "type": "string",
+      "description": "Date stamp used as 'Last updated' on all generated documents. Format: YYYY-MM-DD.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "documents": {
+      "type": "object",
+      "description": "Per-document configuration. Each key corresponds to a document type. Set 'enabled: true' to generate that document.",
+      "properties": {
+        "privacy_policy": {
+          "type": "object",
+          "description": "Privacy Policy wizard answers.",
+          "properties": {
+            "enabled": { "type": "boolean", "description": "Whether to generate this document." },
+            "platform_type": { "type": "string", "enum": ["website", "mobile", "facebook"], "description": "Type of platform the policy covers." },
+            "english_preference": { "type": "string", "enum": ["american", "british"], "description": "English dialect for the policy text." },
+            "product_description": { "type": "boolean", "description": "Include a product/service description section." },
+            "product_description_text": { "type": "string", "description": "Product or service description text." },
+            "user_locations": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["US", "EU", "Canada"] },
+              "description": "Geographic locations of your users."
+            },
+            "user_accounts": { "type": "boolean", "description": "Whether users can create accounts." },
+            "target_under_18": { "type": "boolean", "description": "Whether the service targets users under 18." },
+            "personal_info": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["names", "emails", "phones", "addresses", "usernames", "passwords", "contact_preferences", "billing_addresses", "debit_credit_numbers", "auth_data"] },
+              "description": "Types of personal information collected."
+            },
+            "sensitive_info": { "type": "boolean", "description": "Whether sensitive personal information is collected." },
+            "social_media_registration": { "type": "boolean", "description": "Whether social media login is supported." },
+            "derivative_data": { "type": "boolean", "description": "Whether derivative data (IP, browser type) is auto-collected." },
+            "geolocation": { "type": "boolean", "description": "Whether geolocation data is collected." },
+            "device_features": { "type": "boolean", "description": "Whether device features (camera, mic) are accessed." },
+            "device_info": { "type": "boolean", "description": "Whether device information is collected." },
+            "push_notifications": { "type": "boolean", "description": "Whether push notifications are sent." },
+            "offer_wall": { "type": "boolean", "description": "Whether an offer wall is used." },
+            "google_api": { "type": "boolean", "description": "Whether Google API services are used." },
+            "info_other_sources": { "type": "boolean", "description": "Whether info is collected from other public sources." },
+            "eu_legal_bases": { "type": "boolean", "description": "Whether EU/UK legal bases are disclosed." },
+            "service_provision": { "type": "boolean", "description": "Whether data is processed for service provision." },
+            "legitimate_interests": { "type": "boolean", "description": "Whether legitimate interests is a legal basis." },
+            "marketing_communications": { "type": "boolean", "description": "Whether marketing communications are sent." },
+            "third_party_sharing": { "type": "string", "enum": ["disclose_only", "disclose_and_sell", "no"], "description": "How personal info is shared with third parties." },
+            "ai_services": { "type": "boolean", "description": "Whether AI/ML services process user data." },
+            "online_payments": { "type": "boolean", "description": "Whether online payments are processed." },
+            "user_posting": { "type": "boolean", "description": "Whether users can post content." },
+            "third_party_advertisers": { "type": "boolean", "description": "Whether third-party advertisers are used." },
+            "business_affiliates": { "type": "boolean", "description": "Whether data is shared with business affiliates." },
+            "business_partners": { "type": "boolean", "description": "Whether data is shared with business partners." },
+            "data_retention": { "type": "string", "enum": ["account_duration", "months_after_terminated", "months_after_idle"], "description": "Data retention policy." },
+            "security_measures": { "type": "boolean", "description": "Whether to include a security measures section." },
+            "tracking_tech": { "type": "string", "enum": ["cookies", "google_maps", "both", "neither"], "description": "Tracking technologies used." },
+            "cookie_policy_link": { "type": "boolean", "description": "Whether a separate cookie policy is linked." },
+            "google_analytics": { "type": "boolean", "description": "Whether Google Analytics is used." },
+            "us_state_laws": { "type": "string", "enum": ["all", "choose"], "description": "Which US state privacy laws apply." },
+            "us_state_specific": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Specific US states whose privacy laws apply (when us_state_laws=choose)."
+            },
+            "ccpa_categories": {
+              "type": "object",
+              "description": "CCPA data categories with collected/disclosed flags.",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "collected": { "type": "boolean" },
+                  "disclosed": { "type": "boolean" }
+                }
+              }
+            },
+            "financial_incentives": { "type": "boolean", "description": "Whether financial incentives are offered for personal info." },
+            "eea_uk_representative": { "type": "string", "enum": ["eea", "uk", "both", "neither"], "description": "Whether an EEA/UK representative has been appointed." },
+            "international_transfers": { "type": "boolean", "description": "Whether personal data is transferred internationally." },
+            "data_privacy_framework": { "type": "boolean", "description": "Whether certified under EU-US Data Privacy Framework." },
+            "dpo_appointed": { "type": "boolean", "description": "Whether a Data Protection Officer is appointed." },
+            "account_consent_preferences": { "type": "boolean", "description": "Whether users can manage consent in account settings." },
+            "dsar_service": { "type": "string", "enum": ["own", "termly"], "description": "How DSARs are handled." },
+            "global_privacy_control": { "type": "boolean", "description": "Whether GPC signals are honored." },
+            "additional_regions": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["australia", "new_zealand", "south_africa", "brazil"] },
+              "description": "Additional geographic regions with specific privacy laws."
+            },
+            "additional_clause": { "type": "boolean", "description": "Whether a custom additional clause is included." },
+            "dba_name": { "type": "boolean", "description": "Whether the company operates under a DBA name." },
+            "privacy_email": { "type": "boolean", "description": "Whether a dedicated privacy email is disclosed." },
+            "policy_title": { "type": "string", "description": "Custom title for the privacy policy document." }
+          },
+          "additionalProperties": true
+        },
+        "terms_of_service": {
+          "type": "object",
+          "description": "Terms of Service wizard answers.",
+          "properties": {
+            "enabled": { "type": "boolean", "description": "Whether to generate this document." },
+            "platform_type": { "type": "string", "enum": ["website", "mobile"], "description": "Type of platform." },
+            "platform_category": { "type": "string", "enum": ["ecommerce", "saas", "other"], "description": "Category of platform." },
+            "user_locations": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["US", "EU"] },
+              "description": "Geographic locations of users."
+            },
+            "english_preference": { "type": "string", "enum": ["american", "british"], "description": "English dialect." },
+            "website_url": { "type": "string", "format": "uri", "description": "Website URL." },
+            "hosting_country": { "type": "string", "description": "Country where platform is hosted." },
+            "product_description": { "type": "boolean", "description": "Include a product/service description." },
+            "product_description_text": { "type": "string", "description": "Product or service description text." },
+            "product_use": { "type": "string", "enum": ["personal", "business", "both"], "description": "Intended product use." },
+            "user_age_under_18": { "type": "boolean", "description": "Whether users under 18 can use the platform." },
+            "user_accounts": { "type": "boolean", "description": "Whether users create accounts." },
+            "social_media_linking": { "type": "boolean", "description": "Whether social media login is available." },
+            "downloadable_software": { "type": "boolean", "description": "Whether downloadable software is offered." },
+            "subscription_service": { "type": "boolean", "description": "Whether subscription services are offered." },
+            "free_trial": { "type": "boolean", "description": "Whether a free trial is offered." },
+            "payment_methods": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["visa", "mastercard", "amex", "discover", "paypal"] },
+              "description": "Accepted payment methods."
+            },
+            "currency": { "type": "string", "enum": ["usd", "eur", "custom"], "description": "Transaction currency." },
+            "refunds": { "type": "boolean", "description": "Whether refunds are offered." },
+            "cancellation_method": { "type": "string", "enum": ["account", "customer_service", "other"], "description": "How users cancel service." },
+            "user_generated_content": { "type": "boolean", "description": "Whether users can submit content." },
+            "reviews": { "type": "boolean", "description": "Whether users can leave reviews." },
+            "third_party_links": { "type": "boolean", "description": "Whether platform links to third-party sites." },
+            "third_party_advertisers": { "type": "boolean", "description": "Whether third-party ads are displayed." },
+            "copyright_agent": { "type": "boolean", "description": "Whether a DMCA agent is designated." },
+            "dispute_resolution": { "type": "string", "enum": ["litigation", "arbitration", "informal_then_arbitration"], "description": "Dispute resolution method." },
+            "liability_limitation": { "type": "string", "enum": ["amount_paid", "set_amount", "lesser_of_both", "no_limit"], "description": "Liability limitation method." },
+            "sms_marketing": { "type": "boolean", "description": "Whether SMS marketing is sent." },
+            "has_privacy_policy": { "type": "boolean", "description": "Whether a separate privacy policy exists." },
+            "privacy_policy_url": { "type": "string", "format": "uri", "description": "URL of the privacy policy." },
+            "has_eula": { "type": "boolean", "description": "Whether a separate EULA exists." },
+            "eula_url": { "type": "string", "format": "uri", "description": "URL of the EULA." },
+            "industry_compliance": { "type": "boolean", "description": "Whether industry-specific compliance is needed." },
+            "additional_clause": { "type": "boolean", "description": "Whether a custom clause is added." },
+            "notify_updates": { "type": "boolean", "description": "Whether users are notified of terms updates." },
+            "document_title": { "type": "string", "description": "Document title." }
+          },
+          "additionalProperties": true
+        },
+        "eula": {
+          "type": "object",
+          "description": "End-User License Agreement wizard answers.",
+          "properties": {
+            "enabled": { "type": "boolean", "description": "Whether to generate this document." },
+            "platform_type": { "type": "string", "enum": ["website", "mobile"], "description": "Platform type." },
+            "english_preference": { "type": "string", "enum": ["american", "british"], "description": "English dialect." },
+            "app_name": { "type": "string", "description": "Application name." },
+            "app_url": { "type": "string", "format": "uri", "description": "Application URL." },
+            "license_scope": { "type": "string", "enum": ["personal", "commercial", "both"], "description": "License scope." },
+            "license_restrictions": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["modify", "distribute", "reverse_engineer", "sublicense", "create_derivatives", "sell", "publicly_display"] },
+              "description": "Restricted activities under the license."
+            },
+            "user_accounts": { "type": "boolean", "description": "Whether user accounts are required." },
+            "subscription": { "type": "boolean", "description": "Whether subscription pricing is offered." },
+            "free_trial": { "type": "boolean", "description": "Whether a free trial is offered." },
+            "trial_duration": { "type": "string", "description": "Duration of the free trial period." },
+            "payment_currency": { "type": "string", "enum": ["usd", "eur", "custom"], "description": "Payment currency." },
+            "auto_renewal": { "type": "boolean", "description": "Whether subscriptions auto-renew." },
+            "refund_policy": { "type": "boolean", "description": "Whether refunds are offered." },
+            "third_party_services": { "type": "boolean", "description": "Whether third-party services are integrated." },
+            "updates_modifications": { "type": "boolean", "description": "Whether updates/modifications are reserved." },
+            "data_collection_privacy": { "type": "boolean", "description": "Whether user data is collected." },
+            "privacy_policy_url": { "type": "string", "format": "uri", "description": "Privacy policy URL." },
+            "ai_services": { "type": "boolean", "description": "Whether AI features are used." },
+            "termination_breach": { "type": "boolean", "description": "Whether license can be terminated for breach." },
+            "termination_convenience": { "type": "boolean", "description": "Whether either party can terminate for convenience." },
+            "warranty_disclaimer": { "type": "boolean", "description": "Whether warranty disclaimer is included." },
+            "liability_limitation": { "type": "string", "enum": ["amount_paid", "set_amount", "no_limit"], "description": "Liability limitation method." },
+            "severability": { "type": "boolean", "description": "Whether severability clause is included." },
+            "entire_agreement": { "type": "boolean", "description": "Whether entire agreement clause is included." }
+          },
+          "additionalProperties": true
+        },
+        "cookie_policy": {
+          "type": "object",
+          "description": "Cookie Policy wizard answers.",
+          "properties": {
+            "enabled": { "type": "boolean", "description": "Whether to generate this document." },
+            "cookie_types": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["essential", "analytics", "functional", "targeting", "social_media"] },
+              "description": "Types of cookies used."
+            },
+            "specific_cookies": {
+              "type": "array",
+              "description": "List of specific cookies with name, provider, purpose, and duration.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "description": "Cookie name." },
+                  "provider": { "type": "string", "description": "Cookie provider." },
+                  "purpose": { "type": "string", "description": "Purpose of the cookie." },
+                  "duration": { "type": "string", "description": "Cookie duration/expiry." }
+                },
+                "required": ["name", "provider", "purpose", "duration"]
+              }
+            },
+            "third_party_cookies": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["google_analytics", "facebook_pixel", "stripe", "hubspot", "intercom", "hotjar", "linkedin", "twitter", "other"] },
+              "description": "Third-party cookie providers."
+            },
+            "consent_mechanism": { "type": "string", "enum": ["banner", "popup", "settings_page"], "description": "How cookie consent is collected." },
+            "manage_browser": { "type": "boolean", "description": "Whether browser cookie management instructions are provided." },
+            "manage_opt_out_links": { "type": "boolean", "description": "Whether opt-out links are provided." },
+            "google_analytics": { "type": "boolean", "description": "Whether Google Analytics is used." },
+            "do_not_track": { "type": "boolean", "description": "Whether Do Not Track signals are honored." }
+          },
+          "additionalProperties": true
+        },
+        "disclaimer": {
+          "type": "object",
+          "description": "Disclaimer wizard answers.",
+          "properties": {
+            "enabled": { "type": "boolean", "description": "Whether to generate this document." },
+            "general_disclaimer": { "type": "boolean", "description": "Include a general disclaimer." },
+            "external_links": { "type": "boolean", "description": "Include external links disclaimer." },
+            "professional_disclaimer": { "type": "boolean", "description": "Include professional advice disclaimer." },
+            "professional_type": { "type": "string", "description": "Type of professional advice disclaimed." },
+            "ai_content": { "type": "boolean", "description": "Include AI content disclaimer." },
+            "financial_disclaimer": { "type": "boolean", "description": "Include financial disclaimer." },
+            "health_disclaimer": { "type": "boolean", "description": "Include health disclaimer." },
+            "testimonials": { "type": "boolean", "description": "Include testimonials disclaimer." },
+            "errors_omissions": { "type": "boolean", "description": "Include errors and omissions disclaimer." },
+            "fair_use": { "type": "boolean", "description": "Include fair use disclaimer." },
+            "views_expressed": { "type": "boolean", "description": "Include views expressed disclaimer." },
+            "no_responsibility": { "type": "boolean", "description": "Include no responsibility disclaimer." },
+            "additional_clause": { "type": "boolean", "description": "Include custom additional disclaimer." },
+            "additional_clause_text": { "type": "string", "description": "Custom disclaimer text." }
+          },
+          "additionalProperties": true
+        },
+        "acceptable_use": {
+          "type": "object",
+          "description": "Acceptable Use Policy wizard answers.",
+          "properties": {
+            "enabled": { "type": "boolean", "description": "Whether to generate this document." },
+            "platform_description": { "type": "string", "description": "Brief description of the platform." },
+            "prohibited_illegal": { "type": "boolean", "description": "Prohibit illegal activities." },
+            "prohibited_harassment": { "type": "boolean", "description": "Prohibit harassment and abuse." },
+            "prohibited_impersonation": { "type": "boolean", "description": "Prohibit impersonation." },
+            "prohibited_spam": { "type": "boolean", "description": "Prohibit spam." },
+            "prohibited_malware": { "type": "boolean", "description": "Prohibit malicious software." },
+            "prohibited_scraping": { "type": "boolean", "description": "Prohibit scraping and bots." },
+            "prohibited_mining": { "type": "boolean", "description": "Prohibit cryptocurrency mining." },
+            "prohibited_custom": { "type": "boolean", "description": "Add custom prohibited activities." },
+            "content_standards": { "type": "boolean", "description": "Include content standards section." },
+            "content_illegal": { "type": "boolean", "description": "Prohibit illegal content." },
+            "content_hateful": { "type": "boolean", "description": "Prohibit hateful content." },
+            "content_sexually_explicit": { "type": "boolean", "description": "Prohibit sexually explicit content." },
+            "content_violent": { "type": "boolean", "description": "Prohibit violent content." },
+            "content_misleading": { "type": "boolean", "description": "Prohibit misleading content." },
+            "content_infringing": { "type": "boolean", "description": "Prohibit IP-infringing content." },
+            "system_abuse": { "type": "boolean", "description": "Include system abuse section." },
+            "system_unauthorized_access": { "type": "boolean", "description": "Prohibit unauthorized access." },
+            "system_interference": { "type": "boolean", "description": "Prohibit service interference." },
+            "system_reverse_engineering": { "type": "boolean", "description": "Prohibit reverse engineering." },
+            "network_abuse": { "type": "boolean", "description": "Include network abuse section." },
+            "network_dos": { "type": "boolean", "description": "Prohibit DoS attacks." },
+            "network_monitoring": { "type": "boolean", "description": "Prohibit unauthorized network monitoring." },
+            "email_abuse": { "type": "boolean", "description": "Include email abuse section." },
+            "email_spam": { "type": "boolean", "description": "Prohibit unsolicited bulk email." },
+            "email_spoofing": { "type": "boolean", "description": "Prohibit email spoofing." },
+            "enforcement_warning": { "type": "boolean", "description": "Include warning as enforcement action." },
+            "enforcement_suspension": { "type": "boolean", "description": "Include suspension as enforcement action." },
+            "enforcement_termination": { "type": "boolean", "description": "Include termination as enforcement action." },
+            "enforcement_legal": { "type": "boolean", "description": "Include law enforcement referral." },
+            "reporting_method": { "type": "string", "enum": ["email", "form", "both"], "description": "How violations are reported." }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

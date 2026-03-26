@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A1B2C3D4E5F60718293A4B5C /* SupabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6071829A3B4C5D6 /* SupabaseManager.swift */; };
+		C3D4E5F607182939B4C5D6E7 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E5F60718293A4BC5D6E7F8 /* AuthViewModel.swift */; };
+		E5F60718293A4B5C6D7E8F90 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = F607182930A4B5D6C7E8F9A0 /* Supabase */; };
 		0D9C5418CBF33539E4C7CF28 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C8D9950A30EF6E538443E4 /* Theme.swift */; };
 		15B2F6C526AD74C8E121BE3E /* StockSignalRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A056E8CA93367CFDEDF1BB0 /* StockSignalRow.swift */; };
 		32C17B6341A6BB1961B8C455 /* Signal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7087B863F54B16EF895E0AAF /* Signal.swift */; };
@@ -32,6 +35,7 @@
 		E9F91BB4C57DD57C9ABB3807 /* SignalDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C28F695BD994021BA215F90 /* SignalDetailView.swift */; };
 		FB192AC71F2EC2B8B0565E32 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1886C456CC3502F8DB2EC54E /* MockData.swift */; };
 		FF692AFB1EAB6C2BC6D82FA3 /* ConvergenceAlertBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89294CF592EA56E335290E04 /* ConvergenceAlertBanner.swift */; };
+		AA11BB22CC33DD44EE55FF66 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB22CC33DD44EE55FF667788 /* PaywallView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -61,7 +65,21 @@
 		E66E375675A427E2F6FA6B08 /* SignalTypeBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalTypeBadge.swift; sourceTree = "<group>"; };
 		E678C5AA486D68EA3E166BC3 /* ConvergenceEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConvergenceEngine.swift; sourceTree = "<group>"; };
 		ED83C0E55520974EF2D0CC53 /* StrengthGauge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrengthGauge.swift; sourceTree = "<group>"; };
+		B2C3D4E5F6071829A3B4C5D6 /* SupabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseManager.swift; sourceTree = "<group>"; };
+		D4E5F60718293A4BC5D6E7F8 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		BB22CC33DD44EE55FF667788 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1B2C3D4E5F60718293A4B50 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5F60718293A4B5C6D7E8F90 /* Supabase in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		12C52CF34E108575601F39A5 /* Dashboard */ = {
@@ -83,12 +101,21 @@
 			);
 			sourceTree = "<group>";
 		};
+		CC44DD55EE66FF7788990011 /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				BB22CC33DD44EE55FF667788 /* PaywallView.swift */,
+			);
+			path = Paywall;
+			sourceTree = "<group>";
+		};
 		4A084BECE2C18FFC73353B22 /* Views */ = {
 			isa = PBXGroup;
 			children = (
 				C31F6C7C7954CA67936062AA /* Components */,
 				12C52CF34E108575601F39A5 /* Dashboard */,
 				FCDEDC9051470187F44D84AA /* Detail */,
+				CC44DD55EE66FF7788990011 /* Paywall */,
 				D4ECEB8BBC510D52E2A372FF /* Settings */,
 				D73969ABDEB81BA3D694D717 /* Watchlist */,
 			);
@@ -167,8 +194,10 @@
 		DFACB8290C5FF4D3002E3B22 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				D4E5F60718293A4BC5D6E7F8 /* AuthViewModel.swift */,
 				E678C5AA486D68EA3E166BC3 /* ConvergenceEngine.swift */,
 				C364AAF24D2DED3DCAE3C23F /* SignalStore.swift */,
+				B2C3D4E5F6071829A3B4C5D6 /* SupabaseManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -192,6 +221,7 @@
 			buildConfigurationList = FDD0F8597D6A230E40B2C825 /* Build configuration list for PBXNativeTarget "SignalBridge" */;
 			buildPhases = (
 				4B42B9FB6DBF24796BC20C61 /* Sources */,
+				A1B2C3D4E5F60718293A4B50 /* Frameworks */,
 				F7623CA29D0A4A438BA8BAFE /* Resources */,
 			);
 			buildRules = (
@@ -200,6 +230,7 @@
 			);
 			name = SignalBridge;
 			packageProductDependencies = (
+				F607182930A4B5D6C7E8F9A0 /* Supabase */,
 			);
 			productName = SignalBridge;
 			productReference = 08509A60847BDE03743F3653 /* SignalBridge.app */;
@@ -225,6 +256,9 @@
 			);
 			mainGroup = 1CFA8E85F1DF1B2E51447430;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E5F607182930A4B5C6D7E8F9 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 568B5C1516C282E6AA92071F /* Products */;
 			projectDirPath = "";
@@ -275,6 +309,9 @@
 				5C5ACC211F36854919A44A23 /* TrendIndicator.swift in Sources */,
 				3DD2D4F8FE7E2C9B1BEA469C /* WatchlistStore.swift in Sources */,
 				830AB4E60A70324F7EEE0ADF /* WatchlistView.swift in Sources */,
+				A1B2C3D4E5F60718293A4B5C /* SupabaseManager.swift in Sources */,
+				C3D4E5F607182939B4C5D6E7 /* AuthViewModel.swift in Sources */,
+				AA11BB22CC33DD44EE55FF66 /* PaywallView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -298,7 +335,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.pandyclaw.SignalBridge;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pandyclaw.signalbridge;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;
@@ -323,7 +360,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.pandyclaw.SignalBridge;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pandyclaw.signalbridge;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;
@@ -472,6 +509,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E5F607182930A4B5C6D7E8F9 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F607182930A4B5D6C7E8F9A0 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E5F607182930A4B5C6D7E8F9 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 2979D35FBF13CD1A40D3B659 /* Project object */;
 }

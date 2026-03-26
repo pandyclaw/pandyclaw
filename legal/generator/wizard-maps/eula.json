@@ -1,0 +1,349 @@
+{
+  "document_type": "eula",
+  "title_default": "End-User License Agreement",
+  "questions": [
+    {
+      "id": "platform_type",
+      "label": "What type of platform is this EULA for?",
+      "type": "select",
+      "options": ["website", "mobile"],
+      "default": "website",
+      "clauses": {
+        "website": ["intro_website"],
+        "mobile": ["intro_mobile"]
+      }
+    },
+    {
+      "id": "english_preference",
+      "label": "Which English dialect should the agreement use?",
+      "type": "select",
+      "options": ["american", "british"],
+      "default": "american",
+      "clauses": {}
+    },
+    {
+      "id": "app_name",
+      "label": "What is the name of your application or service?",
+      "type": "text",
+      "default": "",
+      "clauses": {}
+    },
+    {
+      "id": "app_url",
+      "label": "What is the URL of your application or service?",
+      "type": "text",
+      "default": "",
+      "clauses": {}
+    },
+    {
+      "id": "license_scope",
+      "label": "What is the scope of the license granted to users?",
+      "type": "select",
+      "options": ["personal", "commercial", "both"],
+      "default": "personal",
+      "clauses": {
+        "personal": ["license_personal"],
+        "commercial": ["license_commercial"],
+        "both": ["license_both"]
+      }
+    },
+    {
+      "id": "license_restrictions",
+      "label": "Which activities are restricted under this license?",
+      "type": "multi_select",
+      "options": ["modify", "distribute", "reverse_engineer", "sublicense", "create_derivatives", "sell", "publicly_display"],
+      "default": ["modify", "distribute", "reverse_engineer", "sublicense", "create_derivatives", "sell"],
+      "clauses": {
+        "modify": ["restriction_modify"],
+        "distribute": ["restriction_distribute"],
+        "reverse_engineer": ["restriction_reverse_engineer"],
+        "sublicense": ["restriction_sublicense"],
+        "create_derivatives": ["restriction_derivatives"],
+        "sell": ["restriction_sell"],
+        "publicly_display": ["restriction_publicly_display"]
+      }
+    },
+    {
+      "id": "user_accounts",
+      "label": "Does your application require user accounts?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["user_accounts"],
+        "false": []
+      }
+    },
+    {
+      "id": "subscription",
+      "label": "Does your application offer subscription-based pricing?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["subscription", "payment"],
+        "false": []
+      }
+    },
+    {
+      "id": "free_trial",
+      "label": "Do you offer a free trial period?",
+      "type": "boolean",
+      "default": false,
+      "show_if": { "subscription": true },
+      "clauses": {
+        "true": ["free_trial"],
+        "false": []
+      }
+    },
+    {
+      "id": "trial_duration",
+      "label": "How long is the free trial period (e.g., '14 days', '30 days')?",
+      "type": "text",
+      "default": "14 days",
+      "show_if": { "free_trial": true },
+      "clauses": {}
+    },
+    {
+      "id": "payment_currency",
+      "label": "What currency are payments processed in?",
+      "type": "select",
+      "options": ["usd", "eur", "custom"],
+      "default": "usd",
+      "show_if": { "subscription": true },
+      "clauses": {}
+    },
+    {
+      "id": "auto_renewal",
+      "label": "Do subscriptions auto-renew?",
+      "type": "boolean",
+      "default": true,
+      "show_if": { "subscription": true },
+      "clauses": {
+        "true": ["auto_renewal"],
+        "false": []
+      }
+    },
+    {
+      "id": "refund_policy",
+      "label": "Do you offer refunds?",
+      "type": "select",
+      "options": ["no_refunds", "refunds_allowed"],
+      "default": "no_refunds",
+      "clauses": {
+        "no_refunds": ["no_refund"],
+        "refunds_allowed": ["refund"]
+      }
+    },
+    {
+      "id": "refund_period",
+      "label": "What is the refund period (e.g., '30 days', '14 days')?",
+      "type": "text",
+      "default": "30 days",
+      "show_if": { "refund_policy": "refunds_allowed" },
+      "clauses": {}
+    },
+    {
+      "id": "third_party",
+      "label": "Does your application integrate with third-party services?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["third_party"],
+        "false": []
+      }
+    },
+    {
+      "id": "updates_modifications",
+      "label": "Do you reserve the right to update or modify the application?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["updates"],
+        "false": []
+      }
+    },
+    {
+      "id": "data_collection_privacy",
+      "label": "Does your application collect user data? If yes, provide privacy policy URL.",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["privacy"],
+        "false": []
+      }
+    },
+    {
+      "id": "privacy_policy_url",
+      "label": "What is the URL of your Privacy Policy?",
+      "type": "text",
+      "default": "",
+      "show_if": { "data_collection_privacy": true },
+      "clauses": {}
+    },
+    {
+      "id": "ai_services",
+      "label": "Does your application use AI-powered features or services?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["ai_services"],
+        "false": []
+      }
+    },
+    {
+      "id": "termination_breach",
+      "label": "Can you terminate the license if the user breaches this agreement?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["termination_breach"],
+        "false": []
+      }
+    },
+    {
+      "id": "termination_convenience",
+      "label": "Can either party terminate the agreement at any time for convenience?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["termination_convenience"],
+        "false": []
+      }
+    },
+    {
+      "id": "warranty_disclaimer",
+      "label": "Include a warranty disclaimer (strongly recommended)?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["warranty_disclaimer"],
+        "false": []
+      }
+    },
+    {
+      "id": "liability_limitation",
+      "label": "How should liability be limited?",
+      "type": "select",
+      "options": ["amount_paid", "set_amount", "no_limit"],
+      "default": "amount_paid",
+      "clauses": {
+        "amount_paid": ["liability_amount_paid"],
+        "set_amount": ["liability_set_amount"],
+        "no_limit": ["liability_no_limit"]
+      }
+    },
+    {
+      "id": "liability_amount",
+      "label": "What is the maximum liability amount (e.g., '$500')?",
+      "type": "text",
+      "default": "$500",
+      "show_if": { "liability_limitation": "set_amount" },
+      "clauses": {}
+    },
+    {
+      "id": "governing_law_state",
+      "label": "Which state or province governs this agreement?",
+      "type": "text",
+      "default": "",
+      "clauses": {}
+    },
+    {
+      "id": "governing_law_country",
+      "label": "Which country governs this agreement?",
+      "type": "text",
+      "default": "United States",
+      "clauses": {}
+    },
+    {
+      "id": "severability",
+      "label": "Include a severability clause (recommended)?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["severability"],
+        "false": []
+      }
+    },
+    {
+      "id": "entire_agreement",
+      "label": "Include an entire agreement clause (recommended)?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["entire_agreement"],
+        "false": []
+      }
+    },
+    {
+      "id": "contact_email",
+      "label": "What is your contact email address?",
+      "type": "text",
+      "default": "",
+      "clauses": {}
+    },
+    {
+      "id": "company_name",
+      "label": "What is your company or legal entity name?",
+      "type": "text",
+      "default": "",
+      "clauses": {}
+    },
+    {
+      "id": "company_address",
+      "label": "What is your company's mailing address?",
+      "type": "text",
+      "default": "",
+      "clauses": {}
+    }
+  ],
+  "base_clauses": [
+    "intro",
+    "license_grant",
+    "license_restrictions",
+    "termination",
+    "termination_effects",
+    "indemnification",
+    "governing_law",
+    "contact"
+  ],
+  "clause_order": [
+    "intro",
+    "intro_website",
+    "intro_mobile",
+    "license_grant",
+    "license_personal",
+    "license_commercial",
+    "license_both",
+    "license_restrictions",
+    "restriction_modify",
+    "restriction_distribute",
+    "restriction_reverse_engineer",
+    "restriction_sublicense",
+    "restriction_derivatives",
+    "restriction_sell",
+    "restriction_publicly_display",
+    "user_accounts",
+    "subscription",
+    "free_trial",
+    "auto_renewal",
+    "payment",
+    "refund",
+    "no_refund",
+    "third_party",
+    "updates",
+    "privacy",
+    "ai_services",
+    "termination",
+    "termination_breach",
+    "termination_convenience",
+    "termination_effects",
+    "warranty_disclaimer",
+    "liability_amount_paid",
+    "liability_set_amount",
+    "liability_no_limit",
+    "indemnification",
+    "governing_law",
+    "severability",
+    "entire_agreement",
+    "contact"
+  ]
+}

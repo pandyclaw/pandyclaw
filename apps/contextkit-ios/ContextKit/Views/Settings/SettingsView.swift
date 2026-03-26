@@ -1,6 +1,9 @@
+import AuthenticationServices
 import SwiftUI
 
 struct SettingsView: View {
+    @Environment(AuthViewModel.self) private var authVM
+    @State private var showPaywall = false
     @AppStorage("defaultStrategy") private var defaultStrategy = "smart-pack"
     @AppStorage("defaultTokenBudget") private var defaultTokenBudget = 128_000
     @AppStorage("outputFormat") private var outputFormat = "xml"
@@ -15,6 +18,33 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
+                // Account
+                accountSection
+
+                // Go Pro
+                if !authVM.isPro {
+                    Section {
+                        Button {
+                            showPaywall = true
+                        } label: {
+                            HStack {
+                                Image(systemName: "star.fill")
+                                    .foregroundStyle(Theme.emerald)
+                                Text("Go Pro")
+                                    .foregroundStyle(Theme.zinc100)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.caption)
+                                    .foregroundStyle(Theme.zinc500)
+                            }
+                        }
+                    } header: {
+                        Text("Upgrade")
+                            .foregroundStyle(Theme.zinc400)
+                    }
+                    .listRowBackground(Theme.cardBackground)
+                }
+
                 // Defaults
                 Section {
                     Picker("Default Strategy", selection: $defaultStrategy) {
@@ -107,7 +137,72 @@ struct SettingsView: View {
             .scrollContentBackground(.hidden)
             .background(Theme.background)
             .navigationTitle("Settings")
+            .sheet(isPresented: $showPaywall) {
+                PaywallView()
+            }
         }
+    }
+
+    private var accountSection: some View {
+        Section {
+            if authVM.isAuthenticated {
+                HStack {
+                    Image(systemName: "person.crop.circle.fill")
+                        .font(.title2)
+                        .foregroundStyle(Theme.emerald)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Signed In")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(Theme.zinc100)
+                        if let email = authVM.userEmail {
+                            Text(email)
+                                .font(.caption)
+                                .foregroundStyle(Theme.zinc400)
+                        }
+                    }
+                    Spacer()
+                }
+
+                Button(role: .destructive) {
+                    Task { await authVM.signOut() }
+                } label: {
+                    HStack {
+                        Spacer()
+                        Text("Sign Out")
+                        Spacer()
+                    }
+                }
+            } else {
+                SignInWithAppleButton(.signIn) { request in
+                    let (_, hashedNonce) = authVM.prepareAppleSignIn()
+                    request.requestedScopes = [.email, .fullName]
+                    request.nonce = hashedNonce
+                } onCompletion: { result in
+                    Task { await authVM.handleAppleSignIn(result) }
+                }
+                .signInWithAppleButtonStyle(.white)
+                .frame(height: 44)
+            }
+
+            if authVM.isLoading {
+                HStack {
+                    Spacer()
+                    ProgressView()
+                        .tint(Theme.emerald)
+                    Spacer()
+                }
+            }
+
+            if let error = authVM.errorMessage {
+                Text(error)
+                    .font(.caption)
+                    .foregroundStyle(Theme.danger)
+            }
+        } header: {
+            Text("Account")
+                .foregroundStyle(Theme.zinc400)
+        }
+        .listRowBackground(Theme.cardBackground)
     }
 
     private func row(label: String, value: String) -> some View {

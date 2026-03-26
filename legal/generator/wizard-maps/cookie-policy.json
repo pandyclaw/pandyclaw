@@ -1,0 +1,160 @@
+{
+  "document_type": "cookie-policy",
+  "title_default": "Cookie Policy",
+  "questions": [
+    {
+      "id": "cookie_types",
+      "label": "What types of cookies does your website use?",
+      "type": "multi_select",
+      "options": ["essential", "analytics", "functional", "targeting", "social_media"],
+      "default": ["essential", "analytics"],
+      "clauses": {
+        "essential": ["essential_cookies"],
+        "analytics": ["analytics_cookies"],
+        "functional": ["functional_cookies"],
+        "targeting": ["targeting_cookies"],
+        "social_media": ["social_media_cookies"]
+      }
+    },
+    {
+      "id": "specific_cookies",
+      "label": "List the specific cookies your site uses (name, provider, purpose, duration).",
+      "type": "array",
+      "item_schema": {
+        "name": "text",
+        "provider": "text",
+        "purpose": "text",
+        "duration": "text"
+      },
+      "default": [],
+      "clauses": {
+        "_non_empty": ["specific_cookies_table"]
+      }
+    },
+    {
+      "id": "third_party_cookies",
+      "label": "Which third-party cookie providers do you use?",
+      "type": "multi_select",
+      "options": ["google_analytics", "facebook_pixel", "stripe", "hubspot", "intercom", "hotjar", "linkedin", "twitter", "other"],
+      "default": [],
+      "clauses": {
+        "google_analytics": ["google_analytics"],
+        "facebook_pixel": ["facebook_pixel"],
+        "stripe": ["stripe_cookies"],
+        "hubspot": ["third_party_general"],
+        "intercom": ["third_party_general"],
+        "hotjar": ["third_party_general"],
+        "linkedin": ["third_party_general"],
+        "twitter": ["third_party_general"],
+        "other": ["third_party_general"]
+      }
+    },
+    {
+      "id": "consent_banner",
+      "label": "Do you display a cookie consent banner?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["consent", "consent_banner"],
+        "false": []
+      }
+    },
+    {
+      "id": "manage_browser",
+      "label": "Do you provide instructions for managing cookies through browser settings?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["manage_browser"],
+        "false": []
+      }
+    },
+    {
+      "id": "manage_opt_out_links",
+      "label": "Do you provide opt-out links for specific third-party cookie providers?",
+      "type": "boolean",
+      "default": true,
+      "clauses": {
+        "true": ["manage_opt_out"],
+        "false": []
+      }
+    },
+    {
+      "id": "google_analytics",
+      "label": "Do you use Google Analytics?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["google_analytics"],
+        "false": []
+      }
+    },
+    {
+      "id": "do_not_track",
+      "label": "Do you honor 'Do Not Track' browser signals?",
+      "type": "boolean",
+      "default": false,
+      "clauses": {
+        "true": ["do_not_track"],
+        "false": []
+      }
+    },
+    {
+      "id": "contact_email",
+      "label": "What is your contact email for cookie-related inquiries?",
+      "type": "text",
+      "default": "",
+      "clauses": {}
+    },
+    {
+      "id": "company_name",
+      "label": "What is your company or legal entity name?",
+      "type": "text",
+      "default": "",
+      "clauses": {}
+    },
+    {
+      "id": "website_url",
+      "label": "What is your website URL?",
+      "type": "text",
+      "default": "",
+      "clauses": {}
+    },
+    {
+      "id": "last_updated",
+      "label": "When was this cookie policy last updated?",
+      "type": "text",
+      "default": "",
+      "clauses": {}
+    }
+  ],
+  "base_clauses": [
+    "intro",
+    "what_are_cookies",
+    "changes",
+    "contact"
+  ],
+  "clause_order": [
+    "intro",
+    "what_are_cookies",
+    "essential_cookies",
+    "analytics_cookies",
+    "functional_cookies",
+    "targeting_cookies",
+    "social_media_cookies",
+    "specific_cookies_table",
+    "google_analytics",
+    "facebook_pixel",
+    "stripe_cookies",
+    "third_party_general",
+    "consent",
+    "consent_banner",
+    "consent_popup",
+    "consent_settings",
+    "manage_browser",
+    "manage_opt_out",
+    "do_not_track",
+    "changes",
+    "contact"
+  ]
+}

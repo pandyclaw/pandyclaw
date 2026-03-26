@@ -1,0 +1,52 @@
+[
+  {
+    "id": "react",
+    "name": "React / Next.js",
+    "language": "TypeScript",
+    "icon": "atom",
+    "filePatterns": ["src/**/*.tsx", "src/**/*.ts", "app/**/*.tsx", "components/**/*.tsx"],
+    "defaultStrategy": "smart-pack",
+    "sampleConfig": "{\n  \"name\": \"react-nextjs\",\n  \"strategy\": \"smart-pack\",\n  \"include\": [\"src/**/*.tsx\", \"src/**/*.ts\"],\n  \"exclude\": [\"node_modules\", \"**/*.test.tsx\"],\n  \"priority\": [\"app/layout.tsx\", \"app/page.tsx\"],\n  \"tokenBudget\": 128000\n}",
+    "sampleCode": "// app/page.tsx\nimport { Dashboard } from '@/components/Dashboard'\n\nexport default async function Home() {\n  const data = await fetchMetrics()\n  return <Dashboard data={data} />\n}"
+  },
+  {
+    "id": "python",
+    "name": "Python / FastAPI",
+    "language": "Python",
+    "icon": "chevron.left.forwardslash.chevron.right",
+    "filePatterns": ["**/*.py", "pyproject.toml", "requirements.txt"],
+    "defaultStrategy": "smart-pack",
+    "sampleConfig": "{\n  \"name\": \"python-fastapi\",\n  \"strategy\": \"smart-pack\",\n  \"include\": [\"app/**/*.py\"],\n  \"exclude\": [\"__pycache__\", \".venv\"],\n  \"priority\": [\"app/main.py\"],\n  \"tokenBudget\": 100000\n}",
+    "sampleCode": "# app/main.py\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get('/health')\nasync def health():\n    return {'status': 'ok'}"
+  },
+  {
+    "id": "node",
+    "name": "Node.js / Express",
+    "language": "JavaScript",
+    "icon": "server.rack",
+    "filePatterns": ["src/**/*.js", "src/**/*.ts", "routes/**/*.js", "package.json"],
+    "defaultStrategy": "summary",
+    "sampleConfig": "{\n  \"name\": \"node-express\",\n  \"strategy\": \"summary\",\n  \"include\": [\"src/**/*.js\", \"routes/**/*.js\"],\n  \"exclude\": [\"node_modules\", \"dist\"],\n  \"priority\": [\"src/app.js\"],\n  \"tokenBudget\": 80000\n}",
+    "sampleCode": "// src/app.js\nconst express = require('express')\nconst app = express()\n\napp.use(express.json())\napp.use('/api', require('./routes'))\n\nmodule.exports = app"
+  },
+  {
+    "id": "rust",
+    "name": "Rust / Cargo",
+    "language": "Rust",
+    "icon": "gearshape.2.fill",
+    "filePatterns": ["src/**/*.rs", "Cargo.toml"],
+    "defaultStrategy": "smart-pack",
+    "sampleConfig": "{\n  \"name\": \"rust-cargo\",\n  \"strategy\": \"smart-pack\",\n  \"include\": [\"src/**/*.rs\", \"Cargo.toml\"],\n  \"exclude\": [\"target\"],\n  \"priority\": [\"src/main.rs\", \"src/lib.rs\"],\n  \"tokenBudget\": 100000\n}",
+    "sampleCode": "// src/main.rs\nuse axum::{routing::get, Router};\n\n#[tokio::main]\nasync fn main() {\n    let app = Router::new().route(\"/\", get(|| async { \"ok\" }));\n    let listener = tokio::net::TcpListener::bind(\"0.0.0.0:3000\").await.unwrap();\n    axum::serve(listener, app).await.unwrap();\n}"
+  },
+  {
+    "id": "go",
+    "name": "Go / Chi",
+    "language": "Go",
+    "icon": "hare.fill",
+    "filePatterns": ["**/*.go", "go.mod", "go.sum"],
+    "defaultStrategy": "summary",
+    "sampleConfig": "{\n  \"name\": \"go-chi\",\n  \"strategy\": \"summary\",\n  \"include\": [\"**/*.go\", \"go.mod\"],\n  \"exclude\": [\"vendor\", \"**/*_test.go\"],\n  \"priority\": [\"main.go\", \"cmd/**\"],\n  \"tokenBudget\": 80000\n}",
+    "sampleCode": "// main.go\npackage main\n\nimport (\n    \"net/http\"\n    \"github.com/go-chi/chi/v5\"\n)\n\nfunc main() {\n    r := chi.NewRouter()\n    r.Get(\"/health\", func(w http.ResponseWriter, r *http.Request) {\n        w.Write([]byte(\"ok\"))\n    })\n    http.ListenAndServe(\":8080\", r)\n}"
+  }
+]

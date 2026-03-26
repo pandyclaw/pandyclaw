@@ -1,0 +1,294 @@
+{
+  "company": {
+    "name": "Axis Technologies LLC",
+    "address": "339 Market St, Saddle Brook, NJ 07663",
+    "email": "axistechsupport@gmail.com",
+    "state": "New Jersey",
+    "county": "Bergen County",
+    "country": "United States"
+  },
+  "date": "2026-03-25",
+  "documents": {
+    "privacy_policy": {
+      "enabled": true,
+      "platform_type": "website",
+      "english_preference": "american",
+      "product_description": true,
+      "product_description_text": "ReviewBot is an AI-powered review management platform that helps businesses collect, analyze, and respond to customer reviews across multiple platforms.",
+      "user_locations": [
+        "US",
+        "EU",
+        "Canada"
+      ],
+      "user_accounts": true,
+      "target_under_18": false,
+      "personal_info": [
+        "names",
+        "emails",
+        "usernames",
+        "passwords",
+        "contact_preferences",
+        "auth_data"
+      ],
+      "sensitive_info": false,
+      "social_media_registration": true,
+      "derivative_data": true,
+      "geolocation": false,
+      "device_features": false,
+      "device_info": false,
+      "push_notifications": true,
+      "offer_wall": false,
+      "google_api": false,
+      "info_other_sources": false,
+      "eu_legal_bases": true,
+      "service_provision": true,
+      "legitimate_interests": true,
+      "marketing_communications": true,
+      "third_party_sharing": "disclose_only",
+      "ai_services": true,
+      "online_payments": true,
+      "user_posting": true,
+      "third_party_advertisers": false,
+      "business_affiliates": false,
+      "business_partners": false,
+      "data_retention": "account_duration",
+      "security_measures": true,
+      "tracking_tech": "cookies",
+      "cookie_policy_link": false,
+      "google_analytics": false,
+      "us_state_laws": "all",
+      "ccpa_categories": {
+        "identifiers": {
+          "collected": true,
+          "disclosed": true
+        },
+        "personal_info_ca": {
+          "collected": true,
+          "disclosed": true
+        },
+        "protected_characteristics": {
+          "collected": false,
+          "disclosed": false
+        },
+        "commercial_info": {
+          "collected": true,
+          "disclosed": false
+        },
+        "biometric": {
+          "collected": false,
+          "disclosed": false
+        },
+        "internet_activity": {
+          "collected": true,
+          "disclosed": false
+        },
+        "geolocation_data": {
+          "collected": false,
+          "disclosed": false
+        },
+        "audio_visual": {
+          "collected": false,
+          "disclosed": false
+        },
+        "employment_info": {
+          "collected": false,
+          "disclosed": false
+        },
+        "education_info": {
+          "collected": false,
+          "disclosed": false
+        },
+        "inferences": {
+          "collected": true,
+          "disclosed": false
+        }
+      },
+      "financial_incentives": false,
+      "eea_uk_representative": "neither",
+      "international_transfers": true,
+      "data_privacy_framework": false,
+      "dpo_appointed": false,
+      "account_consent_preferences": true,
+      "dsar_service": "own",
+      "global_privacy_control": false,
+      "additional_regions": [],
+      "additional_clause": false,
+      "dba_name": false,
+      "privacy_email": false,
+      "policy_title": "Privacy Policy"
+    },
+    "terms_of_service": {
+      "enabled": true,
+      "platform_type": "website",
+      "platform_category": "saas",
+      "user_locations": [
+        "US",
+        "EU"
+      ],
+      "english_preference": "american",
+      "website_url": "https://reviewbot.pandyclaw.com",
+      "hosting_country": "United States",
+      "product_description": true,
+      "product_description_text": "ReviewBot is an AI-powered review management platform that helps businesses collect, analyze, and respond to customer reviews across multiple platforms.",
+      "product_use": "business",
+      "user_age_under_18": false,
+      "user_accounts": true,
+      "social_login": true,
+      "software_download": false,
+      "ai_services": true,
+      "subscription": true,
+      "free_trial": true,
+      "payment_methods": [
+        "visa",
+        "mastercard",
+        "amex",
+        "discover"
+      ],
+      "currency": "usd",
+      "refund_policy": "no_refunds",
+      "cancellation_method": "account",
+      "user_content": true,
+      "reviews": false,
+      "third_party_links": true,
+      "third_party_ads": false,
+      "copyright_agent": false,
+      "dispute_resolution": "informal_then_arbitration",
+      "liability_limit": "amount_paid",
+      "sms_marketing": false,
+      "has_privacy_policy": true,
+      "privacy_policy_url": "https://reviewbot.pandyclaw.com/privacy",
+      "has_eula": true,
+      "eula_url": "https://reviewbot.pandyclaw.com/eula",
+      "industry_compliance": false,
+      "additional_clause": false,
+      "notify_updates": true,
+      "document_title": "Terms of Service"
+    },
+    "eula": {
+      "enabled": true,
+      "platform_type": "website",
+      "english_preference": "american",
+      "app_name": "ReviewBot",
+      "app_url": "https://reviewbot.pandyclaw.com",
+      "license_scope": "commercial",
+      "license_restrictions": [
+        "modify",
+        "distribute",
+        "reverse_engineer",
+        "sublicense",
+        "create_derivatives",
+        "sell"
+      ],
+      "user_accounts": true,
+      "subscription": true,
+      "free_trial": true,
+      "trial_duration": "14 days",
+      "payment_currency": "usd",
+      "auto_renewal": true,
+      "refund_policy": "no_refunds",
+      "third_party": true,
+      "updates_modifications": true,
+      "data_collection_privacy": true,
+      "privacy_policy_url": "https://reviewbot.pandyclaw.com/privacy",
+      "ai_services": true,
+      "termination_breach": true,
+      "termination_convenience": true,
+      "warranty_disclaimer": true,
+      "liability_limitation": "amount_paid",
+      "severability": true,
+      "entire_agreement": true
+    },
+    "cookie_policy": {
+      "enabled": true,
+      "cookie_types": [
+        "essential",
+        "analytics",
+        "functional"
+      ],
+      "specific_cookies": [
+        {
+          "name": "session_id",
+          "provider": "ReviewBot",
+          "purpose": "User session management",
+          "duration": "Session"
+        },
+        {
+          "name": "_rb_preferences",
+          "provider": "ReviewBot",
+          "purpose": "User preferences storage",
+          "duration": "1 year"
+        },
+        {
+          "name": "_rb_analytics",
+          "provider": "ReviewBot",
+          "purpose": "Anonymous usage analytics",
+          "duration": "90 days"
+        }
+      ],
+      "third_party_cookies": [
+        "stripe"
+      ],
+      "consent_banner": true,
+      "manage_browser": true,
+      "manage_opt_out_links": false,
+      "google_analytics": false,
+      "do_not_track": true
+    },
+    "disclaimer": {
+      "enabled": true,
+      "general_disclaimer": true,
+      "external_links": true,
+      "professional": false,
+      "ai_content": true,
+      "financial": false,
+      "health_medical": false,
+      "testimonials": true,
+      "errors_omissions": true,
+      "fair_use": false,
+      "views_expressed": false,
+      "no_responsibility": true,
+      "additional_clause": false
+    },
+    "acceptable_use": {
+      "enabled": true,
+      "platform_description": "ReviewBot is an AI-powered review management platform.",
+      "prohibited_illegal": true,
+      "prohibited_harassment": true,
+      "prohibited_impersonation": true,
+      "prohibited_spam": true,
+      "prohibited_malware": true,
+      "prohibited_scraping": true,
+      "prohibited_mining": false,
+      "prohibited_custom": false,
+      "content_standards": true,
+      "content_illegal": true,
+      "content_hateful": true,
+      "content_sexually_explicit": true,
+      "content_violent": true,
+      "content_misleading": true,
+      "content_infringing": true,
+      "system_abuse": true,
+      "system_unauthorized_access": true,
+      "system_interference": true,
+      "system_reverse_engineering": true,
+      "network_abuse": true,
+      "network_dos": true,
+      "network_monitoring": true,
+      "email_abuse": true,
+      "email_spam": true,
+      "email_spoofing": true,
+      "enforcement_warning": true,
+      "enforcement_suspension": true,
+      "enforcement_termination": true,
+      "enforcement_legal": true,
+      "reporting_method": "email",
+      "reporting_email": "abuse@axistech.com"
+    }
+  },
+  "platforms": {
+    "website": true,
+    "website_url": "https://reviewbot.vercel.app",
+    "mobile_app": true,
+    "mobile_app_name": "ReviewBot"
+  }
+}

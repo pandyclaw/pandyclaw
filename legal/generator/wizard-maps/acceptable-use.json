@@ -1,0 +1,328 @@
+{
+  "document_type": "acceptable_use_policy",
+  "title_default": "Acceptable Use Policy",
+  "questions": [
+    {
+      "id": "platform_description",
+      "type": "text",
+      "label": "Briefly describe your platform or service",
+      "placeholder": "an online platform for...",
+      "required": true
+    },
+    {
+      "id": "prohibited_illegal",
+      "type": "yes_no",
+      "label": "Prohibit illegal activities?",
+      "default": true,
+      "adds_clauses": ["prohibited_illegal"]
+    },
+    {
+      "id": "prohibited_harassment",
+      "type": "yes_no",
+      "label": "Prohibit harassment and abuse?",
+      "default": true,
+      "adds_clauses": ["prohibited_harassment"]
+    },
+    {
+      "id": "prohibited_impersonation",
+      "type": "yes_no",
+      "label": "Prohibit impersonation?",
+      "default": true,
+      "adds_clauses": ["prohibited_impersonation"]
+    },
+    {
+      "id": "prohibited_spam",
+      "type": "yes_no",
+      "label": "Prohibit spam and unsolicited communications?",
+      "default": true,
+      "adds_clauses": ["prohibited_spam"]
+    },
+    {
+      "id": "prohibited_malware",
+      "type": "yes_no",
+      "label": "Prohibit malicious software?",
+      "default": true,
+      "adds_clauses": ["prohibited_malware"]
+    },
+    {
+      "id": "prohibited_scraping",
+      "type": "yes_no",
+      "label": "Prohibit automated scraping and bots?",
+      "default": true,
+      "adds_clauses": ["prohibited_scraping"]
+    },
+    {
+      "id": "prohibited_mining",
+      "type": "yes_no",
+      "label": "Prohibit cryptocurrency mining on your infrastructure?",
+      "default": false,
+      "adds_clauses": ["prohibited_mining"]
+    },
+    {
+      "id": "prohibited_custom",
+      "type": "yes_no",
+      "label": "Add custom prohibited activities?",
+      "default": false,
+      "adds_clauses": ["prohibited_custom"]
+    },
+    {
+      "id": "prohibited_custom_items",
+      "type": "multi_text",
+      "label": "List additional prohibited activities (one per line):",
+      "condition": { "field": "prohibited_custom", "value": true }
+    },
+    {
+      "id": "content_standards",
+      "type": "yes_no",
+      "label": "Include content standards section?",
+      "default": true,
+      "adds_clauses": ["content_standards"]
+    },
+    {
+      "id": "content_illegal",
+      "type": "yes_no",
+      "label": "Prohibit illegal content?",
+      "default": true,
+      "condition": { "field": "content_standards", "value": true },
+      "adds_clauses": ["content_illegal"]
+    },
+    {
+      "id": "content_hateful",
+      "type": "yes_no",
+      "label": "Prohibit hateful or discriminatory content?",
+      "default": true,
+      "condition": { "field": "content_standards", "value": true },
+      "adds_clauses": ["content_hateful"]
+    },
+    {
+      "id": "content_sexually_explicit",
+      "type": "yes_no",
+      "label": "Prohibit sexually explicit content?",
+      "default": true,
+      "condition": { "field": "content_standards", "value": true },
+      "adds_clauses": ["content_sexually_explicit"]
+    },
+    {
+      "id": "content_violent",
+      "type": "yes_no",
+      "label": "Prohibit violent or harmful content?",
+      "default": true,
+      "condition": { "field": "content_standards", "value": true },
+      "adds_clauses": ["content_violent"]
+    },
+    {
+      "id": "content_misleading",
+      "type": "yes_no",
+      "label": "Prohibit misleading or deceptive content?",
+      "default": true,
+      "condition": { "field": "content_standards", "value": true },
+      "adds_clauses": ["content_misleading"]
+    },
+    {
+      "id": "content_infringing",
+      "type": "yes_no",
+      "label": "Prohibit IP-infringing content?",
+      "default": true,
+      "condition": { "field": "content_standards", "value": true },
+      "adds_clauses": ["content_infringing"]
+    },
+    {
+      "id": "system_abuse",
+      "type": "yes_no",
+      "label": "Include system abuse section?",
+      "default": true,
+      "adds_clauses": ["system_abuse"]
+    },
+    {
+      "id": "system_unauthorized_access",
+      "type": "yes_no",
+      "label": "Prohibit unauthorized system access?",
+      "default": true,
+      "condition": { "field": "system_abuse", "value": true },
+      "adds_clauses": ["system_unauthorized_access"]
+    },
+    {
+      "id": "system_interference",
+      "type": "yes_no",
+      "label": "Prohibit interference with service operations?",
+      "default": true,
+      "condition": { "field": "system_abuse", "value": true },
+      "adds_clauses": ["system_interference"]
+    },
+    {
+      "id": "system_reverse_engineering",
+      "type": "yes_no",
+      "label": "Prohibit reverse engineering?",
+      "default": true,
+      "condition": { "field": "system_abuse", "value": true },
+      "adds_clauses": ["system_reverse_engineering"]
+    },
+    {
+      "id": "network_abuse",
+      "type": "yes_no",
+      "label": "Include network abuse section?",
+      "default": true,
+      "adds_clauses": ["network_abuse"]
+    },
+    {
+      "id": "network_dos",
+      "type": "yes_no",
+      "label": "Prohibit denial-of-service attacks?",
+      "default": true,
+      "condition": { "field": "network_abuse", "value": true },
+      "adds_clauses": ["network_dos"]
+    },
+    {
+      "id": "network_monitoring",
+      "type": "yes_no",
+      "label": "Prohibit unauthorized network monitoring?",
+      "default": true,
+      "condition": { "field": "network_abuse", "value": true },
+      "adds_clauses": ["network_monitoring"]
+    },
+    {
+      "id": "email_abuse",
+      "type": "yes_no",
+      "label": "Include email and messaging abuse section?",
+      "default": true,
+      "adds_clauses": ["email_abuse"]
+    },
+    {
+      "id": "email_spam",
+      "type": "yes_no",
+      "label": "Prohibit unsolicited bulk email?",
+      "default": true,
+      "condition": { "field": "email_abuse", "value": true },
+      "adds_clauses": ["email_spam"]
+    },
+    {
+      "id": "email_spoofing",
+      "type": "yes_no",
+      "label": "Prohibit email spoofing and forgery?",
+      "default": true,
+      "condition": { "field": "email_abuse", "value": true },
+      "adds_clauses": ["email_spoofing"]
+    },
+    {
+      "id": "enforcement_warning",
+      "type": "yes_no",
+      "label": "Include written warning as an enforcement action?",
+      "default": false,
+      "adds_clauses": ["enforcement_warning"]
+    },
+    {
+      "id": "enforcement_suspension",
+      "type": "yes_no",
+      "label": "Include temporary suspension as an enforcement action?",
+      "default": false,
+      "adds_clauses": ["enforcement_suspension"]
+    },
+    {
+      "id": "enforcement_termination",
+      "type": "yes_no",
+      "label": "Include permanent termination as an enforcement action?",
+      "default": true,
+      "adds_clauses": ["enforcement_termination"]
+    },
+    {
+      "id": "enforcement_legal",
+      "type": "yes_no",
+      "label": "Include referral to law enforcement as an enforcement action?",
+      "default": false,
+      "adds_clauses": ["enforcement_legal"]
+    },
+    {
+      "id": "reporting_method",
+      "type": "select",
+      "label": "How can users report violations?",
+      "options": ["email", "form", "both"],
+      "default": "email",
+      "clauses": {
+        "email": ["reporting_email"],
+        "form": ["reporting_form"],
+        "both": ["reporting_both"]
+      }
+    },
+    {
+      "id": "reporting_email",
+      "type": "text",
+      "label": "Reporting email address",
+      "condition": { "field": "reporting_method", "value_in": ["email", "both"] },
+      "required": true
+    },
+    {
+      "id": "reporting_url",
+      "type": "text",
+      "label": "Reporting form URL",
+      "condition": { "field": "reporting_method", "value_in": ["form", "both"] },
+      "required": true
+    },
+    {
+      "id": "company_name",
+      "type": "text",
+      "label": "Company or organization name",
+      "required": true
+    },
+    {
+      "id": "website_url",
+      "type": "text",
+      "label": "Website URL",
+      "placeholder": "https://example.com",
+      "required": true
+    },
+    {
+      "id": "contact_email",
+      "type": "text",
+      "label": "Contact email address",
+      "required": true
+    },
+    {
+      "id": "last_updated",
+      "type": "text",
+      "label": "Last updated date",
+      "placeholder": "2026-01-01",
+      "required": true
+    }
+  ],
+  "base_clauses": ["intro", "scope", "enforcement", "reporting", "modifications", "contact"],
+  "clause_order": [
+    "intro",
+    "scope",
+    "prohibited_illegal",
+    "prohibited_harassment",
+    "prohibited_impersonation",
+    "prohibited_spam",
+    "prohibited_malware",
+    "prohibited_scraping",
+    "prohibited_mining",
+    "prohibited_custom",
+    "content_standards",
+    "content_illegal",
+    "content_hateful",
+    "content_sexually_explicit",
+    "content_violent",
+    "content_misleading",
+    "content_infringing",
+    "system_abuse",
+    "system_unauthorized_access",
+    "system_interference",
+    "system_reverse_engineering",
+    "network_abuse",
+    "network_dos",
+    "network_monitoring",
+    "email_abuse",
+    "email_spam",
+    "email_spoofing",
+    "enforcement",
+    "enforcement_warning",
+    "enforcement_suspension",
+    "enforcement_termination",
+    "enforcement_legal",
+    "reporting",
+    "reporting_email",
+    "reporting_form",
+    "reporting_both",
+    "modifications",
+    "contact"
+  ]
+}

@@ -1,0 +1,28 @@
+<section id="prohibited-custom">
+  <h3>Additional Prohibited Activities</h3>
+
+  <p>In addition to the prohibited activities listed above, you also agree not to:</p>
+
+  <ul>
+    {{#each prohibited_activities}}
+    {{#if (eq this "scraping")}}
+    <li>Use web scraping, screen scraping, data mining, or any automated means to extract, collect, or harvest any data, content, or information from the Services;</li>
+    {{/if}}
+    {{#if (eq this "reverse_engineering")}}
+    <li>Reverse engineer, decompile, disassemble, or otherwise attempt to derive the source code, underlying ideas, algorithms, or structure of the Services or any component thereof;</li>
+    {{/if}}
+    {{#if (eq this "competing_service")}}
+    <li>Use the Services, or any information, data, or content obtained therefrom, to build, operate, or support a product or service that competes with or is substantially similar to the Services;</li>
+    {{/if}}
+    {{#if (eq this "resale")}}
+    <li>Resell, redistribute, sublicense, or otherwise make available the Services or any content obtained through the Services to any third party for commercial purposes;</li>
+    {{/if}}
+    {{#if (eq this "crypto_mining")}}
+    <li>Use the Services or any associated infrastructure for cryptocurrency mining, blockchain operations, or any resource-intensive computational processes not related to the intended use of the Services;</li>
+    {{/if}}
+    {{#if (eq this "automated_purchasing")}}
+    <li>Use automated tools, scripts, bots, or other software to place orders, make purchases, or otherwise transact through the Services without our express written authorization;</li>
+    {{/if}}
+    {{/each}}
+  </ul>
+</section>

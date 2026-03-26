@@ -4,12 +4,14 @@ import SwiftUI
 struct ContextKitApp: App {
     @State private var templateStore = TemplateStore()
     @State private var playgroundState = PlaygroundState()
+    @State private var authViewModel = AuthViewModel()
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environment(templateStore)
                 .environment(playgroundState)
+                .environment(authViewModel)
                 .preferredColorScheme(.dark)
         }
     }

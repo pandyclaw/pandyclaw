@@ -1,0 +1,3 @@
+// Shared Supabase configuration for all PandyClaw apps
+export const SUPABASE_URL = 'https://odfuuzhinutjnprfavdq.supabase.co';
+export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kZnV1emhpbnV0am5wcmZhdmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1MDIxNjEsImV4cCI6MjA5MDA3ODE2MX0.n3gqpOaLgyAl637jcmpAoycmY5THW8GUERBLHMy4RSo';

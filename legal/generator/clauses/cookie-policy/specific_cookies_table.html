@@ -1,0 +1,26 @@
+<h2>Specific Cookies We Use</h2>
+
+<p>The following table provides details about the specific cookies used on our Website:</p>
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+  <thead>
+    <tr>
+      <th>Cookie Name</th>
+      <th>Provider</th>
+      <th>Purpose</th>
+      <th>Duration</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each specific_cookies}}
+    <tr>
+      <td><code>{{this.name}}</code></td>
+      <td>{{this.provider}}</td>
+      <td>{{this.purpose}}</td>
+      <td>{{this.duration}}</td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<p>This list may be updated periodically as we add or remove cookies from our Website. We recommend checking this Cookie Policy regularly for any updates.</p>

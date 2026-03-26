@@ -1,8 +1,11 @@
 import SwiftUI
+import AuthenticationServices
 
 struct ProfileView: View {
     @StateObject private var prefs = PreferencesService.shared
+    @Environment(AuthViewModel.self) private var auth
     @State private var selectedTopics: Set<String> = []
+    @State private var showPaywall = false
 
     private let columns = [
         GridItem(.flexible(), spacing: 12),
@@ -27,6 +30,107 @@ struct ProfileView: View {
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
+                .padding(.bottom, 24)
+
+                // Account section
+                VStack(spacing: 16) {
+                    if auth.isAuthenticated {
+                        // Signed in state
+                        VStack(spacing: 12) {
+                            Image(systemName: "person.crop.circle.fill")
+                                .font(.system(size: 48))
+                                .foregroundStyle(Color("Emerald"))
+
+                            if let email = auth.user?.email {
+                                Text(email)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.white.opacity(0.7))
+                            }
+
+                            if auth.isPro {
+                                Text("PRO")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(.black)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 4)
+                                    .background(Capsule().fill(Color("Emerald")))
+                            } else {
+                                Button {
+                                    showPaywall = true
+                                } label: {
+                                    HStack(spacing: 6) {
+                                        Image(systemName: "crown.fill")
+                                        Text("Go Pro")
+                                            .font(.subheadline.weight(.semibold))
+                                    }
+                                    .foregroundStyle(.black)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 12)
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 10)
+                                            .fill(Color("Emerald"))
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                            }
+
+                            Button {
+                                Task { await auth.signOut() }
+                            } label: {
+                                Text("Sign Out")
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(.red)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 12)
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 10)
+                                            .fill(Color.red.opacity(0.12))
+                                    )
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    } else {
+                        // Signed out state
+                        VStack(spacing: 12) {
+                            Image(systemName: "person.crop.circle")
+                                .font(.system(size: 48))
+                                .foregroundStyle(Color(hex: "#71717a"))
+
+                            Text("Sign in to sync your preferences and unlock Pro features.")
+                                .font(.subheadline)
+                                .foregroundStyle(Color(hex: "#a1a1aa"))
+                                .multilineTextAlignment(.center)
+
+                            SignInWithAppleButton(.signIn) { request in
+                                request.requestedScopes = [.email, .fullName]
+                            } onCompletion: { _ in }
+                            .signInWithAppleButtonStyle(.white)
+                            .frame(height: 50)
+                            .cornerRadius(10)
+                            .overlay {
+                                // Intercept with our own handler
+                                Color.clear
+                                    .contentShape(Rectangle())
+                                    .onTapGesture {
+                                        Task { await auth.signInWithApple() }
+                                    }
+                            }
+                        }
+                    }
+
+                    if let error = auth.errorMessage {
+                        Text(error)
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                            .multilineTextAlignment(.center)
+                    }
+                }
+                .padding(20)
+                .background(
+                    RoundedRectangle(cornerRadius: 16)
+                        .fill(Color(hex: "#18181b"))
+                )
+                .padding(.horizontal, 20)
                 .padding(.bottom, 24)
 
                 // Topics section
@@ -100,6 +204,31 @@ struct ProfileView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
 
+                // Help
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Help")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+
+                    NavigationLink {
+                        SupportView()
+                    } label: {
+                        Label("Contact Support", systemImage: "envelope")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.vertical, 12)
+                            .padding(.horizontal, 16)
+                            .background(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .fill(Color.white.opacity(0.08))
+                            )
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 12)
+
                 // Reset
                 Button {
                     UserDefaults.standard.set(false, forKey: "pulse-onboarded")
@@ -113,6 +242,9 @@ struct ProfileView: View {
             }
         }
         .background(Color(hex: "#0a0a0a"))
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+        }
         .onAppear {
             selectedTopics = Set(prefs.selectedTopics)
         }

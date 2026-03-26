@@ -1,0 +1,146 @@
+{
+  "document_type": "disclaimer",
+  "title_default": "Disclaimer",
+  "questions": [
+    {
+      "id": "general_disclaimer",
+      "type": "yes_no",
+      "label": "Include a general disclaimer?",
+      "default": true,
+      "adds_clauses": ["general"]
+    },
+    {
+      "id": "external_links",
+      "type": "yes_no",
+      "label": "Does your site link to external websites?",
+      "default": false,
+      "adds_clauses": ["external_links"]
+    },
+    {
+      "id": "professional",
+      "type": "yes_no",
+      "label": "Do you need a professional advice disclaimer?",
+      "default": false,
+      "adds_clauses": ["professional"]
+    },
+    {
+      "id": "professional_type",
+      "type": "text",
+      "label": "What type of professional advice? (e.g., legal, medical, financial)",
+      "placeholder": "legal",
+      "condition": { "field": "professional", "value": true }
+    },
+    {
+      "id": "ai_content",
+      "type": "yes_no",
+      "label": "Does your site use AI-generated or AI-assisted content?",
+      "default": false,
+      "adds_clauses": ["ai_content"]
+    },
+    {
+      "id": "financial",
+      "type": "yes_no",
+      "label": "Do you provide financial or investment-related information?",
+      "default": false,
+      "adds_clauses": ["financial"]
+    },
+    {
+      "id": "health_medical",
+      "type": "yes_no",
+      "label": "Do you provide health or medical-related information?",
+      "default": false,
+      "adds_clauses": ["health"]
+    },
+    {
+      "id": "testimonials",
+      "type": "yes_no",
+      "label": "Does your site display testimonials or reviews?",
+      "default": false,
+      "adds_clauses": ["testimonials"]
+    },
+    {
+      "id": "errors_omissions",
+      "type": "yes_no",
+      "label": "Include an errors and omissions disclaimer?",
+      "default": true,
+      "adds_clauses": ["errors_omissions"]
+    },
+    {
+      "id": "fair_use",
+      "type": "yes_no",
+      "label": "Does your site use copyrighted material under fair use?",
+      "default": false,
+      "adds_clauses": ["fair_use"]
+    },
+    {
+      "id": "views_expressed",
+      "type": "yes_no",
+      "label": "Include a views expressed disclaimer?",
+      "default": false,
+      "adds_clauses": ["views_expressed"]
+    },
+    {
+      "id": "no_responsibility",
+      "type": "yes_no",
+      "label": "Include a no responsibility disclaimer?",
+      "default": true,
+      "adds_clauses": ["no_responsibility"]
+    },
+    {
+      "id": "additional_clause",
+      "type": "yes_no",
+      "label": "Do you need an additional custom disclaimer clause?",
+      "default": false,
+      "adds_clauses": ["additional_clause"]
+    },
+    {
+      "id": "additional_clause_text",
+      "type": "text",
+      "label": "Enter your custom disclaimer text:",
+      "condition": { "field": "additional_clause", "value": true }
+    },
+    {
+      "id": "company_name",
+      "type": "text",
+      "label": "Company or organization name",
+      "required": true
+    },
+    {
+      "id": "website_url",
+      "type": "text",
+      "label": "Website URL",
+      "placeholder": "https://example.com",
+      "required": true
+    },
+    {
+      "id": "contact_email",
+      "type": "text",
+      "label": "Contact email address",
+      "required": true
+    },
+    {
+      "id": "last_updated",
+      "type": "text",
+      "label": "Last updated date",
+      "placeholder": "2026-01-01",
+      "required": true
+    }
+  ],
+  "base_clauses": ["intro", "general", "contact"],
+  "clause_order": [
+    "intro",
+    "general",
+    "external_links",
+    "professional",
+    "ai_content",
+    "financial",
+    "health",
+    "testimonials",
+    "errors_omissions",
+    "fair_use",
+    "views_expressed",
+    "no_responsibility",
+    "additional_clause",
+    "contact"
+  ]
+}

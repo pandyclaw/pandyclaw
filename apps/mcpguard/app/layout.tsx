@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { AuthProvider } from "@/lib/auth";
+import { UserAuthButton } from "./components/user-auth-button";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -50,6 +52,7 @@ function Nav() {
           <Link href="/learn" className="transition hover:text-white">
             Learn
           </Link>
+          <UserAuthButton />
         </div>
       </div>
     </nav>
@@ -67,6 +70,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-gray-950 text-white">
+        <AuthProvider>
         <Nav />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-gray-800 py-6">
@@ -82,6 +86,7 @@ export default function RootLayout({
             </div>
           </div>
         </footer>
+        </AuthProvider>
       </body>
     </html>
   );

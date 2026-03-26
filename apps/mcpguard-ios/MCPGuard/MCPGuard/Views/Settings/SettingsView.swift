@@ -1,6 +1,9 @@
+import AuthenticationServices
 import SwiftUI
 
 struct SettingsView: View {
+    @Environment(AuthViewModel.self) private var auth
+    @State private var showPaywall = false
     @AppStorage("autoScanHTTPS") private var autoScanHTTPS = true
     @AppStorage("includeInfoFindings") private var includeInfoFindings = true
     @AppStorage("notifyOnCritical") private var notifyOnCritical = true
@@ -13,6 +16,28 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
+                // Account
+                accountSection
+
+                // Go Pro
+                if !auth.isPro {
+                    Section {
+                        Button {
+                            showPaywall = true
+                        } label: {
+                            Label {
+                                Text("Go Pro")
+                                    .foregroundStyle(.white)
+                            } icon: {
+                                Image(systemName: "star.fill")
+                                    .foregroundStyle(Theme.emerald)
+                            }
+                        }
+                    } header: {
+                        Text("Upgrade")
+                    }
+                }
+
                 // Scan Preferences
                 Section {
                     Toggle("Default to HTTPS", isOn: $autoScanHTTPS)
@@ -101,11 +126,73 @@ struct SettingsView: View {
             .background(Theme.background)
             .navigationTitle("Settings")
             .tint(Theme.emerald)
+            .sheet(isPresented: $showPaywall) {
+                PaywallView()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var accountSection: some View {
+        Section("Account") {
+            if auth.isAuthenticated {
+                HStack {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Signed In")
+                                .foregroundStyle(.white)
+                            if let email = auth.userEmail {
+                                Text(email)
+                                    .font(.caption)
+                                    .foregroundStyle(Theme.zinc400)
+                            }
+                        }
+                    } icon: {
+                        Image(systemName: "person.crop.circle.fill")
+                            .foregroundStyle(Theme.emerald)
+                    }
+                    Spacer()
+                }
+
+                Button(role: .destructive) {
+                    Task { await auth.signOut() }
+                } label: {
+                    Label {
+                        Text("Sign Out")
+                    } icon: {
+                        Image(systemName: "rectangle.portrait.and.arrow.right")
+                    }
+                }
+            } else {
+                SignInWithAppleButton(.signIn) { request in
+                    request.requestedScopes = [.email]
+                } onCompletion: { result in
+                    auth.handleAppleSignIn(result)
+                }
+                .signInWithAppleButtonStyle(.white)
+                .frame(height: 44)
+
+                if auth.isLoading {
+                    HStack {
+                        Spacer()
+                        ProgressView()
+                            .tint(Theme.emerald)
+                        Spacer()
+                    }
+                }
+
+                if let error = auth.errorMessage {
+                    Text(error)
+                        .font(.caption)
+                        .foregroundStyle(Theme.critical)
+                }
+            }
         }
     }
 }
 
 #Preview {
     SettingsView()
+        .environment(AuthViewModel())
         .preferredColorScheme(.dark)
 }

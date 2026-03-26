@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A1B2C3D4E5F60001000016 /* SupabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000016 /* SupabaseManager.swift */; };
+		A1B2C3D4E5F60001000017 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000017 /* AuthViewModel.swift */; };
+		A1B2C3D4E5F60001000018 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D4E5F6000C000001 /* Supabase */; };
+		A1B2C3D4E5F60001000019 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000019 /* PaywallView.swift */; };
 		A1B2C3D4E5F60001000001 /* PulseNewsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000001 /* PulseNewsApp.swift */; };
 		A1B2C3D4E5F60001000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000002 /* ContentView.swift */; };
 		A1B2C3D4E5F60001000003 /* NewsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000003 /* NewsCard.swift */; };
@@ -28,6 +32,7 @@
 		A1B2C3D4E5F60001000013 /* PreferencesService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000013 /* PreferencesService.swift */; };
 		A1B2C3D4E5F60001000014 /* SampleCards.json in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000014 /* SampleCards.json */; };
 		A1B2C3D4E5F60001000015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60002000015 /* Assets.xcassets */; };
+		A1B2C3D4E5F6000100001A /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000200001A /* SupportView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -52,6 +57,10 @@
 		A1B2C3D4E5F60002000013 /* PreferencesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesService.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60002000014 /* SampleCards.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = SampleCards.json; sourceTree = "<group>"; };
 		A1B2C3D4E5F60002000015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000016 /* SupabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseManager.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000017 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60002000019 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000200001A /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60003000001 /* PulseNews.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PulseNews.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -60,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1B2C3D4E5F60001000018 /* Supabase in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -114,6 +124,8 @@
 				A1B2C3D4E5F60005000007 /* Detail */,
 				A1B2C3D4E5F60005000008 /* Saved */,
 				A1B2C3D4E5F6000500000B /* Profile */,
+				A1B2C3D4E5F6000500000D /* Paywall */,
+				A1B2C3D4E5F6000500000E /* Support */,
 				A1B2C3D4E5F6000500000C /* Components */,
 			);
 			path = Views;
@@ -161,6 +173,22 @@
 			path = Profile;
 			sourceTree = "<group>";
 		};
+		A1B2C3D4E5F6000500000D /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60002000019 /* PaywallView.swift */,
+			);
+			path = Paywall;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F6000500000E /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000200001A /* SupportView.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
 		A1B2C3D4E5F6000500000C /* Components */ = {
 			isa = PBXGroup;
 			children = (
@@ -178,6 +206,8 @@
 				A1B2C3D4E5F60002000011 /* TTSService.swift */,
 				A1B2C3D4E5F60002000012 /* FeedService.swift */,
 				A1B2C3D4E5F60002000013 /* PreferencesService.swift */,
+				A1B2C3D4E5F60002000016 /* SupabaseManager.swift */,
+				A1B2C3D4E5F60002000017 /* AuthViewModel.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -206,6 +236,9 @@
 			dependencies = (
 			);
 			name = PulseNews;
+			packageProductDependencies = (
+				A1B2C3D4E5F6000C000001 /* Supabase */,
+			);
 			productName = PulseNews;
 			productReference = A1B2C3D4E5F60003000001 /* PulseNews.app */;
 			productType = "com.apple.product-type.application";
@@ -235,6 +268,9 @@
 			);
 			mainGroup = A1B2C3D4E5F60005000001 /* Root */;
 			productRefGroup = A1B2C3D4E5F60005000010 /* Products */;
+			packageReferences = (
+				A1B2C3D4E5F6000B000001 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -279,6 +315,10 @@
 				A1B2C3D4E5F60001000011 /* TTSService.swift in Sources */,
 				A1B2C3D4E5F60001000012 /* FeedService.swift in Sources */,
 				A1B2C3D4E5F60001000013 /* PreferencesService.swift in Sources */,
+				A1B2C3D4E5F60001000016 /* SupabaseManager.swift in Sources */,
+				A1B2C3D4E5F60001000017 /* AuthViewModel.swift in Sources */,
+				A1B2C3D4E5F60001000019 /* PaywallView.swift in Sources */,
+				A1B2C3D4E5F6000100001A /* SupportView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -490,6 +530,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A1B2C3D4E5F6000B000001 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A1B2C3D4E5F6000C000001 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1B2C3D4E5F6000B000001 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A1B2C3D4E5F60009000001 /* Project object */;
 }

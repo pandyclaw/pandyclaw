@@ -28,6 +28,11 @@
 		AAA00019 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB00019; };
 		AAA00020 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BBB00020; };
 		AAA00021 /* SampleReviews.json in Resources */ = {isa = PBXBuildFile; fileRef = BBB00021; };
+		AAA00022 /* SupabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB00022; };
+		AAA00023 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB00023; };
+		AAA00024 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = PPP00001; };
+		AAA00025 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB00025; };
+		AAA00026 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB00026; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -44,6 +49,7 @@
 		BBB00011 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		BBB00012 /* ToneConfigView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneConfigView.swift; sourceTree = "<group>"; };
 		BBB00013 /* StarRating.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarRating.swift; sourceTree = "<group>"; };
+		BBB00025 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		BBB00014 /* ReviewCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewCard.swift; sourceTree = "<group>"; };
 		BBB00015 /* PlatformBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformBadge.swift; sourceTree = "<group>"; };
 		BBB00016 /* ResponsePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResponsePreview.swift; sourceTree = "<group>"; };
@@ -52,6 +58,9 @@
 		BBB00019 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		BBB00020 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BBB00021 /* SampleReviews.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = SampleReviews.json; sourceTree = "<group>"; };
+		BBB00022 /* SupabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseManager.swift; sourceTree = "<group>"; };
+		BBB00023 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		BBB00026 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
 		CCC00001 /* ReviewBot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReviewBot.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -60,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AAA00024 /* Supabase in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -105,6 +115,8 @@
 				EEE00006 /* Reviews */,
 				EEE00007 /* Demo */,
 				EEE00008 /* Settings */,
+				EEE00012 /* Paywall */,
+				EEE00013 /* Support */,
 				EEE00009 /* Components */,
 			);
 			path = Views;
@@ -145,6 +157,22 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
+		EEE00012 /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				BBB00025 /* PaywallView.swift */,
+			);
+			path = Paywall;
+			sourceTree = "<group>";
+		};
+		EEE00013 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				BBB00026 /* SupportView.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
 		EEE00009 /* Components */ = {
 			isa = PBXGroup;
 			children = (
@@ -162,6 +190,8 @@
 				BBB00017 /* ReviewService.swift */,
 				BBB00018 /* ResponseGenerator.swift */,
 				BBB00019 /* NotificationService.swift */,
+				BBB00022 /* SupabaseManager.swift */,
+				BBB00023 /* AuthViewModel.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -198,6 +228,9 @@
 			dependencies = (
 			);
 			name = ReviewBot;
+			packageProductDependencies = (
+				PPP00001 /* Supabase */,
+			);
 			productName = ReviewBot;
 			productReference = CCC00001 /* ReviewBot.app */;
 			productType = "com.apple.product-type.application";
@@ -226,6 +259,9 @@
 				Base,
 			);
 			mainGroup = EEE00001;
+			packageReferences = (
+				RRR00001 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			productRefGroup = EEE00099 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -271,6 +307,10 @@
 				AAA00017 /* ReviewService.swift in Sources */,
 				AAA00018 /* ResponseGenerator.swift in Sources */,
 				AAA00019 /* NotificationService.swift in Sources */,
+				AAA00022 /* SupabaseManager.swift in Sources */,
+				AAA00023 /* AuthViewModel.swift in Sources */,
+				AAA00025 /* PaywallView.swift in Sources */,
+				AAA00026 /* SupportView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -472,6 +512,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		RRR00001 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		PPP00001 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = RRR00001 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = HHH00001 /* Project object */;
 }

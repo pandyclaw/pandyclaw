@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		01A1B2C3D4E5F6A7B8C9D0E1 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6A7B8C9D0E1F2 /* AuthViewModel.swift */; };
+		02B2C3D4E5F6A7B8C9D0E1F2 /* SupabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6A7B8C9D0E1F2A3 /* SupabaseManager.swift */; };
 		0827194BBBF29F96C36D4B1A /* BudgetSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82327780E47BF90C842A944E /* BudgetSlider.swift */; };
 		0D7A1570E7E67F89370C42E8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0B30C82D905A880D96CD046 /* Assets.xcassets */; };
 		10901BD16A884943F8E89908 /* SampleSnippets.json in Resources */ = {isa = PBXBuildFile; fileRef = 4D01E58C8EE1A1FFF419880A /* SampleSnippets.json */; };
@@ -34,10 +36,14 @@
 		E07184AEF57DF8AB1622831A /* TokenCountBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3681395BE5E5EC3F5FA21035 /* TokenCountBadge.swift */; };
 		EFD23DC2FDE020CCFFADC446 /* StrategyPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FB4E86BCA651C8D88BBCBB3 /* StrategyPicker.swift */; };
 		FB62E050DC4FB797D70B7D92 /* PlaygroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83155307DDC908FD032D3B5 /* PlaygroundView.swift */; };
+		E3F4A5B6C7D8E9F0A1B2C3D4 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = C1D2E3F4A5B6C7D8E9F0A1B2 /* Supabase */; };
+		F1A2B3C4D5E6F7A8B9C0D1E2 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F2A3B4C5D6E7F8A9B0C1D2 /* PaywallView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0818294B9BCAC01D5DA48CB3 /* SectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionHeader.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6A7B8C9D0E1F2 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		B2C3D4E5F6A7B8C9D0E1F2A3 /* SupabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseManager.swift; sourceTree = "<group>"; };
 		10DCB43F560B937E0601DA98 /* GettingStartedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GettingStartedView.swift; sourceTree = "<group>"; };
 		1334D9494F2BEBEA0BAE1453 /* PlaygroundState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaygroundState.swift; sourceTree = "<group>"; };
 		1B6405BF9A2E36F0FB0AD086 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
@@ -65,7 +71,19 @@
 		CF846DE388D0748572BD427B /* TemplateCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateCard.swift; sourceTree = "<group>"; };
 		FA9CE612E348EF06718A614D /* DocSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocSection.swift; sourceTree = "<group>"; };
 		FDBF355179B2C23483E39C7F /* CLICommandsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLICommandsView.swift; sourceTree = "<group>"; };
+		E1F2A3B4C5D6E7F8A9B0C1D2 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F4A5B6C7D8E9F0A1B2C3D4E5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E3F4A5B6C7D8E9F0A1B2C3D4 /* Supabase in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		096CA17FA28EBBB14081CFB3 /* Models */ = {
@@ -91,6 +109,7 @@
 			children = (
 				A8DF114ED0DE23B44BE7F55C /* Components */,
 				BFC50CC9F1320CCE880DFBFC /* Docs */,
+				D1E2F3A4B5C6D7E8F9A0B1C2 /* Paywall */,
 				DF3755FD1AF216431FCFDA24 /* Playground */,
 				7E9B40C2F7DAC2058C0F17A0 /* Settings */,
 				BD5A1ADCF0B2CE21929B816E /* Templates */,
@@ -98,10 +117,20 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		D1E2F3A4B5C6D7E8F9A0B1C2 /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				E1F2A3B4C5D6E7F8A9B0C1D2 /* PaywallView.swift */,
+			);
+			path = Paywall;
+			sourceTree = "<group>";
+		};
 		22A7943D76FCF5421A528987 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				A1B2C3D4E5F6A7B8C9D0E1F2 /* AuthViewModel.swift */,
 				1334D9494F2BEBEA0BAE1453 /* PlaygroundState.swift */,
+				B2C3D4E5F6A7B8C9D0E1F2A3 /* SupabaseManager.swift */,
 				3111A339CA2BA2539A31B29C /* TemplateStore.swift */,
 			);
 			path = Services;
@@ -206,6 +235,7 @@
 			buildConfigurationList = 603DCFD1FE47A6AE4876E271 /* Build configuration list for PBXNativeTarget "ContextKit" */;
 			buildPhases = (
 				B8AEDC2F35C5AA16BBA952A2 /* Sources */,
+				F4A5B6C7D8E9F0A1B2C3D4E5 /* Frameworks */,
 				62FE8F7517AA8D3FCC7E45F5 /* Resources */,
 			);
 			buildRules = (
@@ -214,6 +244,7 @@
 			);
 			name = ContextKit;
 			packageProductDependencies = (
+				C1D2E3F4A5B6C7D8E9F0A1B2 /* Supabase */,
 			);
 			productName = ContextKit;
 			productReference = 4E48026D7AA6286D3D8C8C25 /* ContextKit.app */;
@@ -239,6 +270,9 @@
 			);
 			mainGroup = 0F4AA3AC03207625FFA16434;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D2E3F4A5B6C7D8E9F0A1B2C3 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 61D3B5CAA88AD186918CE07E /* Products */;
 			projectDirPath = "";
@@ -267,6 +301,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				01A1B2C3D4E5F6A7B8C9D0E1 /* AuthViewModel.swift in Sources */,
 				0827194BBBF29F96C36D4B1A /* BudgetSlider.swift in Sources */,
 				6397F1CBFC19903EA21054AA /* CLICommandsView.swift in Sources */,
 				62A4B74B70A255E12429787F /* CodeBlock.swift in Sources */,
@@ -281,10 +316,12 @@
 				4ED01806EC5675FA45E547C2 /* LanguageTemplate.swift in Sources */,
 				32671743BB50B0D81E18443F /* OptimizationStrategy.swift in Sources */,
 				BF01785E58B476287F585117 /* PlaygroundState.swift in Sources */,
+				F1A2B3C4D5E6F7A8B9C0D1E2 /* PaywallView.swift in Sources */,
 				FB62E050DC4FB797D70B7D92 /* PlaygroundView.swift in Sources */,
 				A75D1C59935945F109BE9528 /* SectionHeader.swift in Sources */,
 				B2939678B1FA57F9A3BBACCD /* SettingsView.swift in Sources */,
 				EFD23DC2FDE020CCFFADC446 /* StrategyPicker.swift in Sources */,
+				02B2C3D4E5F6A7B8C9D0E1F2 /* SupabaseManager.swift in Sources */,
 				3B921EA93397C2189FF736A3 /* TemplateCard.swift in Sources */,
 				CEFFAA68FCA4E39D3694C229 /* TemplateDetailView.swift in Sources */,
 				43D153A469BF94355EF64A04 /* TemplateStore.swift in Sources */,
@@ -314,7 +351,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.pandyclaw.ContextKit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pandyclaw.contextkit;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;
@@ -339,7 +376,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.pandyclaw.ContextKit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pandyclaw.contextkit;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;
@@ -488,6 +525,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D2E3F4A5B6C7D8E9F0A1B2C3 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C1D2E3F4A5B6C7D8E9F0A1B2 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D2E3F4A5B6C7D8E9F0A1B2C3 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C865450ACCDE511E26456148 /* Project object */;
 }

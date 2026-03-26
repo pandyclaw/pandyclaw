@@ -20,6 +20,11 @@
 		A10011 /* LearnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10011; };
 		A10012 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10012; };
 		A10013 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10013; };
+		A10014 /* SupabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10014; };
+		A10015 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10015; };
+		A10016 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10017; };
+		A10017 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10018; };
+		D10002 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = P10002; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -36,6 +41,10 @@
 		B10011 /* LearnView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnView.swift; sourceTree = "<group>"; };
 		B10012 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		B10013 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B10014 /* SupabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseManager.swift; sourceTree = "<group>"; };
+		B10015 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		B10016 /* MCPGuard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MCPGuard.entitlements; sourceTree = "<group>"; };
+		B10017 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		C10001 /* MCPGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MCPGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -44,6 +53,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D10002 /* Supabase in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -71,6 +81,7 @@
 			children = (
 				B10001 /* MCPGuardApp.swift */,
 				B10002 /* ContentView.swift */,
+				B10016 /* MCPGuard.entitlements */,
 				E10003 /* Theme */,
 				E10004 /* Models */,
 				E10005 /* Services */,
@@ -101,6 +112,8 @@
 			isa = PBXGroup;
 			children = (
 				B10006 /* ScanEngine.swift */,
+				B10014 /* SupabaseManager.swift */,
+				B10015 /* AuthViewModel.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -111,6 +124,7 @@
 				E10007 /* Dashboard */,
 				E10008 /* Scanner */,
 				E10009 /* Learn */,
+				E10011 /* Paywall */,
 				E10010 /* Settings */,
 			);
 			path = Views;
@@ -150,6 +164,14 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
+		E10011 /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				B10017 /* PaywallView.swift */,
+			);
+			path = Paywall;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -166,6 +188,9 @@
 			dependencies = (
 			);
 			name = MCPGuard;
+			packageProductDependencies = (
+				P10002 /* Supabase */,
+			);
 			productName = MCPGuard;
 			productReference = C10001 /* MCPGuard.app */;
 			productType = "com.apple.product-type.application";
@@ -194,6 +219,9 @@
 				Base,
 			);
 			mainGroup = E10001 /* Root */;
+			packageReferences = (
+				P10001 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			productRefGroup = E10099 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -231,6 +259,9 @@
 				A10010 /* ResultsDetailView.swift in Sources */,
 				A10011 /* LearnView.swift in Sources */,
 				A10012 /* SettingsView.swift in Sources */,
+				A10014 /* SupabaseManager.swift in Sources */,
+				A10015 /* AuthViewModel.swift in Sources */,
+				A10016 /* PaywallView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -359,6 +390,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MCPGuard/MCPGuard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
@@ -390,6 +422,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MCPGuard/MCPGuard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
@@ -438,6 +471,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		P10001 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		P10002 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = P10001 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 	};
 	rootObject = H10001 /* Project object */;

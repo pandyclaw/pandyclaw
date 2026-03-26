@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EmailCapture } from "./email-capture";
 import { PhoneMockup } from "./phone-mockup";
+import { UserAuthButton } from "./components/user-auth-button";
 
 const categories = [
   {
@@ -97,6 +98,7 @@ export default function Home() {
             >
               Get Pulse
             </a>
+            <UserAuthButton />
           </div>
         </div>
       </nav>

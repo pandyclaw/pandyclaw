@@ -1,0 +1,28 @@
+<h3>Categories of Personal Information Collected and Disclosed</h3>
+
+<p>The following table identifies the categories of personal information we have collected, the purposes for which we use each category, and whether we disclose or sell/share each category to third parties. This information covers the preceding 12-month period.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Examples</th>
+      <th>Collected</th>
+      <th>Disclosed for Business Purpose</th>
+      <th>Sold or Shared</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each ccpa_category_rows}}
+    <tr>
+      <td>{{this.category}}</td>
+      <td>{{this.examples}}</td>
+      <td>{{this.collected}}</td>
+      <td>{{this.disclosed}}</td>
+      <td>{{this.sold}}</td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<p>We may also collect other personal information outside of these categories through instances where you interact with us in person, online, or by phone or mail in the context of receiving help through our customer support channels, participation in customer surveys or contests, and facilitation in the delivery of our Services and to respond to your inquiries.</p>

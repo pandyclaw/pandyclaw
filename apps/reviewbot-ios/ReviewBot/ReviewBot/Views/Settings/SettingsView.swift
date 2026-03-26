@@ -1,11 +1,36 @@
+import AuthenticationServices
 import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject var reviewService: ReviewService
+    @Environment(AuthViewModel.self) private var auth
     @State private var showToneConfig = false
+    @State private var showPaywall = false
 
     var body: some View {
         List {
+            // Account
+            accountSection
+
+            // Go Pro
+            if !auth.isPro {
+                Section {
+                    Button {
+                        showPaywall = true
+                    } label: {
+                        HStack {
+                            Label("Go Pro", systemImage: "crown.fill")
+                                .foregroundStyle(Color("Emerald"))
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption2)
+                                .foregroundStyle(Color(UIColor.systemGray3))
+                        }
+                    }
+                    .tint(.white)
+                }
+            }
+
             // Business Profile
             Section {
                 HStack {
@@ -106,6 +131,17 @@ struct SettingsView: View {
                 Text("Notifications")
             }
 
+            // Help
+            Section {
+                NavigationLink {
+                    SupportView()
+                } label: {
+                    Label("Contact Support", systemImage: "envelope")
+                }
+            } header: {
+                Text("Help")
+            }
+
             // About
             Section {
                 HStack {
@@ -128,6 +164,65 @@ struct SettingsView: View {
         .navigationTitle("Settings")
         .sheet(isPresented: $showToneConfig) {
             ToneConfigView()
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+        }
+    }
+
+    @ViewBuilder
+    private var accountSection: some View {
+        Section {
+            if auth.isAuthenticated {
+                HStack {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Signed In")
+                                .foregroundStyle(.white)
+                            if let email = auth.userEmail {
+                                Text(email)
+                                    .font(.caption)
+                                    .foregroundStyle(Color(UIColor.systemGray))
+                            }
+                        }
+                    } icon: {
+                        Image(systemName: "person.crop.circle.fill")
+                            .foregroundStyle(Color("Emerald"))
+                    }
+                    Spacer()
+                }
+
+                Button(role: .destructive) {
+                    Task { await auth.signOut() }
+                } label: {
+                    Label("Sign Out", systemImage: "rectangle.portrait.and.arrow.right")
+                }
+            } else {
+                SignInWithAppleButton(.signIn) { request in
+                    request.requestedScopes = [.email]
+                } onCompletion: { result in
+                    auth.handleAppleSignIn(result)
+                }
+                .signInWithAppleButtonStyle(.white)
+                .frame(height: 44)
+
+                if auth.isLoading {
+                    HStack {
+                        Spacer()
+                        ProgressView()
+                            .tint(Color("Emerald"))
+                        Spacer()
+                    }
+                }
+
+                if let error = auth.errorMessage {
+                    Text(error)
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
+            }
+        } header: {
+            Text("Account")
         }
     }
 }
@@ -172,6 +267,7 @@ struct CustomPhrasesView: View {
     NavigationStack {
         SettingsView()
             .environmentObject(ReviewService())
+            .environment(AuthViewModel())
     }
     .preferredColorScheme(.dark)
 }

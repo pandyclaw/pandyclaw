@@ -11,7 +11,7 @@
 			<string>arm64</string>
 		</array>
 		<key>CFBundleIdentifier</key>
-		<string>com.pandyclaw.ContextKit</string>
+		<string>com.pandyclaw.contextkit</string>
 		<key>CFBundleShortVersionString</key>
 		<string>1.0</string>
 		<key>CFBundleVersion</key>
@@ -24,7 +24,7 @@
 	<key>ArchiveVersion</key>
 	<integer>2</integer>
 	<key>CreationDate</key>
-	<date>2026-03-25T23:32:37Z</date>
+	<date>2026-03-26T05:30:09Z</date>
 	<key>Name</key>
 	<string>ContextKit</string>
 	<key>SchemeName</key>

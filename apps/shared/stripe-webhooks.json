@@ -1,0 +1,7 @@
+{
+  "pulse-news": { "endpoint": "we_1TF9MDQ65dbCdrcuweQLGqm4", "url": "https://pulse-news-orcin.vercel.app/api/webhooks/stripe" },
+  "reviewbot": { "endpoint": "we_1TF9MEQ65dbCdrcutDr9CBFJ", "url": "https://reviewbot-psi.vercel.app/api/webhooks/stripe" },
+  "mcpguard": { "endpoint": "we_1TF9MEQ65dbCdrcuCGEsu8fX", "url": "https://mcpguard.vercel.app/api/webhooks/stripe" },
+  "signalbridge": { "endpoint": "we_1TF9MEQ65dbCdrcuNzLcQfft", "url": "https://signalbridge-phi.vercel.app/api/webhooks/stripe" },
+  "contextkit": { "endpoint": "we_1TF9MFQ65dbCdrcu8VQE6pGM", "url": "https://contextkit-eight.vercel.app/api/webhooks/stripe" }
+}
