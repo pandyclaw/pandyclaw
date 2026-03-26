@@ -1,0 +1,21 @@
+{
+  "name": "content-studio",
+  "version": "1.0.0",
+  "description": "Unified creative content generation system",
+  "scripts": {
+    "youtube": "tsx src/pipelines/youtube.ts",
+    "drama": "tsx src/pipelines/drama.ts",
+    "social": "tsx src/pipelines/social.ts",
+    "appstore": "tsx src/pipelines/appstore.ts",
+    "icons": "tsx src/pipelines/icon.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "sharp": "^0.33.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "tsx": "^4.19.0"
+  }
+}
