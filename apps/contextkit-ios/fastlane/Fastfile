@@ -11,12 +11,23 @@ platform :ios do
 
   desc "Build ContextKit"
   lane :build do
-    build_app(scheme: "ContextKit", clean: true, export_method: "app-store")
+    build_app(
+      scheme: "ContextKit",
+      clean: true,
+      export_method: "app-store",
+      disable_xcpretty: true,
+      xcpretty_formatter: nil
+    )
   end
 
   desc "Upload to TestFlight"
   lane :beta do
-    build_app(scheme: "ContextKit", export_method: "app-store")
+    build_app(
+      scheme: "ContextKit",
+      export_method: "app-store",
+      disable_xcpretty: true,
+      xcpretty_formatter: nil
+    )
     upload_to_testflight(
       api_key: api_key,
       skip_waiting_for_build_processing: true
@@ -25,16 +36,11 @@ platform :ios do
 
   desc "Release to App Store"
   lane :release do
-    build_app(scheme: "ContextKit", export_method: "app-store")
-    upload_to_app_store(api_key: api_key)
-  end
-
-  lane :screenshots do
-    snapshot(
+    build_app(
       scheme: "ContextKit",
-      devices: ["iPhone 16 Pro Max", "iPhone 16 Pro"],
-      output_directory: "./fastlane/screenshots",
-      clear_previous_screenshots: true
+      export_method: "app-store",
+      disable_xcpretty: true
     )
+    upload_to_app_store(api_key: api_key)
   end
 end
