@@ -1,8 +1,10 @@
 import SwiftUI
 
 struct ResultsDetailView: View {
+    @Environment(AuthViewModel.self) private var auth
     let result: ScanResult
     @State private var expandedFinding: UUID?
+    @State private var showPaywall = false
 
     var body: some View {
         ScrollView {
@@ -64,6 +66,19 @@ struct ResultsDetailView: View {
 
     // MARK: - Findings
 
+    private var freeSeverities: [Severity] {
+        [.critical, .high]
+    }
+
+    private var visibleSeverities: [Severity] {
+        auth.isPro ? Severity.allCases : freeSeverities
+    }
+
+    private var hiddenFindingsCount: Int {
+        guard !auth.isPro else { return 0 }
+        return result.findings.filter { !freeSeverities.contains($0.severity) }.count
+    }
+
     private var findingsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("FINDINGS (\(result.findings.count))")
@@ -71,7 +86,7 @@ struct ResultsDetailView: View {
                 .foregroundStyle(Theme.zinc400)
                 .tracking(1)
 
-            ForEach(Severity.allCases, id: \.self) { severity in
+            ForEach(visibleSeverities, id: \.self) { severity in
                 let items = result.findings.filter { $0.severity == severity }
                 if !items.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
@@ -97,6 +112,38 @@ struct ResultsDetailView: View {
                         }
                     }
                 }
+            }
+
+            // Pro gate banner for hidden severities
+            if !auth.isPro && hiddenFindingsCount > 0 {
+                Button {
+                    showPaywall = true
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: "lock.fill")
+                            .foregroundStyle(Theme.zinc400)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("\(hiddenFindingsCount) more finding\(hiddenFindingsCount != 1 ? "s" : "") hidden")
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(.white)
+                            Text("Medium, Low & Info severity — upgrade to Pro to see all findings.")
+                                .font(.caption2)
+                                .foregroundStyle(Theme.zinc500)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption)
+                            .foregroundStyle(Theme.zinc600)
+                    }
+                    .padding(12)
+                    .background(Theme.zinc800.opacity(0.5))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(Theme.zinc700, lineWidth: 1)
+                    )
+                }
+                .sheet(isPresented: $showPaywall) { PaywallView() }
             }
 
             if result.findings.isEmpty {
@@ -258,5 +305,6 @@ private struct ComparisonBar: View {
     NavigationStack {
         ResultsDetailView(result: MockData.recentScans[1])
     }
+    .environment(AuthViewModel())
     .preferredColorScheme(.dark)
 }

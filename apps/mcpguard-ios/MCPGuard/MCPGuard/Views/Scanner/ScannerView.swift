@@ -1,8 +1,11 @@
 import SwiftUI
 
 struct ScannerView: View {
+    @Environment(AuthViewModel.self) private var auth
     @StateObject private var engine = ScanEngine()
     @State private var urlText = ""
+    @State private var showLimitAlert = false
+    @State private var showPaywall = false
 
     var body: some View {
         NavigationStack {
@@ -21,6 +24,9 @@ struct ScannerView: View {
                         .font(.subheadline)
                         .foregroundStyle(Theme.zinc400)
 
+                    // Usage indicator
+                    UsageIndicator(feature: "scan", limit: 2, isPro: auth.isPro, icon: "shield.fill")
+
                     // URL Input
                     HStack(spacing: 12) {
                         TextField("https://your-mcp-server.com", text: $urlText)
@@ -37,10 +43,10 @@ struct ScannerView: View {
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
                             .submitLabel(.go)
-                            .onSubmit { engine.scan(urlString: urlText) }
+                            .onSubmit { performScan() }
 
                         Button {
-                            engine.scan(urlString: urlText)
+                            performScan()
                         } label: {
                             Text(engine.isScanning ? "Scanning..." : "Scan")
                                 .font(.subheadline.weight(.semibold))
@@ -89,7 +95,7 @@ struct ScannerView: View {
             .navigationTitle("Scanner")
             .refreshable {
                 if !urlText.isEmpty {
-                    engine.scan(urlString: urlText)
+                    performScan()
                 }
             }
             .onChange(of: engine.isScanning) { wasScanning, isNowScanning in
@@ -98,7 +104,25 @@ struct ScannerView: View {
                     generator.notificationOccurred(.success)
                 }
             }
+            .alert("Daily Limit Reached", isPresented: $showLimitAlert) {
+                Button("Upgrade to Pro") { showPaywall = true }
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Free plan allows 2 scans per day.")
+            }
+            .sheet(isPresented: $showPaywall) { PaywallView() }
         }
+    }
+
+    // MARK: - Perform Scan with Usage Gate
+
+    private func performScan() {
+        guard UsageLimits.shared.canUse("scan", limit: 2, isPro: auth.isPro) else {
+            showLimitAlert = true
+            return
+        }
+        engine.scan(urlString: urlText)
+        UsageLimits.shared.increment("scan")
     }
 
     // MARK: - Scan Progress
@@ -156,5 +180,6 @@ struct ScannerView: View {
 
 #Preview {
     ScannerView()
+        .environment(AuthViewModel())
         .preferredColorScheme(.dark)
 }

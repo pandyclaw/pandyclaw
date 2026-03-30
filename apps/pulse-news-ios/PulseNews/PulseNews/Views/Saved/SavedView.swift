@@ -2,8 +2,10 @@ import SwiftUI
 
 struct SavedView: View {
     @StateObject private var prefs = PreferencesService.shared
+    @Environment(AuthViewModel.self) private var auth
     @State private var allCards: [NewsCard] = []
     @State private var navigateToCard: NewsCard? = nil
+    @State private var showPaywall = false
 
     private var savedCards: [NewsCard] {
         allCards.filter { prefs.savedCardIds.contains($0.id) }
@@ -37,7 +39,39 @@ struct SavedView: View {
             .padding(.top, 8)
             .padding(.bottom, 16)
 
-            if savedCards.isEmpty {
+            if !auth.isPro {
+                Spacer()
+                VStack(spacing: 16) {
+                    Image(systemName: "lock.fill")
+                        .font(.system(size: 48))
+                        .foregroundStyle(Color(hex: "#52525b"))
+                    Text("Saving articles is a Pro feature")
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(.white)
+                    Text("Upgrade to save and revisit your favorite stories")
+                        .font(.subheadline)
+                        .foregroundStyle(.gray)
+                        .multilineTextAlignment(.center)
+                    Button {
+                        showPaywall = true
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "crown.fill")
+                            Text("Go Pro")
+                                .font(.subheadline.weight(.semibold))
+                        }
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 12)
+                        .background(
+                            RoundedRectangle(cornerRadius: 10)
+                                .fill(Color("Emerald"))
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+                Spacer()
+            } else if savedCards.isEmpty {
                 Spacer()
                 VStack(spacing: 16) {
                     Image(systemName: "bookmark")
@@ -71,6 +105,9 @@ struct SavedView: View {
         .background(Color(hex: "#0a0a0a"))
         .navigationDestination(item: $navigateToCard) { card in
             ArticleDetailView(card: card)
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
         }
         .task {
             allCards = (try? await BundledFeedService.shared.fetchCards()) ?? []

@@ -2,9 +2,11 @@ import SwiftUI
 
 struct ToneConfigView: View {
     @EnvironmentObject var reviewService: ReviewService
+    @Environment(AuthViewModel.self) private var auth
     @Environment(\.dismiss) private var dismiss
     @State private var selectedTone: ResponseTone = .professional
     @State private var previewText: String = ""
+    @State private var showPaywall = false
 
     private let sampleReview = "The food was great but the service could have been better. We waited a while for our table."
 
@@ -19,10 +21,15 @@ struct ToneConfigView: View {
                             .foregroundStyle(.white)
 
                         ForEach(ResponseTone.allCases) { tone in
+                            let isLocked = !auth.isPro && tone != .professional
                             Button {
-                                selectedTone = tone
-                                updatePreview()
-                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                if isLocked {
+                                    showPaywall = true
+                                } else {
+                                    selectedTone = tone
+                                    updatePreview()
+                                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                }
                             } label: {
                                 HStack(spacing: 14) {
                                     Image(systemName: tone.icon)
@@ -42,7 +49,11 @@ struct ToneConfigView: View {
 
                                     Spacer()
 
-                                    if selectedTone == tone {
+                                    if isLocked {
+                                        Image(systemName: "lock.fill")
+                                            .font(.caption)
+                                            .foregroundStyle(Color(UIColor.systemGray))
+                                    } else if selectedTone == tone {
                                         Image(systemName: "checkmark.circle.fill")
                                             .foregroundStyle(Color("Emerald"))
                                     }
@@ -56,6 +67,7 @@ struct ToneConfigView: View {
                                     RoundedRectangle(cornerRadius: 12)
                                         .strokeBorder(selectedTone == tone ? Color("Emerald").opacity(0.3) : .clear, lineWidth: 1)
                                 )
+                                .opacity(isLocked ? 0.6 : 1.0)
                             }
                         }
                     }
@@ -84,6 +96,7 @@ struct ToneConfigView: View {
                 .padding()
             }
             .background(Color(UIColor.systemBackground))
+            .sheet(isPresented: $showPaywall) { PaywallView() }
             .navigationTitle("Tone Config")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

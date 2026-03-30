@@ -2,6 +2,7 @@ import SwiftUI
 
 struct FeedView: View {
     @StateObject private var prefs = PreferencesService.shared
+    @Environment(AuthViewModel.self) private var auth
     @State private var allCards: [NewsCard] = []
     @State private var selectedTopic: String? = nil
     @State private var navigateToCard: NewsCard? = nil
@@ -30,6 +31,11 @@ struct FeedView: View {
             .padding(.horizontal, 20)
             .padding(.top, 8)
             .padding(.bottom, 12)
+
+            // Usage indicator
+            UsageIndicator(feature: "articles", limit: 10, isPro: auth.isPro, icon: "newspaper.fill")
+                .padding(.horizontal, 20)
+                .padding(.bottom, 4)
 
             // Topic filter tabs
             ScrollView(.horizontal, showsIndicators: false) {
@@ -62,6 +68,7 @@ struct FeedView: View {
             } else {
                 SwipeCardStack(
                     cards: filteredCards,
+                    isPro: auth.isPro,
                     onSwipeRight: { card in
                         prefs.saveCard(card.id)
                     },

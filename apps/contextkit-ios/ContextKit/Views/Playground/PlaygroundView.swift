@@ -2,7 +2,10 @@ import SwiftUI
 
 struct PlaygroundView: View {
     @Environment(PlaygroundState.self) private var state
+    @Environment(AuthViewModel.self) private var auth
     @State private var refreshTrigger = false
+    @State private var showLimitAlert = false
+    @State private var showPaywall = false
 
     var body: some View {
         @Bindable var state = state
@@ -10,6 +13,9 @@ struct PlaygroundView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
+                    // Usage indicator
+                    UsageIndicator(feature: "analysis", limit: 5, isPro: auth.isPro, icon: "cpu")
+
                     // Token count badge
                     TokenCountBadge()
 
@@ -35,13 +41,23 @@ struct PlaygroundView: View {
             }
             .background(Theme.background)
             .navigationTitle("Playground")
+            .alert("Daily Limit Reached", isPresented: $showLimitAlert) {
+                Button("Upgrade to Pro") { showPaywall = true }
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Free users can run 5 analyses per day. Upgrade to Pro for unlimited access.")
+            }
+            .sheet(isPresented: $showPaywall) { PaywallView() }
         }
     }
 }
 
 struct SampleSnippetsSection: View {
     @Environment(PlaygroundState.self) private var state
+    @Environment(AuthViewModel.self) private var auth
     @State private var loadTrigger = false
+    @State private var showLimitAlert = false
+    @State private var showPaywall = false
 
     private let samples: [(name: String, code: String)] = [
         ("React Component", """
@@ -165,8 +181,13 @@ struct SampleSnippetsSection: View {
 
             ForEach(samples, id: \.name) { sample in
                 Button {
-                    state.loadSample(sample.code)
-                    loadTrigger.toggle()
+                    if UsageLimits.shared.canUse("analysis", limit: 5, isPro: auth.isPro) {
+                        UsageLimits.shared.increment("analysis")
+                        state.loadSample(sample.code)
+                        loadTrigger.toggle()
+                    } else {
+                        showLimitAlert = true
+                    }
                 } label: {
                     HStack {
                         Image(systemName: "play.circle.fill")
@@ -190,5 +211,12 @@ struct SampleSnippetsSection: View {
                 .sensoryFeedback(.impact(flexibility: .solid), trigger: loadTrigger)
             }
         }
+        .alert("Daily Limit Reached", isPresented: $showLimitAlert) {
+            Button("Upgrade to Pro") { showPaywall = true }
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Free users can run 5 analyses per day. Upgrade to Pro for unlimited access.")
+        }
+        .sheet(isPresented: $showPaywall) { PaywallView() }
     }
 }

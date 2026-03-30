@@ -142,17 +142,29 @@ struct ProfileView: View {
                         .foregroundStyle(.white)
                         .padding(.horizontal, 20)
 
+                    if !auth.isPro {
+                        Text("Free: \(selectedTopics.count)/3 topics")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 20)
+                    }
+
                     LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(Topic.all) { topic in
+                            let isSelected = selectedTopics.contains(topic.id)
+                            let atLimit = !auth.isPro && selectedTopics.count >= 3 && !isSelected
                             TopicChip(
                                 topic: topic,
-                                isSelected: selectedTopics.contains(topic.id)
+                                isSelected: isSelected,
+                                showProBadge: atLimit
                             ) {
                                 withAnimation(.spring(response: 0.3)) {
-                                    if selectedTopics.contains(topic.id) {
+                                    if isSelected {
                                         if selectedTopics.count > 2 {
                                             selectedTopics.remove(topic.id)
                                         }
+                                    } else if atLimit {
+                                        showPaywall = true
                                     } else {
                                         selectedTopics.insert(topic.id)
                                     }

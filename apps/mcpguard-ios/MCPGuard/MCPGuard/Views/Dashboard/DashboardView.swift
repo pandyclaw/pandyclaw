@@ -2,7 +2,9 @@ import SwiftUI
 import Charts
 
 struct DashboardView: View {
+    @Environment(AuthViewModel.self) private var auth
     @StateObject private var engine = ScanEngine()
+    @State private var showPaywall = false
 
     private var avgScore: Int {
         let scans = engine.scanHistory
@@ -108,13 +110,24 @@ struct DashboardView: View {
 
     // MARK: - Recent Scans
 
+    private var visibleScans: [ScanResult] {
+        if auth.isPro {
+            return engine.scanHistory
+        }
+        return Array(engine.scanHistory.prefix(3))
+    }
+
+    private var hasHiddenScans: Bool {
+        !auth.isPro && engine.scanHistory.count > 3
+    }
+
     private var recentScans: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Recent Scans")
                 .font(.headline)
                 .foregroundStyle(.white)
 
-            ForEach(engine.scanHistory) { scan in
+            ForEach(visibleScans) { scan in
                 NavigationLink(destination: ResultsDetailView(result: scan)) {
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
@@ -143,6 +156,28 @@ struct DashboardView: View {
                     .padding(.vertical, 12)
                     .padding(.horizontal, 16)
                 }
+            }
+
+            // Locked row for free users
+            if hasHiddenScans {
+                Button {
+                    showPaywall = true
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: "lock.fill")
+                            .foregroundStyle(Theme.zinc400)
+                        Text("View full scan history — Pro")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(Theme.zinc400)
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption)
+                            .foregroundStyle(Theme.zinc600)
+                    }
+                    .padding(.vertical, 12)
+                    .padding(.horizontal, 16)
+                }
+                .sheet(isPresented: $showPaywall) { PaywallView() }
             }
         }
         .padding()
@@ -184,5 +219,6 @@ private struct StatCard: View {
 
 #Preview {
     DashboardView()
+        .environment(AuthViewModel())
         .preferredColorScheme(.dark)
 }

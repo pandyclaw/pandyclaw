@@ -4,6 +4,8 @@ struct SignalDetailView: View {
     let signal: Signal
     @Environment(WatchlistStore.self) private var watchlist
     @Environment(SignalStore.self) private var store
+    @Environment(AuthViewModel.self) private var auth
+    @State private var showPaywall = false
 
     var body: some View {
         ScrollView {
@@ -63,7 +65,13 @@ struct SignalDetailView: View {
                 Button {
                     let generator = UIImpactFeedbackGenerator(style: .medium)
                     generator.impactOccurred()
-                    watchlist.toggle(signal.id)
+                    if watchlist.isWatched(signal.id) {
+                        watchlist.toggle(signal.id)
+                    } else if !auth.isPro && watchlist.watchedIds.count >= 3 {
+                        showPaywall = true
+                    } else {
+                        watchlist.toggle(signal.id)
+                    }
                 } label: {
                     Image(systemName: watchlist.isWatched(signal.id) ? "star.fill" : "star")
                         .foregroundStyle(watchlist.isWatched(signal.id) ? Theme.medium : Theme.zinc400)
@@ -71,6 +79,7 @@ struct SignalDetailView: View {
                 .accessibilityLabel(watchlist.isWatched(signal.id) ? "Remove from watchlist" : "Add to watchlist")
             }
         }
+        .sheet(isPresented: $showPaywall) { PaywallView() }
     }
 
     private var headerSection: some View {

@@ -34,6 +34,8 @@
 		AAA00025 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB00025; };
 		AAA00026 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB00026; };
 		AAA00027 /* ViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB00027; };
+		AAA00028 /* UsageLimits.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB00028; };
+		AAA00029 /* ProGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB00029; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -63,6 +65,8 @@
 		BBB00023 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
 		BBB00026 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
 		BBB00027 /* ViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewExtensions.swift; sourceTree = "<group>"; };
+		BBB00028 /* UsageLimits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageLimits.swift; sourceTree = "<group>"; };
+		BBB00029 /* ProGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProGate.swift; sourceTree = "<group>"; };
 		CCC00001 /* ReviewBot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReviewBot.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -183,6 +187,7 @@
 				BBB00014 /* ReviewCard.swift */,
 				BBB00015 /* PlatformBadge.swift */,
 				BBB00016 /* ResponsePreview.swift */,
+				BBB00029 /* ProGate.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -195,6 +200,7 @@
 				BBB00019 /* NotificationService.swift */,
 				BBB00022 /* SupabaseManager.swift */,
 				BBB00023 /* AuthViewModel.swift */,
+				BBB00028 /* UsageLimits.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -323,6 +329,8 @@
 				AAA00025 /* PaywallView.swift in Sources */,
 				AAA00026 /* SupportView.swift in Sources */,
 				AAA00027 /* ViewExtensions.swift in Sources */,
+				AAA00028 /* UsageLimits.swift in Sources */,
+				AAA00029 /* ProGate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -452,7 +460,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -481,7 +489,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;

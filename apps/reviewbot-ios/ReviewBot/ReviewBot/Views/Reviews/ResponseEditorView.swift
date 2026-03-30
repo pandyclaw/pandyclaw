@@ -2,11 +2,14 @@ import SwiftUI
 
 struct ResponseEditorView: View {
     @EnvironmentObject var reviewService: ReviewService
+    @Environment(AuthViewModel.self) private var auth
     @Environment(\.dismiss) private var dismiss
     let review: Review
 
     @State private var responseText: String = ""
     @State private var selectedTone: ResponseTone = .professional
+    @State private var showLimitAlert = false
+    @State private var showPaywall = false
 
     var body: some View {
         NavigationStack {
@@ -36,17 +39,26 @@ struct ResponseEditorView: View {
 
                         HStack(spacing: 8) {
                             ForEach(ResponseTone.allCases) { tone in
+                                let isLocked = !auth.isPro && tone != .professional
                                 TonePill(
                                     tone: tone,
                                     isSelected: selectedTone == tone,
+                                    isLocked: isLocked,
                                     action: {
-                                        selectedTone = tone
-                                        regenerate()
+                                        if isLocked {
+                                            showPaywall = true
+                                        } else {
+                                            selectedTone = tone
+                                            regenerate()
+                                        }
                                     }
                                 )
                             }
                         }
                     }
+
+                    // Usage indicator
+                    UsageIndicator(feature: "response", limit: 3, isPro: auth.isPro, icon: "bubble.left.fill")
 
                     // Response Editor
                     VStack(alignment: .leading, spacing: 8) {
@@ -89,6 +101,13 @@ struct ResponseEditorView: View {
             }
             .background(Color(UIColor.systemBackground))
             .scrollDismissesKeyboard(.interactively)
+            .alert("Daily Limit Reached", isPresented: $showLimitAlert) {
+                Button("Upgrade to Pro") { showPaywall = true }
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Free plan allows 3 responses per day. Upgrade to Pro for unlimited responses.")
+            }
+            .sheet(isPresented: $showPaywall) { PaywallView() }
             .navigationTitle("Edit Response")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -108,36 +127,56 @@ struct ResponseEditorView: View {
             }
             .onAppear {
                 selectedTone = reviewService.businessProfile.preferredTone
-                responseText = review.response ?? ResponseGenerator.generate(
-                    for: review.text,
-                    rating: review.rating,
-                    tone: selectedTone,
-                    businessName: reviewService.businessProfile.name
-                )
+                if let existing = review.response {
+                    responseText = existing
+                } else if UsageLimits.shared.canUse("response", limit: 3, isPro: auth.isPro) {
+                    responseText = ResponseGenerator.generate(
+                        for: review.text,
+                        rating: review.rating,
+                        tone: selectedTone,
+                        businessName: reviewService.businessProfile.name
+                    )
+                    UsageLimits.shared.increment("response")
+                } else {
+                    showLimitAlert = true
+                }
             }
         }
     }
 
     private func regenerate() {
+        guard UsageLimits.shared.canUse("response", limit: 3, isPro: auth.isPro) else {
+            showLimitAlert = true
+            return
+        }
         responseText = ResponseGenerator.generate(
             for: review.text,
             rating: review.rating,
             tone: selectedTone,
             businessName: reviewService.businessProfile.name
         )
+        UsageLimits.shared.increment("response")
     }
 }
 
 struct TonePill: View {
     let tone: ResponseTone
     let isSelected: Bool
+    var isLocked: Bool = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             VStack(spacing: 4) {
-                Image(systemName: tone.icon)
-                    .font(.system(size: 16))
+                ZStack {
+                    Image(systemName: tone.icon)
+                        .font(.system(size: 16))
+                    if isLocked {
+                        Image(systemName: "lock.fill")
+                            .font(.system(size: 8))
+                            .offset(x: 10, y: -8)
+                    }
+                }
                 Text(tone.rawValue)
                     .font(.system(size: 10, weight: .medium))
             }
@@ -152,6 +191,7 @@ struct TonePill: View {
                     .strokeBorder(isSelected ? Color("Emerald") : .clear, lineWidth: 1.5)
             )
             .foregroundStyle(isSelected ? Color("Emerald") : Color(UIColor.systemGray))
+            .opacity(isLocked ? 0.5 : 1.0)
         }
     }
 }

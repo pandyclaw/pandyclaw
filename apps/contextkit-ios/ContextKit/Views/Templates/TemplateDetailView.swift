@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TemplateDetailView: View {
     let template: LanguageTemplate
+    @Environment(AuthViewModel.self) private var auth
 
     var body: some View {
         ScrollView {
@@ -47,6 +48,7 @@ struct TemplateDetailView: View {
                         SectionHeader(title: "Configuration", icon: "doc.text.fill")
                         Spacer()
                         CopyButton(text: template.sampleConfig, label: "Copy Config")
+                            .proGate("Export Config", isLocked: !auth.isPro)
                     }
                     CodeBlock(code: template.sampleConfig, language: "JSON")
                 }
@@ -57,6 +59,7 @@ struct TemplateDetailView: View {
                         SectionHeader(title: "Sample Code", icon: "chevron.left.forwardslash.chevron.right")
                         Spacer()
                         CopyButton(text: template.sampleCode, label: "Copy Code")
+                            .proGate("Export Code", isLocked: !auth.isPro)
                     }
                     CodeBlock(code: template.sampleCode, language: template.language)
                 }

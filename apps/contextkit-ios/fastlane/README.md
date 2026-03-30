@@ -21,7 +21,7 @@ For _fastlane_ installation instructions, see [Installing _fastlane_](https://do
 [bundle exec] fastlane ios build
 ```
 
-Build ContextKit
+
 
 ### ios beta
 
@@ -29,7 +29,7 @@ Build ContextKit
 [bundle exec] fastlane ios beta
 ```
 
-Upload to TestFlight
+
 
 ### ios release
 
@@ -37,7 +37,7 @@ Upload to TestFlight
 [bundle exec] fastlane ios release
 ```
 
-Release to App Store
+
 
 ----
 

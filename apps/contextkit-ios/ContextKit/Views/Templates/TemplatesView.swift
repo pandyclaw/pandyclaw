@@ -2,15 +2,17 @@ import SwiftUI
 
 struct TemplatesView: View {
     @Environment(TemplateStore.self) private var store
+    @Environment(AuthViewModel.self) private var auth
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 LazyVStack(spacing: 12) {
-                    ForEach(store.templates) { template in
+                    ForEach(Array(store.templates.enumerated()), id: \.element.id) { index, template in
                         NavigationLink(value: template.id) {
                             TemplateCard(template: template)
                         }
+                        .proGate("Premium Templates", isLocked: !auth.isPro && index >= 3)
                     }
                 }
                 .padding()

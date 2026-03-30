@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CardView: View {
     let card: NewsCard
+    var isPro: Bool = false
     let onTap: () -> Void
 
     var topicColor: Color {
@@ -33,7 +34,7 @@ struct CardView: View {
                             Spacer()
 
                             // Audio button
-                            AudioButtonSmall(card: card)
+                            AudioButtonSmall(card: card, isPro: isPro)
                         }
                         Spacer()
                     }
@@ -142,23 +143,30 @@ struct SentimentBadge: View {
 
 struct AudioButtonSmall: View {
     let card: NewsCard
+    var isPro: Bool = false
     @StateObject private var tts = TTSService.shared
+    @State private var showPaywall = false
 
     var body: some View {
         Button {
-            if tts.isPlaying {
-                tts.stop()
+            if isPro {
+                if tts.isPlaying {
+                    tts.stop()
+                } else {
+                    tts.speak("\(card.headline). \(card.summary)")
+                }
             } else {
-                tts.speak("\(card.headline). \(card.summary)")
+                showPaywall = true
             }
         } label: {
-            Image(systemName: tts.isPlaying ? "speaker.wave.2.fill" : "speaker.wave.2")
+            Image(systemName: isPro ? (tts.isPlaying ? "speaker.wave.2.fill" : "speaker.wave.2") : "lock.fill")
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.7))
                 .padding(8)
                 .background(.ultraThinMaterial)
                 .clipShape(Circle())
         }
-        .accessibilityLabel(tts.isPlaying ? "Stop audio" : "Play audio")
+        .accessibilityLabel(isPro ? (tts.isPlaying ? "Stop audio" : "Play audio") : "Audio requires Pro")
+        .sheet(isPresented: $showPaywall) { PaywallView() }
     }
 }

@@ -4,7 +4,9 @@ struct OnboardingView: View {
     @AppStorage("pulse-onboarded") private var hasOnboarded = false
     @StateObject private var prefs = PreferencesService.shared
     @State private var selected: Set<String> = []
+    @State private var showPaywall = false
 
+    private let maxFreeTopics = 3
     private let columns = [
         GridItem(.flexible(), spacing: 12),
         GridItem(.flexible(), spacing: 12),
@@ -29,9 +31,15 @@ struct OnboardingView: View {
                     .font(.system(size: 28, weight: .bold))
                     .foregroundStyle(.white)
 
-                Text("Pick at least 2 topics to personalize your feed")
+                Text("Pick 2–3 topics to personalize your feed")
                     .font(.subheadline)
                     .foregroundStyle(.gray)
+
+                if selected.count >= maxFreeTopics {
+                    Text("Free accounts get up to \(maxFreeTopics) topics")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                }
             }
             .padding(.bottom, 32)
 
@@ -39,13 +47,18 @@ struct OnboardingView: View {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 12) {
                     ForEach(Topic.all) { topic in
+                        let isSelected = selected.contains(topic.id)
+                        let atLimit = selected.count >= maxFreeTopics && !isSelected
                         TopicChip(
                             topic: topic,
-                            isSelected: selected.contains(topic.id)
+                            isSelected: isSelected,
+                            showProBadge: atLimit
                         ) {
                             withAnimation(.spring(response: 0.3)) {
-                                if selected.contains(topic.id) {
+                                if isSelected {
                                     selected.remove(topic.id)
+                                } else if atLimit {
+                                    showPaywall = true
                                 } else {
                                     selected.insert(topic.id)
                                 }
@@ -80,6 +93,7 @@ struct OnboardingView: View {
             .padding(.bottom, 40)
         }
         .background(Color(hex: "#0a0a0a"))
+        .sheet(isPresented: $showPaywall) { PaywallView() }
     }
 }
 
@@ -88,6 +102,7 @@ struct OnboardingView: View {
 struct TopicChip: View {
     let topic: Topic
     let isSelected: Bool
+    var showProBadge: Bool = false
     let action: () -> Void
 
     var body: some View {
@@ -107,6 +122,14 @@ struct TopicChip: View {
                 if isSelected {
                     Image(systemName: "checkmark.circle.fill")
                         .foregroundStyle(topic.color)
+                        .transition(.scale.combined(with: .opacity))
+                } else if showProBadge {
+                    Text("PRO")
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Capsule().fill(Color("Emerald")))
                         .transition(.scale.combined(with: .opacity))
                 }
             }

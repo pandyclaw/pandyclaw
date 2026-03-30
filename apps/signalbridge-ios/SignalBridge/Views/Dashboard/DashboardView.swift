@@ -2,6 +2,7 @@ import SwiftUI
 
 struct DashboardView: View {
     @Environment(SignalStore.self) private var store
+    @Environment(AuthViewModel.self) private var auth
     @State private var selectedFilter: SignalType? = nil
 
     var body: some View {
@@ -14,6 +15,7 @@ struct DashboardView: View {
                     let alerts = ConvergenceEngine.activeAlerts(store.signals)
                     if !alerts.isEmpty {
                         ConvergenceAlertBanner(signals: alerts)
+                            .proGate("Convergence Alerts", isLocked: !auth.isPro)
                     }
 
                     // Filter chips
@@ -31,6 +33,17 @@ struct DashboardView: View {
                                 ForEach(store.predictionSignals) { signal in
                                     NavigationLink(value: signal.id) {
                                         PredictionMarketRow(signal: signal)
+                                            .overlay(alignment: .topTrailing) {
+                                                if !auth.isPro {
+                                                    Text("Delayed 15 min")
+                                                        .font(.system(size: 8, weight: .bold, design: .monospaced))
+                                                        .foregroundStyle(Theme.zinc400)
+                                                        .padding(.horizontal, 6)
+                                                        .padding(.vertical, 2)
+                                                        .background(Theme.zinc800.opacity(0.9), in: Capsule())
+                                                        .padding(6)
+                                                }
+                                            }
                                     }
                                     .buttonStyle(.plain)
                                 }
@@ -50,6 +63,17 @@ struct DashboardView: View {
                             ForEach(store.stockSignals) { signal in
                                 NavigationLink(value: signal.id) {
                                     StockSignalRow(signal: signal)
+                                        .overlay(alignment: .topTrailing) {
+                                            if !auth.isPro {
+                                                Text("Delayed 15 min")
+                                                    .font(.system(size: 8, weight: .bold, design: .monospaced))
+                                                    .foregroundStyle(Theme.zinc400)
+                                                    .padding(.horizontal, 6)
+                                                    .padding(.vertical, 2)
+                                                    .background(Theme.zinc800.opacity(0.9), in: Capsule())
+                                                    .padding(6)
+                                            }
+                                        }
                                 }
                                 .buttonStyle(.plain)
                             }

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SwipeCardStack: View {
     let cards: [NewsCard]
+    let isPro: Bool
     let onSwipeRight: (NewsCard) -> Void
     let onSwipeLeft: (NewsCard) -> Void
     let onTap: (NewsCard) -> Void
@@ -9,6 +10,8 @@ struct SwipeCardStack: View {
     @State private var currentIndex = 0
     @State private var dragOffset: CGSize = .zero
     @State private var swipeDirection: SwipeDirection? = nil
+    @State private var showPaywall = false
+    @State private var articleLimitReached = false
 
     enum SwipeDirection {
         case left, right
@@ -18,13 +21,44 @@ struct SwipeCardStack: View {
 
     var body: some View {
         ZStack {
-            if currentIndex < cards.count {
+            if articleLimitReached {
+                // Free user hit daily limit
+                VStack(spacing: 16) {
+                    Image(systemName: "lock.fill")
+                        .font(.system(size: 48))
+                        .foregroundStyle(Color(hex: "#71717a"))
+                    Text("Daily limit reached")
+                        .font(.title2.weight(.bold))
+                        .foregroundStyle(.white)
+                    Text("Upgrade to Pro for unlimited stories")
+                        .font(.subheadline)
+                        .foregroundStyle(.gray)
+                    Button {
+                        showPaywall = true
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "crown.fill")
+                            Text("Go Pro")
+                                .font(.subheadline.weight(.semibold))
+                        }
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 12)
+                        .background(
+                            RoundedRectangle(cornerRadius: 10)
+                                .fill(Color("Emerald"))
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+                .sheet(isPresented: $showPaywall) { PaywallView() }
+            } else if currentIndex < cards.count {
                 // Show up to 3 stacked cards
                 ForEach(visibleRange.reversed(), id: \.self) { index in
                     let offset = index - currentIndex
                     let card = cards[index]
 
-                    CardView(card: card) {
+                    CardView(card: card, isPro: isPro) {
                         onTap(card)
                     }
                     .scaleEffect(scaleFor(offset: offset))
@@ -177,6 +211,11 @@ struct SwipeCardStack: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
             dragOffset = .zero
             currentIndex += 1
+
+            UsageLimits.shared.increment("articles")
+            if !UsageLimits.shared.canUse("articles", limit: 10, isPro: isPro) {
+                articleLimitReached = true
+            }
 
             switch direction {
             case .right: onSwipeRight(card)

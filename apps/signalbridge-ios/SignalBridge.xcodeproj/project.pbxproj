@@ -38,6 +38,8 @@
 		AA11BB22CC33DD44EE55FF66 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB22CC33DD44EE55FF667788 /* PaywallView.swift */; };
 		DD22EE33FF44001122334455 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC11DD22EE33FF4400112233 /* SupportView.swift */; };
 		AB12CD34EF56781290AB12CD /* ViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD34EF56781290AB12CD34EF /* ViewExtensions.swift */; };
+		A2B3C4D5E6F70819201A2B3C /* UsageLimits.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E6F7081920A1B2 /* UsageLimits.swift */; };
+		E7F8091A2B3C4D5E6F708192 /* ProGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6E7F8091A2B3C4D5E6F7081 /* ProGate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -72,6 +74,8 @@
 		BB22CC33DD44EE55FF667788 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		CC11DD22EE33FF4400112233 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
 		CD34EF56781290AB12CD34EF /* ViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewExtensions.swift; sourceTree = "<group>"; };
+		F1A2B3C4D5E6F7081920A1B2 /* UsageLimits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageLimits.swift; sourceTree = "<group>"; };
+		D6E7F8091A2B3C4D5E6F7081 /* ProGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProGate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -173,6 +177,7 @@
 			children = (
 				34AD94D1DD88CADA6FA605E0 /* ConfidenceBar.swift */,
 				B0D457CFD682ED9C9C6DDBFE /* DirectionBadge.swift */,
+				D6E7F8091A2B3C4D5E6F7081 /* ProGate.swift */,
 				E66E375675A427E2F6FA6B08 /* SignalTypeBadge.swift */,
 				ED83C0E55520974EF2D0CC53 /* StrengthGauge.swift */,
 				899E176AB6807EDDFC8444B7 /* TrendIndicator.swift */,
@@ -220,6 +225,7 @@
 				E678C5AA486D68EA3E166BC3 /* ConvergenceEngine.swift */,
 				C364AAF24D2DED3DCAE3C23F /* SignalStore.swift */,
 				B2C3D4E5F6071829A3B4C5D6 /* SupabaseManager.swift */,
+			F1A2B3C4D5E6F7081920A1B2 /* UsageLimits.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -336,6 +342,8 @@
 				AA11BB22CC33DD44EE55FF66 /* PaywallView.swift in Sources */,
 				DD22EE33FF44001122334455 /* SupportView.swift in Sources */,
 				AB12CD34EF56781290AB12CD /* ViewExtensions.swift in Sources */,
+				A2B3C4D5E6F70819201A2B3C /* UsageLimits.swift in Sources */,
+				E7F8091A2B3C4D5E6F708192 /* ProGate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -347,7 +355,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -373,7 +381,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

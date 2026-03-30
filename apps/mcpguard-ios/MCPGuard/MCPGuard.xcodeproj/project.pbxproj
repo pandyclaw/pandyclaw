@@ -25,6 +25,8 @@
 		A10016 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10017; };
 		A10017 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10018; };
 		A10018 /* ViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10019; };
+		A10019 /* UsageLimits.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10020; };
+		A10020 /* ProGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10021; };
 		D10002 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = P10002; };
 /* End PBXBuildFile section */
 
@@ -48,6 +50,8 @@
 		B10017 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		B10018 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
 		B10019 /* ViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewExtensions.swift; sourceTree = "<group>"; };
+		B10020 /* UsageLimits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageLimits.swift; sourceTree = "<group>"; };
+		B10021 /* ProGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProGate.swift; sourceTree = "<group>"; };
 		C10001 /* MCPGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MCPGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -118,6 +122,7 @@
 				B10006 /* ScanEngine.swift */,
 				B10014 /* SupabaseManager.swift */,
 				B10015 /* AuthViewModel.swift */,
+				B10020 /* UsageLimits.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -125,6 +130,7 @@
 		E10006 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				E10015 /* Components */,
 				E10007 /* Dashboard */,
 				E10008 /* Scanner */,
 				E10009 /* Learn */,
@@ -183,6 +189,14 @@
 				B10018 /* SupportView.swift */,
 			);
 			path = Support;
+			sourceTree = "<group>";
+		};
+		E10015 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B10021 /* ProGate.swift */,
+			);
+			path = Components;
 			sourceTree = "<group>";
 		};
 		E10014 /* Extensions */ = {
@@ -285,6 +299,8 @@
 				A10016 /* PaywallView.swift in Sources */,
 				A10017 /* SupportView.swift in Sources */,
 				A10018 /* ViewExtensions.swift in Sources */,
+				A10019 /* UsageLimits.swift in Sources */,
+				A10020 /* ProGate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -415,7 +431,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = MCPGuard/MCPGuard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -448,7 +464,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = MCPGuard/MCPGuard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;

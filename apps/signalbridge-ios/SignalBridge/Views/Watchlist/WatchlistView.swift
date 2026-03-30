@@ -3,12 +3,28 @@ import SwiftUI
 struct WatchlistView: View {
     @Environment(SignalStore.self) private var store
     @Environment(WatchlistStore.self) private var watchlist
+    @Environment(AuthViewModel.self) private var auth
     @State private var alertSheetSignal: Signal? = nil
 
     var body: some View {
         NavigationStack {
             Group {
                 let watched = watchlist.watchedSignals(from: store.signals)
+
+                if !auth.isPro {
+                    HStack(spacing: 4) {
+                        Image(systemName: "star.fill")
+                            .font(.caption2)
+                        Text("\(min(watchlist.watchedIds.count, 3)) of 3 free slots used")
+                            .font(.caption2)
+                    }
+                    .foregroundStyle(watchlist.watchedIds.count >= 3 ? .red : .secondary)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(.ultraThinMaterial, in: Capsule())
+                    .padding(.top, 8)
+                }
+
                 if watched.isEmpty {
                     emptyState
                 } else {
