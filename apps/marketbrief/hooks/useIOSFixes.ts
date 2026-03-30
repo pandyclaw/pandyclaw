@@ -41,8 +41,55 @@ export function useIOSKeyboardDetect() {
   }, []);
 }
 
+/* ── Round 2 hooks ──────────────────────────────────── */
+
+export function useVisibilityRefresh() {
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        window.dispatchEvent(new CustomEvent('app-foreground'));
+      }
+    };
+    const handlePageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        window.dispatchEvent(new CustomEvent('app-foreground'));
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('pageshow', handlePageShow);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('pageshow', handlePageShow);
+    };
+  }, []);
+}
+
+let scrollPosition = 0;
+
+export function lockBodyScroll() {
+  scrollPosition = window.scrollY;
+  document.documentElement.style.setProperty('--scroll-position', `${scrollPosition}px`);
+  document.body.classList.add('modal-open');
+}
+
+export function unlockBodyScroll() {
+  document.body.classList.remove('modal-open');
+  document.documentElement.style.removeProperty('--scroll-position');
+  window.scrollTo(0, scrollPosition);
+}
+
+export function useBodyScrollLock(isLocked: boolean) {
+  useEffect(() => {
+    if (isLocked) {
+      lockBodyScroll();
+      return () => unlockBodyScroll();
+    }
+  }, [isLocked]);
+}
+
 export function useIOSFixes() {
   useIOSKeyboardDismiss();
   useIOSDynamicVH();
   useIOSKeyboardDetect();
+  useVisibilityRefresh();
 }

@@ -1,0 +1,73 @@
+/* ── iOS UX Global Fixes (Round 1 + Round 2) ─────────── */
+
+/* Round 1: Viewport & keyboard */
+html { height: -webkit-fill-available; }
+body { min-height: 100dvh; min-height: -webkit-fill-available; }
+input, textarea, select { font-size: 16px; }
+
+/* Round 2: Gesture — prevent double-tap zoom on interactive elements */
+button, a, [role='button'], [type='submit'], [type='button'] {
+  touch-action: manipulation;
+}
+
+/* Round 2: Gesture — suppress long-press context menu on decorative images */
+img.no-context, .no-callout, .app-icon { -webkit-touch-callout: none; }
+
+/* Round 2: Overscroll — prevent swipe-back conflicts + bounce */
+html { overscroll-behavior-x: none; }
+body { overscroll-behavior: none; }
+
+/* Round 2: Touch targets — HIG minimum 44x44 */
+button, a, [role='button'] {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Round 2: Modal scroll bleed fix */
+body.modal-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  top: calc(-1 * var(--scroll-position, 0px));
+}
+
+/* Round 2: Placeholder visibility */
+input::placeholder, textarea::placeholder {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Round 2: Backdrop filter with webkit prefix */
+.backdrop-blur-sm, .backdrop-blur, .backdrop-blur-md, .backdrop-blur-lg,
+[class*='backdrop-blur'] {
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness)
+    var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale)
+    var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert)
+    var(--tw-backdrop-opacity) var(--tw-backdrop-saturate)
+    var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness)
+    var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale)
+    var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert)
+    var(--tw-backdrop-opacity) var(--tw-backdrop-saturate)
+    var(--tw-backdrop-sepia);
+}
+
+/* Round 2: Reduce motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Round 2: System font utility */
+.font-system {
+  font-family: -apple-system, BlinkMacSystemFont, 'San Francisco', 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ── End iOS UX Global Fixes ─────────────────────────── */
