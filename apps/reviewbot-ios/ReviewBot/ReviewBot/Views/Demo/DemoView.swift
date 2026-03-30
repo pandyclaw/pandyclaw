@@ -118,6 +118,7 @@ struct DemoView: View {
 
                 // Generate Button
                 Button {
+                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                     generate()
                 } label: {
                     HStack {
@@ -159,6 +160,7 @@ struct DemoView: View {
             .padding()
         }
         .background(Color(UIColor.systemBackground))
+        .dismissKeyboardOnTap()
         .navigationTitle("Demo")
         .navigationBarTitleDisplayMode(.inline)
     }

@@ -29,9 +29,11 @@ struct InteractiveStarRating: View {
                 Image(systemName: star <= rating ? "star.fill" : "star")
                     .font(.system(size: size))
                     .foregroundStyle(star <= rating ? color : Color(UIColor.systemGray4))
+                    .accessibilityLabel("\(star) star\(star == 1 ? "" : "s")")
                     .onTapGesture {
                         withAnimation(.easeInOut(duration: 0.15)) {
                             rating = star
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
                         }
                     }
             }

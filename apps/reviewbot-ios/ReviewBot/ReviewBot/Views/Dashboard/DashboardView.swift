@@ -22,6 +22,7 @@ struct DashboardView: View {
                     Image(systemName: "sparkles")
                         .font(.title)
                         .foregroundStyle(Color("Emerald"))
+                        .accessibilityLabel("AI powered")
                 }
                 .padding(.horizontal)
 
@@ -158,6 +159,9 @@ struct DashboardView: View {
                 Spacer(minLength: 20)
             }
             .padding(.top, 8)
+        }
+        .refreshable {
+            await reviewService.refreshReviews()
         }
         .background(Color(UIColor.systemBackground))
         .navigationBarHidden(true)

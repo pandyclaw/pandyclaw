@@ -161,6 +161,7 @@ struct SettingsView: View {
                 Text("About")
             }
         }
+        .scrollDismissesKeyboard(.interactively)
         .navigationTitle("Settings")
         .sheet(isPresented: $showToneConfig) {
             ToneConfigView()
@@ -255,6 +256,7 @@ struct CustomPhrasesView: View {
                     } label: {
                         Image(systemName: "plus.circle.fill")
                             .foregroundStyle(Color("Emerald"))
+                            .accessibilityLabel("Add phrase")
                     }
                 }
             }

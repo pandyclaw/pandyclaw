@@ -88,6 +88,7 @@ struct ResponseEditorView: View {
                 .padding()
             }
             .background(Color(UIColor.systemBackground))
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Edit Response")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
