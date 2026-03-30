@@ -118,6 +118,7 @@ struct SettingsView: View {
                             Image(systemName: "hammer.fill")
                                 .font(.title2)
                                 .foregroundStyle(Theme.emerald)
+                                .accessibilityLabel("ContextKit app icon")
                             Text("ContextKit")
                                 .font(.headline)
                                 .foregroundStyle(Theme.zinc100)
@@ -164,6 +165,7 @@ struct SettingsView: View {
                     Image(systemName: "person.crop.circle.fill")
                         .font(.title2)
                         .foregroundStyle(Theme.emerald)
+                        .accessibilityLabel("User account")
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Signed In")
                             .font(.subheadline.weight(.medium))

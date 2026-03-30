@@ -2,6 +2,8 @@ import SwiftUI
 
 struct CodeInputView: View {
     @Environment(PlaygroundState.self) private var state
+    @State private var pasteTrigger = false
+    @State private var clearTrigger = false
 
     var body: some View {
         @Bindable var state = state
@@ -13,11 +15,14 @@ struct CodeInputView: View {
                 if !state.codeText.isEmpty {
                     Button {
                         state.clear()
+                        clearTrigger.toggle()
                     } label: {
                         Label("Clear", systemImage: "xmark.circle.fill")
                             .font(.caption)
                             .foregroundStyle(Theme.zinc400)
                     }
+                    .accessibilityLabel("Clear code input")
+                    .sensoryFeedback(.impact(flexibility: .solid), trigger: clearTrigger)
                 }
             }
 
@@ -53,12 +58,15 @@ struct CodeInputView: View {
                 Button {
                     if let clip = UIPasteboard.general.string {
                         state.codeText = clip
+                        pasteTrigger.toggle()
                     }
                 } label: {
                     Label("Paste", systemImage: "doc.on.clipboard")
                         .font(.caption)
                         .foregroundStyle(Theme.emerald)
                 }
+                .accessibilityLabel("Paste from clipboard")
+                .sensoryFeedback(.impact(flexibility: .solid), trigger: pasteTrigger)
             }
         }
     }

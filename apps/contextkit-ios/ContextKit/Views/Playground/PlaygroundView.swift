@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PlaygroundView: View {
     @Environment(PlaygroundState.self) private var state
+    @State private var refreshTrigger = false
 
     var body: some View {
         @Bindable var state = state
@@ -26,6 +27,12 @@ struct PlaygroundView: View {
                 }
                 .padding()
             }
+            .dismissKeyboardOnTap()
+            .refreshable {
+                // Pull-to-refresh: reset playground state
+                state.clear()
+                refreshTrigger.toggle()
+            }
             .background(Theme.background)
             .navigationTitle("Playground")
         }
@@ -34,6 +41,7 @@ struct PlaygroundView: View {
 
 struct SampleSnippetsSection: View {
     @Environment(PlaygroundState.self) private var state
+    @State private var loadTrigger = false
 
     private let samples: [(name: String, code: String)] = [
         ("React Component", """
@@ -158,10 +166,12 @@ struct SampleSnippetsSection: View {
             ForEach(samples, id: \.name) { sample in
                 Button {
                     state.loadSample(sample.code)
+                    loadTrigger.toggle()
                 } label: {
                     HStack {
                         Image(systemName: "play.circle.fill")
                             .foregroundStyle(Theme.emerald)
+                            .accessibilityLabel("Load sample")
                         Text(sample.name)
                             .foregroundStyle(Theme.zinc200)
                         Spacer()
@@ -177,6 +187,7 @@ struct SampleSnippetsSection: View {
                             .stroke(Theme.cardBorder, lineWidth: 1)
                     )
                 }
+                .sensoryFeedback(.impact(flexibility: .solid), trigger: loadTrigger)
             }
         }
     }

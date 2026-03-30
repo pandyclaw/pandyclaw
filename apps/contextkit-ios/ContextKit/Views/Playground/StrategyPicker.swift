@@ -21,6 +21,7 @@ struct StrategyPicker: View {
                     .font(.title3)
                     .foregroundStyle(Theme.emerald)
                     .frame(width: 24)
+                    .accessibilityLabel("Strategy: \(state.strategy.label)")
 
                 Text(state.strategy.description)
                     .font(.subheadline)

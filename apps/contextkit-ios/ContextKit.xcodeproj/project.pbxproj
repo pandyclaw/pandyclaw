@@ -39,6 +39,7 @@
 		E3F4A5B6C7D8E9F0A1B2C3D4 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = C1D2E3F4A5B6C7D8E9F0A1B2 /* Supabase */; };
 		F1A2B3C4D5E6F7A8B9C0D1E2 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F2A3B4C5D6E7F8A9B0C1D2 /* PaywallView.swift */; };
 		03C3D4E5F6A7B8C9D0E1F2A3 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E5F6A7B8C9D0E1F2A3B4C5 /* SupportView.swift */; };
+		AAB10018F6A7B8C9D0E1F2A3 /* ViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB10019F6A7B8C9D0E1F2A3 /* ViewExtensions.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -74,6 +75,7 @@
 		FDBF355179B2C23483E39C7F /* CLICommandsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLICommandsView.swift; sourceTree = "<group>"; };
 		E1F2A3B4C5D6E7F8A9B0C1D2 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		D4E5F6A7B8C9D0E1F2A3B4C5 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
+		AAB10019F6A7B8C9D0E1F2A3 /* ViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewExtensions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -214,6 +216,7 @@
 		D81A628F03978C66A67B89C2 /* ContextKit */ = {
 			isa = PBXGroup;
 			children = (
+				AAE10014F6A7B8C9D0E1F2A3 /* Extensions */,
 				096CA17FA28EBBB14081CFB3 /* Models */,
 				57C5CE37DB562E35AF2256A1 /* Resources */,
 				22A7943D76FCF5421A528987 /* Services */,
@@ -224,6 +227,14 @@
 				391305FC668BBDA034F4ECD5 /* ContextKitApp.swift */,
 			);
 			path = ContextKit;
+			sourceTree = "<group>";
+		};
+		AAE10014F6A7B8C9D0E1F2A3 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				AAB10019F6A7B8C9D0E1F2A3 /* ViewExtensions.swift */,
+			);
+			path = Extensions;
 			sourceTree = "<group>";
 		};
 		DF3755FD1AF216431FCFDA24 /* Playground */ = {
@@ -340,6 +351,7 @@
 				8DACC565135B0AED2074B43A /* TemplatesView.swift in Sources */,
 				4FD1BE385FFF297172F7DB46 /* Theme.swift in Sources */,
 				E07184AEF57DF8AB1622831A /* TokenCountBadge.swift in Sources */,
+				AAB10018F6A7B8C9D0E1F2A3 /* ViewExtensions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -351,8 +363,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -376,8 +389,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
