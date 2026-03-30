@@ -1,46 +1,35 @@
 default_platform(:ios)
 
 platform :ios do
+  API_KEY_ID     = "B4A286TKQL"
+  API_ISSUER_ID  = "2aefd498-5aa8-45c8-833c-8be4aeee2243"
+  API_KEY_PATH   = File.expand_path("~/.appstoreconnect/private_keys/AuthKey_B4A286TKQL.p8")
+
   api_key = app_store_connect_api_key(
-    key_id: "B4A286TKQL",
-    issuer_id: "2aefd498-5aa8-45c8-833c-8be4aeee2243",
-    key_filepath: File.expand_path("~/.appstoreconnect/private_keys/AuthKey_B4A286TKQL.p8"),
-    duration: 1200,
-    in_house: false
+    key_id:       API_KEY_ID,
+    issuer_id:    API_ISSUER_ID,
+    key_filepath: API_KEY_PATH,
+    duration:     1200,
+    in_house:     false
   )
 
-  desc "Build PulseNews"
-  lane :build do
-    build_app(
-      scheme: "PulseNews",
-      clean: true,
-      export_method: "app-store",
-      disable_xcpretty: true,
-      xcpretty_formatter: nil
-    )
-  end
-
-  desc "Upload to TestFlight"
   lane :beta do
-    build_app(
-      scheme: "PulseNews",
-      export_method: "app-store",
-      disable_xcpretty: true,
-      xcpretty_formatter: nil
-    )
+    archive_path = "/tmp/pulse-news-ios.xcarchive"
+    export_path  = "/tmp/pulse-news-ios_dist"
+    ipa_path     = "#{export_path}/PulseNews.ipa"
+
+    sh("xcodebuild -scheme PulseNews -project '/Users/pandy/PandyClaw/apps/pulse-news-ios/PulseNews/PulseNews.xcodeproj' -destination 'generic/platform=iOS' -archivePath '#{archive_path}' archive 2>&1 | grep -E 'ARCHIVE|^.*error:' | tail -3")
+
+    sh("xcodebuild -exportArchive -archivePath '#{archive_path}' -exportPath '#{export_path}' -exportOptionsPlist /tmp/export_auto.plist -allowProvisioningUpdates -authenticationKeyID #{API_KEY_ID} -authenticationKeyIssuerID #{API_ISSUER_ID} -authenticationKeyPath '#{API_KEY_PATH}' 2>&1 | grep -E 'EXPORT|^.*error:' | tail -3")
+
     upload_to_testflight(
       api_key: api_key,
+      ipa: ipa_path,
       skip_waiting_for_build_processing: true
     )
   end
 
-  desc "Release to App Store"
-  lane :release do
-    build_app(
-      scheme: "PulseNews",
-      export_method: "app-store",
-      disable_xcpretty: true
-    )
-    upload_to_app_store(api_key: api_key)
+  lane :build do
+    build_app(scheme: "PulseNews", project: "/Users/pandy/PandyClaw/apps/pulse-news-ios/PulseNews/PulseNews.xcodeproj", export_method: "app-store", disable_xcpretty: true)
   end
 end

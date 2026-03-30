@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="fastlane.lanes">
+    
+    
+    
+      
+      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000165">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="1: app_store_connect_api_key" time="0.001823">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="2: xcodebuild -scheme SignalBridge -project &apos;/Users/pandy/PandyClaw/apps/signalbridge-ios/SignalBridge.xcodeproj&apos; -destination &apos;generic/platform=iOS&apos; -archivePath &apos;/tmp/signalbridge-ios.xcarchive&apos; archive 2&gt;&amp;1 | grep -E &apos;ARCHIVE|^.*error:&apos; | tail -3" time="18.437458">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="3: xcodebuild -exportArchive -archivePath &apos;/tmp/signalbridge-ios.xcarchive&apos; -exportPath &apos;/tmp/signalbridge-ios_dist&apos; -exportOptionsPlist /tmp/export_auto.plist -allowProvisioningUpdates -authenticationKeyID B4A286TKQL -authenticationKeyIssuerID 2aefd498-5aa8-45c8-833c-8be4aeee2243 -authenticationKeyPath &apos;/Users/pandy/.appstoreconnect/private_keys/AuthKey_B4A286TKQL.p8&apos; 2&gt;&amp;1 | grep -E &apos;EXPORT|^.*error:&apos; | tail -3" time="8.773288">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="4: upload_to_testflight" time="63.576642">
+        
+      </testcase>
+    
+  </testsuite>
+</testsuites>
