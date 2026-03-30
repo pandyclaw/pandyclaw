@@ -61,11 +61,14 @@ struct SignalDetailView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
+                    let generator = UIImpactFeedbackGenerator(style: .medium)
+                    generator.impactOccurred()
                     watchlist.toggle(signal.id)
                 } label: {
                     Image(systemName: watchlist.isWatched(signal.id) ? "star.fill" : "star")
                         .foregroundStyle(watchlist.isWatched(signal.id) ? Theme.medium : Theme.zinc400)
                 }
+                .accessibilityLabel(watchlist.isWatched(signal.id) ? "Remove from watchlist" : "Add to watchlist")
             }
         }
     }

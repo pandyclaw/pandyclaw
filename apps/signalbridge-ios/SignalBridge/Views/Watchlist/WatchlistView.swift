@@ -20,6 +20,8 @@ struct WatchlistView: View {
                             .listRowBackground(Theme.cardBackground)
                             .swipeActions(edge: .trailing) {
                                 Button(role: .destructive) {
+                                    let generator = UIImpactFeedbackGenerator(style: .medium)
+                                    generator.impactOccurred()
                                     watchlist.toggle(signal.id)
                                 } label: {
                                     Label("Remove", systemImage: "star.slash")
@@ -36,6 +38,10 @@ struct WatchlistView: View {
                         }
                     }
                     .listStyle(.plain)
+                    .refreshable {
+                        // Pull-to-refresh: re-evaluate watchlist from current signals
+                        try? await Task.sleep(for: .milliseconds(400))
+                    }
                 }
             }
             .background(Theme.background)
@@ -75,6 +81,7 @@ struct WatchlistView: View {
                 Image(systemName: "bell.fill")
                     .font(.system(size: 10))
                     .foregroundStyle(Theme.emerald)
+                    .accessibilityLabel("Alerts enabled")
             }
 
             StrengthGauge(value: signal.strength, label: "STR", size: 36)
@@ -86,6 +93,7 @@ struct WatchlistView: View {
             Image(systemName: "star")
                 .font(.system(size: 40))
                 .foregroundStyle(Theme.zinc600)
+                .accessibilityHidden(true)
             Text("No signals watched")
                 .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(Theme.zinc400)

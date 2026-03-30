@@ -60,6 +60,7 @@ struct DashboardView: View {
                 .padding(.vertical)
             }
             .background(Theme.background)
+            .dismissKeyboardOnTap()
             .navigationTitle("SignalBridge")
             .navigationDestination(for: String.self) { id in
                 if let signal = store.signal(for: id) {

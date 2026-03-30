@@ -66,11 +66,14 @@ struct AlertConfigSheet: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Save") {
+                        let generator = UINotificationFeedbackGenerator()
+                        generator.notificationOccurred(.success)
                         watchlist.updateAlert(for: signal.id, config: config)
                         dismiss()
                     }
                     .foregroundStyle(Theme.emerald)
                     .fontWeight(.semibold)
+                    .accessibilityLabel("Save alert configuration")
                 }
             }
         }
