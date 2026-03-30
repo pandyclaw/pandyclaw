@@ -37,6 +37,16 @@ enum Theme {
     static let cardCornerRadius: CGFloat = 12
     static let buttonCornerRadius: CGFloat = 12
 
+    // Text
+    static let textPrimary = zinc50
+    static let textSecondary = zinc400
+
+    // Accent
+    static let accent = emerald500
+
+    // Section
+    static let sectionCornerRadius: CGFloat = 16
+
     // Signal-specific
     static func directionColor(_ direction: SignalDirection) -> Color {
         switch direction {
@@ -99,5 +109,23 @@ struct CardStyle: ViewModifier {
 extension View {
     func cardStyle() -> some View {
         modifier(CardStyle())
+    }
+}
+
+struct PrimaryButtonStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.headline)
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .frame(height: 52)
+            .background(Theme.emerald500)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+extension View {
+    func primaryButtonStyle() -> some View {
+        modifier(PrimaryButtonStyle())
     }
 }

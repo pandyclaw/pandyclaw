@@ -22,16 +22,34 @@ enum Theme {
 
     // Emerald for success
     static let emerald = Color(red: 0.06, green: 0.73, blue: 0.51)
+    static let emerald400 = Color(red: 0.20, green: 0.83, blue: 0.60)
+    static let emerald500 = Color(red: 0.06, green: 0.73, blue: 0.51)
+    static let emerald600 = Color(red: 0.02, green: 0.59, blue: 0.42)
 
     // Semantic
     static let warning  = Color(red: 0.98, green: 0.45, blue: 0.09)
     static let danger   = Color(red: 0.94, green: 0.27, blue: 0.27)
     static let info     = Color(red: 0.23, green: 0.51, blue: 0.96)
 
+    // Text
+    static let textPrimary = zinc50
+    static let textSecondary = zinc400
+
+    // Accent
+    static let accent = emerald500
+
+    // Section
+    static let sectionCornerRadius: CGFloat = 16
+
     // Backgrounds
     static let background = zinc950
     static let cardBackground = zinc900.opacity(0.5)
     static let cardBorder = zinc800
+
+    // Layout
+    static let cardPadding: CGFloat = 16
+    static let cardCornerRadius: CGFloat = 12
+    static let buttonCornerRadius: CGFloat = 12
 
     static func budgetColor(_ percentage: Double) -> Color {
         switch percentage {
@@ -60,5 +78,42 @@ enum Theme {
         case .summary: return cyan
         case .smartPack: return info
         }
+    }
+}
+
+struct CardStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(Theme.cardPadding)
+            .background(Theme.cardBackground)
+            .overlay(
+                RoundedRectangle(cornerRadius: Theme.cardCornerRadius)
+                    .stroke(Theme.cardBorder, lineWidth: 1)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: Theme.cardCornerRadius))
+    }
+}
+
+extension View {
+    func cardStyle() -> some View {
+        modifier(CardStyle())
+    }
+}
+
+struct PrimaryButtonStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.headline)
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .frame(height: 52)
+            .background(Theme.emerald500)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+extension View {
+    func primaryButtonStyle() -> some View {
+        modifier(PrimaryButtonStyle())
     }
 }

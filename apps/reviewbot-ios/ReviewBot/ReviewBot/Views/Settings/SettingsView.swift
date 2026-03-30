@@ -22,26 +22,7 @@ struct SettingsView: View {
             // Account
             accountSection
 
-            // Go Pro
-            if !auth.isPro {
-                Section {
-                    Button {
-                        showPaywall = true
-                    } label: {
-                        HStack {
-                            Label("Go Pro", systemImage: "crown.fill")
-                                .foregroundStyle(Color("Emerald"))
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .font(.caption2)
-                                .foregroundStyle(Color(UIColor.systemGray3))
-                        }
-                    }
-                    .tint(.white)
-                }
-            }
-
-            // Business Profile
+            // Preferences
             Section {
                 HStack {
                     Label("Business Name", systemImage: "building.2.fill")
@@ -51,7 +32,6 @@ struct SettingsView: View {
                         .foregroundStyle(Color(UIColor.systemGray))
                 }
 
-                // Category: Picker with predefined business types
                 Picker(selection: $reviewService.businessProfile.category) {
                     ForEach(businessCategories, id: \.self) { category in
                         Text(category).tag(category)
@@ -63,9 +43,7 @@ struct SettingsView: View {
                 Text("Business Profile")
             }
 
-            // Tone Settings
             Section {
-                // Preferred Tone: inline Picker (replaces text field button)
                 Picker(selection: $reviewService.businessProfile.preferredTone) {
                     ForEach(ResponseTone.allCases) { tone in
                         Label(tone.rawValue, systemImage: tone.icon).tag(tone)
@@ -74,7 +52,6 @@ struct SettingsView: View {
                     Label("Preferred Tone", systemImage: "waveform")
                 }
 
-                // Advanced tone customisation
                 Button {
                     showToneConfig = true
                 } label: {
@@ -102,7 +79,6 @@ struct SettingsView: View {
                 Text("Response Style")
             }
 
-            // Auto-Response Rules
             Section {
                 Toggle(isOn: $reviewService.businessProfile.autoRespondPositive) {
                     Label("4-5 Star Reviews", systemImage: "hand.thumbsup.fill")
@@ -124,7 +100,6 @@ struct SettingsView: View {
                 Text("When enabled, AI responses are auto-generated for new reviews matching these criteria. You can still review before publishing.")
             }
 
-            // Notifications
             Section {
                 Toggle(isOn: $reviewService.businessProfile.notificationsEnabled) {
                     Label("Push Notifications", systemImage: "bell.fill")
@@ -150,15 +125,36 @@ struct SettingsView: View {
                 Text("Notifications")
             }
 
-            // Help
+            // Pro
             Section {
-                NavigationLink {
-                    SupportView()
-                } label: {
-                    Label("Contact Support", systemImage: "envelope")
+                if auth.isPro {
+                    Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
+                        HStack {
+                            Label("Manage Subscription", systemImage: "creditcard")
+                                .foregroundStyle(.white)
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption2)
+                                .foregroundStyle(Color(UIColor.systemGray3))
+                        }
+                    }
+                } else {
+                    Button {
+                        showPaywall = true
+                    } label: {
+                        HStack {
+                            Label("Go Pro", systemImage: "crown.fill")
+                                .foregroundStyle(Color("Emerald"))
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption2)
+                                .foregroundStyle(Color(UIColor.systemGray3))
+                        }
+                    }
+                    .tint(.white)
                 }
             } header: {
-                Text("Help")
+                Text("Pro")
             }
 
             // About
@@ -166,18 +162,62 @@ struct SettingsView: View {
                 HStack {
                     Label("Version", systemImage: "info.circle.fill")
                     Spacer()
-                    Text("1.0.0")
+                    Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
                         .foregroundStyle(Color(UIColor.systemGray))
                 }
 
                 HStack {
-                    Label("Powered By", systemImage: "sparkles")
+                    Label("Build", systemImage: "hammer.fill")
                     Spacer()
-                    Text("ReviewBot AI")
-                        .foregroundStyle(Color("Emerald"))
+                    Text(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1")
+                        .foregroundStyle(Color(UIColor.systemGray))
+                }
+
+                Link(destination: URL(string: "https://apps.apple.com/app/id6740594940?action=write-review")!) {
+                    HStack {
+                        Label("Rate App", systemImage: "star.fill")
+                            .foregroundStyle(.white)
+                        Spacer()
+                        Image(systemName: "arrow.up.right")
+                            .font(.caption2)
+                            .foregroundStyle(Color(UIColor.systemGray3))
+                    }
+                }
+
+                NavigationLink {
+                    SupportView()
+                } label: {
+                    Label("Contact Support", systemImage: "envelope")
                 }
             } header: {
                 Text("About")
+            }
+
+            // Legal
+            Section {
+                Link(destination: URL(string: "https://pandyclaw.com/privacy")!) {
+                    HStack {
+                        Label("Privacy Policy", systemImage: "hand.raised.fill")
+                            .foregroundStyle(.white)
+                        Spacer()
+                        Image(systemName: "arrow.up.right")
+                            .font(.caption2)
+                            .foregroundStyle(Color(UIColor.systemGray3))
+                    }
+                }
+
+                Link(destination: URL(string: "https://pandyclaw.com/terms")!) {
+                    HStack {
+                        Label("Terms of Service", systemImage: "doc.text.fill")
+                            .foregroundStyle(.white)
+                        Spacer()
+                        Image(systemName: "arrow.up.right")
+                            .font(.caption2)
+                            .foregroundStyle(Color(UIColor.systemGray3))
+                    }
+                }
+            } header: {
+                Text("Legal")
             }
         }
         .scrollDismissesKeyboard(.interactively)

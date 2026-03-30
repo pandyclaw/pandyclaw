@@ -9,6 +9,7 @@ struct PaywallView: View {
     
     let monthlyId = "com.pandyclaw.contextkit.pro.monthly"
     let annualId = "com.pandyclaw.contextkit.pro.annual"
+    let lifetimeId = "com.pandyclaw.contextkit.pro.lifetime"
     let appName = "ContextKit"
     let features = ["Unlimited token budget", "All framework templates", "Team sharing", "Priority analysis", "Cloud sync"]
     let accentColor: Color = .green
@@ -83,7 +84,51 @@ struct PaywallView: View {
                             .disabled(purchasing)
                         }
                     }
-                    
+
+                    // Lifetime card
+                    if let lifetime = products.first(where: { $0.id == lifetimeId }) {
+                        Button {
+                            Task { await purchase(lifetime) }
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    HStack(spacing: 6) {
+                                        Text("Lifetime Pro")
+                                            .font(.headline)
+                                            .foregroundColor(.white)
+                                        Text("One-Time")
+                                            .font(.caption2.weight(.semibold))
+                                            .foregroundColor(Theme.emerald)
+                                            .padding(.horizontal, 6)
+                                            .padding(.vertical, 2)
+                                            .background(Theme.emerald.opacity(0.15))
+                                            .clipShape(Capsule())
+                                    }
+                                    Text("Own it forever")
+                                        .font(.caption)
+                                        .foregroundColor(Theme.emerald)
+                                }
+                                Spacer()
+                                VStack(alignment: .trailing, spacing: 2) {
+                                    Text(lifetime.displayPrice)
+                                        .font(.title3.bold())
+                                        .foregroundColor(.white)
+                                    Text("one time")
+                                        .font(.caption2)
+                                        .foregroundColor(Theme.zinc400)
+                                }
+                            }
+                            .padding()
+                            .background(Theme.zinc800)
+                            .cornerRadius(12)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 12)
+                                    .stroke(Theme.emerald, lineWidth: 1.5)
+                            )
+                        }
+                        .disabled(purchasing)
+                    }
+
                     if purchasing {
                         ProgressView()
                             .tint(accentColor)
@@ -125,7 +170,7 @@ struct PaywallView: View {
     
     private func loadProducts() async {
         do {
-            products = try await Product.products(for: [monthlyId, annualId])
+            products = try await Product.products(for: [monthlyId, annualId, lifetimeId])
         } catch {
             self.error = "Could not load products"
         }

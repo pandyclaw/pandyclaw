@@ -11,25 +11,11 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            List {
+                // Account
                 accountSection
 
-                if auth.isAuthenticated && !auth.isPro {
-                    Section {
-                        Button {
-                            showPaywall = true
-                        } label: {
-                            Label {
-                                Text("Go Pro")
-                                    .foregroundStyle(.white)
-                            } icon: {
-                                Image(systemName: "star.fill")
-                                    .foregroundStyle(.yellow)
-                            }
-                        }
-                    }
-                }
-
+                // Preferences
                 Section("Data Sources") {
                     Toggle(isOn: $polymarketEnabled) {
                         Label {
@@ -78,35 +64,41 @@ struct SettingsView: View {
                     .tint(Theme.emerald)
                 }
 
-                Section("Display") {
-                    HStack {
-                        Label {
-                            Text("Theme")
-                                .foregroundStyle(.white)
-                        } icon: {
-                            Image(systemName: "paintbrush")
-                                .foregroundStyle(Theme.zinc400)
+                // Pro
+                Section("Pro") {
+                    if auth.isPro {
+                        Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
+                            HStack {
+                                Label("Manage Subscription", systemImage: "creditcard")
+                                    .foregroundStyle(.white)
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.caption2)
+                                    .foregroundStyle(Theme.zinc400)
+                            }
                         }
-                        Spacer()
-                        Text("Dark")
-                            .foregroundStyle(Theme.zinc400)
+                    } else {
+                        Button {
+                            showPaywall = true
+                        } label: {
+                            Label {
+                                Text("Go Pro")
+                                    .foregroundStyle(.white)
+                            } icon: {
+                                Image(systemName: "crown.fill")
+                                    .foregroundStyle(Theme.emerald)
+                            }
+                        }
                     }
                 }
 
-                Section("Help") {
-                    NavigationLink {
-                        SupportView()
-                    } label: {
-                        Label("Contact Support", systemImage: "envelope")
-                    }
-                }
-
+                // About
                 Section("About") {
                     HStack {
                         Text("Version")
                             .foregroundStyle(.white)
                         Spacer()
-                        Text("1.0.0")
+                        Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
                             .foregroundStyle(Theme.zinc500)
                     }
 
@@ -114,21 +106,50 @@ struct SettingsView: View {
                         Text("Build")
                             .foregroundStyle(.white)
                         Spacer()
-                        Text("1")
+                        Text(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1")
                             .foregroundStyle(Theme.zinc500)
                     }
 
-                    HStack {
-                        Label {
-                            Text("PandyClaw")
+                    Link(destination: URL(string: "https://apps.apple.com/app/id6740595472?action=write-review")!) {
+                        HStack {
+                            Label("Rate App", systemImage: "star.fill")
                                 .foregroundStyle(.white)
-                        } icon: {
-                            Image(systemName: "link")
-                                .foregroundStyle(Theme.emerald)
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(Theme.zinc400)
                         }
-                        Spacer()
-                        Text("AI Agent Platform")
-                            .foregroundStyle(Theme.zinc500)
+                    }
+
+                    NavigationLink {
+                        SupportView()
+                    } label: {
+                        Label("Contact Support", systemImage: "envelope")
+                    }
+                }
+
+                // Legal
+                Section("Legal") {
+                    Link(destination: URL(string: "https://pandyclaw.com/privacy")!) {
+                        HStack {
+                            Label("Privacy Policy", systemImage: "hand.raised.fill")
+                                .foregroundStyle(.white)
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(Theme.zinc400)
+                        }
+                    }
+
+                    Link(destination: URL(string: "https://pandyclaw.com/terms")!) {
+                        HStack {
+                            Label("Terms of Service", systemImage: "doc.text.fill")
+                                .foregroundStyle(.white)
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(Theme.zinc400)
+                        }
                     }
                 }
             }

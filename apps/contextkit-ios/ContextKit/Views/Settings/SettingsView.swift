@@ -21,31 +21,7 @@ struct SettingsView: View {
                 // Account
                 accountSection
 
-                // Go Pro
-                if !authVM.isPro {
-                    Section {
-                        Button {
-                            showPaywall = true
-                        } label: {
-                            HStack {
-                                Image(systemName: "star.fill")
-                                    .foregroundStyle(Theme.emerald)
-                                Text("Go Pro")
-                                    .foregroundStyle(Theme.zinc100)
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .font(.caption)
-                                    .foregroundStyle(Theme.zinc500)
-                            }
-                        }
-                    } header: {
-                        Text("Upgrade")
-                            .foregroundStyle(Theme.zinc400)
-                    }
-                    .listRowBackground(Theme.cardBackground)
-                }
-
-                // Defaults
+                // Preferences
                 Section {
                     Picker("Default Strategy", selection: $defaultStrategy) {
                         ForEach(strategies, id: \.self) { s in
@@ -73,7 +49,6 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Theme.cardBackground)
 
-                // Token budget quick-set
                 Section {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Quick Set Budget")
@@ -105,38 +80,57 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Theme.cardBackground)
 
-                // About
+                // Pro
                 Section {
-                    row(label: "Version", value: "1.0.0")
-                    row(label: "Build", value: "1")
-                    row(label: "Platform", value: "iOS 17+")
-                    row(label: "Engine", value: "chars/4 approx")
-
-                    HStack {
-                        Spacer()
-                        VStack(spacing: 4) {
-                            Image(systemName: "hammer.fill")
-                                .font(.title2)
-                                .foregroundStyle(Theme.emerald)
-                                .accessibilityLabel("ContextKit app icon")
-                            Text("ContextKit")
-                                .font(.headline)
-                                .foregroundStyle(Theme.zinc100)
-                            Text("PandyClaw - AI Agent Platform")
-                                .font(.caption)
-                                .foregroundStyle(Theme.zinc500)
+                    if authVM.isPro {
+                        Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
+                            HStack {
+                                Label("Manage Subscription", systemImage: "creditcard")
+                                    .foregroundStyle(Theme.zinc100)
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.caption)
+                                    .foregroundStyle(Theme.zinc500)
+                            }
                         }
-                        .padding(.vertical, 8)
-                        Spacer()
+                    } else {
+                        Button {
+                            showPaywall = true
+                        } label: {
+                            HStack {
+                                Image(systemName: "crown.fill")
+                                    .foregroundStyle(Theme.emerald)
+                                Text("Go Pro")
+                                    .foregroundStyle(Theme.zinc100)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.caption)
+                                    .foregroundStyle(Theme.zinc500)
+                            }
+                        }
                     }
                 } header: {
-                    Text("About")
+                    Text("Pro")
                         .foregroundStyle(Theme.zinc400)
                 }
                 .listRowBackground(Theme.cardBackground)
 
-                // Help
+                // About
                 Section {
+                    row(label: "Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
+                    row(label: "Build", value: Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1")
+
+                    Link(destination: URL(string: "https://apps.apple.com/app/id6740595345?action=write-review")!) {
+                        HStack {
+                            Label("Rate App", systemImage: "star.fill")
+                                .foregroundStyle(Theme.zinc100)
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(Theme.zinc500)
+                        }
+                    }
+
                     NavigationLink {
                         SupportView()
                     } label: {
@@ -144,7 +138,36 @@ struct SettingsView: View {
                             .foregroundStyle(Theme.zinc100)
                     }
                 } header: {
-                    Text("Help")
+                    Text("About")
+                        .foregroundStyle(Theme.zinc400)
+                }
+                .listRowBackground(Theme.cardBackground)
+
+                // Legal
+                Section {
+                    Link(destination: URL(string: "https://pandyclaw.com/privacy")!) {
+                        HStack {
+                            Label("Privacy Policy", systemImage: "hand.raised.fill")
+                                .foregroundStyle(Theme.zinc100)
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(Theme.zinc500)
+                        }
+                    }
+
+                    Link(destination: URL(string: "https://pandyclaw.com/terms")!) {
+                        HStack {
+                            Label("Terms of Service", systemImage: "doc.text.fill")
+                                .foregroundStyle(Theme.zinc100)
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(Theme.zinc500)
+                        }
+                    }
+                } header: {
+                    Text("Legal")
                         .foregroundStyle(Theme.zinc400)
                 }
                 .listRowBackground(Theme.cardBackground)

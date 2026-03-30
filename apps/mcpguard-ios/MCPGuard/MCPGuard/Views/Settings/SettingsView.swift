@@ -19,26 +19,7 @@ struct SettingsView: View {
                 // Account
                 accountSection
 
-                // Go Pro
-                if !auth.isPro {
-                    Section {
-                        Button {
-                            showPaywall = true
-                        } label: {
-                            Label {
-                                Text("Go Pro")
-                                    .foregroundStyle(.white)
-                            } icon: {
-                                Image(systemName: "star.fill")
-                                    .foregroundStyle(Theme.emerald)
-                            }
-                        }
-                    } header: {
-                        Text("Upgrade")
-                    }
-                }
-
-                // Scan Preferences
+                // Preferences
                 Section {
                     Toggle("Default to HTTPS", isOn: $autoScanHTTPS)
                     Toggle("Include Info-level findings", isOn: $includeInfoFindings)
@@ -60,7 +41,6 @@ struct SettingsView: View {
                     Text("Quick scans check TLS and auth only. Standard runs all 5 checks. Deep includes header analysis and protocol version checks.")
                 }
 
-                // Notifications
                 Section {
                     Toggle("Critical findings alert", isOn: $notifyOnCritical)
                     Toggle("Scan complete notification", isOn: $notifyOnComplete)
@@ -71,55 +51,96 @@ struct SettingsView: View {
                     Text("Get notified about important security events.")
                 }
 
+                // Pro
+                Section {
+                    if auth.isPro {
+                        Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
+                            HStack {
+                                Label("Manage Subscription", systemImage: "creditcard")
+                                    .foregroundStyle(.white)
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.caption2)
+                                    .foregroundStyle(Theme.zinc400)
+                            }
+                        }
+                    } else {
+                        Button {
+                            showPaywall = true
+                        } label: {
+                            Label {
+                                Text("Go Pro")
+                                    .foregroundStyle(.white)
+                            } icon: {
+                                Image(systemName: "crown.fill")
+                                    .foregroundStyle(Theme.emerald)
+                            }
+                        }
+                    }
+                } header: {
+                    Text("Pro")
+                }
+
                 // About
                 Section {
                     HStack {
                         Text("Version")
                         Spacer()
-                        Text("1.0.0")
+                        Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
                             .foregroundStyle(Theme.zinc400)
                     }
                     HStack {
                         Text("Build")
                         Spacer()
-                        Text("1")
+                        Text(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1")
                             .foregroundStyle(Theme.zinc400)
                     }
 
-                    Link(destination: URL(string: "https://mcpguard.com")!) {
+                    Link(destination: URL(string: "https://apps.apple.com/app/id6740595079?action=write-review")!) {
                         HStack {
-                            Text("MCPGuard Website")
+                            Label("Rate App", systemImage: "star.fill")
                                 .foregroundStyle(.white)
                             Spacer()
                             Image(systemName: "arrow.up.right")
                                 .font(.caption)
                                 .foregroundStyle(Theme.zinc400)
-                                .accessibilityLabel("Opens in browser")
                         }
                     }
 
-                    Link(destination: URL(string: "https://mcpguard.com/privacy")!) {
-                        HStack {
-                            Text("Privacy Policy")
-                                .foregroundStyle(.white)
-                            Spacer()
-                            Image(systemName: "arrow.up.right")
-                                .font(.caption)
-                                .foregroundStyle(Theme.zinc400)
-                                .accessibilityLabel("Opens in browser")
-                        }
-                    }
-                } header: {
-                    Text("About")
-                }
-
-                // Help
-                Section("Help") {
                     NavigationLink {
                         SupportView()
                     } label: {
                         Label("Contact Support", systemImage: "envelope")
                     }
+                } header: {
+                    Text("About")
+                }
+
+                // Legal
+                Section {
+                    Link(destination: URL(string: "https://pandyclaw.com/privacy")!) {
+                        HStack {
+                            Label("Privacy Policy", systemImage: "hand.raised.fill")
+                                .foregroundStyle(.white)
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(Theme.zinc400)
+                        }
+                    }
+
+                    Link(destination: URL(string: "https://pandyclaw.com/terms")!) {
+                        HStack {
+                            Label("Terms of Service", systemImage: "doc.text.fill")
+                                .foregroundStyle(.white)
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(Theme.zinc400)
+                        }
+                    }
+                } header: {
+                    Text("Legal")
                 }
 
                 // Data

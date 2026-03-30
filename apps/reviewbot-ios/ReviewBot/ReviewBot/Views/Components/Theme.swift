@@ -33,6 +33,16 @@ enum Theme {
     // Semantic
     static let error   = Color(red: 0.94, green: 0.27, blue: 0.27)  // #ef4444
     static let warning = Color(red: 0.96, green: 0.62, blue: 0.04)  // #f59e0b
+
+    // Text
+    static let textPrimary = zinc50
+    static let textSecondary = zinc400
+
+    // Accent
+    static let accent = emerald500
+
+    // Section
+    static let sectionCornerRadius: CGFloat = 16
 }
 
 struct CardStyle: ViewModifier {
@@ -51,5 +61,23 @@ struct CardStyle: ViewModifier {
 extension View {
     func cardStyle() -> some View {
         modifier(CardStyle())
+    }
+}
+
+struct PrimaryButtonStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.headline)
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .frame(height: 52)
+            .background(Theme.emerald500)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+extension View {
+    func primaryButtonStyle() -> some View {
+        modifier(PrimaryButtonStyle())
     }
 }

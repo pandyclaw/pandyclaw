@@ -35,7 +35,6 @@ struct ProfileView: View {
                 // Account section
                 VStack(spacing: 16) {
                     if auth.isAuthenticated {
-                        // Signed in state
                         VStack(spacing: 12) {
                             Image(systemName: "person.crop.circle.fill")
                                 .font(.system(size: 48))
@@ -45,35 +44,6 @@ struct ProfileView: View {
                                 Text(email)
                                     .font(.subheadline)
                                     .foregroundStyle(.white.opacity(0.7))
-                            }
-
-                            if auth.isPro {
-                                Text("PRO")
-                                    .font(.caption.weight(.bold))
-                                    .foregroundStyle(.black)
-                                    .padding(.horizontal, 12)
-                                    .padding(.vertical, 4)
-                                    .background(Capsule().fill(Color("Emerald")))
-                            } else {
-                                Button {
-                                    let generator = UIImpactFeedbackGenerator(style: .medium)
-                                    generator.impactOccurred()
-                                    showPaywall = true
-                                } label: {
-                                    HStack(spacing: 6) {
-                                        Image(systemName: "crown.fill")
-                                        Text("Go Pro")
-                                            .font(.subheadline.weight(.semibold))
-                                    }
-                                    .foregroundStyle(.black)
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 12)
-                                    .background(
-                                        RoundedRectangle(cornerRadius: 10)
-                                            .fill(Color("Emerald"))
-                                    )
-                                }
-                                .buttonStyle(.plain)
                             }
 
                             Button {
@@ -92,7 +62,6 @@ struct ProfileView: View {
                             .buttonStyle(.plain)
                         }
                     } else {
-                        // Signed out state
                         VStack(spacing: 12) {
                             Image(systemName: "person.crop.circle")
                                 .font(.system(size: 48))
@@ -110,7 +79,6 @@ struct ProfileView: View {
                             .frame(height: 50)
                             .cornerRadius(10)
                             .overlay {
-                                // Intercept with our own handler
                                 Color.clear
                                     .contentShape(Rectangle())
                                     .onTapGesture {
@@ -135,7 +103,7 @@ struct ProfileView: View {
                 .padding(.horizontal, 20)
                 .padding(.bottom, 24)
 
-                // Topics section
+                // Preferences: Topics
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Your Topics")
                         .font(.headline)
@@ -176,7 +144,7 @@ struct ProfileView: View {
                     .padding(.horizontal, 20)
                 }
 
-                // TTS Speed section
+                // Preferences: Audio Speed
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Audio Speed")
                         .font(.headline)
@@ -204,7 +172,7 @@ struct ProfileView: View {
                 .padding(20)
                 .padding(.top, 12)
 
-                // Stats section
+                // Preferences: Stats
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Stats")
                         .font(.headline)
@@ -218,35 +186,156 @@ struct ProfileView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
 
-                // Help
+                // Pro
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Help")
+                    Text("Pro")
                         .font(.headline)
                         .foregroundStyle(.white)
 
-                    NavigationLink {
-                        SupportView()
-                    } label: {
-                        Label("Contact Support", systemImage: "envelope")
-                            .font(.subheadline.weight(.medium))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                    if auth.isPro {
+                        Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
+                            HStack {
+                                Label("Manage Subscription", systemImage: "creditcard")
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(.white)
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.caption)
+                                    .foregroundStyle(Color(hex: "#71717a"))
+                            }
                             .padding(.vertical, 12)
                             .padding(.horizontal, 16)
                             .background(
                                 RoundedRectangle(cornerRadius: 10)
                                     .fill(Color.white.opacity(0.08))
                             )
+                        }
+                    } else {
+                        Button {
+                            let generator = UIImpactFeedbackGenerator(style: .medium)
+                            generator.impactOccurred()
+                            showPaywall = true
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "crown.fill")
+                                Text("Go Pro")
+                                    .font(.subheadline.weight(.semibold))
+                            }
+                            .foregroundStyle(.black)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                            .background(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .fill(Color("Emerald"))
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
                 .padding(.horizontal, 20)
-                .padding(.top, 12)
+                .padding(.top, 20)
+
+                // About
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("About")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+
+                    VStack(spacing: 0) {
+                        aboutRow(label: "Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
+                        Divider().background(Color.white.opacity(0.08))
+                        aboutRow(label: "Build", value: Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1")
+                        Divider().background(Color.white.opacity(0.08))
+
+                        Link(destination: URL(string: "https://apps.apple.com/app/id6739154301?action=write-review")!) {
+                            HStack {
+                                Label("Rate App", systemImage: "star.fill")
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(.white)
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.caption)
+                                    .foregroundStyle(Color(hex: "#71717a"))
+                            }
+                            .padding(.vertical, 12)
+                            .padding(.horizontal, 16)
+                        }
+
+                        Divider().background(Color.white.opacity(0.08))
+
+                        NavigationLink {
+                            SupportView()
+                        } label: {
+                            HStack {
+                                Label("Contact Support", systemImage: "envelope")
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(.white)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.caption)
+                                    .foregroundStyle(Color(hex: "#71717a"))
+                            }
+                            .padding(.vertical, 12)
+                            .padding(.horizontal, 16)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .background(
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(Color(hex: "#18181b"))
+                    )
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 20)
+
+                // Legal
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Legal")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+
+                    VStack(spacing: 0) {
+                        Link(destination: URL(string: "https://pandyclaw.com/privacy")!) {
+                            HStack {
+                                Label("Privacy Policy", systemImage: "hand.raised.fill")
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(.white)
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.caption)
+                                    .foregroundStyle(Color(hex: "#71717a"))
+                            }
+                            .padding(.vertical, 12)
+                            .padding(.horizontal, 16)
+                        }
+
+                        Divider().background(Color.white.opacity(0.08))
+
+                        Link(destination: URL(string: "https://pandyclaw.com/terms")!) {
+                            HStack {
+                                Label("Terms of Service", systemImage: "doc.text.fill")
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(.white)
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.caption)
+                                    .foregroundStyle(Color(hex: "#71717a"))
+                            }
+                            .padding(.vertical, 12)
+                            .padding(.horizontal, 16)
+                        }
+                    }
+                    .background(
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(Color(hex: "#18181b"))
+                    )
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 20)
 
                 // Reset
                 Button {
                     UserDefaults.standard.set(false, forKey: "pulse-onboarded")
-                    // Force onboarding flow
                 } label: {
                     Text("Reset Onboarding")
                         .font(.subheadline)
@@ -262,6 +351,20 @@ struct ProfileView: View {
         .onAppear {
             selectedTopics = Set(prefs.selectedTopics)
         }
+    }
+
+    private func aboutRow(label: String, value: String) -> some View {
+        HStack {
+            Text(label)
+                .font(.subheadline)
+                .foregroundStyle(.white)
+            Spacer()
+            Text(value)
+                .font(.subheadline)
+                .foregroundStyle(Color(hex: "#71717a"))
+        }
+        .padding(.vertical, 12)
+        .padding(.horizontal, 16)
     }
 }
 
