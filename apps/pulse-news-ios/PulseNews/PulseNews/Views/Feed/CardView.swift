@@ -41,27 +41,32 @@ struct CardView: View {
                 }
                 .frame(height: 220)
 
-                // Bottom: Text content
+                // Bottom: Text content — flexible height, text never clips
                 VStack(alignment: .leading, spacing: 10) {
                     Text(card.headline)
                         .font(.system(size: 19, weight: .bold))
                         .foregroundStyle(.white)
                         .lineLimit(3)
+                        .minimumScaleFactor(0.85)        // shrink before truncating
                         .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true) // never clip vertically
 
                     Text(card.summary)
                         .font(.subheadline)
                         .foregroundStyle(Color(hex: "#a1a1aa"))
                         .lineLimit(3)
+                        .minimumScaleFactor(0.9)
                         .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
 
-                    Spacer()
+                    Spacer(minLength: 8)
 
                     // Footer
                     HStack {
                         Text(card.source)
                             .font(.caption.weight(.medium))
                             .foregroundStyle(Color(hex: "#71717a"))
+                            .lineLimit(1)
 
                         Text("·")
                             .foregroundStyle(Color(hex: "#52525b"))
@@ -69,6 +74,7 @@ struct CardView: View {
                         Text(card.timeAgo)
                             .font(.caption)
                             .foregroundStyle(Color(hex: "#71717a"))
+                            .lineLimit(1)
 
                         Spacer()
 
@@ -80,9 +86,10 @@ struct CardView: View {
                     Text("Tap to read more · Swipe to continue")
                         .font(.caption2)
                         .foregroundStyle(Color(hex: "#52525b"))
+                        .lineLimit(1)
                 }
                 .padding(20)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, minHeight: 160, alignment: .topLeading)
             }
             .background(Color(hex: "#18181b"))
             .clipShape(RoundedRectangle(cornerRadius: 20))

@@ -39,10 +39,13 @@ struct ArticleDetailView: View {
                             }
                         }
 
-                        // Headline
+                        // Headline — flexible so long titles never clip
                         Text(card.headline)
                             .font(.system(size: 24, weight: .bold))
                             .foregroundStyle(.white)
+                            .lineLimit(4)
+                            .minimumScaleFactor(0.85)
+                            .fixedSize(horizontal: false, vertical: true)
 
                         // Meta
                         HStack(spacing: 6) {

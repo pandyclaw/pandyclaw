@@ -18,6 +18,14 @@ final class TTSService: NSObject, ObservableObject, AVSpeechSynthesizerDelegate 
 
     func speak(_ text: String) {
         stop()
+        // Configure audio session for playback so TTS works even when
+        // the ringer switch is muted and doesn't conflict with other audio
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
+            try AVAudioSession.sharedInstance().setActive(true)
+        } catch {
+            // Non-fatal: proceed anyway — may not play over silent mode
+        }
 
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = preferredVoice()
@@ -81,6 +89,7 @@ final class TTSService: NSObject, ObservableObject, AVSpeechSynthesizerDelegate 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         DispatchQueue.main.async {
             self.isPlaying = false
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         }
     }
 

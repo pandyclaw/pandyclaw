@@ -46,7 +46,7 @@ struct SwipeCardStack: View {
                     .gesture(
                         index == currentIndex ? dragGesture : nil
                     )
-                    .animation(.interactiveSpring(response: 0.3), value: dragOffset)
+                    // No passive animation on dragOffset — gesture is driven directly
                 }
             } else {
                 // All cards swiped
@@ -133,8 +133,13 @@ struct SwipeCardStack: View {
     // MARK: - Drag gesture
 
     private var dragGesture: some Gesture {
-        DragGesture()
+        DragGesture(minimumDistance: 15, coordinateSpace: .local)
             .onChanged { value in
+                // Only track horizontal drags — ignore near-vertical gestures
+                // to avoid conflicts with system swipe-back and ScrollView
+                let dx = abs(value.translation.width)
+                let dy = abs(value.translation.height)
+                guard dx > dy else { return }   // must be more horizontal than vertical
                 dragOffset = value.translation
             }
             .onEnded { value in
