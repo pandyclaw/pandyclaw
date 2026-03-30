@@ -6,14 +6,13 @@ struct PaywallView: View {
     @State private var products: [Product] = []
     @State private var purchasing = false
     @State private var error: String?
-    
-    let monthlyId = "com.pandyclaw.contextkit.pro.monthly"
-    let annualId = "com.pandyclaw.contextkit.pro.annual"
+
+    let monthlyId  = "com.pandyclaw.contextkit.pro.monthly"
+    let annualId   = "com.pandyclaw.contextkit.pro.annual"
     let lifetimeId = "com.pandyclaw.contextkit.pro.lifetime"
-    let appName = "ContextKit"
-    let features = ["Unlimited token budget", "All framework templates", "Team sharing", "Priority analysis", "Cloud sync"]
-    let accentColor: Color = .green
-    
+    let appName    = "ContextKit"
+    let features   = ["Unlimited token budget", "All framework templates", "Team sharing", "Priority analysis", "Cloud sync"]
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -22,64 +21,58 @@ struct PaywallView: View {
                     VStack(spacing: 8) {
                         Text("Unlock \(appName) Pro")
                             .font(.title.bold())
-                            .foregroundColor(.white)
+                            .foregroundStyle(Theme.textPrimary)
                         Text("Get access to all premium features")
                             .font(.subheadline)
-                            .foregroundColor(.gray)
+                            .foregroundStyle(Theme.textSecondary)
                     }
                     .padding(.top, 20)
-                    
-                    // Features list
+
+                    // Features
                     VStack(alignment: .leading, spacing: 12) {
                         ForEach(features, id: \.self) { feature in
                             HStack(spacing: 12) {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(accentColor)
+                                    .foregroundStyle(Theme.accent)
                                 Text(feature)
-                                    .foregroundColor(.white)
+                                    .foregroundStyle(Theme.textPrimary)
                                     .font(.subheadline)
                             }
                         }
                     }
-                    .padding()
-                    .background(Color.white.opacity(0.05))
-                    .cornerRadius(16)
-                    
-                    // Pricing cards
+                    .padding(Theme.cardPadding)
+                    .background(Theme.card)
+                    .overlay(RoundedRectangle(cornerRadius: Theme.cardCornerRadius).stroke(Theme.border, lineWidth: 1))
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.cardCornerRadius))
+
+                    // Monthly / Annual cards
                     VStack(spacing: 12) {
-                        ForEach(products.sorted(by: { $0.price < $1.price })) { product in
-                            Button {
-                                Task { await purchase(product) }
-                            } label: {
+                        ForEach(products.filter { $0.id != lifetimeId }.sorted(by: { $0.price < $1.price })) { product in
+                            let isAnnual = product.subscription?.subscriptionPeriod.unit == .year
+                            Button { Task { await purchase(product) } } label: {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 4) {
-                                        Text(product.subscription?.subscriptionPeriod.unit == .year ? "Annual" : "Monthly")
+                                        Text(isAnnual ? "Annual" : "Monthly")
                                             .font(.headline)
-                                            .foregroundColor(.white)
-                                        if product.subscription?.subscriptionPeriod.unit == .year {
+                                            .foregroundStyle(Theme.textPrimary)
+                                        if isAnnual {
                                             Text("Best Value — Save 33%+")
                                                 .font(.caption)
-                                                .foregroundColor(accentColor)
+                                                .foregroundStyle(Theme.accent)
                                         }
                                     }
                                     Spacer()
                                     Text(product.displayPrice)
                                         .font(.title3.bold())
-                                        .foregroundColor(.white)
+                                        .foregroundStyle(Theme.textPrimary)
                                 }
-                                .padding()
-                                .background(
-                                    product.subscription?.subscriptionPeriod.unit == .year
-                                    ? accentColor.opacity(0.2) : Color.white.opacity(0.05)
-                                )
-                                .cornerRadius(12)
+                                .padding(Theme.cardPadding)
+                                .background(isAnnual ? Theme.accent.opacity(0.15) : Theme.card)
                                 .overlay(
-                                    RoundedRectangle(cornerRadius: 12)
-                                        .stroke(
-                                            product.subscription?.subscriptionPeriod.unit == .year
-                                            ? accentColor : Color.clear, lineWidth: 2
-                                        )
+                                    RoundedRectangle(cornerRadius: Theme.buttonCornerRadius)
+                                        .stroke(isAnnual ? Theme.accent : Theme.border, lineWidth: isAnnual ? 2 : 1)
                                 )
+                                .clipShape(RoundedRectangle(cornerRadius: Theme.buttonCornerRadius))
                             }
                             .disabled(purchasing)
                         }
@@ -87,122 +80,94 @@ struct PaywallView: View {
 
                     // Lifetime card
                     if let lifetime = products.first(where: { $0.id == lifetimeId }) {
-                        Button {
-                            Task { await purchase(lifetime) }
-                        } label: {
+                        Button { Task { await purchase(lifetime) } } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
                                     HStack(spacing: 6) {
                                         Text("Lifetime Pro")
                                             .font(.headline)
-                                            .foregroundColor(.white)
+                                            .foregroundStyle(Theme.textPrimary)
                                         Text("One-Time")
                                             .font(.caption2.weight(.semibold))
-                                            .foregroundColor(Theme.emerald)
+                                            .foregroundStyle(Theme.accent)
                                             .padding(.horizontal, 6)
                                             .padding(.vertical, 2)
-                                            .background(Theme.emerald.opacity(0.15))
+                                            .background(Theme.accent.opacity(0.15))
                                             .clipShape(Capsule())
                                     }
                                     Text("Own it forever")
                                         .font(.caption)
-                                        .foregroundColor(Theme.emerald)
+                                        .foregroundStyle(Theme.accent)
                                 }
                                 Spacer()
                                 VStack(alignment: .trailing, spacing: 2) {
                                     Text(lifetime.displayPrice)
                                         .font(.title3.bold())
-                                        .foregroundColor(.white)
+                                        .foregroundStyle(Theme.textPrimary)
                                     Text("one time")
                                         .font(.caption2)
-                                        .foregroundColor(Theme.zinc400)
+                                        .foregroundStyle(Theme.textSecondary)
                                 }
                             }
-                            .padding()
-                            .background(Theme.zinc800)
-                            .cornerRadius(12)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 12)
-                                    .stroke(Theme.emerald, lineWidth: 1.5)
-                            )
+                            .padding(Theme.cardPadding)
+                            .background(Theme.card)
+                            .overlay(RoundedRectangle(cornerRadius: Theme.buttonCornerRadius).stroke(Theme.accent, lineWidth: 1.5))
+                            .clipShape(RoundedRectangle(cornerRadius: Theme.buttonCornerRadius))
                         }
                         .disabled(purchasing)
                     }
 
-                    if purchasing {
-                        ProgressView()
-                            .tint(accentColor)
-                    }
-                    
+                    if purchasing { ProgressView().tint(Theme.accent) }
                     if let error {
                         Text(error)
                             .font(.caption)
-                            .foregroundColor(.red)
+                            .foregroundStyle(Theme.error)
                     }
-                    
-                    // Restore
-                    Button("Restore Purchases") {
-                        Task { await restorePurchases() }
-                    }
-                    .font(.footnote)
-                    .foregroundColor(.gray)
-                    
-                    // Legal
+
+                    Button("Restore Purchases") { Task { await restorePurchases() } }
+                        .font(.footnote)
+                        .foregroundStyle(Theme.textSecondary)
+
                     Text("Payment is charged to your Apple ID. Subscription auto-renews unless cancelled 24 hours before the end of the current period.")
                         .font(.caption2)
-                        .foregroundColor(.gray.opacity(0.6))
+                        .foregroundStyle(Theme.textSecondary.opacity(0.6))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
                 }
                 .padding()
             }
-            .background(Color(uiColor: UIColor(red: 0.09, green: 0.09, blue: 0.11, alpha: 1)))
+            .background(Theme.background)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Close") { dismiss() }
-                        .foregroundColor(.gray)
+                        .foregroundStyle(Theme.textSecondary)
                 }
             }
         }
         .task { await loadProducts() }
     }
-    
+
     private func loadProducts() async {
-        do {
-            products = try await Product.products(for: [monthlyId, annualId, lifetimeId])
-        } catch {
-            self.error = "Could not load products"
-        }
+        do { products = try await Product.products(for: [monthlyId, annualId, lifetimeId]) }
+        catch { self.error = "Could not load products" }
     }
-    
+
     private func purchase(_ product: Product) async {
-        purchasing = true
-        error = nil
+        purchasing = true; error = nil
         do {
             let result = try await product.purchase()
             switch result {
             case .success(let verification):
-                switch verification {
-                case .verified(_):
-                    dismiss()
-                case .unverified:
-                    self.error = "Purchase could not be verified"
-                }
-            case .userCancelled:
-                break
-            case .pending:
-                self.error = "Purchase pending approval"
-            @unknown default:
-                break
+                if case .verified = verification { dismiss() }
+                else { self.error = "Purchase could not be verified" }
+            case .userCancelled: break
+            case .pending: self.error = "Purchase pending approval"
+            @unknown default: break
             }
-        } catch {
-            self.error = error.localizedDescription
-        }
+        } catch { self.error = error.localizedDescription }
         purchasing = false
     }
-    
-    private func restorePurchases() async {
-        try? await AppStore.sync()
-    }
+
+    private func restorePurchases() async { try? await AppStore.sync() }
 }

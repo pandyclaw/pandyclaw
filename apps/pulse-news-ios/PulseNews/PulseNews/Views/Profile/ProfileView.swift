@@ -6,388 +6,183 @@ struct ProfileView: View {
     @Environment(AuthViewModel.self) private var auth
     @State private var selectedTopics: Set<String> = []
     @State private var showPaywall = false
-
-    private let columns = [
-        GridItem(.flexible(), spacing: 12),
-        GridItem(.flexible(), spacing: 12),
-    ]
+    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                // Header
+        NavigationStack {
+            List {
+                accountSection
+                topicsSection
+                audioSpeedSection
+                proSection
+                aboutSection
+                legalSection
+            }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background)
+            .navigationTitle("Profile")
+            .tint(Theme.accent)
+            .sheet(isPresented: $showPaywall) { PaywallView() }
+        }
+        .onAppear { selectedTopics = Set(prefs.selectedTopics) }
+    }
+
+    @ViewBuilder private var accountSection: some View {
+        Section {
+            if auth.isAuthenticated {
                 HStack {
+                    Image(systemName: "person.crop.circle.fill").font(.title2).foregroundStyle(Theme.accent)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("PULSE")
-                            .font(.system(size: 12, weight: .bold, design: .monospaced))
-                            .foregroundStyle(.red)
-                            .tracking(3)
-                        Text("Profile")
-                            .font(.title2.weight(.bold))
-                            .foregroundStyle(.white)
+                        Text("Signed In").font(.subheadline.weight(.medium)).foregroundStyle(Theme.textPrimary)
+                        if let email = auth.user?.email {
+                            Text(email).font(.caption).foregroundStyle(Theme.textSecondary)
+                        }
                     }
                     Spacer()
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 8)
-                .padding(.bottom, 24)
-
-                // Account section
-                VStack(spacing: 16) {
-                    if auth.isAuthenticated {
-                        VStack(spacing: 12) {
-                            Image(systemName: "person.crop.circle.fill")
-                                .font(.system(size: 48))
-                                .foregroundStyle(Color("Emerald"))
-
-                            if let email = auth.user?.email {
-                                Text(email)
-                                    .font(.subheadline)
-                                    .foregroundStyle(.white.opacity(0.7))
-                            }
-
-                            Button {
-                                Task { await auth.signOut() }
-                            } label: {
-                                Text("Sign Out")
-                                    .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(.red)
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 12)
-                                    .background(
-                                        RoundedRectangle(cornerRadius: 10)
-                                            .fill(Color.red.opacity(0.12))
-                                    )
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    } else {
-                        VStack(spacing: 12) {
-                            Image(systemName: "person.crop.circle")
-                                .font(.system(size: 48))
-                                .foregroundStyle(Color(hex: "#71717a"))
-
-                            Text("Sign in to sync your preferences and unlock Pro features.")
-                                .font(.subheadline)
-                                .foregroundStyle(Color(hex: "#a1a1aa"))
-                                .multilineTextAlignment(.center)
-
-                            SignInWithAppleButton(.signIn) { request in
-                                request.requestedScopes = [.email, .fullName]
-                            } onCompletion: { _ in }
-                            .signInWithAppleButtonStyle(.white)
-                            .frame(height: 50)
-                            .cornerRadius(10)
-                            .overlay {
-                                Color.clear
-                                    .contentShape(Rectangle())
-                                    .onTapGesture {
-                                        Task { await auth.signInWithApple() }
-                                    }
-                            }
-                        }
-                    }
-
-                    if let error = auth.errorMessage {
-                        Text(error)
-                            .font(.caption)
-                            .foregroundStyle(.red)
-                            .multilineTextAlignment(.center)
-                    }
+                Button(role: .destructive) { Task { await auth.signOut() } } label: {
+                    HStack { Spacer(); Text("Sign Out"); Spacer() }
                 }
-                .padding(20)
-                .background(
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(Color(hex: "#18181b"))
-                )
-                .padding(.horizontal, 20)
-                .padding(.bottom, 24)
+            } else {
+                SignInWithAppleButton(.signIn) { req in req.requestedScopes = [.email, .fullName] }
+                    onCompletion: { _ in Task { await auth.signInWithApple() } }
+                    .signInWithAppleButtonStyle(.white).frame(height: 44)
+            }
+            if let e = auth.errorMessage { Text(e).font(.caption).foregroundStyle(Theme.error) }
+        } header: { Text("Account").foregroundStyle(Theme.textSecondary) }
+        .listRowBackground(Theme.card)
+    }
 
-                // Preferences: Topics
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("Your Topics")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 20)
-
-                    if !auth.isPro {
-                        Text("Free: \(selectedTopics.count)/3 topics")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .padding(.horizontal, 20)
-                    }
-
-                    LazyVGrid(columns: columns, spacing: 12) {
-                        ForEach(Topic.all) { topic in
-                            let isSelected = selectedTopics.contains(topic.id)
-                            let atLimit = !auth.isPro && selectedTopics.count >= 3 && !isSelected
-                            TopicChip(
-                                topic: topic,
-                                isSelected: isSelected,
-                                showProBadge: atLimit
-                            ) {
-                                withAnimation(.spring(response: 0.3)) {
-                                    if isSelected {
-                                        if selectedTopics.count > 2 {
-                                            selectedTopics.remove(topic.id)
-                                        }
-                                    } else if atLimit {
-                                        showPaywall = true
-                                    } else {
-                                        selectedTopics.insert(topic.id)
-                                    }
-                                }
-                                prefs.selectedTopics = Array(selectedTopics)
-                            }
-                        }
-                    }
-                    .padding(.horizontal, 20)
-                }
-
-                // Preferences: Audio Speed
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Audio Speed")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-
-                    HStack(spacing: 12) {
-                        ForEach([1.0, 1.5, 2.0], id: \.self) { speed in
-                            Button {
-                                prefs.ttsSpeed = speed
-                            } label: {
-                                Text("\(speed, specifier: speed == 1.0 ? "%.0f" : "%.1f")x")
-                                    .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(prefs.ttsSpeed == speed ? .black : .white.opacity(0.7))
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 12)
-                                    .background(
-                                        RoundedRectangle(cornerRadius: 10)
-                                            .fill(prefs.ttsSpeed == speed ? Color("Emerald") : Color.white.opacity(0.08))
-                                    )
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-                }
-                .padding(20)
-                .padding(.top, 12)
-
-                // Preferences: Stats
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Stats")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-
-                    HStack(spacing: 12) {
-                        StatBox(value: "\(prefs.selectedTopics.count)", label: "Topics")
-                        StatBox(value: "\(prefs.savedCardIds.count)", label: "Saved")
-                    }
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 8)
-
-                // Pro
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Pro")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-
-                    if auth.isPro {
-                        Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
-                            HStack {
-                                Label("Manage Subscription", systemImage: "creditcard")
-                                    .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(.white)
-                                Spacer()
-                                Image(systemName: "arrow.up.right")
-                                    .font(.caption)
-                                    .foregroundStyle(Color(hex: "#71717a"))
-                            }
-                            .padding(.vertical, 12)
-                            .padding(.horizontal, 16)
-                            .background(
-                                RoundedRectangle(cornerRadius: 10)
-                                    .fill(Color.white.opacity(0.08))
-                            )
-                        }
-                    } else {
-                        Button {
-                            let generator = UIImpactFeedbackGenerator(style: .medium)
-                            generator.impactOccurred()
-                            showPaywall = true
-                        } label: {
-                            HStack(spacing: 6) {
-                                Image(systemName: "crown.fill")
-                                Text("Go Pro")
-                                    .font(.subheadline.weight(.semibold))
-                            }
-                            .foregroundStyle(.black)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(
-                                RoundedRectangle(cornerRadius: 10)
-                                    .fill(Color("Emerald"))
-                            )
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 20)
-
-                // About
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("About")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-
-                    VStack(spacing: 0) {
-                        aboutRow(label: "Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
-                        Divider().background(Color.white.opacity(0.08))
-                        aboutRow(label: "Build", value: Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1")
-                        Divider().background(Color.white.opacity(0.08))
-
-                        Link(destination: URL(string: "https://apps.apple.com/app/id6739154301?action=write-review")!) {
-                            HStack {
-                                Label("Rate App", systemImage: "star.fill")
-                                    .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(.white)
-                                Spacer()
-                                Image(systemName: "arrow.up.right")
-                                    .font(.caption)
-                                    .foregroundStyle(Color(hex: "#71717a"))
-                            }
-                            .padding(.vertical, 12)
-                            .padding(.horizontal, 16)
-                        }
-
-                        Divider().background(Color.white.opacity(0.08))
-
-                        NavigationLink {
-                            SupportView()
-                        } label: {
-                            HStack {
-                                Label("Contact Support", systemImage: "envelope")
-                                    .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(.white)
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .font(.caption)
-                                    .foregroundStyle(Color(hex: "#71717a"))
-                            }
-                            .padding(.vertical, 12)
-                            .padding(.horizontal, 16)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    .background(
-                        RoundedRectangle(cornerRadius: 10)
-                            .fill(Color(hex: "#18181b"))
-                    )
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 20)
-
-                // Legal
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Legal")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-
-                    VStack(spacing: 0) {
-                        Link(destination: URL(string: "https://pandyclaw.com/privacy")!) {
-                            HStack {
-                                Label("Privacy Policy", systemImage: "hand.raised.fill")
-                                    .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(.white)
-                                Spacer()
-                                Image(systemName: "arrow.up.right")
-                                    .font(.caption)
-                                    .foregroundStyle(Color(hex: "#71717a"))
-                            }
-                            .padding(.vertical, 12)
-                            .padding(.horizontal, 16)
-                        }
-
-                        Divider().background(Color.white.opacity(0.08))
-
-                        Link(destination: URL(string: "https://pandyclaw.com/terms")!) {
-                            HStack {
-                                Label("Terms of Service", systemImage: "doc.text.fill")
-                                    .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(.white)
-                                Spacer()
-                                Image(systemName: "arrow.up.right")
-                                    .font(.caption)
-                                    .foregroundStyle(Color(hex: "#71717a"))
-                            }
-                            .padding(.vertical, 12)
-                            .padding(.horizontal, 16)
-                        }
-                    }
-                    .background(
-                        RoundedRectangle(cornerRadius: 10)
-                            .fill(Color(hex: "#18181b"))
-                    )
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 20)
-
-                // Reset
-                Button {
-                    UserDefaults.standard.set(false, forKey: "pulse-onboarded")
-                } label: {
-                    Text("Reset Onboarding")
-                        .font(.subheadline)
-                        .foregroundStyle(Color(hex: "#71717a"))
-                        .padding(.top, 32)
+    @ViewBuilder private var topicsSection: some View {
+        Section {
+            if !auth.isPro {
+                HStack {
+                    Text("Topics selected").foregroundStyle(Theme.textPrimary)
+                    Spacer()
+                    Text("\(selectedTopics.count)/3 (Free)").foregroundStyle(Theme.textSecondary).font(.caption)
                 }
             }
-        }
-        .background(Color(hex: "#0a0a0a"))
-        .sheet(isPresented: $showPaywall) {
-            PaywallView()
-        }
-        .onAppear {
-            selectedTopics = Set(prefs.selectedTopics)
-        }
+            LazyVGrid(columns: columns, spacing: 10) {
+                ForEach(Topic.all) { topic in
+                    let sel = selectedTopics.contains(topic.id)
+                    let limit = !auth.isPro && selectedTopics.count >= 3 && !sel
+                    TopicChip(topic: topic, isSelected: sel, showProBadge: limit) {
+                        withAnimation(.spring(response: 0.3)) {
+                            if sel { if selectedTopics.count > 2 { selectedTopics.remove(topic.id) } }
+                            else if limit { showPaywall = true }
+                            else { selectedTopics.insert(topic.id) }
+                        }
+                        prefs.selectedTopics = Array(selectedTopics)
+                    }
+                }
+            }
+            .padding(.vertical, 4)
+        } header: { Text("Topics").foregroundStyle(Theme.textSecondary) }
+        .listRowBackground(Theme.card)
     }
 
-    private func aboutRow(label: String, value: String) -> some View {
-        HStack {
-            Text(label)
-                .font(.subheadline)
-                .foregroundStyle(.white)
-            Spacer()
-            Text(value)
-                .font(.subheadline)
-                .foregroundStyle(Color(hex: "#71717a"))
-        }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 16)
+    @ViewBuilder private var audioSpeedSection: some View {
+        Section {
+            HStack(spacing: 12) {
+                ForEach([1.0, 1.5, 2.0], id: \.self) { speed in
+                    Button { prefs.ttsSpeed = speed } label: {
+                        Text("\(speed, specifier: speed == 1.0 ? "%.0f" : "%.1f")x")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(prefs.ttsSpeed == speed ? Theme.background : Theme.textPrimary)
+                            .frame(maxWidth: .infinity).padding(.vertical, 10)
+                            .background(RoundedRectangle(cornerRadius: 8)
+                                .fill(prefs.ttsSpeed == speed ? Theme.accent : Theme.border))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.vertical, 4)
+        } header: { Text("Audio Speed").foregroundStyle(Theme.textSecondary) }
+        .listRowBackground(Theme.card)
+    }
+
+    @ViewBuilder private var proSection: some View {
+        Section {
+            if auth.isPro {
+                Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
+                    HStack {
+                        Label("Manage Subscription", systemImage: "creditcard").foregroundStyle(Theme.textPrimary)
+                        Spacer()
+                        Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(Theme.textSecondary)
+                    }
+                }
+            } else {
+                Button { showPaywall = true } label: {
+                    HStack {
+                        Image(systemName: "crown.fill").foregroundStyle(Theme.accent)
+                        Text("Go Pro").foregroundStyle(Theme.textPrimary)
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.textSecondary)
+                    }
+                }
+            }
+        } header: { Text("Pro").foregroundStyle(Theme.textSecondary) }
+        .listRowBackground(Theme.card)
+    }
+
+    @ViewBuilder private var aboutSection: some View {
+        Section {
+            HStack {
+                Text("Version").foregroundStyle(Theme.textPrimary)
+                Spacer()
+                Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
+                    .foregroundStyle(Theme.textSecondary)
+            }
+            HStack {
+                Text("Build").foregroundStyle(Theme.textPrimary)
+                Spacer()
+                Text(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1")
+                    .foregroundStyle(Theme.textSecondary)
+            }
+            Link(destination: URL(string: "https://apps.apple.com/app/id6739154301?action=write-review")!) {
+                HStack {
+                    Label("Rate App", systemImage: "star.fill").foregroundStyle(Theme.textPrimary)
+                    Spacer()
+                    Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(Theme.textSecondary)
+                }
+            }
+            NavigationLink { SupportView() } label: {
+                Label("Contact Support", systemImage: "envelope").foregroundStyle(Theme.textPrimary)
+            }
+        } header: { Text("About").foregroundStyle(Theme.textSecondary) }
+        .listRowBackground(Theme.card)
+    }
+
+    @ViewBuilder private var legalSection: some View {
+        Section {
+            Link(destination: URL(string: "https://pandyclaw.com/privacy")!) {
+                HStack {
+                    Label("Privacy Policy", systemImage: "hand.raised.fill").foregroundStyle(Theme.textPrimary)
+                    Spacer()
+                    Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(Theme.textSecondary)
+                }
+            }
+            Link(destination: URL(string: "https://pandyclaw.com/terms")!) {
+                HStack {
+                    Label("Terms of Service", systemImage: "doc.text.fill").foregroundStyle(Theme.textPrimary)
+                    Spacer()
+                    Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(Theme.textSecondary)
+                }
+            }
+        } header: { Text("Legal").foregroundStyle(Theme.textSecondary) }
+        .listRowBackground(Theme.card)
     }
 }
-
-// MARK: - Stat Box
 
 struct StatBox: View {
     let value: String
     let label: String
-
     var body: some View {
         VStack(spacing: 4) {
-            Text(value)
-                .font(.title.weight(.bold))
-                .foregroundStyle(Color("Emerald"))
-            Text(label)
-                .font(.caption)
-                .foregroundStyle(Color(hex: "#71717a"))
+            Text(value).font(.title.weight(.bold)).foregroundStyle(Theme.accent)
+            Text(label).font(.caption).foregroundStyle(Theme.textSecondary)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 16)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color(hex: "#18181b"))
-        )
+        .frame(maxWidth: .infinity).padding(.vertical, 16)
+        .background(RoundedRectangle(cornerRadius: Theme.cardCornerRadius).fill(Theme.card))
     }
 }

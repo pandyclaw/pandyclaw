@@ -26,7 +26,7 @@ struct SettingsView: View {
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Scan Depth")
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Theme.textPrimary)
                         Picker("Scan Depth", selection: $scanDepth) {
                             ForEach(0..<scanDepthLabels.count, id: \.self) { i in
                                 Text(scanDepthLabels[i]).tag(i)
@@ -36,7 +36,7 @@ struct SettingsView: View {
                     }
                     .padding(.vertical, 4)
                 } header: {
-                    Text("Scan Preferences")
+                    Text("Scan Preferences").foregroundStyle(Theme.textSecondary)
                 } footer: {
                     Text("Quick scans check TLS and auth only. Standard runs all 5 checks. Deep includes header analysis and protocol version checks.")
                 }
@@ -57,7 +57,7 @@ struct SettingsView: View {
                         Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
                             HStack {
                                 Label("Manage Subscription", systemImage: "creditcard")
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(Theme.textPrimary)
                                 Spacer()
                                 Image(systemName: "arrow.up.right")
                                     .font(.caption2)
@@ -70,7 +70,7 @@ struct SettingsView: View {
                         } label: {
                             Label {
                                 Text("Go Pro")
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(Theme.textPrimary)
                             } icon: {
                                 Image(systemName: "crown.fill")
                                     .foregroundStyle(Theme.emerald)
@@ -99,7 +99,7 @@ struct SettingsView: View {
                     Link(destination: URL(string: "https://apps.apple.com/app/id6740595079?action=write-review")!) {
                         HStack {
                             Label("Rate App", systemImage: "star.fill")
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.textPrimary)
                             Spacer()
                             Image(systemName: "arrow.up.right")
                                 .font(.caption)
@@ -121,7 +121,7 @@ struct SettingsView: View {
                     Link(destination: URL(string: "https://pandyclaw.com/privacy")!) {
                         HStack {
                             Label("Privacy Policy", systemImage: "hand.raised.fill")
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.textPrimary)
                             Spacer()
                             Image(systemName: "arrow.up.right")
                                 .font(.caption)
@@ -132,7 +132,7 @@ struct SettingsView: View {
                     Link(destination: URL(string: "https://pandyclaw.com/terms")!) {
                         HStack {
                             Label("Terms of Service", systemImage: "doc.text.fill")
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.textPrimary)
                             Spacer()
                             Image(systemName: "arrow.up.right")
                                 .font(.caption)
@@ -172,7 +172,7 @@ struct SettingsView: View {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Signed In")
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.textPrimary)
                             if let email = auth.userEmail {
                                 Text(email)
                                     .font(.caption)

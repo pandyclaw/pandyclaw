@@ -20,7 +20,7 @@ struct SettingsView: View {
                     Toggle(isOn: $polymarketEnabled) {
                         Label {
                             Text("Polymarket")
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.textPrimary)
                         } icon: {
                             Image(systemName: "globe")
                                 .foregroundStyle(Theme.emerald)
@@ -31,7 +31,7 @@ struct SettingsView: View {
                     Toggle(isOn: $kalshiEnabled) {
                         Label {
                             Text("Kalshi")
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.textPrimary)
                         } icon: {
                             Image(systemName: "building.columns")
                                 .foregroundStyle(Theme.low)
@@ -44,7 +44,7 @@ struct SettingsView: View {
                     Toggle(isOn: $convergenceAlerts) {
                         Label {
                             Text("Convergence Alerts")
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.textPrimary)
                         } icon: {
                             Image(systemName: "arrow.triangle.merge")
                                 .foregroundStyle(Theme.emerald)
@@ -55,7 +55,7 @@ struct SettingsView: View {
                     Toggle(isOn: $priceAlerts) {
                         Label {
                             Text("Price Alerts")
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.textPrimary)
                         } icon: {
                             Image(systemName: "bell.badge")
                                 .foregroundStyle(Theme.medium)
@@ -70,7 +70,7 @@ struct SettingsView: View {
                         Link(destination: URL(string: "https://apps.apple.com/account/subscriptions")!) {
                             HStack {
                                 Label("Manage Subscription", systemImage: "creditcard")
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(Theme.textPrimary)
                                 Spacer()
                                 Image(systemName: "arrow.up.right")
                                     .font(.caption2)
@@ -83,7 +83,7 @@ struct SettingsView: View {
                         } label: {
                             Label {
                                 Text("Go Pro")
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(Theme.textPrimary)
                             } icon: {
                                 Image(systemName: "crown.fill")
                                     .foregroundStyle(Theme.emerald)
@@ -96,7 +96,7 @@ struct SettingsView: View {
                 Section("About") {
                     HStack {
                         Text("Version")
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Theme.textPrimary)
                         Spacer()
                         Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
                             .foregroundStyle(Theme.zinc500)
@@ -104,7 +104,7 @@ struct SettingsView: View {
 
                     HStack {
                         Text("Build")
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Theme.textPrimary)
                         Spacer()
                         Text(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1")
                             .foregroundStyle(Theme.zinc500)
@@ -113,7 +113,7 @@ struct SettingsView: View {
                     Link(destination: URL(string: "https://apps.apple.com/app/id6740595472?action=write-review")!) {
                         HStack {
                             Label("Rate App", systemImage: "star.fill")
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.textPrimary)
                             Spacer()
                             Image(systemName: "arrow.up.right")
                                 .font(.caption)
@@ -133,7 +133,7 @@ struct SettingsView: View {
                     Link(destination: URL(string: "https://pandyclaw.com/privacy")!) {
                         HStack {
                             Label("Privacy Policy", systemImage: "hand.raised.fill")
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.textPrimary)
                             Spacer()
                             Image(systemName: "arrow.up.right")
                                 .font(.caption)
@@ -144,7 +144,7 @@ struct SettingsView: View {
                     Link(destination: URL(string: "https://pandyclaw.com/terms")!) {
                         HStack {
                             Label("Terms of Service", systemImage: "doc.text.fill")
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.textPrimary)
                             Spacer()
                             Image(systemName: "arrow.up.right")
                                 .font(.caption)
@@ -170,7 +170,7 @@ struct SettingsView: View {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Signed In")
-                                .foregroundStyle(.white)
+                                .foregroundStyle(Theme.textPrimary)
                             if let email = auth.userEmail {
                                 Text(email)
                                     .font(.caption)
