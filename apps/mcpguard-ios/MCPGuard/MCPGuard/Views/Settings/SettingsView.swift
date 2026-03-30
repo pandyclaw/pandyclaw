@@ -94,6 +94,7 @@ struct SettingsView: View {
                             Image(systemName: "arrow.up.right")
                                 .font(.caption)
                                 .foregroundStyle(Theme.zinc400)
+                                .accessibilityLabel("Opens in browser")
                         }
                     }
 
@@ -105,6 +106,7 @@ struct SettingsView: View {
                             Image(systemName: "arrow.up.right")
                                 .font(.caption)
                                 .foregroundStyle(Theme.zinc400)
+                                .accessibilityLabel("Opens in browser")
                         }
                     }
                 } header: {

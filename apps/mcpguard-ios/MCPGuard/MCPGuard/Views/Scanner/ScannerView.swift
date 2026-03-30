@@ -53,6 +53,7 @@ struct ScannerView: View {
                         }
                         .disabled(engine.isScanning)
                         .opacity(engine.isScanning ? 0.5 : 1)
+                        .accessibilityLabel("Start security scan")
                     }
 
                     // Error
@@ -82,8 +83,21 @@ struct ScannerView: View {
                 }
                 .padding()
             }
+            .dismissKeyboardOnTap()
+            .scrollDismissesKeyboard(.interactively)
             .background(Theme.background)
             .navigationTitle("Scanner")
+            .refreshable {
+                if !urlText.isEmpty {
+                    engine.scan(urlString: urlText)
+                }
+            }
+            .onChange(of: engine.isScanning) { wasScanning, isNowScanning in
+                if wasScanning && !isNowScanning && engine.result != nil {
+                    let generator = UINotificationFeedbackGenerator()
+                    generator.notificationOccurred(.success)
+                }
+            }
         }
     }
 

@@ -42,6 +42,7 @@ struct ResultsDetailView: View {
                         Image(systemName: item.passed ? "checkmark.circle.fill" : "xmark.circle.fill")
                             .foregroundStyle(item.passed ? Theme.emerald : Theme.critical)
                             .font(.subheadline)
+                            .accessibilityLabel(item.passed ? "Passed" : "Failed")
 
                         Text(item.name)
                             .font(.subheadline)
@@ -170,6 +171,7 @@ private struct FindingCard: View {
                     Image(systemName: isExpanded ? "minus" : "plus")
                         .font(.caption)
                         .foregroundStyle(Theme.zinc500)
+                        .accessibilityLabel(isExpanded ? "Collapse finding" : "Expand finding")
                 }
                 .padding(12)
             }

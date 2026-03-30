@@ -8,10 +8,15 @@ struct SupportView: View {
     @State private var sending = false
     @State private var sent = false
     @State private var error: String?
-    
+
+    enum SupportField: Hashable {
+        case email, subject, message
+    }
+    @FocusState private var focusedField: SupportField?
+
     let appName = "MCPGuard"
     let apiBaseURL = "https://mcpguard.vercel.app"
-    
+
     var body: some View {
         NavigationStack {
             Form {
@@ -20,11 +25,14 @@ struct SupportView: View {
                         .textContentType(.emailAddress)
                         .keyboardType(.emailAddress)
                         .autocapitalization(.none)
+                        .focused($focusedField, equals: .email)
                 }
                 Section("Details") {
                     TextField("Subject", text: $subject)
+                        .focused($focusedField, equals: .subject)
                     TextEditor(text: $message)
                         .frame(minHeight: 120)
+                        .focused($focusedField, equals: .message)
                 }
                 if let error {
                     Section { Text(error).foregroundColor(.red).font(.caption) }
@@ -38,11 +46,16 @@ struct SupportView: View {
                     }
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Support")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(sending ? "Sending..." : "Send") { Task { await send() } }
                         .disabled(email.isEmpty || message.isEmpty || sending || sent)
+                }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done") { focusedField = nil }
                 }
             }
             .onAppear {

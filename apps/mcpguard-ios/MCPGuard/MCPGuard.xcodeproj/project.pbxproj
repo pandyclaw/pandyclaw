@@ -24,6 +24,7 @@
 		A10015 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10015; };
 		A10016 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10017; };
 		A10017 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10018; };
+		A10018 /* ViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10019; };
 		D10002 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = P10002; };
 /* End PBXBuildFile section */
 
@@ -46,6 +47,7 @@
 		B10016 /* MCPGuard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MCPGuard.entitlements; sourceTree = "<group>"; };
 		B10017 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		B10018 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
+		B10019 /* ViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewExtensions.swift; sourceTree = "<group>"; };
 		C10001 /* MCPGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MCPGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -86,6 +88,7 @@
 				E10003 /* Theme */,
 				E10004 /* Models */,
 				E10005 /* Services */,
+				E10014 /* Extensions */,
 				E10006 /* Views */,
 				B10013 /* Assets.xcassets */,
 			);
@@ -182,6 +185,14 @@
 			path = Support;
 			sourceTree = "<group>";
 		};
+		E10014 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				B10019 /* ViewExtensions.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -273,6 +284,7 @@
 				A10015 /* AuthViewModel.swift in Sources */,
 				A10016 /* PaywallView.swift in Sources */,
 				A10017 /* SupportView.swift in Sources */,
+				A10018 /* ViewExtensions.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -403,10 +415,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = MCPGuard/MCPGuard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_CFBundleDisplayName = MCPGuard;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -435,10 +448,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = MCPGuard/MCPGuard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_CFBundleDisplayName = MCPGuard;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
