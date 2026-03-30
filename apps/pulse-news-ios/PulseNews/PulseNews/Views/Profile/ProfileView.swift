@@ -56,6 +56,8 @@ struct ProfileView: View {
                                     .background(Capsule().fill(Color("Emerald")))
                             } else {
                                 Button {
+                                    let generator = UIImpactFeedbackGenerator(style: .medium)
+                                    generator.impactOccurred()
                                     showPaywall = true
                                 } label: {
                                     HStack(spacing: 6) {

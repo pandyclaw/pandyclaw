@@ -116,6 +116,8 @@ struct ArticleDetailView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
+                    let generator = UIImpactFeedbackGenerator(style: .light)
+                    generator.impactOccurred()
                     if prefs.isCardSaved(card.id) {
                         prefs.unsaveCard(card.id)
                     } else {
@@ -125,12 +127,14 @@ struct ArticleDetailView: View {
                     Image(systemName: prefs.isCardSaved(card.id) ? "bookmark.fill" : "bookmark")
                         .foregroundStyle(prefs.isCardSaved(card.id) ? Color("Emerald") : .white)
                 }
+                .accessibilityLabel(prefs.isCardSaved(card.id) ? "Remove bookmark" : "Bookmark article")
             }
 
             ToolbarItem(placement: .topBarTrailing) {
                 ShareLink(item: card.headline) {
                     Image(systemName: "square.and.arrow.up")
                 }
+                .accessibilityLabel("Share article")
             }
         }
     }

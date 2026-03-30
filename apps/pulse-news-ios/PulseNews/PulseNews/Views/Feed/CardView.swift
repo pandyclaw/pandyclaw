@@ -152,5 +152,6 @@ struct AudioButtonSmall: View {
                 .background(.ultraThinMaterial)
                 .clipShape(Circle())
         }
+        .accessibilityLabel(tts.isPlaying ? "Stop audio" : "Play audio")
     }
 }

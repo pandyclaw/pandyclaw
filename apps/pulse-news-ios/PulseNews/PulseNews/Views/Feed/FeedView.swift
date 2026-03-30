@@ -76,6 +76,14 @@ struct FeedView: View {
         .navigationDestination(item: $navigateToCard) { card in
             ArticleDetailView(card: card)
         }
+        .refreshable {
+            do {
+                allCards = try await BundledFeedService.shared.fetchCards()
+                if !prefs.selectedTopics.isEmpty {
+                    allCards = allCards.filter { prefs.selectedTopics.contains($0.topicId) }
+                }
+            } catch { }
+        }
         .task {
             do {
                 allCards = try await BundledFeedService.shared.fetchCards()

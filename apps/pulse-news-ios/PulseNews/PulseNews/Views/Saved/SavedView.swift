@@ -126,6 +126,7 @@ struct SavedCardRow: View {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(Color(hex: "#52525b"))
                 }
+                .accessibilityLabel("Remove from saved")
             }
             .padding(14)
             .background(

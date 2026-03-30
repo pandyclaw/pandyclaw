@@ -13,6 +13,8 @@ struct AudioPlayerView: View {
             HStack(spacing: 16) {
                 // Play/Pause
                 Button {
+                    let generator = UIImpactFeedbackGenerator(style: .light)
+                    generator.impactOccurred()
                     if tts.isPlaying {
                         tts.togglePlayPause()
                     } else {
@@ -23,6 +25,7 @@ struct AudioPlayerView: View {
                         .font(.system(size: 38))
                         .foregroundStyle(Color("Emerald"))
                 }
+                .accessibilityLabel(tts.isPlaying ? "Pause audio" : "Play article audio")
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Listen to article")
@@ -60,6 +63,7 @@ struct AudioPlayerView: View {
                             .font(.title3)
                             .foregroundStyle(Color(hex: "#52525b"))
                     }
+                    .accessibilityLabel("Stop audio")
                 }
             }
             .padding(.horizontal, 20)

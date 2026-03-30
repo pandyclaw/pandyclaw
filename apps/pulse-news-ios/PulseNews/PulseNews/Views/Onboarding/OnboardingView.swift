@@ -60,6 +60,8 @@ struct OnboardingView: View {
 
             // Continue Button
             Button {
+                let generator = UIImpactFeedbackGenerator(style: .medium)
+                generator.impactOccurred()
                 prefs.selectedTopics = Array(selected)
                 hasOnboarded = true
             } label: {
