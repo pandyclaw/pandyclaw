@@ -32,6 +32,15 @@ enum Theme {
     static let cardBackground = zinc900.opacity(0.5)
     static let cardBorder = zinc800
 
+    // Layout
+    static let cardPadding: CGFloat = 16
+    static let cardCornerRadius: CGFloat = 12
+    static let buttonCornerRadius: CGFloat = 12
+
+    // Semantic aliases
+    static let error = critical  // #ef4444
+    static let warning = medium  // #eab308
+
     // Grade colors
     static func gradeColor(_ grade: String) -> Color {
         switch grade {
@@ -62,5 +71,24 @@ enum Theme {
         if score >= 40 { return medium }
         if score >= 20 { return high }
         return critical
+    }
+}
+
+struct CardStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(Theme.cardPadding)
+            .background(Theme.cardBackground)
+            .overlay(
+                RoundedRectangle(cornerRadius: Theme.cardCornerRadius)
+                    .stroke(Theme.cardBorder, lineWidth: 1)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: Theme.cardCornerRadius))
+    }
+}
+
+extension View {
+    func cardStyle() -> some View {
+        modifier(CardStyle())
     }
 }

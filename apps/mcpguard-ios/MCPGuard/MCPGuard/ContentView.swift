@@ -30,6 +30,8 @@ struct ContentView: View {
                 .tag(3)
         }
         .tint(Theme.emerald)
+        .toolbarBackground(Theme.background, for: .tabBar)
+        .toolbarBackground(.visible, for: .tabBar)
     }
 }
 

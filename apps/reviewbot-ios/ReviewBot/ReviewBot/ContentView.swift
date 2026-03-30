@@ -29,7 +29,9 @@ struct ContentView: View {
                     .tag(tab)
             }
         }
-        .tint(Color("Emerald"))
+        .tint(Theme.emerald)
+        .toolbarBackground(Theme.background, for: .tabBar)
+        .toolbarBackground(.visible, for: .tabBar)
     }
 
     @ViewBuilder

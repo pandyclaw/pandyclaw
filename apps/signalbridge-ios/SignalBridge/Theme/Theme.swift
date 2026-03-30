@@ -32,6 +32,11 @@ enum Theme {
     static let cardBackground = zinc900.opacity(0.5)
     static let cardBorder = zinc800
 
+    // Layout
+    static let cardPadding: CGFloat = 16
+    static let cardCornerRadius: CGFloat = 12
+    static let buttonCornerRadius: CGFloat = 12
+
     // Signal-specific
     static func directionColor(_ direction: SignalDirection) -> Color {
         switch direction {
@@ -75,5 +80,24 @@ enum Theme {
 
     static func strengthColor(_ strength: Int) -> Color {
         scoreColor(strength)
+    }
+}
+
+struct CardStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(Theme.cardPadding)
+            .background(Theme.cardBackground)
+            .overlay(
+                RoundedRectangle(cornerRadius: Theme.cardCornerRadius)
+                    .stroke(Theme.cardBorder, lineWidth: 1)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: Theme.cardCornerRadius))
+    }
+}
+
+extension View {
+    func cardStyle() -> some View {
+        modifier(CardStyle())
     }
 }

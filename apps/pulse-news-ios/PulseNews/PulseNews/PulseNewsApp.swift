@@ -7,12 +7,17 @@ struct PulseNewsApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if hasOnboarded {
+            if !authViewModel.isAuthenticated && !authViewModel.isGuest {
+                LoginView()
+                    .environment(authViewModel)
+                    .preferredColorScheme(.dark)
+            } else if hasOnboarded {
                 ContentView()
                     .environment(authViewModel)
                     .preferredColorScheme(.dark)
             } else {
                 OnboardingView()
+                    .environment(authViewModel)
                     .preferredColorScheme(.dark)
             }
         }

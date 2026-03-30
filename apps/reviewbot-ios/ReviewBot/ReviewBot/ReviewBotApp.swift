@@ -7,10 +7,16 @@ struct ReviewBotApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environmentObject(reviewService)
-                .environment(auth)
-                .preferredColorScheme(.dark)
+            if auth.isAuthenticated || auth.isGuest {
+                ContentView()
+                    .environmentObject(reviewService)
+                    .environment(auth)
+                    .preferredColorScheme(.dark)
+            } else {
+                LoginView()
+                    .environment(auth)
+                    .preferredColorScheme(.dark)
+            }
         }
     }
 }

@@ -5,11 +5,14 @@ import Supabase
 @Observable
 final class AuthViewModel {
     var isAuthenticated = false
+    var isGuest = false
     var isPro = false
     var user: User?
+    var isLoading = false
     var errorMessage: String?
 
     private let supabase = SupabaseManager.shared.client
+    private let guestKey = "pulse-news-is-guest"
 
     init() {
         Task { await checkSession() }
@@ -17,7 +20,12 @@ final class AuthViewModel {
 
     // MARK: - Session
 
+    @MainActor
     func checkSession() async {
+        // Restore guest state
+        if UserDefaults.standard.bool(forKey: guestKey) {
+            isGuest = true
+        }
         do {
             let session = try await supabase.auth.session
             self.user = session.user
@@ -28,6 +36,51 @@ final class AuthViewModel {
             self.user = nil
             self.isPro = false
         }
+    }
+
+    // MARK: - Guest
+
+    func continueAsGuest() {
+        isGuest = true
+        UserDefaults.standard.set(true, forKey: guestKey)
+    }
+
+    // MARK: - Email Auth
+
+    @MainActor
+    func signUpWithEmail(email: String, password: String) async {
+        isLoading = true
+        errorMessage = nil
+        do {
+            let result = try await supabase.auth.signUp(
+                email: email, password: password
+            )
+            self.user = result.user
+            self.isAuthenticated = true
+            self.errorMessage = nil
+            await fetchProfile()
+        } catch {
+            self.errorMessage = error.localizedDescription
+        }
+        isLoading = false
+    }
+
+    @MainActor
+    func signInWithEmail(email: String, password: String) async {
+        isLoading = true
+        errorMessage = nil
+        do {
+            let session = try await supabase.auth.signIn(
+                email: email, password: password
+            )
+            self.user = session.user
+            self.isAuthenticated = true
+            self.errorMessage = nil
+            await fetchProfile()
+        } catch {
+            self.errorMessage = error.localizedDescription
+        }
+        isLoading = false
     }
 
     // MARK: - Sign in with Apple
@@ -44,7 +97,6 @@ final class AuthViewModel {
                 let delegate = AppleSignInDelegate(continuation: continuation)
                 let controller = ASAuthorizationController(authorizationRequests: [request])
                 controller.delegate = delegate
-                // Keep delegate alive until callback
                 objc_setAssociatedObject(controller, "delegate", delegate, .OBJC_ASSOCIATION_RETAIN)
                 controller.performRequests()
             }
@@ -70,13 +122,16 @@ final class AuthViewModel {
 
     // MARK: - Sign Out
 
+    @MainActor
     func signOut() async {
         do {
             try await supabase.auth.signOut()
             self.user = nil
             self.isAuthenticated = false
+            self.isGuest = false
             self.isPro = false
             self.errorMessage = nil
+            UserDefaults.standard.removeObject(forKey: guestKey)
         } catch {
             self.errorMessage = error.localizedDescription
         }

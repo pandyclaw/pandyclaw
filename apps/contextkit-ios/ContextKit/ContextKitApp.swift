@@ -8,11 +8,17 @@ struct ContextKitApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(templateStore)
-                .environment(playgroundState)
-                .environment(authViewModel)
-                .preferredColorScheme(.dark)
+            if authViewModel.isAuthenticated || authViewModel.isGuest {
+                ContentView()
+                    .environment(templateStore)
+                    .environment(playgroundState)
+                    .environment(authViewModel)
+                    .preferredColorScheme(.dark)
+            } else {
+                LoginView()
+                    .environment(authViewModel)
+                    .preferredColorScheme(.dark)
+            }
         }
     }
 }

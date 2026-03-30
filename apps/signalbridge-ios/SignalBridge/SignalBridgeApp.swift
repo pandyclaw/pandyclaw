@@ -8,11 +8,17 @@ struct SignalBridgeApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(signalStore)
-                .environment(watchlistStore)
-                .environment(authViewModel)
-                .preferredColorScheme(.dark)
+            if authViewModel.isAuthenticated || authViewModel.isGuest {
+                ContentView()
+                    .environment(signalStore)
+                    .environment(watchlistStore)
+                    .environment(authViewModel)
+                    .preferredColorScheme(.dark)
+            } else {
+                LoginView()
+                    .environment(authViewModel)
+                    .preferredColorScheme(.dark)
+            }
         }
     }
 }

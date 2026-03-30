@@ -27,6 +27,7 @@
 		A10018 /* ViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10019; };
 		A10019 /* UsageLimits.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10020; };
 		A10020 /* ProGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10021; };
+		A10021 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10022; };
 		D10002 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = P10002; };
 /* End PBXBuildFile section */
 
@@ -52,6 +53,7 @@
 		B10019 /* ViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewExtensions.swift; sourceTree = "<group>"; };
 		B10020 /* UsageLimits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageLimits.swift; sourceTree = "<group>"; };
 		B10021 /* ProGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProGate.swift; sourceTree = "<group>"; };
+		B10022 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		C10001 /* MCPGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MCPGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -130,6 +132,7 @@
 		E10006 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				B10022 /* LoginView.swift */,
 				E10015 /* Components */,
 				E10007 /* Dashboard */,
 				E10008 /* Scanner */,
@@ -301,6 +304,7 @@
 				A10018 /* ViewExtensions.swift in Sources */,
 				A10019 /* UsageLimits.swift in Sources */,
 				A10020 /* ProGate.swift in Sources */,
+				A10021 /* LoginView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -431,7 +435,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = MCPGuard/MCPGuard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -464,7 +468,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = MCPGuard/MCPGuard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = "A6SGBT9MYX";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
