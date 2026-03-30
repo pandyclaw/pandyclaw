@@ -1,6 +1,16 @@
 import AuthenticationServices
 import SwiftUI
 
+
+// Business category options for Picker
+private let businessCategories = [
+    "Restaurant", "Cafe", "Bar & Nightclub", "Hotel", "Retail Store",
+    "Salon & Spa", "Medical Practice", "Dental Office", "Law Firm",
+    "Gym & Fitness", "Auto Service", "Real Estate", "Photography",
+    "Contractor", "Cleaning Service", "Pet Services", "Child Care",
+    "Event Venue", "Travel & Tourism", "Financial Services", "Other"
+]
+
 struct SettingsView: View {
     @EnvironmentObject var reviewService: ReviewService
     @Environment(AuthViewModel.self) private var auth
@@ -41,12 +51,13 @@ struct SettingsView: View {
                         .foregroundStyle(Color(UIColor.systemGray))
                 }
 
-                HStack {
+                // Category: Picker with predefined business types
+                Picker(selection: $reviewService.businessProfile.category) {
+                    ForEach(businessCategories, id: \.self) { category in
+                        Text(category).tag(category)
+                    }
+                } label: {
                     Label("Category", systemImage: "tag.fill")
-                    Spacer()
-                    TextField("Category", text: $reviewService.businessProfile.category)
-                        .multilineTextAlignment(.trailing)
-                        .foregroundStyle(Color(UIColor.systemGray))
                 }
             } header: {
                 Text("Business Profile")
@@ -54,14 +65,22 @@ struct SettingsView: View {
 
             // Tone Settings
             Section {
+                // Preferred Tone: inline Picker (replaces text field button)
+                Picker(selection: $reviewService.businessProfile.preferredTone) {
+                    ForEach(ResponseTone.allCases) { tone in
+                        Label(tone.rawValue, systemImage: tone.icon).tag(tone)
+                    }
+                } label: {
+                    Label("Preferred Tone", systemImage: "waveform")
+                }
+
+                // Advanced tone customisation
                 Button {
                     showToneConfig = true
                 } label: {
                     HStack {
-                        Label("Preferred Tone", systemImage: "waveform")
+                        Label("Advanced Tone Config", systemImage: "slider.horizontal.3")
                         Spacer()
-                        Text(reviewService.businessProfile.preferredTone.rawValue)
-                            .foregroundStyle(Color(UIColor.systemGray))
                         Image(systemName: "chevron.right")
                             .font(.caption2)
                             .foregroundStyle(Color(UIColor.systemGray3))

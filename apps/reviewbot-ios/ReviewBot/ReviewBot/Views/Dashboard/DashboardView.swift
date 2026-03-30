@@ -210,16 +210,24 @@ struct StatCard: View {
             Text(value)
                 .font(.system(size: 28, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
-            if let subtitle = subtitle {
-                Text(subtitle)
-                    .font(.caption)
-                    .foregroundStyle(.yellow)
+            // Reserve space for subtitle on ALL cards so height stays uniform
+            Group {
+                if let subtitle = subtitle {
+                    Text(subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.yellow)
+                } else {
+                    Text(" ")        // invisible placeholder — same height as subtitle
+                        .font(.caption)
+                }
             }
             Text(title)
                 .font(.caption)
                 .foregroundStyle(Color(UIColor.systemGray))
         }
         .padding(14)
+        // Fixed minimum height ensures all cards are the same size
+        .frame(maxWidth: .infinity, minHeight: 110, alignment: .topLeading)
         .background(RoundedRectangle(cornerRadius: 12).fill(Color(UIColor.secondarySystemBackground)))
         .overlay(
             RoundedRectangle(cornerRadius: 12)
