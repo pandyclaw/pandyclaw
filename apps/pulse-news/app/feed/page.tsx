@@ -225,7 +225,7 @@ export default function FeedPage() {
         ) : card ? (
           <>
             {/* Card stack */}
-            <div className="relative w-full flex-1 max-h-[calc(100vh-240px)] min-h-[400px]">
+            <div className="relative w-full flex-1 max-h-[calc(100dvh-240px)] min-h-[400px]">
               {/* Background cards for depth */}
               {currentIndex + 2 < filteredCards.length && (
                 <div className="absolute inset-x-3 top-3 bottom-0 rounded-2xl bg-zinc-900/30 border border-zinc-800/20" />
