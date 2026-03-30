@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { Providers } from "./providers";
 import { UserAuthButton } from "./components/user-auth-button";
+import { IOSFixesProvider } from '../hooks/IOSFixesProvider';
 import "./globals.css";
 
 const geistSans = Geist({
@@ -34,6 +35,12 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 const navLinks = [
   { href: "/playground", label: "Playground" },
   { href: "/docs", label: "Docs" },
@@ -51,6 +58,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#0a0a0b] text-zinc-100">
+        <IOSFixesProvider>
         <Providers>
         <nav className="sticky top-0 z-50 border-b border-zinc-800/60 bg-[#0a0a0b]/80 backdrop-blur-md">
           <div className="flex items-center justify-between max-w-6xl mx-auto px-6 py-4">
@@ -110,6 +118,7 @@ export default function RootLayout({
           </div>
         </footer>
         </Providers>
+        </IOSFixesProvider>
       </body>
     </html>
   );

@@ -203,3 +203,51 @@ body {
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
   .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 }
+
+/* ── iOS UX Fixes ──────────────────────────────────────────── */
+/* Prevent input zoom on iOS (requires font-size >= 16px) */
+input, textarea, select {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Dynamic viewport height (Safari address bar fix) */
+:root {
+  --vh: 1vh; /* Updated by JS useIOSDynamicVH hook */
+}
+
+/* Replace any 100vh usage — use dvh with fallbacks */
+.h-screen-ios {
+  height: 100vh;
+  height: 100dvh;
+  height: calc(var(--vh, 1vh) * 100);
+}
+
+/* Safe area insets for notch/home indicator */
+body {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Fixed bottom elements: hide when keyboard open + safe area */
+[class*='fixed'][class*='bottom'],
+.bottom-nav,
+.bottom-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.keyboard-open [class*='fixed'][class*='bottom'],
+.keyboard-open .bottom-nav,
+.keyboard-open .bottom-bar {
+  display: none;
+}
+
+/* Tap highlight suppression (native feel) */
+a, button, [role='button'] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth scrolling on iOS */
+* {
+  -webkit-overflow-scrolling: touch;
+}
+/* ── End iOS UX Fixes ──────────────────────────────────────── */
