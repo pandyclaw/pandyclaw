@@ -4,6 +4,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AuthViewModel.self) private var authVM
     @State private var showPaywall = false
+    @State private var showDeleteConfirmation = false
     @AppStorage("defaultStrategy") private var defaultStrategy = "smart-pack"
     @AppStorage("defaultTokenBudget") private var defaultTokenBudget = 128_000
     @AppStorage("outputFormat") private var outputFormat = "xml"
@@ -210,6 +211,26 @@ struct SettingsView: View {
                         Text("Sign Out")
                         Spacer()
                     }
+                }
+
+                Button(role: .destructive) {
+                    showDeleteConfirmation = true
+                } label: {
+                    Label {
+                        Text("Delete Account")
+                    } icon: {
+                        Image(systemName: "trash")
+                    }
+                }
+                .alert("Delete Account", isPresented: $showDeleteConfirmation) {
+                    Button("Cancel", role: .cancel) {}
+                    Button("Delete Account", role: .destructive) {
+                        if let url = URL(string: "https://contextkit.pandyclaw.com/account/delete") {
+                            UIApplication.shared.open(url)
+                        }
+                    }
+                } message: {
+                    Text("This will permanently delete your account and all associated data. This action cannot be undone.")
                 }
             } else {
                 SignInWithAppleButton(.signIn) { request in
