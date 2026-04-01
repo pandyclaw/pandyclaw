@@ -4,6 +4,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AuthViewModel.self) private var auth
     @State private var showPaywall = false
+    @State private var showDeleteConfirmation = false
     @AppStorage("autoScanHTTPS") private var autoScanHTTPS = true
     @AppStorage("includeInfoFindings") private var includeInfoFindings = true
     @AppStorage("notifyOnCritical") private var notifyOnCritical = true
@@ -194,6 +195,26 @@ struct SettingsView: View {
                     } icon: {
                         Image(systemName: "rectangle.portrait.and.arrow.right")
                     }
+                }
+
+                Button(role: .destructive) {
+                    showDeleteConfirmation = true
+                } label: {
+                    Label {
+                        Text("Delete Account")
+                    } icon: {
+                        Image(systemName: "trash")
+                    }
+                }
+                .alert("Delete Account", isPresented: $showDeleteConfirmation) {
+                    Button("Cancel", role: .cancel) {}
+                    Button("Delete Account", role: .destructive) {
+                        if let url = URL(string: "https://mcpguard.pandyclaw.com/account/delete") {
+                            UIApplication.shared.open(url)
+                        }
+                    }
+                } message: {
+                    Text("This will permanently delete your account and all associated data. This action cannot be undone.")
                 }
             } else {
                 SignInWithAppleButton(.signIn) { request in
