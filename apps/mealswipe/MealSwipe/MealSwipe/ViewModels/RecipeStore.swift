@@ -3,29 +3,46 @@ import SwiftUI
 
 @Observable
 final class RecipeStore {
+    @ObservationIgnored var preferenceEngine = PreferenceEngine()
     var allRecipes: [Recipe] = []
     var savedRecipeIDs: Set<String> = []
     var selectedMood: MoodCategory?
     var selectedCuisine: String? = nil
     // Dietary preferences (persisted in UserDefaults)
     var prefVegetarian: Bool = UserDefaults.standard.bool(forKey: "pref_vegetarian") {
-        didSet { UserDefaults.standard.set(prefVegetarian, forKey: "pref_vegetarian"); loadFeedRecipes() }
+        didSet { UserDefaults.standard.set(prefVegetarian, forKey: "pref_vegetarian"); scheduleReload() }
     }
     var prefVegan: Bool = UserDefaults.standard.bool(forKey: "pref_vegan") {
-        didSet { UserDefaults.standard.set(prefVegan, forKey: "pref_vegan"); loadFeedRecipes() }
+        didSet { UserDefaults.standard.set(prefVegan, forKey: "pref_vegan"); scheduleReload() }
     }
     var prefGlutenFree: Bool = UserDefaults.standard.bool(forKey: "pref_glutenFree") {
-        didSet { UserDefaults.standard.set(prefGlutenFree, forKey: "pref_glutenFree"); loadFeedRecipes() }
+        didSet { UserDefaults.standard.set(prefGlutenFree, forKey: "pref_glutenFree"); scheduleReload() }
     }
     var prefDairyFree: Bool = UserDefaults.standard.bool(forKey: "pref_dairyFree") {
-        didSet { UserDefaults.standard.set(prefDairyFree, forKey: "pref_dairyFree"); loadFeedRecipes() }
+        didSet { UserDefaults.standard.set(prefDairyFree, forKey: "pref_dairyFree"); scheduleReload() }
     }
     var prefNutFree: Bool = UserDefaults.standard.bool(forKey: "pref_nutFree") {
-        didSet { UserDefaults.standard.set(prefNutFree, forKey: "pref_nutFree"); loadFeedRecipes() }
+        didSet { UserDefaults.standard.set(prefNutFree, forKey: "pref_nutFree"); scheduleReload() }
+    }
+
+    @ObservationIgnored private var reloadWorkItem: DispatchWorkItem?
+
+    private func scheduleReload() {
+        reloadWorkItem?.cancel()
+        let item = DispatchWorkItem { [weak self] in self?.loadFeedRecipes() }
+        reloadWorkItem = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: item)
     }
     var currentFeedRecipes: [Recipe] = []
     var currentIndex: Int = 0
     var weekPlan: [DayPlan] = (0..<7).map { DayPlan(id: "day\($0)") }
+
+    // Save cap — free tier gets 30 saved recipes
+    static let savedRecipeCap = 30
+    // Mirror of subscription premium state; views sync this in .onAppear
+    var isPremium: Bool = false
+    var savedCount: Int { savedRecipeIDs.count }
+    var canSaveRecipe: Bool { isPremium || savedCount < Self.savedRecipeCap }
 
     private let savedKey = "savedRecipeIDs"
     private let mealPlanKey = "weekMealPlan"
@@ -64,7 +81,22 @@ final class RecipeStore {
         if prefDairyFree { pool = pool.filter { $0.dietaryTags.contains("dairy-free") || $0.dietaryTags.contains("vegan") } }
         // Fallback: if filters too narrow, use all recipes
         if pool.isEmpty { pool = allRecipes }
-        currentFeedRecipes = pool.shuffled()
+        var shuffled: [Recipe]
+        if preferenceEngine.hasEnoughData {
+            // Sort by personalized preference score.
+            shuffled = pool.sorted { preferenceEngine.score(recipe: $0) > preferenceEngine.score(recipe: $1) }
+        } else {
+            shuffled = pool.shuffled()
+        }
+        // Soft-prioritize recipes matching onboarding "dietaryPreferences"
+        let prefs = UserDefaults.standard.stringArray(forKey: "dietaryPreferences") ?? []
+        if !prefs.isEmpty {
+            let prefSet = Set(prefs)
+            let matching = shuffled.filter { !prefSet.isDisjoint(with: $0.dietaryTags) }
+            let rest = shuffled.filter { prefSet.isDisjoint(with: $0.dietaryTags) }
+            shuffled = matching + rest
+        }
+        currentFeedRecipes = shuffled
         currentIndex = 0
     }
 
@@ -78,9 +110,16 @@ final class RecipeStore {
         loadFeedRecipes()
     }
 
-    func saveRecipe(_ recipe: Recipe) {
+    @discardableResult
+    func saveRecipe(_ recipe: Recipe) -> Bool {
+        guard canSaveRecipe || savedRecipeIDs.contains(recipe.id) else { return false }
+        let wasAlreadySaved = savedRecipeIDs.contains(recipe.id)
         savedRecipeIDs.insert(recipe.id)
         persistSavedIDs()
+        if !wasAlreadySaved {
+            preferenceEngine.recordInteraction(recipe: recipe, type: .save)
+        }
+        return true
     }
 
     func unsaveRecipe(_ recipe: Recipe) {
@@ -114,8 +153,14 @@ final class RecipeStore {
     }
 
     func advanceCard(saved: Bool) {
-        if saved, currentIndex < currentFeedRecipes.count {
-            saveRecipe(currentFeedRecipes[currentIndex])
+        if currentIndex < currentFeedRecipes.count {
+            let recipe = currentFeedRecipes[currentIndex]
+            if saved {
+                saveRecipe(recipe)
+                preferenceEngine.recordInteraction(recipe: recipe, type: .rightSwipe)
+            } else {
+                preferenceEngine.recordInteraction(recipe: recipe, type: .leftSwipe)
+            }
         }
         currentIndex += 1
     }
@@ -282,5 +327,48 @@ final class RecipeStore {
 
     var hasMealsPlanned: Bool {
         weekPlan.contains { !$0.allRecipeIDs.isEmpty }
+    }
+
+    // MARK: - Tonight Mode
+
+    func tonightSuggestions(hunger: String, time: Int) -> [Recipe] {
+        var pool = allRecipes
+
+        // Dietary filters (respect user prefs)
+        if prefVegan { pool = pool.filter { $0.dietaryTags.contains("vegan") } }
+        else if prefVegetarian { pool = pool.filter { $0.dietaryTags.contains("vegetarian") || $0.dietaryTags.contains("vegan") } }
+        if prefGlutenFree { pool = pool.filter { $0.dietaryTags.contains("gluten-free") } }
+        if prefDairyFree { pool = pool.filter { $0.dietaryTags.contains("dairy-free") || $0.dietaryTags.contains("vegan") } }
+
+        // Hunger → mood bias
+        let biased: [Recipe]
+        switch hunger {
+        case "Light bite":
+            biased = pool.filter { $0.moodCategory == .healthy }
+        case "Very hungry":
+            biased = pool.filter { $0.moodCategory == .comforting }
+        default:
+            biased = pool
+        }
+        var working = biased.isEmpty ? pool : biased
+
+        // Time filter
+        let timeLimit: Int?
+        switch time {
+        case 15: timeLimit = 20
+        case 30: timeLimit = 35
+        case 45: timeLimit = 50
+        default: timeLimit = nil
+        }
+        if let limit = timeLimit {
+            let filtered = working.filter { $0.totalTime <= limit }
+            if !filtered.isEmpty { working = filtered }
+        }
+
+        if working.isEmpty { working = pool }
+        if preferenceEngine.hasEnoughData {
+            return preferenceEngine.recommend(from: working, count: 10)
+        }
+        return Array(working.shuffled().prefix(10))
     }
 }

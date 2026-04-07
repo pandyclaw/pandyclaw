@@ -41,6 +41,14 @@ struct ContentView: View {
                 Label("Cookbook", systemImage: "book.closed.fill")
             }
             .tag(3)
+
+            NavigationStack {
+                CommunityFeedView()
+            }
+            .tabItem {
+                Label("Community", systemImage: "person.2.fill")
+            }
+            .tag(4)
         }
         .tint(Color(hex: 0xFF6B35))
         .onReceive(NotificationCenter.default.publisher(for: .switchToHomeTab)) { _ in

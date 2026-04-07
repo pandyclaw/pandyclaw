@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 struct CookingModeView: View {
     @Environment(\.dismiss) private var dismiss
@@ -7,7 +8,12 @@ struct CookingModeView: View {
     @State private var currentStep = 0
     @State private var timerSeconds: Int = 0
     @State private var timerRunning = false
+    @State private var timerSet = false
     @State private var timer: Timer?
+
+    private var defaultStepSeconds: Int {
+        max(60, (recipe.cookTime * 60) / max(1, recipe.steps.count))
+    }
 
     private var isLastStep: Bool {
         currentStep >= recipe.steps.count - 1
@@ -96,6 +102,19 @@ struct CookingModeView: View {
 
                     // Timer
                     VStack(spacing: 12) {
+                        if !timerSet {
+                            Button {
+                                setStepTimer()
+                            } label: {
+                                Text("Set Timer")
+                                    .font(.subheadline)
+                                    .fontWeight(.bold)
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 18)
+                                    .padding(.vertical, 10)
+                                    .background(Capsule().fill(recipe.moodCategory.color.opacity(0.4)))
+                            }
+                        } else {
                         Text(timerFormatted)
                             .font(.system(size: 48, weight: .light, design: .monospaced))
                             .foregroundStyle(.white.opacity(0.7))
@@ -121,7 +140,14 @@ struct CookingModeView: View {
                                     .background(Circle().fill(.white.opacity(0.1)))
                             }
                         }
+                        }
                     }
+                }
+                .onChange(of: currentStep) { _, _ in
+                    timer?.invalidate()
+                    timerRunning = false
+                    timerSet = false
+                    timerSeconds = 0
                 }
                 .animation(.spring(response: 0.4, dampingFraction: 0.8), value: currentStep)
 
@@ -197,6 +223,12 @@ struct CookingModeView: View {
         return String(format: "%02d:%02d", m, s)
     }
 
+    private func setStepTimer() {
+        timerSeconds = defaultStepSeconds
+        timerSet = true
+        requestNotificationPermission()
+    }
+
     private func toggleTimer() {
         if timerRunning {
             timer?.invalidate()
@@ -204,7 +236,14 @@ struct CookingModeView: View {
         } else {
             timerRunning = true
             timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
-                timerSeconds += 1
+                if timerSeconds > 0 {
+                    timerSeconds -= 1
+                    if timerSeconds == 0 {
+                        timer?.invalidate()
+                        timerRunning = false
+                        fireDoneNotification()
+                    }
+                }
             }
         }
     }
@@ -212,6 +251,19 @@ struct CookingModeView: View {
     private func resetTimer() {
         timer?.invalidate()
         timerRunning = false
-        timerSeconds = 0
+        timerSeconds = defaultStepSeconds
+    }
+
+    private func requestNotificationPermission() {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+    }
+
+    private func fireDoneNotification() {
+        let content = UNMutableNotificationContent()
+        content.title = "Step done!"
+        content.body = "Move to the next step."
+        content.sound = .default
+        let req = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false))
+        UNUserNotificationCenter.current().add(req, withCompletionHandler: nil)
     }
 }

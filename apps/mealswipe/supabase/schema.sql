@@ -1,0 +1,256 @@
+-- MealSwipe — Community feature schema
+--
+-- Apply: paste this entire file into the Supabase SQL editor
+--        (project rjuwegzotiwwlufetivk) and run.
+--
+-- Manual steps NOT covered by this file:
+--   1. Auth → Providers → enable "Anonymous Sign-Ins".
+--   2. The storage bucket is created below, but double-check in
+--      Storage → Buckets that `post_photos` exists and is public.
+--
+-- Safe to re-run: everything uses IF NOT EXISTS / CREATE OR REPLACE.
+
+-- =====================================================================
+-- Extensions
+-- =====================================================================
+
+create extension if not exists "pgcrypto";
+
+-- =====================================================================
+-- profiles
+-- =====================================================================
+
+create table if not exists public.profiles (
+    id          uuid primary key references auth.users(id) on delete cascade,
+    username    text unique,
+    avatar_url  text,
+    created_at  timestamptz not null default now()
+);
+
+alter table public.profiles enable row level security;
+
+drop policy if exists "profiles_select_all"  on public.profiles;
+drop policy if exists "profiles_insert_self" on public.profiles;
+drop policy if exists "profiles_update_self" on public.profiles;
+
+create policy "profiles_select_all"
+    on public.profiles for select
+    using (true);
+
+create policy "profiles_insert_self"
+    on public.profiles for insert
+    with check (auth.uid() = id);
+
+create policy "profiles_update_self"
+    on public.profiles for update
+    using (auth.uid() = id)
+    with check (auth.uid() = id);
+
+-- Auto-create a profile row the moment a user signs up (including anon).
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+    insert into public.profiles (id, username)
+    values (new.id, 'chef-' || substr(new.id::text, 1, 6))
+    on conflict (id) do nothing;
+    return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+    after insert on auth.users
+    for each row execute function public.handle_new_user();
+
+-- =====================================================================
+-- community_posts
+-- =====================================================================
+
+create table if not exists public.community_posts (
+    id           uuid primary key default gen_random_uuid(),
+    user_id      uuid not null references public.profiles(id) on delete cascade,
+    recipe_id    text not null,
+    recipe_name  text not null,
+    photo_url    text,
+    caption      text not null default '',
+    fire_count   int  not null default 0,
+    heart_count  int  not null default 0,
+    chef_count   int  not null default 0,
+    created_at   timestamptz not null default now()
+);
+
+create index if not exists community_posts_created_at_idx
+    on public.community_posts (created_at desc);
+
+alter table public.community_posts enable row level security;
+
+drop policy if exists "community_posts_select_all"  on public.community_posts;
+drop policy if exists "community_posts_insert_self" on public.community_posts;
+drop policy if exists "community_posts_delete_self" on public.community_posts;
+
+create policy "community_posts_select_all"
+    on public.community_posts for select
+    using (true);
+
+create policy "community_posts_insert_self"
+    on public.community_posts for insert
+    with check (auth.uid() = user_id);
+
+create policy "community_posts_delete_self"
+    on public.community_posts for delete
+    using (auth.uid() = user_id);
+
+-- =====================================================================
+-- reactions
+-- =====================================================================
+
+create table if not exists public.reactions (
+    post_id     uuid not null references public.community_posts(id) on delete cascade,
+    user_id     uuid not null references public.profiles(id)         on delete cascade,
+    reaction    text not null check (reaction in ('fire','heart','chef')),
+    created_at  timestamptz not null default now(),
+    primary key (post_id, user_id)
+);
+
+alter table public.reactions enable row level security;
+
+drop policy if exists "reactions_select_all" on public.reactions;
+
+-- Reads are public (the client embeds reactions(reaction) in the feed
+-- query). All writes go through toggle_reaction() below, which is
+-- security definer — so no direct insert/update/delete policies.
+create policy "reactions_select_all"
+    on public.reactions for select
+    using (true);
+
+-- =====================================================================
+-- toggle_reaction RPC
+-- =====================================================================
+
+create or replace function public.toggle_reaction(
+    p_post_id  uuid,
+    p_reaction text
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+    uid      uuid := auth.uid();
+    existing text;
+    inserted boolean;
+begin
+    if uid is null then
+        raise exception 'not authenticated';
+    end if;
+
+    if p_reaction not in ('fire','heart','chef') then
+        raise exception 'invalid reaction %', p_reaction;
+    end if;
+
+    select reaction into existing
+    from reactions
+    where post_id = p_post_id and user_id = uid;
+
+    if existing is null then
+        -- Insert new reaction; gate counter bump on whether the insert actually happened
+        -- (concurrent call with the same user/post could have inserted first).
+        with ins as (
+            insert into reactions (post_id, user_id, reaction)
+            values (p_post_id, uid, p_reaction)
+            on conflict (post_id, user_id) do nothing
+            returning 1
+        )
+        select exists (select 1 from ins) into inserted;
+
+        if inserted then
+            if p_reaction = 'fire' then
+                update community_posts set fire_count  = fire_count  + 1 where id = p_post_id;
+            elsif p_reaction = 'heart' then
+                update community_posts set heart_count = heart_count + 1 where id = p_post_id;
+            else
+                update community_posts set chef_count  = chef_count  + 1 where id = p_post_id;
+            end if;
+        end if;
+
+    elsif existing = p_reaction then
+        -- toggling the same reaction off → delete + decrement
+        delete from reactions
+        where post_id = p_post_id and user_id = uid;
+
+        if existing = 'fire' then
+            update community_posts set fire_count  = greatest(0, fire_count  - 1) where id = p_post_id;
+        elsif existing = 'heart' then
+            update community_posts set heart_count = greatest(0, heart_count - 1) where id = p_post_id;
+        else
+            update community_posts set chef_count  = greatest(0, chef_count  - 1) where id = p_post_id;
+        end if;
+
+    else
+        -- switching reaction → update row, decrement old, increment new
+        update reactions
+        set reaction = p_reaction,
+            created_at = now()
+        where post_id = p_post_id and user_id = uid;
+
+        if existing = 'fire' then
+            update community_posts set fire_count  = greatest(0, fire_count  - 1) where id = p_post_id;
+        elsif existing = 'heart' then
+            update community_posts set heart_count = greatest(0, heart_count - 1) where id = p_post_id;
+        else
+            update community_posts set chef_count  = greatest(0, chef_count  - 1) where id = p_post_id;
+        end if;
+
+        if p_reaction = 'fire' then
+            update community_posts set fire_count  = fire_count  + 1 where id = p_post_id;
+        elsif p_reaction = 'heart' then
+            update community_posts set heart_count = heart_count + 1 where id = p_post_id;
+        else
+            update community_posts set chef_count  = chef_count  + 1 where id = p_post_id;
+        end if;
+    end if;
+end;
+$$;
+
+grant execute on function public.toggle_reaction(uuid, text) to anon, authenticated;
+
+-- =====================================================================
+-- Storage: post_photos
+-- =====================================================================
+
+insert into storage.buckets (id, name, public)
+values ('post_photos', 'post_photos', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "post_photos_public_read"   on storage.objects;
+drop policy if exists "post_photos_auth_insert"   on storage.objects;
+drop policy if exists "post_photos_owner_delete"  on storage.objects;
+
+-- Public read of any object in the bucket.
+create policy "post_photos_public_read"
+    on storage.objects for select
+    using (bucket_id = 'post_photos');
+
+-- Authenticated users may upload, but only into a path that begins
+-- with their own auth.uid()/... — this matches the client format
+-- "\(uid.uuidString)/\(UUID().uuidString).jpg" in PostCookView.
+create policy "post_photos_auth_insert"
+    on storage.objects for insert
+    with check (
+        bucket_id = 'post_photos'
+        and auth.uid() is not null
+        and (storage.foldername(name))[1] = auth.uid()::text
+    );
+
+create policy "post_photos_owner_delete"
+    on storage.objects for delete
+    using (
+        bucket_id = 'post_photos'
+        and auth.uid() is not null
+        and (storage.foldername(name))[1] = auth.uid()::text
+    );

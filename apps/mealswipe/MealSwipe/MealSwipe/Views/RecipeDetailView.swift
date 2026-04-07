@@ -7,6 +7,9 @@ struct RecipeDetailView: View {
 
     @State private var checkedIngredients: Set<String> = []
     @State private var showCookingMode = false
+    @State private var showShareSheet = false
+    @State private var showCommunityPost = false
+    @AppStorage("useImperialUnits") private var useImperialUnits = false
 
     private let columns = [
         GridItem(.flexible()),
@@ -22,11 +25,7 @@ struct RecipeDetailView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     // 1. Hero image
                     ZStack(alignment: .bottom) {
-                        UnsplashImageView(
-                            query: recipe.unsplashQuery,
-                            height: 280,
-                            fallbackGradient: recipe.gradientForImage
-                        )
+                        RecipeImageView(recipe: recipe, height: 280)
 
                         LinearGradient(
                             colors: [.clear, Color(hex: 0x0A0A0A)],
@@ -64,6 +63,20 @@ struct RecipeDetailView: View {
                                 .foregroundStyle(.white.opacity(0.7))
                         }
 
+                        // Rating row
+                        HStack(spacing: 6) {
+                            Image(systemName: "star.fill")
+                                .font(.caption)
+                                .foregroundStyle(.yellow)
+                            Text(String(format: "%.1f", recipe.rating))
+                                .font(.subheadline)
+                                .fontWeight(.semibold)
+                                .foregroundStyle(.white)
+                            Text("(\(recipe.ratingCount) ratings)")
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.55))
+                        }
+
                         // 5. Description
                         Text(recipe.description)
                             .font(.subheadline)
@@ -94,7 +107,7 @@ struct RecipeDetailView: View {
                                 HStack(alignment: .top, spacing: 8) {
                                     Text("•")
                                         .foregroundStyle(recipe.moodCategory.color)
-                                    Text("\(ingredient.amount) \(ingredient.unit) \(ingredient.name)")
+                                    Text(displayIngredient(ingredient))
                                         .font(.subheadline)
                                         .foregroundStyle(.white.opacity(0.85))
                                         .fixedSize(horizontal: false, vertical: true)
@@ -136,9 +149,48 @@ struct RecipeDetailView: View {
                             }
                         }
 
-                        // 11. Start Cooking button
+
+                        // Dietary tags
+                        if !recipe.dietaryTags.isEmpty {
+                            Divider().overlay(Color(hex: 0x333333))
+
+                            Text("Dietary Info")
+                                .font(.title3)
+                                .bold()
+                                .foregroundStyle(.white)
+
+                            // Wrap tags - uses simple wrapping HStack instead of custom Layout
+                            // to avoid width measurement issues in ScrollView
+                            TagWrapView(tags: recipe.dietaryTags)
+                        }
+
+                        // Allergy disclaimer
+                        HStack(alignment: .top, spacing: 8) {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .font(.caption)
+                                .foregroundStyle(Color(hex: 0xFFB347))
+                                .padding(.top, 1)
+                            Text("Dietary tags are for guidance only. Always review the full ingredient list. You are solely responsible for determining whether this recipe is safe for your dietary needs or allergies.")
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.5))
+                                .lineSpacing(3)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .padding(12)
+                        .background(
+                            RoundedRectangle(cornerRadius: 10)
+                                .fill(Color(hex: 0x1A1A1A))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .strokeBorder(Color(hex: 0xFFB347).opacity(0.3), lineWidth: 1)
+                                )
+                        )
+
+                                                // 11. Start Cooking button
                         Button {
                             Haptics.medium()
+                            store.preferenceEngine.recordInteraction(recipe: recipe, type: .cook)
                             showCookingMode = true
                         } label: {
                             Text("Start Cooking")
@@ -153,11 +205,32 @@ struct RecipeDetailView: View {
                         }
                         .padding(.top, 8)
 
+                        // I Made This button
+                        Button {
+                            Haptics.light()
+                            showCommunityPost = true
+                        } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "camera.fill")
+                                Text("I Made This")
+                            }
+                            .font(.headline)
+                            .foregroundStyle(Color(hex: 0xFF6B35))
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 54)
+                            .background(
+                                RoundedRectangle(cornerRadius: 16)
+                                    .strokeBorder(Color(hex: 0xFF6B35), lineWidth: 2)
+                            )
+                        }
+
                         // 12. Safe area bottom padding
                         Spacer(minLength: 40)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 20)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .scrollIndicators(.hidden)
             .ignoresSafeArea(edges: .top)
@@ -176,10 +249,72 @@ struct RecipeDetailView: View {
             .padding(.leading, 16)
             .padding(.top, 4)
         }
+        .safeAreaInset(edge: .top, alignment: .trailing) {
+            Button {
+                showShareSheet = true
+            } label: {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(width: 36, height: 36)
+                    .background(Circle().fill(.ultraThinMaterial))
+            }
+            .padding(.trailing, 16)
+            .padding(.top, 4)
+        }
         .fullScreenCover(isPresented: $showCookingMode) {
             CookingModeView(recipe: recipe)
         }
+        .onAppear {
+            store.preferenceEngine.recordInteraction(recipe: recipe, type: .detail)
+            if let downloadLoc = recipe.unsplashDownloadLocation, !downloadLoc.isEmpty {
+                Task {
+                    await UnsplashCompliance.triggerDownload(url: downloadLoc)
+                }
+            }
+        }
+        .sheet(isPresented: $showShareSheet) {
+            ShareSheet(items: [shareText])
+        }
+        .sheet(isPresented: $showCommunityPost) {
+            PostCookView(prefilledRecipe: recipe) { _ in }
+        }
     }
+
+    private func displayIngredient(_ ing: Ingredient) -> String {
+        guard useImperialUnits, let amt = Double(ing.amount) else {
+            return "\(ing.amount) \(ing.unit) \(ing.name)"
+        }
+        let unit = ing.unit.lowercased()
+        switch unit {
+        case "g":
+            return "\(format(amt / 28.35)) oz \(ing.name)"
+        case "ml":
+            return "\(format(amt / 29.57)) fl oz \(ing.name)"
+        case "kg":
+            return "\(format(amt * 2.205)) lbs \(ing.name)"
+        default:
+            return "\(ing.amount) \(ing.unit) \(ing.name)"
+        }
+    }
+
+    private func format(_ d: Double) -> String {
+        String(format: "%.1f", d)
+    }
+
+    private var shareText: String {
+        let ingList = recipe.ingredients.map { "- \($0.amount) \($0.unit) \($0.name)" }.joined(separator: "\n")
+        let stepList = recipe.steps.enumerated().map { "\($0.offset + 1). \($0.element)" }.joined(separator: "\n")
+        return "\(recipe.name)\n\nIngredients:\n\(ingList)\n\nInstructions:\n\(stepList)\n\nShared from MealSwipe"
+    }
+}
+
+struct ShareSheet: UIViewControllerRepresentable {
+    let items: [Any]
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+    func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
 }
 
 // MARK: - Detail Stat Cell
@@ -243,5 +378,74 @@ struct IngredientRow: View {
             .strikethrough(isChecked)
             .padding(.vertical, 6)
         }
+    }
+}
+
+
+// MARK: - TagWrapView (reliable tag wrapping without custom Layout)
+
+/// Wraps a list of string tags into a multi-row capsule layout.
+/// Uses `FlowLayout` (defined below) for correct row wrapping — the previous
+/// alignmentGuide-based implementation undersized its total height, which
+/// clipped the bottom row of chips (e.g. "nut-free") in half.
+struct TagWrapView: View {
+    let tags: [String]
+
+    var body: some View {
+        FlowLayout(spacing: 8) {
+            ForEach(tags, id: \.self) { tag in
+                Text(tag)
+                    .font(.caption)
+                    .fontWeight(.medium)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(Capsule().fill(Color.green.opacity(0.15)))
+                    .foregroundStyle(Color.green.opacity(0.9))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+// MARK: - FlowLayout (wrapping tag row)
+
+struct FlowLayout: Layout {
+    var spacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let rows = computeRows(proposal: proposal, subviews: subviews)
+        let height = rows.map { $0.map { $0.sizeThatFits(.unspecified).height }.max() ?? 0 }.reduce(0) { $0 + $1 + spacing } - spacing
+        return CGSize(width: proposal.width ?? 0, height: max(height, 0))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let rows = computeRows(proposal: ProposedViewSize(width: bounds.width, height: nil), subviews: subviews)
+        var y = bounds.minY
+        for row in rows {
+            var x = bounds.minX
+            let rowHeight = row.map { $0.sizeThatFits(.unspecified).height }.max() ?? 0
+            for subview in row {
+                let size = subview.sizeThatFits(.unspecified)
+                subview.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
+                x += size.width + spacing
+            }
+            y += rowHeight + spacing
+        }
+    }
+
+    private func computeRows(proposal: ProposedViewSize, subviews: Subviews) -> [[LayoutSubview]] {
+        var rows: [[LayoutSubview]] = [[]]
+        var currentX: CGFloat = 0
+        let maxWidth = proposal.width ?? .infinity
+        for subview in subviews {
+            let size = subview.sizeThatFits(.unspecified)
+            if currentX + size.width > maxWidth && !rows.last!.isEmpty {
+                rows.append([])
+                currentX = 0
+            }
+            rows[rows.count - 1].append(subview)
+            currentX += size.width + spacing
+        }
+        return rows
     }
 }

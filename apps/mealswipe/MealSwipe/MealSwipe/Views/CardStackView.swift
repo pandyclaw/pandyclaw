@@ -4,6 +4,7 @@ struct CardStackView: View {
     @Environment(RecipeStore.self) private var store
     let onTapCard: (Recipe) -> Void
     var onSwipe: (() -> Void)?
+    var onSaveBlocked: (() -> Void)?
 
     @State private var dragOffset: CGSize = .zero
     @State private var dragRotation: Double = 0
@@ -38,7 +39,15 @@ struct CardStackView: View {
                                 let width = value.translation.width
                                 if abs(width) > swipeThreshold {
                                     let saved = width > 0
-                                    swipeAway(direction: width > 0 ? 1 : -1, saved: saved)
+                                    if saved && !store.canSaveRecipe {
+                                        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
+                                            dragOffset = .zero
+                                            dragRotation = 0
+                                        }
+                                        onSaveBlocked?()
+                                    } else {
+                                        swipeAway(direction: width > 0 ? 1 : -1, saved: saved)
+                                    }
                                 } else {
                                     withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
                                         dragOffset = .zero

@@ -5,16 +5,79 @@ struct SearchView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var searchText = ""
     @State private var selectedRecipe: Recipe?
+    @State private var selectedDietaryTag: String? = nil
+    @State private var byIngredient: Bool = false
     @FocusState private var isSearchFocused: Bool
 
+    private let dietaryTags = ["vegan","vegetarian","gluten-free","dairy-free","nut-free","egg-free","halal","low-carb"]
+
     private var filteredRecipes: [Recipe] {
-        guard !searchText.isEmpty else { return [] }
+        var pool = store.allRecipes
+        if let tag = selectedDietaryTag {
+            pool = pool.filter { $0.dietaryTags.contains(tag) }
+        }
+        if searchText.isEmpty {
+            return selectedDietaryTag == nil ? [] : pool
+        }
         let query = searchText.lowercased()
-        return store.allRecipes.filter { recipe in
+        if byIngredient {
+            return pool.filter { recipe in
+                recipe.ingredients.contains(where: { $0.name.lowercased().contains(query) })
+            }
+        }
+        return pool.filter { recipe in
             recipe.name.lowercased().contains(query) ||
             recipe.cuisine.lowercased().contains(query) ||
             recipe.tags.contains(where: { $0.lowercased().contains(query) }) ||
             recipe.ingredients.contains(where: { $0.name.lowercased().contains(query) })
+        }
+    }
+
+    private var ingredientToggleBar: some View {
+        HStack {
+            Button {
+                Haptics.light()
+                withAnimation(.spring(response: 0.3)) { byIngredient.toggle() }
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: byIngredient ? "checkmark.circle.fill" : "circle")
+                        .font(.system(size: 12, weight: .bold))
+                    Text("By Ingredient")
+                        .font(.system(size: 12, weight: .semibold))
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(byIngredient ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A)))
+                .foregroundStyle(byIngredient ? .white : Color(hex: 0xAAAAAA))
+            }
+            Spacer()
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 4)
+    }
+
+    private var dietaryFilterBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(dietaryTags, id: \.self) { tag in
+                    let isSelected = selectedDietaryTag == tag
+                    Button {
+                        Haptics.light()
+                        withAnimation(.spring(response: 0.3)) {
+                            selectedDietaryTag = isSelected ? nil : tag
+                        }
+                    } label: {
+                        Text(tag)
+                            .font(.system(size: 12, weight: .semibold))
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(Capsule().fill(isSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A)))
+                            .foregroundStyle(isSelected ? .white : Color(hex: 0xAAAAAA))
+                    }
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
         }
     }
 
@@ -23,7 +86,10 @@ struct SearchView: View {
             ZStack {
                 Color(hex: 0x0F0F0F).ignoresSafeArea()
 
-                if searchText.isEmpty {
+                VStack(spacing: 0) {
+                    dietaryFilterBar
+                    ingredientToggleBar
+                if searchText.isEmpty && selectedDietaryTag == nil {
                     VStack(spacing: 16) {
                         Image(systemName: "magnifyingglass")
                             .font(.system(size: 48))
@@ -51,13 +117,7 @@ struct SearchView: View {
                             selectedRecipe = recipe
                         } label: {
                             HStack(spacing: 12) {
-                                UnsplashImageView(
-                                    query: recipe.unsplashQuery,
-                                    height: 56,
-                                    fallbackGradient: recipe.gradientForImage
-                                )
-                                .frame(width: 56, height: 56)
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                RecipeImageView(recipe: recipe, height: 56, width: 56, cornerRadius: 10)
 
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(recipe.name)
@@ -75,6 +135,14 @@ struct SearchView: View {
                                     .foregroundStyle(Color(hex: 0x888888))
                                     .lineLimit(1)
 
+                                    if byIngredient {
+                                        Text("ingredient match")
+                                            .font(.system(size: 9, weight: .bold))
+                                            .padding(.horizontal, 6)
+                                            .padding(.vertical, 2)
+                                            .background(Capsule().fill(Color(hex: 0xFF6B35).opacity(0.2)))
+                                            .foregroundStyle(Color(hex: 0xFF6B35))
+                                    }
                                     if !recipe.tags.isEmpty {
                                         HStack(spacing: 4) {
                                             ForEach(recipe.tags.prefix(3), id: \.self) { tag in
@@ -99,6 +167,7 @@ struct SearchView: View {
                     }
                     .listStyle(.plain)
                     .scrollContentBackground(.hidden)
+                }
                 }
             }
             .searchable(text: $searchText, prompt: "Search recipes, cuisines, ingredients...")

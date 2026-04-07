@@ -1,0 +1,157 @@
+import Foundation
+import Observation
+
+/// On-device personalization engine. Tracks user interactions and scores
+/// recipes by cuisine, mood, ingredient, prep time, and difficulty affinities.
+@Observable
+final class PreferenceEngine {
+    // Affinity scores in [0, 1].
+    var cuisineScores: [String: Double] = [:]
+    var moodScores: [String: Double] = [:]
+    var ingredientLikes: [String: Double] = [:]
+    var avgPrepTime: Int = 30
+    var avgDifficulty: Double = 2.0
+    var totalInteractions: Int = 0
+
+    enum InteractionType {
+        case rightSwipe
+        case leftSwipe
+        case save
+        case cook
+        case detail
+        case skip
+
+        var delta: Double {
+            switch self {
+            case .rightSwipe: return  0.10
+            case .leftSwipe:  return -0.05
+            case .save:       return  0.20
+            case .cook:       return  0.40
+            case .detail:     return  0.05
+            case .skip:       return -0.02
+            }
+        }
+    }
+
+    private enum Keys {
+        static let cuisineScores     = "pe.cuisineScores"
+        static let moodScores        = "pe.moodScores"
+        static let ingredientLikes   = "pe.ingredientLikes"
+        static let avgPrepTime       = "pe.avgPrepTime"
+        static let avgDifficulty     = "pe.avgDifficulty"
+        static let totalInteractions = "pe.totalInteractions"
+    }
+
+    init() {
+        load()
+    }
+
+    var hasEnoughData: Bool { totalInteractions >= 10 }
+
+    // MARK: - Recording
+
+    func recordInteraction(recipe: Recipe, type: InteractionType) {
+        let delta = type.delta
+        bump(&cuisineScores, key: recipe.cuisine, by: delta)
+        bump(&moodScores, key: recipe.moodCategory.rawValue, by: delta)
+
+        for ingredient in recipe.ingredients.prefix(6) {
+            let key = ingredient.name.lowercased()
+            bump(&ingredientLikes, key: key, by: delta * 0.5)
+        }
+
+        if delta > 0 {
+            let n = Double(max(totalInteractions, 1))
+            avgPrepTime = Int(((Double(avgPrepTime) * n) + Double(recipe.prepTime)) / (n + 1))
+            avgDifficulty = ((avgDifficulty * n) + Double(recipe.difficulty)) / (n + 1)
+        }
+
+        totalInteractions += 1
+        save()
+    }
+
+    private func bump(_ dict: inout [String: Double], key: String, by delta: Double) {
+        let current = dict[key] ?? 0.5
+        dict[key] = max(0.0, min(1.0, current + delta))
+    }
+
+    // MARK: - Scoring
+
+    /// Personalized score in [0, 1].
+    func score(recipe: Recipe) -> Double {
+        let cuisineScore = cuisineScores[recipe.cuisine] ?? 0.5
+        let moodScore = moodScores[recipe.moodCategory.rawValue] ?? 0.5
+
+        let ingKeys = recipe.ingredients.prefix(6).map { $0.name.lowercased() }
+        let ingScores = ingKeys.map { ingredientLikes[$0] ?? 0.5 }
+        let ingredientScore = ingScores.isEmpty ? 0.5 : (ingScores.reduce(0, +) / Double(ingScores.count))
+
+        let diff = abs(Double(recipe.prepTime - avgPrepTime))
+        let timeMatch = max(0.0, 1.0 - (diff / 60.0))
+
+        let noise = Double.random(in: 0...1)
+
+        return cuisineScore * 0.30
+             + moodScore * 0.20
+             + ingredientScore * 0.30
+             + timeMatch * 0.10
+             + noise * 0.10
+    }
+
+    func recommend(from recipes: [Recipe], count: Int) -> [Recipe] {
+        guard !recipes.isEmpty else { return [] }
+        let scored = recipes.map { ($0, score(recipe: $0)) }
+        return scored.sorted { $0.1 > $1.1 }.prefix(count).map { $0.0 }
+    }
+
+    // MARK: - Cold start
+
+    func setInitialPreferences(cuisines: [String], moods: [String]) {
+        for cuisine in cuisines {
+            cuisineScores[cuisine] = 0.8
+        }
+        for mood in moods {
+            moodScores[mood] = 0.8
+        }
+        save()
+    }
+
+    // MARK: - Persistence
+
+    func save() {
+        let defaults = UserDefaults.standard
+        if let data = try? JSONEncoder().encode(cuisineScores) {
+            defaults.set(data, forKey: Keys.cuisineScores)
+        }
+        if let data = try? JSONEncoder().encode(moodScores) {
+            defaults.set(data, forKey: Keys.moodScores)
+        }
+        if let data = try? JSONEncoder().encode(ingredientLikes) {
+            defaults.set(data, forKey: Keys.ingredientLikes)
+        }
+        defaults.set(avgPrepTime, forKey: Keys.avgPrepTime)
+        defaults.set(avgDifficulty, forKey: Keys.avgDifficulty)
+        defaults.set(totalInteractions, forKey: Keys.totalInteractions)
+    }
+
+    func load() {
+        let defaults = UserDefaults.standard
+        if let data = defaults.data(forKey: Keys.cuisineScores),
+           let decoded = try? JSONDecoder().decode([String: Double].self, from: data) {
+            cuisineScores = decoded
+        }
+        if let data = defaults.data(forKey: Keys.moodScores),
+           let decoded = try? JSONDecoder().decode([String: Double].self, from: data) {
+            moodScores = decoded
+        }
+        if let data = defaults.data(forKey: Keys.ingredientLikes),
+           let decoded = try? JSONDecoder().decode([String: Double].self, from: data) {
+            ingredientLikes = decoded
+        }
+        let savedPrep = defaults.integer(forKey: Keys.avgPrepTime)
+        if savedPrep > 0 { avgPrepTime = savedPrep }
+        let savedDiff = defaults.double(forKey: Keys.avgDifficulty)
+        if savedDiff > 0 { avgDifficulty = savedDiff }
+        totalInteractions = defaults.integer(forKey: Keys.totalInteractions)
+    }
+}

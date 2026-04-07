@@ -10,10 +10,13 @@ struct SettingsView: View {
     @AppStorage("pref_glutenFree") private var glutenFree = false
     @AppStorage("pref_dairyFree") private var dairyFree = false
     @AppStorage("pref_nutFree") private var nutFree = false
+    @AppStorage("useImperialUnits") private var useImperialUnits = false
 
     @State private var showPaywall = false
     @State private var showResetRecipesAlert = false
     @State private var showResetMealsAlert = false
+    @State private var showUsernameSheet = false
+    private var supabase = SupabaseManager.shared
 
     private var tierLabel: String {
         switch subscriptions.currentTier {
@@ -28,6 +31,22 @@ struct SettingsView: View {
             List {
                 // Account
                 Section("Account") {
+                    Button {
+                        showUsernameSheet = true
+                    } label: {
+                        HStack {
+                            Text("Username")
+                                .foregroundStyle(.white)
+                            Spacer()
+                            Text(supabase.currentUser?.username ?? "Set a name")
+                                .foregroundStyle(Color(hex: 0x888888))
+                            Image(systemName: "chevron.right")
+                                .font(.caption)
+                                .foregroundStyle(Color(hex: 0x444444))
+                        }
+                    }
+                    .listRowBackground(Color(hex: 0x1A1A1A))
+
                     HStack {
                         Text("Subscription")
                         Spacer()
@@ -64,6 +83,15 @@ struct SettingsView: View {
                         .listRowBackground(Color(hex: 0x1A1A1A))
                     Toggle("Nut-Free", isOn: $nutFree)
                         .listRowBackground(Color(hex: 0x1A1A1A))
+                }
+
+                Section("Measurement Units") {
+                    Picker("Units", selection: $useImperialUnits) {
+                        Text("Metric").tag(false)
+                        Text("Imperial").tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowBackground(Color(hex: 0x1A1A1A))
                 }
 
                 // App
@@ -130,7 +158,31 @@ struct SettingsView: View {
                     .listRowBackground(Color(hex: 0x1A1A1A))
                 }
 
-                // About
+
+                // Allergy disclaimer
+                Section {
+                    HStack(alignment: .top, spacing: 10) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(Color(hex: 0xFFB347))
+                            .font(.subheadline)
+                            .padding(.top, 1)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Allergy & Dietary Notice")
+                                .font(.subheadline)
+                                .fontWeight(.semibold)
+                                .foregroundStyle(.white)
+                            Text("Dietary tags are provided for guidance only. Always review the full ingredient list before preparing any recipe. MealSwipe is not responsible for adverse reactions. Users are solely responsible for determining whether a recipe is suitable for their dietary needs, restrictions, or allergies.")
+                                .font(.caption)
+                                .foregroundStyle(Color(hex: 0x888888))
+                                .lineSpacing(3)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                    .listRowBackground(Color(hex: 0x1A1A1A))
+                }
+
+                                // About
                 Section {
                     HStack {
                         Spacer()
@@ -161,6 +213,9 @@ struct SettingsView: View {
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
             }
+            .sheet(isPresented: $showUsernameSheet) {
+                UsernameEditSheet(initial: supabase.currentUser?.username ?? "")
+            }
             .alert("Reset Saved Recipes?", isPresented: $showResetRecipesAlert) {
                 Button("Cancel", role: .cancel) {}
                 Button("Reset", role: .destructive) {
@@ -187,5 +242,92 @@ struct SettingsView: View {
            let root = windowScene.windows.first?.rootViewController {
             root.present(activity, animated: true)
         }
+    }
+}
+
+struct UsernameEditSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var name: String
+    @State private var saving = false
+    @AppStorage("hasSetUsername") private var hasSetUsername = false
+
+    init(initial: String) {
+        _name = State(initialValue: initial)
+    }
+
+    private var trimmed: String {
+        name.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private var isValid: Bool {
+        let n = trimmed.count
+        return n >= 2 && n <= 24
+    }
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                Color(hex: 0x0A0A0A).ignoresSafeArea()
+
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Pick a username")
+                        .font(.title2)
+                        .bold()
+                        .foregroundStyle(.white)
+                    Text("This is how other cooks will see you in the community.")
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.6))
+
+                    TextField("", text: $name, prompt: Text("username").foregroundStyle(.white.opacity(0.3)))
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .foregroundStyle(.white)
+                        .padding(14)
+                        .background(
+                            RoundedRectangle(cornerRadius: 12)
+                                .fill(Color(hex: 0x141414))
+                        )
+
+                    Text("2–24 characters.")
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.4))
+
+                    Spacer()
+
+                    Button {
+                        Task { await save() }
+                    } label: {
+                        Text(saving ? "Saving…" : "Save")
+                            .font(.headline)
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 54)
+                            .background(
+                                RoundedRectangle(cornerRadius: 14)
+                                    .fill(isValid ? Color(hex: 0xFF6B35) : Color(hex: 0x333333))
+                            )
+                    }
+                    .disabled(!isValid || saving)
+                }
+                .padding(20)
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Cancel") { dismiss() }
+                        .foregroundStyle(.white.opacity(0.8))
+                }
+            }
+        }
+        .preferredColorScheme(.dark)
+    }
+
+    private func save() async {
+        guard isValid else { return }
+        saving = true
+        await SupabaseManager.shared.setUsername(trimmed)
+        hasSetUsername = true
+        saving = false
+        dismiss()
     }
 }

@@ -2,9 +2,11 @@ import SwiftUI
 
 struct CookbookView: View {
     @Environment(RecipeStore.self) private var store
+    @Environment(SubscriptionManager.self) private var subscriptions
     @State private var selectedMoodFilter: MoodCategory?
     @State private var selectedRecipe: Recipe?
     @State private var showDetail = false
+    @State private var showPaywall = false
     @State private var switchToHomeTab: (() -> Void)?
 
     private var filteredRecipes: [Recipe] {
@@ -53,6 +55,12 @@ struct CookbookView: View {
             } else {
                 ScrollView {
                     VStack(spacing: 16) {
+                        // Save cap progress (free users only)
+                        if subscriptions.currentTier < .plus {
+                            saveCapBanner
+                                .padding(.horizontal)
+                        }
+
                         // Mood filter chips
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 10) {
@@ -100,11 +108,66 @@ struct CookbookView: View {
         }
         .navigationTitle("My Cookbook")
         .navigationBarTitleDisplayMode(.large)
+        .onAppear {
+            store.isPremium = subscriptions.currentTier >= .plus
+        }
         .fullScreenCover(isPresented: $showDetail) {
             if let recipe = selectedRecipe {
                 RecipeDetailView(recipe: recipe)
             }
         }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+        }
+    }
+
+    private var saveCapBanner: some View {
+        let count = store.savedCount
+        let cap = RecipeStore.savedRecipeCap
+        let pct = min(Double(count) / Double(cap), 1.0)
+        let approaching = count >= 25
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("\(count) of \(cap) recipes saved")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white)
+                Spacer()
+                if approaching {
+                    Button {
+                        showPaywall = true
+                    } label: {
+                        Text("Upgrade")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 4)
+                            .background(Capsule().fill(Color(hex: 0xFF6B35)))
+                    }
+                }
+            }
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(Color.white.opacity(0.1))
+                    Capsule()
+                        .fill(approaching ? Color(hex: 0xFF6B35) : Color.green)
+                        .frame(width: geo.size.width * pct)
+                }
+            }
+            .frame(height: 6)
+            if approaching && count < cap {
+                Text("You're close to the limit — upgrade to Plus for unlimited saves")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Color(hex: 0xFF6B35))
+            } else if count >= cap {
+                Text("You've hit the free save limit. Upgrade to save more.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Color(hex: 0xFF6B35))
+            }
+        }
+        .padding(12)
+        .background(Color(hex: 0x1A1A1A))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }
 
@@ -138,13 +201,7 @@ struct CookbookCard: View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack(alignment: .topTrailing) {
                 GeometryReader { geo in
-                    UnsplashImageView(
-                        query: recipe.unsplashQuery,
-                        height: 140,
-                        width: geo.size.width,
-                        fallbackGradient: recipe.gradientForImage
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    RecipeImageView(recipe: recipe, height: 140, width: geo.size.width, cornerRadius: 16)
                 }
                 .frame(height: 140)
 

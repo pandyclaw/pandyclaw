@@ -153,13 +153,7 @@ struct MealPrepView: View {
                     selectedRecipeDetail = recipe
                 } label: {
                     HStack(spacing: 12) {
-                        UnsplashImageView(
-                            query: recipe.unsplashQuery,
-                            height: 60,
-                            fallbackGradient: recipe.gradientForImage
-                        )
-                        .frame(width: 60, height: 60)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        RecipeImageView(recipe: recipe, height: 60, width: 60, cornerRadius: 10)
 
                         VStack(alignment: .leading, spacing: 4) {
                             Text(recipe.name)
@@ -316,57 +310,143 @@ struct MealPrepView: View {
 
 // MARK: - Recipe Picker Sheet
 
+enum RecipePickerFilter: String, CaseIterable, Identifiable {
+    case all = "All"
+    case cuisine = "Cuisine"
+    case mood = "Mood"
+    case dietary = "Dietary"
+    case saved = "My Saved"
+    var id: String { rawValue }
+}
+
 struct RecipePickerSheet: View {
     @Environment(RecipeStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     let slot: MealSlot
     let dayIndex: Int
     @State private var search = ""
+    @State private var filterMode: RecipePickerFilter = .all
+    @State private var selectedCuisine: String? = nil
+    @State private var selectedMood: MoodCategory? = nil
+    @State private var selectedDietary: String? = nil
+
+    private var allCuisines: [String] {
+        Array(Set(store.allRecipes.map { $0.cuisine })).sorted()
+    }
+
+    private var allDietaryTags: [String] {
+        let tags = store.allRecipes.flatMap { $0.dietaryTags }
+        return Array(Set(tags)).sorted()
+    }
+
+    private var basePool: [Recipe] {
+        switch filterMode {
+        case .saved: return store.savedRecipes
+        default: return store.allRecipes
+        }
+    }
 
     private var filteredRecipes: [Recipe] {
-        if search.isEmpty { return store.allRecipes }
-        return store.allRecipes.filter {
-            $0.name.localizedCaseInsensitiveContains(search) ||
-            $0.cuisine.localizedCaseInsensitiveContains(search)
+        var pool = basePool
+        if let c = selectedCuisine, filterMode == .cuisine {
+            pool = pool.filter { $0.cuisine == c }
         }
+        if let m = selectedMood, filterMode == .mood {
+            pool = pool.filter { $0.moodCategory == m }
+        }
+        if let d = selectedDietary, filterMode == .dietary {
+            pool = pool.filter { $0.dietaryTags.contains(d) }
+        }
+        if !search.isEmpty {
+            pool = pool.filter {
+                $0.name.localizedCaseInsensitiveContains(search) ||
+                $0.cuisine.localizedCaseInsensitiveContains(search)
+            }
+        }
+        return pool
     }
 
     var body: some View {
         NavigationStack {
-            List(filteredRecipes) { recipe in
-                Button {
-                    store.addToMealPlan(recipeID: recipe.id, day: dayIndex, slot: slot)
-                    dismiss()
-                } label: {
-                    HStack(spacing: 12) {
-                        UnsplashImageView(
-                            query: recipe.unsplashQuery,
-                            height: 50,
-                            fallbackGradient: recipe.gradientForImage
-                        )
-                        .frame(width: 50, height: 50)
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
-
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(recipe.name)
-                                .font(.system(size: 15, weight: .semibold))
-                                .foregroundStyle(.white)
-                            HStack(spacing: 8) {
-                                Text(recipe.cuisine)
-                                Text("·")
-                                Text("\(recipe.totalTime) min")
-                                Text("·")
-                                Text("\(recipe.calories) cal")
+            VStack(spacing: 0) {
+                // Filter mode bar
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(RecipePickerFilter.allCases) { mode in
+                            Button {
+                                withAnimation(.spring(response: 0.3)) {
+                                    filterMode = mode
+                                    selectedCuisine = nil
+                                    selectedMood = nil
+                                    selectedDietary = nil
+                                }
+                            } label: {
+                                Text(mode.rawValue)
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .padding(.horizontal, 14)
+                                    .padding(.vertical, 7)
+                                    .background(
+                                        Capsule().fill(filterMode == mode ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A))
+                                    )
+                                    .foregroundStyle(filterMode == mode ? .white : Color(hex: 0xAAAAAA))
                             }
-                            .font(.system(size: 12))
-                            .foregroundStyle(.gray)
                         }
-                        Spacer()
                     }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
                 }
-                .listRowBackground(Color(hex: 0x1A1A1A))
+
+                // Sub-filter chip row
+                if filterMode == .cuisine {
+                    subFilterChips(items: allCuisines, selection: $selectedCuisine)
+                } else if filterMode == .mood {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(MoodCategory.allCases) { mood in
+                                chip(label: "\(mood.emoji) \(mood.rawValue)",
+                                     isSelected: selectedMood == mood) {
+                                    withAnimation(.spring(response: 0.3)) {
+                                        selectedMood = (selectedMood == mood) ? nil : mood
+                                    }
+                                }
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 10)
+                    }
+                } else if filterMode == .dietary {
+                    subFilterChips(items: allDietaryTags, selection: $selectedDietary)
+                }
+
+                List(filteredRecipes) { recipe in
+                    Button {
+                        store.addToMealPlan(recipeID: recipe.id, day: dayIndex, slot: slot)
+                        dismiss()
+                    } label: {
+                        HStack(spacing: 12) {
+                            RecipeImageView(recipe: recipe, height: 50, width: 50, cornerRadius: 8)
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(recipe.name)
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundStyle(.white)
+                                HStack(spacing: 8) {
+                                    Text(recipe.cuisine)
+                                    Text("·")
+                                    Text("\(recipe.totalTime) min")
+                                    Text("·")
+                                    Text("\(recipe.calories) cal")
+                                }
+                                .font(.system(size: 12))
+                                .foregroundStyle(.gray)
+                            }
+                            Spacer()
+                        }
+                    }
+                    .listRowBackground(Color(hex: 0x1A1A1A))
+                }
+                .listStyle(.plain)
             }
-            .listStyle(.plain)
             .searchable(text: $search, prompt: "Search recipes...")
             .navigationTitle("Add \(slot.rawValue)")
             .navigationBarTitleDisplayMode(.inline)
@@ -377,5 +457,33 @@ struct RecipePickerSheet: View {
             }
         }
         .presentationDetents([.large])
+    }
+
+    @ViewBuilder
+    private func subFilterChips(items: [String], selection: Binding<String?>) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(items, id: \.self) { item in
+                    chip(label: item, isSelected: selection.wrappedValue == item) {
+                        withAnimation(.spring(response: 0.3)) {
+                            selection.wrappedValue = (selection.wrappedValue == item) ? nil : item
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 10)
+        }
+    }
+
+    private func chip(label: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(label)
+                .font(.system(size: 12, weight: .medium))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(isSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x1F1F1F)))
+                .foregroundStyle(isSelected ? .white : Color(hex: 0xAAAAAA))
+        }
     }
 }

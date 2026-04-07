@@ -3,6 +3,7 @@ import StoreKit
 
 struct PaywallView: View {
     @Environment(SubscriptionManager.self) private var subscriptions
+    @Environment(RecipeStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var isYearly = true
     @State private var isPurchasing = false
@@ -61,13 +62,27 @@ struct PaywallView: View {
                 .foregroundStyle(.white)
 
             if subscriptions.currentTier == .free {
-                Text("You've used \(subscriptions.dailySwipeCount)/\(SubscriptionManager.freeSwipeLimit) free swipes today")
-                    .font(.system(size: 14))
-                    .foregroundStyle(Color(hex: 0xFF6B35))
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 6)
-                    .background(Color(hex: 0xFF6B35).opacity(0.15))
-                    .clipShape(Capsule())
+                if store.savedCount >= RecipeStore.savedRecipeCap {
+                    Text("You've saved \(store.savedCount) recipes — upgrade to save your entire cookbook")
+                        .font(.system(size: 14, weight: .semibold))
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(Color(hex: 0xFF6B35))
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .background(Color(hex: 0xFF6B35).opacity(0.15))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                } else {
+                    Text("You've used \(subscriptions.dailySwipeCount)/\(SubscriptionManager.freeSwipeLimit) free swipes today")
+                        .font(.system(size: 14))
+                        .foregroundStyle(Color(hex: 0xFF6B35))
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 6)
+                        .background(Color(hex: 0xFF6B35).opacity(0.15))
+                        .clipShape(Capsule())
+                }
+                Text("\(store.savedCount)/\(RecipeStore.savedRecipeCap) recipe saves used")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color(hex: 0x888888))
             }
         }
         .padding(.top, 20)
@@ -108,7 +123,9 @@ struct PaywallView: View {
             Divider().overlay(Color(hex: 0x2A2A2A))
             featureRow("Unlimited swipes", free: false, plus: false, pro: true)
             Divider().overlay(Color(hex: 0x2A2A2A))
-            featureRow("Save recipes", free: true, plus: true, pro: true)
+            featureRow("Save up to 30 recipes", free: true, plus: true, pro: true)
+            Divider().overlay(Color(hex: 0x2A2A2A))
+            featureRow("Unlimited saved recipes", free: false, plus: true, pro: true)
             Divider().overlay(Color(hex: 0x2A2A2A))
             featureRow("Meal prep planner", free: false, plus: true, pro: true)
             Divider().overlay(Color(hex: 0x2A2A2A))

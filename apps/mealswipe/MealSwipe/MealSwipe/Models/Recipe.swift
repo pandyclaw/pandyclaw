@@ -118,12 +118,53 @@ struct Recipe: Codable, Identifiable {
     let tags: [String]
     let imageName: String
     let unsplashQuery: String
+    let resolvedImageURL: String?
     let nutrition: Nutrition
     let trending: Bool
     let isNew: Bool
     let description: String
     let rating: Double
+    let ratingCount: Int
     let dietaryTags: [String]
+    let photographerName: String?
+    let photographerURL: String?
+    let unsplashDownloadLocation: String?
+
+    private enum CodingKeys: String, CodingKey {
+        case id, name, cuisine, moodCategory, prepTime, cookTime, difficulty, calories, servings,
+             ingredients, steps, tags, imageName, unsplashQuery, resolvedImageURL, nutrition, trending, isNew,
+             description, rating, ratingCount, dietaryTags,
+             photographerName, photographerURL, unsplashDownloadLocation
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        name = try c.decode(String.self, forKey: .name)
+        cuisine = try c.decode(String.self, forKey: .cuisine)
+        moodCategory = try c.decode(MoodCategory.self, forKey: .moodCategory)
+        prepTime = try c.decode(Int.self, forKey: .prepTime)
+        cookTime = try c.decode(Int.self, forKey: .cookTime)
+        difficulty = try c.decode(Int.self, forKey: .difficulty)
+        calories = try c.decode(Int.self, forKey: .calories)
+        servings = try c.decode(Int.self, forKey: .servings)
+        ingredients = try c.decode([Ingredient].self, forKey: .ingredients)
+        steps = try c.decode([String].self, forKey: .steps)
+        tags = try c.decode([String].self, forKey: .tags)
+        imageName = try c.decode(String.self, forKey: .imageName)
+        unsplashQuery = try c.decode(String.self, forKey: .unsplashQuery)
+        resolvedImageURL = try c.decodeIfPresent(String.self, forKey: .resolvedImageURL)
+        nutrition = try c.decode(Nutrition.self, forKey: .nutrition)
+        trending = try c.decode(Bool.self, forKey: .trending)
+        isNew = try c.decode(Bool.self, forKey: .isNew)
+        description = try c.decode(String.self, forKey: .description)
+        rating = try c.decode(Double.self, forKey: .rating)
+        ratingCount = (try? c.decode(Int.self, forKey: .ratingCount)) ?? 0
+        dietaryTags = (try? c.decode([String].self, forKey: .dietaryTags)) ?? []
+        photographerName = try c.decodeIfPresent(String.self, forKey: .photographerName)
+        photographerURL = try c.decodeIfPresent(String.self, forKey: .photographerURL)
+        unsplashDownloadLocation = try c.decodeIfPresent(String.self, forKey: .unsplashDownloadLocation)
+    }
 
     var totalTime: Int { prepTime + cookTime }
 

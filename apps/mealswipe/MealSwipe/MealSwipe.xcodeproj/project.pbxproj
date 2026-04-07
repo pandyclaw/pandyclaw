@@ -7,30 +7,42 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10001 /* MealSwipeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20001; };
-		A10002 /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20002; };
-		A10003 /* RecipeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20003; };
-		A10005 /* RecipeFeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20005; };
-		A10006 /* RecipeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20006; };
-		A10007 /* CookbookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20007; };
-		A10008 /* CookingModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20008; };
-		A10009 /* RecipeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20009; };
-		A10010 /* recipes.json in Resources */ = {isa = PBXBuildFile; fileRef = A20010; };
-		A10011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20011; };
-		A10012 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20012; };
-		A10013 /* CardStackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20013; };
-		A10015 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20015; };
-		A10016 /* UnsplashImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20016; };
-		A10017 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20017; };
-		A10018 /* MealPrepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20018; };
-		A10019 /* GroceryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20019; };
-		A10020 /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20020; };
-		A10021 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20021; };
-		A10022 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20022; };
-		A10023 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20023; };
-		A10024 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20024; };
-		A10025 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20025; };
-		A10026 /* Configuration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = A20026; };
+		3B96A41E2F84A69500226D19 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 3B96A41D2F84A69500226D19 /* Supabase */; };
+		A10001 /* MealSwipeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20001 /* MealSwipeApp.swift */; };
+		A10002 /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20002 /* Recipe.swift */; };
+		A10003 /* RecipeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20003 /* RecipeStore.swift */; };
+		A10005 /* RecipeFeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20005 /* RecipeFeedView.swift */; };
+		A10006 /* RecipeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20006 /* RecipeDetailView.swift */; };
+		A10007 /* CookbookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20007 /* CookbookView.swift */; };
+		A10008 /* CookingModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20008 /* CookingModeView.swift */; };
+		A10009 /* RecipeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20009 /* RecipeCardView.swift */; };
+		A10010 /* recipes.json in Resources */ = {isa = PBXBuildFile; fileRef = A20010 /* recipes.json */; };
+		A10011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20011 /* Assets.xcassets */; };
+		A10012 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20012 /* ContentView.swift */; };
+		A10013 /* CardStackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20013 /* CardStackView.swift */; };
+		A10016 /* RecipeImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20016 /* RecipeImageView.swift */; };
+		A10017 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20017 /* HomeView.swift */; };
+		A10018 /* MealPrepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20018 /* MealPrepView.swift */; };
+		A10019 /* GroceryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20019 /* GroceryListView.swift */; };
+		A10020 /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20020 /* SubscriptionManager.swift */; };
+		A10021 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20021 /* PaywallView.swift */; };
+		A10022 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20022 /* SearchView.swift */; };
+		A10023 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20023 /* SettingsView.swift */; };
+		A10024 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20024 /* Haptics.swift */; };
+		A10025 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20025 /* OnboardingView.swift */; };
+		A10026 /* Configuration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = A20026 /* Configuration.storekit */; };
+		A10027 /* TonightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20027 /* TonightView.swift */; };
+		A10028 /* PreferenceEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20028 /* PreferenceEngine.swift */; };
+		A10029 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20029 /* Config.swift */; };
+		A10030 /* RecipeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20030 /* RecipeListView.swift */; };
+		A10040 /* CommunityPost.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20040 /* CommunityPost.swift */; };
+		A10041 /* SupabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20041 /* SupabaseManager.swift */; };
+		A10042 /* CommunityFeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20042 /* CommunityFeedView.swift */; };
+		A10043 /* CommunityPostCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20043 /* CommunityPostCard.swift */; };
+		A10044 /* PostCookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20044 /* PostCookView.swift */; };
+		A10045 /* RecipePickerSheetSimple.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20045 /* RecipePickerSheetSimple.swift */; };
+		A10046 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20046 /* Secrets.swift */; };
+		A10099 /* UnsplashCompliance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20099 /* UnsplashCompliance.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -46,8 +58,7 @@
 		A20011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A20012 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A20013 /* CardStackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStackView.swift; sourceTree = "<group>"; };
-		A20015 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
-		A20016 /* UnsplashImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsplashImageView.swift; sourceTree = "<group>"; };
+		A20016 /* RecipeImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeImageView.swift; sourceTree = "<group>"; };
 		A20017 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		A20018 /* MealPrepView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPrepView.swift; sourceTree = "<group>"; };
 		A20019 /* GroceryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryListView.swift; sourceTree = "<group>"; };
@@ -58,6 +69,18 @@
 		A20024 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		A20025 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		A20026 /* Configuration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Configuration.storekit; sourceTree = "<group>"; };
+		A20027 /* TonightView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TonightView.swift; sourceTree = "<group>"; };
+		A20028 /* PreferenceEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferenceEngine.swift; sourceTree = "<group>"; };
+		A20029 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		A20030 /* RecipeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListView.swift; sourceTree = "<group>"; };
+		A20040 /* CommunityPost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityPost.swift; sourceTree = "<group>"; };
+		A20041 /* SupabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseManager.swift; sourceTree = "<group>"; };
+		A20042 /* CommunityFeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityFeedView.swift; sourceTree = "<group>"; };
+		A20043 /* CommunityPostCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityPostCard.swift; sourceTree = "<group>"; };
+		A20044 /* PostCookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostCookView.swift; sourceTree = "<group>"; };
+		A20045 /* RecipePickerSheetSimple.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePickerSheetSimple.swift; sourceTree = "<group>"; };
+		A20046 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
+		A20099 /* UnsplashCompliance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsplashCompliance.swift; sourceTree = "<group>"; };
 		A30001 /* MealSwipe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MealSwipe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -66,6 +89,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3B96A41E2F84A69500226D19 /* Supabase in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -85,8 +109,8 @@
 			children = (
 				A20001 /* MealSwipeApp.swift */,
 				A20012 /* ContentView.swift */,
-				A20015 /* Config.swift */,
 				A20024 /* Haptics.swift */,
+				A20046 /* Secrets.swift */,
 				A50004 /* Models */,
 				A50005 /* ViewModels */,
 				A50006 /* Views */,
@@ -109,6 +133,7 @@
 			isa = PBXGroup;
 			children = (
 				A20002 /* Recipe.swift */,
+				A20040 /* CommunityPost.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -118,6 +143,10 @@
 			children = (
 				A20003 /* RecipeStore.swift */,
 				A20020 /* SubscriptionManager.swift */,
+				A20028 /* PreferenceEngine.swift */,
+				A20029 /* Config.swift */,
+				A20099 /* UnsplashCompliance.swift */,
+				A20041 /* SupabaseManager.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -131,7 +160,7 @@
 				A20008 /* CookingModeView.swift */,
 				A20009 /* RecipeCardView.swift */,
 				A20013 /* CardStackView.swift */,
-				A20016 /* UnsplashImageView.swift */,
+				A20016 /* RecipeImageView.swift */,
 				A20017 /* HomeView.swift */,
 				A20018 /* MealPrepView.swift */,
 				A20019 /* GroceryListView.swift */,
@@ -139,6 +168,12 @@
 				A20022 /* SearchView.swift */,
 				A20023 /* SettingsView.swift */,
 				A20025 /* OnboardingView.swift */,
+				A20027 /* TonightView.swift */,
+				A20030 /* RecipeListView.swift */,
+				A20042 /* CommunityFeedView.swift */,
+				A20043 /* CommunityPostCard.swift */,
+				A20044 /* PostCookView.swift */,
+				A20045 /* RecipePickerSheetSimple.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -195,6 +230,9 @@
 				Base,
 			);
 			mainGroup = A50001;
+			packageReferences = (
+				3B96A41C2F84A69500226D19 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			productRefGroup = A50003 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -232,8 +270,10 @@
 				A10008 /* CookingModeView.swift in Sources */,
 				A10009 /* RecipeCardView.swift in Sources */,
 				A10013 /* CardStackView.swift in Sources */,
-				A10015 /* Config.swift in Sources */,
-				A10016 /* UnsplashImageView.swift in Sources */,
+				A10016 /* RecipeImageView.swift in Sources */,
+				A10028 /* PreferenceEngine.swift in Sources */,
+				A10029 /* Config.swift in Sources */,
+				A10099 /* UnsplashCompliance.swift in Sources */,
 				A10017 /* HomeView.swift in Sources */,
 				A10018 /* MealPrepView.swift in Sources */,
 				A10019 /* GroceryListView.swift in Sources */,
@@ -243,6 +283,15 @@
 				A10023 /* SettingsView.swift in Sources */,
 				A10024 /* Haptics.swift in Sources */,
 				A10025 /* OnboardingView.swift in Sources */,
+				A10027 /* TonightView.swift in Sources */,
+				A10030 /* RecipeListView.swift in Sources */,
+				A10040 /* CommunityPost.swift in Sources */,
+				A10041 /* SupabaseManager.swift in Sources */,
+				A10042 /* CommunityFeedView.swift in Sources */,
+				A10043 /* CommunityPostCard.swift in Sources */,
+				A10044 /* PostCookView.swift in Sources */,
+				A10045 /* RecipePickerSheetSimple.swift in Sources */,
+				A10046 /* Secrets.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -450,6 +499,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3B96A41C2F84A69500226D19 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3B96A41D2F84A69500226D19 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3B96A41C2F84A69500226D19 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A90001 /* Project object */;
 }
