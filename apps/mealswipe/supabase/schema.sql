@@ -469,3 +469,47 @@ alter table public.community_posts
 -- instead. The client sets recipe_id = '' for user-recipe posts.
 -- (Running this on an existing DB is safe — it's a no-op if the
 -- column is already nullable.)
+
+-- =====================================================================
+-- Storage cleanup on post deletion (privacy — GDPR right to erasure)
+-- =====================================================================
+--
+-- When a user deletes a single community post (not the whole account),
+-- the community_posts row goes away but the photo in the post_photos
+-- bucket stays at its public URL forever unless we explicitly delete
+-- it. This trigger removes the storage object whenever a post row is
+-- deleted, whether by owner action, by admin action, or by the cascade
+-- from delete_current_user.
+--
+-- Parses the public URL to recover the object path. The public URL
+-- format is:
+--   https://<project>.supabase.co/storage/v1/object/public/post_photos/<uid>/<uuid>.jpg
+-- We split on "/post_photos/" and take the trailing portion as the
+-- object name.
+
+create or replace function public.delete_post_photo_on_post_delete()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+    object_path text;
+begin
+    if OLD.photo_url is null or OLD.photo_url = '' then
+        return OLD;
+    end if;
+    object_path := split_part(OLD.photo_url, '/post_photos/', 2);
+    if object_path is null or object_path = '' then
+        return OLD;
+    end if;
+    delete from storage.objects
+    where bucket_id = 'post_photos' and name = object_path;
+    return OLD;
+end;
+$$;
+
+drop trigger if exists trg_delete_post_photo on public.community_posts;
+create trigger trg_delete_post_photo
+    after delete on public.community_posts
+    for each row execute function public.delete_post_photo_on_post_delete();

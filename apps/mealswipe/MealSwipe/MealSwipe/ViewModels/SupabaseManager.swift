@@ -33,11 +33,63 @@ final class SupabaseManager {
         }
     }
 
-    /// Set or update the username for the current auth user.
-    func setUsername(_ username: String) async {
-        guard let uid = try? await client.auth.session.user.id else { return }
+    /// Error type surfaced to the UI when setUsername rejects the
+    /// requested username for policy reasons.
+    enum UsernameError: Error, LocalizedError {
+        case empty
+        case tooShort
+        case tooLong
+        case invalidCharacters
+        case containsURL
+        case contentPolicy(String)
+
+        var errorDescription: String? {
+            switch self {
+            case .empty:              return "Please enter a username."
+            case .tooShort:           return "Username must be at least 2 characters."
+            case .tooLong:            return "Username must be 24 characters or fewer."
+            case .invalidCharacters:  return "Username can only contain letters, numbers, periods, and underscores."
+            case .containsURL:        return "Usernames cannot contain links."
+            case .contentPolicy(let msg): return msg
+            }
+        }
+    }
+
+    /// Set or update the username for the current auth user. Throws
+    /// on policy rejection so the UI can show a specific error message.
+    ///
+    /// Applies the same ContentFilter used on post captions so a user
+    /// cannot pick a slur, threat, spam, or drug-solicitation username
+    /// that would then appear on every post they make. Also enforces
+    /// a conservative character set (letters, digits, period,
+    /// underscore) that matches what the community-guidelines.html
+    /// doc promises and blocks embedded URLs outright.
+    func setUsername(_ username: String) async throws {
         let trimmed = username.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
+
+        // Length + charset gates first — cheap and deterministic.
+        guard !trimmed.isEmpty else { throw UsernameError.empty }
+        guard trimmed.count >= 2 else { throw UsernameError.tooShort }
+        guard trimmed.count <= 24 else { throw UsernameError.tooLong }
+        let allowed = CharacterSet.letters
+            .union(.decimalDigits)
+            .union(CharacterSet(charactersIn: "._"))
+        guard trimmed.unicodeScalars.allSatisfy({ allowed.contains($0) }) else {
+            throw UsernameError.invalidCharacters
+        }
+        // Even though the charset above already blocks `/`, explicitly
+        // check for URL-like patterns for a clearer error message.
+        if trimmed.range(of: #"https?://|www\.|\.com\b|\.net\b"#,
+                         options: [.regularExpression, .caseInsensitive]) != nil {
+            throw UsernameError.containsURL
+        }
+        // Community Guidelines filter (Apple 1.2) — applied to the
+        // username string identically to post captions.
+        if let reason = ContentFilter.check(trimmed) {
+            throw UsernameError.contentPolicy(reason.userMessage)
+        }
+
+        guard let uid = try? await client.auth.session.user.id else { return }
         struct ProfileUpsert: Encodable {
             let id: UUID
             let username: String
@@ -50,6 +102,7 @@ final class SupabaseManager {
             currentUser = UserProfile(id: uid.uuidString, username: trimmed, avatarURL: nil)
         } catch {
             print("setUsername failed:", error)
+            throw error
         }
     }
 
@@ -398,14 +451,22 @@ final class SupabaseManager {
     }
 
     /// Shared photo upload helper used by both the catalog-recipe and
-    /// user-recipe post paths. Returns the public URL on success, nil
-    /// on any failure (the post is still created with photo_url = nil).
+    /// user-recipe post paths. Strips EXIF/GPS metadata from the image
+    /// data before upload so the public URL cannot leak location or
+    /// device info. Returns the public URL on success, nil on any
+    /// failure (the post is still created with photo_url = nil).
     private func uploadPostPhoto(data: Data, ownerUID: UUID) async -> String? {
+        // Strip EXIF / GPS / maker metadata client-side. The privacy
+        // policy promises no location collection — if we uploaded the
+        // raw bytes, that promise would be false the moment a user
+        // posts a photo they took with Location Services enabled.
+        let sanitized = PhotoSanitizer.stripEXIF(data)
+
         let path = "\(ownerUID.uuidString)/\(UUID().uuidString).jpg"
         do {
             try await client.storage
                 .from("post_photos")
-                .upload(path, data: data, options: FileOptions(contentType: "image/jpeg", upsert: false))
+                .upload(path, data: sanitized, options: FileOptions(contentType: "image/jpeg", upsert: false))
             return try client.storage.from("post_photos").getPublicURL(path: path).absoluteString
         } catch {
             print("photo upload failed:", error)

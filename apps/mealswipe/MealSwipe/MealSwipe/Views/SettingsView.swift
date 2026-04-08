@@ -292,6 +292,7 @@ struct UsernameEditSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var name: String
     @State private var saving = false
+    @State private var errorMessage: String?
     @AppStorage("hasSetUsername") private var hasSetUsername = false
 
     init(initial: String) {
@@ -331,9 +332,32 @@ struct UsernameEditSheet: View {
                                 .fill(Color(hex: 0x141414))
                         )
 
-                    Text("2–24 characters.")
+                    Text("2–24 characters. Letters, numbers, periods, and underscores only. No links, slurs, or spam.")
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.4))
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    if let errorMessage {
+                        HStack(alignment: .top, spacing: 8) {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .foregroundStyle(.red)
+                                .font(.caption)
+                            Text(errorMessage)
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.9))
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(10)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8)
+                                .fill(Color.red.opacity(0.12))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 8)
+                                        .strokeBorder(Color.red.opacity(0.35), lineWidth: 1)
+                                )
+                        )
+                    }
 
                     Spacer()
 
@@ -368,9 +392,18 @@ struct UsernameEditSheet: View {
     private func save() async {
         guard isValid else { return }
         saving = true
-        await SupabaseManager.shared.setUsername(trimmed)
-        hasSetUsername = true
-        saving = false
-        dismiss()
+        errorMessage = nil
+        do {
+            try await SupabaseManager.shared.setUsername(trimmed)
+            hasSetUsername = true
+            saving = false
+            dismiss()
+        } catch let usernameError as SupabaseManager.UsernameError {
+            saving = false
+            errorMessage = usernameError.errorDescription
+        } catch {
+            saving = false
+            errorMessage = "Couldn't save your username. Please check your connection and try again."
+        }
     }
 }
