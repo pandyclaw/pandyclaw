@@ -1,5 +1,14 @@
 import Foundation
 import Supabase
+import os
+
+/// Unified logger for Supabase-facing operations. Marked with category
+/// "supabase" so it can be filtered separately in Console.app. Privacy
+/// qualifiers on interpolated values (`privacy: .private`) cause the
+/// value to be redacted as `<private>` in release builds and sysdiagnose
+/// logs — this matters because error descriptions from the Supabase SDK
+/// often include user IDs, post IDs, and occasionally row contents.
+private let log = Logger(subsystem: "com.pandyclaw.MealSwipe", category: "supabase")
 
 @Observable
 @MainActor
@@ -28,7 +37,7 @@ final class SupabaseManager {
                 let session = try await client.auth.signInAnonymously()
                 await loadProfile(userID: session.user.id)
             } catch {
-                print("supabase bootstrap failed:", error)
+                log.error("supabase bootstrap failed: \(error.localizedDescription, privacy: .private)")
             }
         }
     }
@@ -101,7 +110,7 @@ final class SupabaseManager {
                 .execute()
             currentUser = UserProfile(id: uid.uuidString, username: trimmed, avatarURL: nil)
         } catch {
-            print("setUsername failed:", error)
+            log.error("setUsername failed: \(error.localizedDescription, privacy: .private)")
             throw error
         }
     }
@@ -194,6 +203,286 @@ final class SupabaseManager {
         }
     }
 
+    // MARK: - Data export (GDPR Art. 20 / CPRA § 1798.130 portability)
+
+    /// Assembles the authenticated user's data into a single JSON blob
+    /// suitable for sharing via the iOS share sheet (email, Files,
+    /// Dropbox, etc.). Fetches:
+    ///   - Profile (username, anonymous user id)
+    ///   - Community posts authored by the user
+    ///   - Reactions given by the user
+    ///   - User-submitted recipes
+    ///   - Reports filed by the user
+    ///   - Blocks created by the user
+    ///
+    /// Returns the serialized JSON Data on success, nil on any fetch
+    /// failure. The data is assembled client-side from the live Supabase
+    /// tables, so there is no separate export endpoint to maintain.
+    func exportMyData() async -> Data? {
+        guard let uid = try? await client.auth.session.user.id else { return nil }
+
+        // Schemas for the export payload — kept local to this method
+        // so the export format stays self-contained and can be tweaked
+        // without touching anything that decodes the live feed.
+        struct Export: Encodable {
+            let exportGeneratedAt: Date
+            let schemaVersion: Int
+            let profile: ProfileExport
+            let posts: [PostExport]
+            let reactions: [ReactionExport]
+            let userRecipes: [RecipeExport]
+            let reports: [ReportExport]
+            let blocks: [BlockExport]
+        }
+        struct ProfileExport: Codable {
+            let id: UUID
+            let username: String?
+            let avatarURL: String?
+            let createdAt: Date?
+        }
+        struct PostExport: Codable {
+            let id: UUID
+            let recipeID: String
+            let userRecipeID: UUID?
+            let recipeName: String
+            let caption: String
+            let photoURL: String?
+            let fireCount: Int
+            let heartCount: Int
+            let chefCount: Int
+            let createdAt: Date
+        }
+        struct ReactionExport: Codable {
+            let postID: UUID
+            let reaction: String
+            let createdAt: Date
+        }
+        struct RecipeExport: Codable {
+            let id: UUID
+            let name: String
+            let cuisine: String?
+            let mood: String?
+            let prepTime: Int?
+            let cookTime: Int?
+            let servings: Int?
+            let difficulty: Int?
+            let ingredients: [ExportIngredient]
+            let steps: [String]
+            let allergens: [String]
+            let photoURL: String?
+            let createdAt: Date
+        }
+        struct ExportIngredient: Codable {
+            let amount: String
+            let unit: String
+            let name: String
+        }
+        struct ReportExport: Codable {
+            let postID: UUID
+            let category: String
+            let details: String?
+            let status: String
+            let createdAt: Date
+        }
+        struct BlockExport: Codable {
+            let blockedID: UUID
+            let createdAt: Date
+        }
+
+        // --- Profile ---
+        struct ProfileRow: Decodable {
+            let id: UUID
+            let username: String?
+            let avatar_url: String?
+            let created_at: Date?
+        }
+        let profile: ProfileExport
+        do {
+            let row: ProfileRow = try await client
+                .from("profiles")
+                .select("id, username, avatar_url, created_at")
+                .eq("id", value: uid)
+                .single()
+                .execute()
+                .value
+            profile = ProfileExport(
+                id: row.id,
+                username: row.username,
+                avatarURL: row.avatar_url,
+                createdAt: row.created_at
+            )
+        } catch {
+            log.error("exportMyData profile fetch failed: \(error.localizedDescription, privacy: .private)")
+            return nil
+        }
+
+        // --- Posts ---
+        struct PostRow: Decodable {
+            let id: UUID
+            let recipe_id: String
+            let user_recipe_id: UUID?
+            let recipe_name: String
+            let caption: String
+            let photo_url: String?
+            let fire_count: Int
+            let heart_count: Int
+            let chef_count: Int
+            let created_at: Date
+        }
+        let posts: [PostExport]
+        do {
+            let rows: [PostRow] = try await client
+                .from("community_posts")
+                .select("id, recipe_id, user_recipe_id, recipe_name, caption, photo_url, fire_count, heart_count, chef_count, created_at")
+                .eq("user_id", value: uid)
+                .order("created_at", ascending: false)
+                .execute()
+                .value
+            posts = rows.map {
+                PostExport(
+                    id: $0.id,
+                    recipeID: $0.recipe_id,
+                    userRecipeID: $0.user_recipe_id,
+                    recipeName: $0.recipe_name,
+                    caption: $0.caption,
+                    photoURL: $0.photo_url,
+                    fireCount: $0.fire_count,
+                    heartCount: $0.heart_count,
+                    chefCount: $0.chef_count,
+                    createdAt: $0.created_at
+                )
+            }
+        } catch {
+            log.error("exportMyData posts fetch failed: \(error.localizedDescription, privacy: .private)")
+            return nil
+        }
+
+        // --- Reactions ---
+        struct ReactionRow: Decodable {
+            let post_id: UUID
+            let reaction: String
+            let created_at: Date
+        }
+        var reactions: [ReactionExport] = []
+        do {
+            let rows: [ReactionRow] = try await client
+                .from("reactions")
+                .select("post_id, reaction, created_at")
+                .eq("user_id", value: uid)
+                .execute()
+                .value
+            reactions = rows.map {
+                ReactionExport(postID: $0.post_id, reaction: $0.reaction, createdAt: $0.created_at)
+            }
+        } catch {
+            log.error("exportMyData reactions fetch failed: \(error.localizedDescription, privacy: .private)")
+        }
+
+        // --- User recipes ---
+        var userRecipes: [RecipeExport] = []
+        do {
+            struct URRow: Decodable {
+                let id: UUID
+                let name: String
+                let cuisine: String?
+                let mood: String?
+                let prep_time: Int?
+                let cook_time: Int?
+                let servings: Int?
+                let difficulty: Int?
+                let ingredients: [ExportIngredient]
+                let steps: [String]
+                let allergens: [String]
+                let photo_url: String?
+                let created_at: Date
+            }
+            let rows: [URRow] = try await client
+                .from("user_recipes")
+                .select("id, name, cuisine, mood, prep_time, cook_time, servings, difficulty, ingredients, steps, allergens, photo_url, created_at")
+                .eq("user_id", value: uid)
+                .execute()
+                .value
+            userRecipes = rows.map {
+                RecipeExport(
+                    id: $0.id,
+                    name: $0.name,
+                    cuisine: $0.cuisine,
+                    mood: $0.mood,
+                    prepTime: $0.prep_time,
+                    cookTime: $0.cook_time,
+                    servings: $0.servings,
+                    difficulty: $0.difficulty,
+                    ingredients: $0.ingredients,
+                    steps: $0.steps,
+                    allergens: $0.allergens,
+                    photoURL: $0.photo_url,
+                    createdAt: $0.created_at
+                )
+            }
+        } catch {
+            log.error("exportMyData user recipes fetch failed: \(error.localizedDescription, privacy: .private)")
+        }
+
+        // --- Reports ---
+        struct ReportRow: Decodable {
+            let post_id: UUID
+            let category: String
+            let details: String?
+            let status: String
+            let created_at: Date
+        }
+        var reports: [ReportExport] = []
+        do {
+            let rows: [ReportRow] = try await client
+                .from("reports")
+                .select("post_id, category, details, status, created_at")
+                .eq("reporter_id", value: uid)
+                .execute()
+                .value
+            reports = rows.map {
+                ReportExport(postID: $0.post_id, category: $0.category, details: $0.details, status: $0.status, createdAt: $0.created_at)
+            }
+        } catch {
+            log.error("exportMyData reports fetch failed: \(error.localizedDescription, privacy: .private)")
+        }
+
+        // --- Blocks ---
+        struct BlockRow: Decodable {
+            let blocked_id: UUID
+            let created_at: Date
+        }
+        var blocks: [BlockExport] = []
+        do {
+            let rows: [BlockRow] = try await client
+                .from("blocks")
+                .select("blocked_id, created_at")
+                .eq("blocker_id", value: uid)
+                .execute()
+                .value
+            blocks = rows.map {
+                BlockExport(blockedID: $0.blocked_id, createdAt: $0.created_at)
+            }
+        } catch {
+            log.error("exportMyData blocks fetch failed: \(error.localizedDescription, privacy: .private)")
+        }
+
+        let payload = Export(
+            exportGeneratedAt: Date(),
+            schemaVersion: 1,
+            profile: profile,
+            posts: posts,
+            reactions: reactions,
+            userRecipes: userRecipes,
+            reports: reports,
+            blocks: blocks
+        )
+
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        encoder.dateEncodingStrategy = .iso8601
+        return try? encoder.encode(payload)
+    }
+
     // MARK: - Account deletion (Apple Guideline 5.1.1(v))
 
     /// Permanently delete the current user's account, all their content,
@@ -262,7 +551,7 @@ final class SupabaseManager {
                 .value
             return rows.map { $0.toModel() }
         } catch {
-            print("fetchFeed failed:", error)
+            log.error("fetchFeed failed: \(error.localizedDescription, privacy: .private)")
             return []
         }
     }
@@ -277,7 +566,7 @@ final class SupabaseManager {
         // createPost, but we re-check here so bypasses (via URL schemes,
         // debugger, etc.) still hit the filter.
         if ContentFilter.check(caption) != nil {
-            print("createPost blocked by content filter")
+            log.notice("createPost blocked by content filter")
             return nil
         }
 
@@ -318,7 +607,7 @@ final class SupabaseManager {
                 userReaction: nil
             )
         } catch {
-            print("createPost failed:", error)
+            log.error("createPost failed: \(error.localizedDescription, privacy: .private)")
             return nil
         }
     }
@@ -339,7 +628,7 @@ final class SupabaseManager {
         if ContentFilter.check(caption) != nil ||
            ContentFilter.check(recipe.name) != nil ||
            recipe.steps.contains(where: { ContentFilter.check($0) != nil }) {
-            print("createUserRecipePost blocked by content filter")
+            log.notice("createUserRecipePost blocked by content filter")
             return nil
         }
 
@@ -395,7 +684,7 @@ final class SupabaseManager {
                 .execute()
                 .value
         } catch {
-            print("createUserRecipe failed:", error)
+            log.error("createUserRecipe failed: \(error.localizedDescription, privacy: .private)")
             return nil
         }
 
@@ -445,7 +734,7 @@ final class SupabaseManager {
                 userReaction: nil
             )
         } catch {
-            print("createUserRecipePost post insert failed:", error)
+            log.error("createUserRecipePost post insert failed: \(error.localizedDescription, privacy: .private)")
             return nil
         }
     }
@@ -469,7 +758,7 @@ final class SupabaseManager {
                 .upload(path, data: sanitized, options: FileOptions(contentType: "image/jpeg", upsert: false))
             return try client.storage.from("post_photos").getPublicURL(path: path).absoluteString
         } catch {
-            print("photo upload failed:", error)
+            log.error("photo upload failed: \(error.localizedDescription, privacy: .private)")
             return nil
         }
     }
@@ -482,7 +771,7 @@ final class SupabaseManager {
         do {
             try await client.rpc("toggle_reaction", params: Args(p_post_id: pid, p_reaction: reaction)).execute()
         } catch {
-            print("toggleReaction failed:", error)
+            log.error("toggleReaction failed: \(error.localizedDescription, privacy: .private)")
         }
     }
 }

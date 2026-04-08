@@ -1,4 +1,7 @@
 import SwiftUI
+import os
+
+private let log = Logger(subsystem: "com.pandyclaw.MealSwipe", category: "community")
 
 struct CommunityFeedView: View {
     @Environment(RecipeStore.self) private var store
@@ -105,7 +108,7 @@ struct CommunityFeedView: View {
             try await SupabaseManager.shared.blockUser(userID)
             blockedUserIDs.insert(userID)
         } catch {
-            print("blockUser failed:", error)
+            log.error("blockUser failed: \(error.localizedDescription, privacy: .private)")
         }
     }
 

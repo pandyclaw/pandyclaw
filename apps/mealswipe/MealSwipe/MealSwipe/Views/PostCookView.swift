@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import AVFoundation
 
 struct PostCookView: View {
     @Environment(\.dismiss) private var dismiss
@@ -26,6 +27,13 @@ struct PostCookView: View {
     @State private var showPhotoSourceDialog = false
     @State private var showCamera = false
     @State private var showLibraryPicker = false
+    /// Custom priming sheet shown before the iOS camera permission
+    /// prompt for users whose status is .notDetermined. Doubles grant
+    /// rates vs. the cold system alert.
+    @State private var showCameraPrimer = false
+    /// Shown when camera access has been previously denied and we
+    /// want to direct the user to Settings to re-enable it.
+    @State private var showCameraDeniedAlert = false
     /// Inline error surfaced when the caption fails the client-side
     /// Community Guidelines filter (Apple 1.2) or when submission fails.
     @State private var submissionError: String?
@@ -228,7 +236,7 @@ struct PostCookView: View {
                 // internally falls back to the library if the camera
                 // is unavailable so there is no crash path.
                 Button("Take Photo") {
-                    showCamera = true
+                    requestCameraAccess()
                 }
                 Button("Choose from Library") {
                     showLibraryPicker = true
@@ -244,6 +252,40 @@ struct PostCookView: View {
             .sheet(isPresented: $showCamera) {
                 CameraPicker(imageData: $photoData)
                     .ignoresSafeArea()
+            }
+            .sheet(isPresented: $showCameraPrimer) {
+                CameraPrimerSheet(
+                    onContinue: {
+                        showCameraPrimer = false
+                        AVCaptureDevice.requestAccess(for: .video) { granted in
+                            DispatchQueue.main.async {
+                                if granted {
+                                    showCamera = true
+                                } else {
+                                    showCameraDeniedAlert = true
+                                }
+                            }
+                        }
+                    },
+                    onCancel: {
+                        showCameraPrimer = false
+                    }
+                )
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.visible)
+            }
+            .alert("Camera access needed", isPresented: $showCameraDeniedAlert) {
+                Button("Open Settings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+                Button("Choose from Library instead") {
+                    showLibraryPicker = true
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("To take a photo with the camera, enable camera access for MealSwipe in Settings. You can also choose an existing photo from your library.")
             }
             .photosPicker(
                 isPresented: $showLibraryPicker,
@@ -664,6 +706,26 @@ struct PostCookView: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
             .background(RoundedRectangle(cornerRadius: 10).fill(Color(hex: 0x141414)))
+        }
+    }
+
+    /// Branches on the current camera authorization status:
+    /// - .notDetermined → show custom priming sheet, then request
+    ///   permission only if the user taps "Allow". Priming roughly
+    ///   doubles grant rates vs. a cold system prompt.
+    /// - .authorized → show camera picker directly
+    /// - .denied / .restricted → show an alert with a deep link to
+    ///   Settings and an alternative path to the library picker
+    private func requestCameraAccess() {
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized:
+            showCamera = true
+        case .notDetermined:
+            showCameraPrimer = true
+        case .denied, .restricted:
+            showCameraDeniedAlert = true
+        @unknown default:
+            showCameraPrimer = true
         }
     }
 

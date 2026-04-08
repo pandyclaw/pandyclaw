@@ -17,6 +17,8 @@ struct SettingsView: View {
     @State private var showResetMealsAlert = false
     @State private var showUsernameSheet = false
     @State private var showDeleteAccountSheet = false
+    @State private var isExporting = false
+    @State private var exportShareItem: ExportShareItem?
     private var supabase = SupabaseManager.shared
 
     private var tierLabel: String {
@@ -69,6 +71,35 @@ struct SettingsView: View {
                                 .foregroundStyle(Color(hex: 0x444444))
                         }
                     }
+                    .listRowBackground(Color(hex: 0x1A1A1A))
+
+                    // GDPR Art. 20 / CPRA § 1798.130 — right to data
+                    // portability. Builds a JSON export of profile, posts,
+                    // reactions, recipes, reports, and blocks, then hands
+                    // off to the system share sheet so the user can save
+                    // or email it.
+                    Button {
+                        Task { await exportData() }
+                    } label: {
+                        HStack {
+                            if isExporting {
+                                ProgressView()
+                                    .tint(Color(hex: 0xFF6B35))
+                                Text("Preparing your data…")
+                                    .foregroundStyle(.white)
+                            } else {
+                                Label("Download My Data", systemImage: "square.and.arrow.down")
+                                    .foregroundStyle(.white)
+                            }
+                            Spacer()
+                            if !isExporting {
+                                Image(systemName: "chevron.right")
+                                    .font(.caption)
+                                    .foregroundStyle(Color(hex: 0x444444))
+                            }
+                        }
+                    }
+                    .disabled(isExporting)
                     .listRowBackground(Color(hex: 0x1A1A1A))
 
                     // Apple Guideline 5.1.1(v): in-app account deletion is
@@ -259,6 +290,9 @@ struct SettingsView: View {
             .sheet(isPresented: $showDeleteAccountSheet) {
                 DeleteAccountSheet()
             }
+            .sheet(item: $exportShareItem) { item in
+                ShareSheet(items: [item.url])
+            }
             .alert("Reset Saved Recipes?", isPresented: $showResetRecipesAlert) {
                 Button("Cancel", role: .cancel) {}
                 Button("Reset", role: .destructive) {
@@ -286,6 +320,38 @@ struct SettingsView: View {
             root.present(activity, animated: true)
         }
     }
+
+    /// GDPR Art. 20 / CPRA § 1798.130 data-portability export.
+    /// Asks SupabaseManager to assemble the user's data as JSON, writes
+    /// it to a temp file with a dated filename, and presents the system
+    /// share sheet so the user can save, email, or airdrop it.
+    private func exportData() async {
+        isExporting = true
+        defer { isExporting = false }
+        guard let data = await SupabaseManager.shared.exportMyData() else {
+            // Fail silently — the user will see the spinner stop. If
+            // we wanted a toast we'd add one, but this is a rare path
+            // and the privacy policy still offers the email fallback.
+            return
+        }
+        let df = DateFormatter()
+        df.dateFormat = "yyyy-MM-dd"
+        let filename = "mealswipe-export-\(df.string(from: Date())).json"
+        let tmp = FileManager.default.temporaryDirectory.appendingPathComponent(filename)
+        do {
+            try data.write(to: tmp, options: [.atomic])
+            exportShareItem = ExportShareItem(url: tmp)
+        } catch {
+            return
+        }
+    }
+}
+
+/// Identifiable wrapper so the JSON file URL can drive a .sheet(item:)
+/// on the export share sheet.
+private struct ExportShareItem: Identifiable {
+    let url: URL
+    var id: String { url.absoluteString }
 }
 
 struct UsernameEditSheet: View {
