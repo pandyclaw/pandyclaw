@@ -259,7 +259,7 @@ struct DeleteAccountSheet: View {
             try await SupabaseManager.shared.deleteAccount()
         } catch {
             isDeleting = false
-            errorMessage = "Couldn't delete account: \(error.localizedDescription). Please try again or email privacy@mealswipe.app."
+            errorMessage = "Couldn't delete account: \(error.localizedDescription). Please try again or email privacy@mealswiped.com."
             return
         }
 

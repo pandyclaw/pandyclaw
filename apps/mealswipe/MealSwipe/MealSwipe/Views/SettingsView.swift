@@ -163,7 +163,7 @@ struct SettingsView: View {
                     }
                     .listRowBackground(Color(hex: 0x1A1A1A))
 
-                    Link(destination: URL(string: "https://mealswipe.app/privacy-policy.html")!) {
+                    Link(destination: URL(string: "https://mealswiped.com/privacy-policy.html")!) {
                         HStack {
                             Label("Privacy Policy", systemImage: "hand.raised")
                                 .foregroundStyle(.white)
@@ -175,7 +175,7 @@ struct SettingsView: View {
                     }
                     .listRowBackground(Color(hex: 0x1A1A1A))
 
-                    Link(destination: URL(string: "https://mealswipe.app/terms-of-service.html")!) {
+                    Link(destination: URL(string: "https://mealswiped.com/terms-of-service.html")!) {
                         HStack {
                             Label("Terms of Service", systemImage: "doc.text")
                                 .foregroundStyle(.white)
@@ -187,7 +187,7 @@ struct SettingsView: View {
                     }
                     .listRowBackground(Color(hex: 0x1A1A1A))
 
-                    Link(destination: URL(string: "https://mealswipe.app/community-guidelines.html")!) {
+                    Link(destination: URL(string: "https://mealswiped.com/community-guidelines.html")!) {
                         HStack {
                             Label("Community Guidelines", systemImage: "person.2")
                                 .foregroundStyle(.white)
@@ -199,7 +199,7 @@ struct SettingsView: View {
                     }
                     .listRowBackground(Color(hex: 0x1A1A1A))
 
-                    Link(destination: URL(string: "https://mealswipe.app/dmca-policy.html")!) {
+                    Link(destination: URL(string: "https://mealswiped.com/dmca-policy.html")!) {
                         HStack {
                             Label("DMCA Copyright Policy", systemImage: "doc.badge.gearshape")
                                 .foregroundStyle(.white)

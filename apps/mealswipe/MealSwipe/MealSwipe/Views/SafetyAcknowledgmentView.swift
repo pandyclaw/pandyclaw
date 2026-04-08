@@ -22,9 +22,9 @@ struct SafetyAcknowledgmentView: View {
         var id: Int { hashValue }
         var url: URL {
             switch self {
-            case .terms:     return URL(string: "https://mealswipe.app/terms-of-service.html")!
-            case .privacy:   return URL(string: "https://mealswipe.app/privacy-policy.html")!
-            case .community: return URL(string: "https://mealswipe.app/community-guidelines.html")!
+            case .terms:     return URL(string: "https://mealswiped.com/terms-of-service.html")!
+            case .privacy:   return URL(string: "https://mealswiped.com/privacy-policy.html")!
+            case .community: return URL(string: "https://mealswiped.com/community-guidelines.html")!
             }
         }
     }

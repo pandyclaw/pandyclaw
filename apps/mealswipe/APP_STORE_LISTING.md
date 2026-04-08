@@ -58,10 +58,10 @@ Welcome to MealSwipe! This is our launch release featuring:
 - MealSwipe Plus & Pro subscriptions
 
 ## Privacy Policy URL
-https://mealswipe.app/privacy
+https://mealswiped.com/privacy
 
 ## Terms of Service URL
-https://mealswipe.app/terms
+https://mealswiped.com/terms
 
 ## Screenshot Descriptions
 
