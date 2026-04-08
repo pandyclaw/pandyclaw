@@ -69,6 +69,24 @@ final class SupabaseManager {
         }
     }
 
+    // MARK: - Account deletion (Apple Guideline 5.1.1(v))
+
+    /// Permanently delete the current user's account, all their content,
+    /// and their auth record. Calls the `delete_current_user` RPC which
+    /// runs as SECURITY DEFINER and removes photos, profile (cascading
+    /// to posts and reactions), and the auth.users row in a single
+    /// transaction. After success, the client should clear all local
+    /// state and restart the onboarding flow.
+    func deleteAccount() async throws {
+        try await client
+            .rpc("delete_current_user")
+            .execute()
+        // Deleting auth.users invalidates the session on the server side.
+        // Signing out locally clears the refresh token and keychain cache.
+        try? await client.auth.signOut()
+        currentUser = nil
+    }
+
     // MARK: - Feed
 
     private struct PostRow: Decodable {

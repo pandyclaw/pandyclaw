@@ -254,3 +254,47 @@ create policy "post_photos_owner_delete"
         and auth.uid() is not null
         and (storage.foldername(name))[1] = auth.uid()::text
     );
+
+-- =====================================================================
+-- Self-service account deletion (Apple Guideline 5.1.1(v))
+-- =====================================================================
+--
+-- Apple App Store Review Guideline 5.1.1(v) requires apps that allow
+-- account creation to also provide in-app account deletion. This RPC
+-- lets the currently-authenticated user delete themselves.
+--
+-- Cascades on community_posts, reactions, and profile are already set
+-- via ON DELETE CASCADE on the foreign keys declared above.
+-- Storage photos in post_photos are deleted explicitly below because
+-- storage.objects does not participate in the profile FK chain.
+
+create or replace function public.delete_current_user()
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+    uid uuid := auth.uid();
+begin
+    if uid is null then
+        raise exception 'not authenticated';
+    end if;
+
+    -- 1. Delete any storage objects the user owns, by foldername convention.
+    delete from storage.objects
+    where bucket_id = 'post_photos'
+      and (storage.foldername(name))[1] = uid::text;
+
+    -- 2. Delete the profile row. Foreign-key cascades will remove
+    --    community_posts and reactions.
+    delete from public.profiles where id = uid;
+
+    -- 3. Finally, delete the auth user itself. This invalidates the
+    --    caller's session, so the client must treat any subsequent
+    --    request as unauthenticated.
+    delete from auth.users where id = uid;
+end;
+$$;
+
+grant execute on function public.delete_current_user() to authenticated;

@@ -16,6 +16,7 @@ struct SettingsView: View {
     @State private var showResetRecipesAlert = false
     @State private var showResetMealsAlert = false
     @State private var showUsernameSheet = false
+    @State private var showDeleteAccountSheet = false
     private var supabase = SupabaseManager.shared
 
     private var tierLabel: String {
@@ -62,6 +63,21 @@ struct SettingsView: View {
                         HStack {
                             Text("Manage Subscription")
                                 .foregroundStyle(.white)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption)
+                                .foregroundStyle(Color(hex: 0x444444))
+                        }
+                    }
+                    .listRowBackground(Color(hex: 0x1A1A1A))
+
+                    // Apple Guideline 5.1.1(v): in-app account deletion is
+                    // mandatory for any app that supports account creation.
+                    Button(role: .destructive) {
+                        showDeleteAccountSheet = true
+                    } label: {
+                        HStack {
+                            Label("Delete Account", systemImage: "trash")
                             Spacer()
                             Image(systemName: "chevron.right")
                                 .font(.caption)
@@ -116,7 +132,7 @@ struct SettingsView: View {
                     }
                     .listRowBackground(Color(hex: 0x1A1A1A))
 
-                    Link(destination: URL(string: "https://mealswipe.app/privacy")!) {
+                    Link(destination: URL(string: "https://mealswipe.app/privacy-policy.html")!) {
                         HStack {
                             Label("Privacy Policy", systemImage: "hand.raised")
                                 .foregroundStyle(.white)
@@ -128,9 +144,33 @@ struct SettingsView: View {
                     }
                     .listRowBackground(Color(hex: 0x1A1A1A))
 
-                    Link(destination: URL(string: "https://mealswipe.app/terms")!) {
+                    Link(destination: URL(string: "https://mealswipe.app/terms-of-service.html")!) {
                         HStack {
                             Label("Terms of Service", systemImage: "doc.text")
+                                .foregroundStyle(.white)
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(Color(hex: 0x444444))
+                        }
+                    }
+                    .listRowBackground(Color(hex: 0x1A1A1A))
+
+                    Link(destination: URL(string: "https://mealswipe.app/community-guidelines.html")!) {
+                        HStack {
+                            Label("Community Guidelines", systemImage: "person.2")
+                                .foregroundStyle(.white)
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundStyle(Color(hex: 0x444444))
+                        }
+                    }
+                    .listRowBackground(Color(hex: 0x1A1A1A))
+
+                    Link(destination: URL(string: "https://mealswipe.app/dmca-policy.html")!) {
+                        HStack {
+                            Label("DMCA Copyright Policy", systemImage: "doc.badge.gearshape")
                                 .foregroundStyle(.white)
                             Spacer()
                             Image(systemName: "arrow.up.right")
@@ -215,6 +255,9 @@ struct SettingsView: View {
             }
             .sheet(isPresented: $showUsernameSheet) {
                 UsernameEditSheet(initial: supabase.currentUser?.username ?? "")
+            }
+            .sheet(isPresented: $showDeleteAccountSheet) {
+                DeleteAccountSheet()
             }
             .alert("Reset Saved Recipes?", isPresented: $showResetRecipesAlert) {
                 Button("Cancel", role: .cancel) {}
