@@ -69,6 +69,78 @@ final class SupabaseManager {
         }
     }
 
+    // MARK: - Reports and blocks (Apple Guideline 1.2)
+
+    /// Submit a content report against a community post. Uses upsert so
+    /// that re-reporting the same post updates the existing row rather
+    /// than failing on the unique (reporter_id, post_id) constraint.
+    func reportPost(postID: String, category: String, details: String?) async throws {
+        guard let uid = try? await client.auth.session.user.id,
+              let postUUID = UUID(uuidString: postID) else { return }
+        struct ReportRow: Encodable {
+            let reporter_id: UUID
+            let post_id: UUID
+            let category: String
+            let details: String?
+        }
+        try await client
+            .from("reports")
+            .upsert(
+                ReportRow(reporter_id: uid, post_id: postUUID, category: category, details: details),
+                onConflict: "reporter_id,post_id"
+            )
+            .execute()
+    }
+
+    /// Block another user. After blocking, their posts will be filtered
+    /// out of the caller's feed on the next fetch.
+    func blockUser(_ blockedID: String) async throws {
+        guard let uid = try? await client.auth.session.user.id,
+              let blockedUUID = UUID(uuidString: blockedID),
+              uid != blockedUUID else { return }
+        struct BlockRow: Encodable {
+            let blocker_id: UUID
+            let blocked_id: UUID
+        }
+        try await client
+            .from("blocks")
+            .upsert(
+                BlockRow(blocker_id: uid, blocked_id: blockedUUID),
+                onConflict: "blocker_id,blocked_id"
+            )
+            .execute()
+    }
+
+    /// Unblock a previously-blocked user.
+    func unblockUser(_ blockedID: String) async throws {
+        guard let uid = try? await client.auth.session.user.id,
+              let blockedUUID = UUID(uuidString: blockedID) else { return }
+        try await client
+            .from("blocks")
+            .delete()
+            .eq("blocker_id", value: uid)
+            .eq("blocked_id", value: blockedUUID)
+            .execute()
+    }
+
+    /// Fetch the set of user IDs the current user has blocked. Called on
+    /// feed load to filter out posts from blocked users.
+    func fetchBlockedUserIDs() async -> Set<String> {
+        guard let uid = try? await client.auth.session.user.id else { return [] }
+        struct BlockRow: Decodable { let blocked_id: UUID }
+        do {
+            let rows: [BlockRow] = try await client
+                .from("blocks")
+                .select("blocked_id")
+                .eq("blocker_id", value: uid)
+                .execute()
+                .value
+            return Set(rows.map { $0.blocked_id.uuidString })
+        } catch {
+            return []
+        }
+    }
+
     // MARK: - Account deletion (Apple Guideline 5.1.1(v))
 
     /// Permanently delete the current user's account, all their content,

@@ -298,3 +298,91 @@ end;
 $$;
 
 grant execute on function public.delete_current_user() to authenticated;
+
+-- =====================================================================
+-- Content reports (Apple Guideline 1.2)
+-- =====================================================================
+--
+-- Apple requires UGC apps to provide a mechanism for users to report
+-- offensive content with "timely responses to concerns". This table
+-- stores user-submitted reports against community posts. Admins review
+-- reports out-of-band (SQL editor or future admin dashboard) and take
+-- moderation action.
+
+create table if not exists public.reports (
+    id            uuid primary key default gen_random_uuid(),
+    reporter_id   uuid not null references public.profiles(id)        on delete cascade,
+    post_id       uuid not null references public.community_posts(id) on delete cascade,
+    category      text not null check (category in (
+        'harassment',
+        'unsafe_recipe',
+        'allergen_missing',
+        'spam',
+        'sexual_content',
+        'impersonation',
+        'privacy_violation',
+        'copyright',
+        'misinformation',
+        'other'
+    )),
+    details       text,
+    status        text not null default 'open' check (status in ('open','resolved','dismissed')),
+    created_at    timestamptz not null default now(),
+    -- A user can only report any given post once. Re-reporting updates
+    -- the existing row via upsert rather than creating duplicates.
+    unique (reporter_id, post_id)
+);
+
+create index if not exists reports_status_idx on public.reports (status, created_at desc);
+
+alter table public.reports enable row level security;
+
+drop policy if exists "reports_insert_self" on public.reports;
+drop policy if exists "reports_select_self" on public.reports;
+
+-- Users can insert their own reports.
+create policy "reports_insert_self"
+    on public.reports for insert
+    with check (auth.uid() = reporter_id);
+
+-- Users can read only their own reports (so the client can show "you've
+-- already reported this" state). Admins access the table via the service
+-- role and bypass RLS.
+create policy "reports_select_self"
+    on public.reports for select
+    using (auth.uid() = reporter_id);
+
+-- =====================================================================
+-- User blocks (Apple Guideline 1.2)
+-- =====================================================================
+--
+-- Apple requires UGC apps to provide "the ability to block abusive users
+-- from the service". This table records which users have been blocked
+-- by the current user. The client filters the feed to exclude posts
+-- from blocked users.
+
+create table if not exists public.blocks (
+    blocker_id  uuid not null references public.profiles(id) on delete cascade,
+    blocked_id  uuid not null references public.profiles(id) on delete cascade,
+    created_at  timestamptz not null default now(),
+    primary key (blocker_id, blocked_id),
+    check (blocker_id <> blocked_id)
+);
+
+alter table public.blocks enable row level security;
+
+drop policy if exists "blocks_select_self" on public.blocks;
+drop policy if exists "blocks_insert_self" on public.blocks;
+drop policy if exists "blocks_delete_self" on public.blocks;
+
+create policy "blocks_select_self"
+    on public.blocks for select
+    using (auth.uid() = blocker_id);
+
+create policy "blocks_insert_self"
+    on public.blocks for insert
+    with check (auth.uid() = blocker_id);
+
+create policy "blocks_delete_self"
+    on public.blocks for delete
+    using (auth.uid() = blocker_id);

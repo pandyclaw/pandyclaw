@@ -3,10 +3,15 @@ import SwiftUI
 struct CommunityPostCard: View {
     let post: CommunityPost
     let onReact: (String) -> Void
+    /// Called when the user chooses "Report post" from the overflow menu.
+    /// Parent sheets a ReportPostSheet and updates the feed on submit.
+    var onReport: (() -> Void)? = nil
+    /// Called when the user chooses "Block user" from the overflow menu.
+    var onBlockUser: (() -> Void)? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Header: avatar + username + recipe name
+            // Header: avatar + username + recipe name + overflow menu
             HStack(spacing: 12) {
                 ZStack {
                     Circle()
@@ -38,6 +43,28 @@ struct CommunityPostCard: View {
                 Text(post.createdAt.timeAgoDisplay())
                     .font(.caption2)
                     .foregroundStyle(.white.opacity(0.5))
+
+                // Overflow menu with Report / Block — required by
+                // Apple Guideline 1.2 (UGC apps must allow reporting
+                // offensive content and blocking abusive users).
+                Menu {
+                    Button {
+                        onReport?()
+                    } label: {
+                        Label("Report post", systemImage: "exclamationmark.bubble")
+                    }
+                    Button(role: .destructive) {
+                        onBlockUser?()
+                    } label: {
+                        Label("Block @\(post.username)", systemImage: "hand.raised")
+                    }
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.55))
+                        .frame(width: 32, height: 32)
+                        .contentShape(Rectangle())
+                }
             }
             .padding(.horizontal, 14)
             .padding(.top, 14)

@@ -5,6 +5,17 @@ struct CommunityFeedView: View {
     @State private var posts: [CommunityPost] = []
     @State private var showPostSheet = false
     @State private var hasLoaded = false
+    @State private var reportingPostID: String?
+    @State private var blockedUserIDs: Set<String> = []
+
+    /// Posts filtered through local moderation: drops anything the user
+    /// has reported or anything posted by a user they've blocked.
+    private var visiblePosts: [CommunityPost] {
+        let hidden = LocalModeration.hiddenPostIDs
+        return posts.filter { post in
+            !hidden.contains(post.id) && !blockedUserIDs.contains(post.userID)
+        }
+    }
 
     var body: some View {
         ZStack {
@@ -25,15 +36,25 @@ struct CommunityFeedView: View {
                         .padding(.horizontal, 16)
                         .padding(.top, 4)
 
-                        if !posts.isEmpty {
+                        if !visiblePosts.isEmpty {
                             // Social-proof counter — cheap dopamine, zero backend cost.
                             socialProofStrip
                                 .padding(.horizontal, 16)
 
-                            ForEach(posts) { post in
-                                CommunityPostCard(post: post) { reaction in
-                                    react(postID: post.id, reaction: reaction)
-                                }
+                            ForEach(visiblePosts) { post in
+                                CommunityPostCard(
+                                    post: post,
+                                    onReact: { reaction in
+                                        react(postID: post.id, reaction: reaction)
+                                    },
+                                    onReport: {
+                                        Haptics.light()
+                                        reportingPostID = post.id
+                                    },
+                                    onBlockUser: {
+                                        Task { await blockUser(post.userID) }
+                                    }
+                                )
                             }
                             .padding(.horizontal, 16)
                         } else if hasLoaded {
@@ -49,11 +70,17 @@ struct CommunityFeedView: View {
         }
         .navigationBarHidden(true)
         .task {
-            posts = await SupabaseManager.shared.fetchFeed()
+            async let fetchedPosts = SupabaseManager.shared.fetchFeed()
+            async let fetchedBlocks = SupabaseManager.shared.fetchBlockedUserIDs()
+            posts = await fetchedPosts
+            blockedUserIDs = await fetchedBlocks
             hasLoaded = true
         }
         .refreshable {
-            posts = await SupabaseManager.shared.fetchFeed()
+            async let fetchedPosts = SupabaseManager.shared.fetchFeed()
+            async let fetchedBlocks = SupabaseManager.shared.fetchBlockedUserIDs()
+            posts = await fetchedPosts
+            blockedUserIDs = await fetchedBlocks
             hasLoaded = true
         }
         .sheet(isPresented: $showPostSheet) {
@@ -61,6 +88,32 @@ struct CommunityFeedView: View {
                 posts.insert(newPost, at: 0)
             }
         }
+        .sheet(item: Binding(
+            get: { reportingPostID.map { IdentifiableString(value: $0) } },
+            set: { reportingPostID = $0?.value }
+        )) { wrapped in
+            ReportPostSheet(postID: wrapped.value) {
+                // onReported: local filter will drop the post on next render
+                // because LocalModeration.hiddenPostIDs now contains it.
+            }
+        }
+    }
+
+    private func blockUser(_ userID: String) async {
+        Haptics.medium()
+        do {
+            try await SupabaseManager.shared.blockUser(userID)
+            blockedUserIDs.insert(userID)
+        } catch {
+            print("blockUser failed:", error)
+        }
+    }
+
+    /// Wrapper to make String play nicely with .sheet(item:) which
+    /// requires Identifiable.
+    private struct IdentifiableString: Identifiable {
+        let value: String
+        var id: String { value }
     }
 
     // MARK: - Header
