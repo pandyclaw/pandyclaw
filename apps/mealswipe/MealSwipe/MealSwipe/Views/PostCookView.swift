@@ -6,6 +6,16 @@ struct PostCookView: View {
     var prefilledRecipe: Recipe? = nil
     let onPost: (CommunityPost) -> Void
 
+    /// Post source: an existing recipe from the curated catalog, or a
+    /// custom recipe the user writes inline. User's choice is persisted
+    /// as @State across the session but does not survive view dismissal.
+    enum PostSource: String, CaseIterable, Identifiable {
+        case catalog, custom
+        var id: String { rawValue }
+        var label: String { self == .catalog ? "From catalog" : "My own recipe" }
+    }
+
+    @State private var source: PostSource = .catalog
     @State private var selectedRecipe: Recipe?
     @State private var caption: String = ""
     @State private var photoItem: PhotosPickerItem?
@@ -20,6 +30,27 @@ struct PostCookView: View {
     /// Community Guidelines filter (Apple 1.2) or when submission fails.
     @State private var submissionError: String?
     @State private var isSubmitting = false
+
+    // MARK: - Custom recipe draft fields
+
+    @State private var customName: String = ""
+    @State private var customCuisine: String = "Other"
+    @State private var customMood: String = "Comforting"
+    @State private var customPrepTime: Int = 10
+    @State private var customCookTime: Int = 20
+    @State private var customServings: Int = 2
+    @State private var customDifficulty: Int = 1
+    @State private var customIngredients: [UserIngredient] = [UserIngredient(amount: "", unit: "", name: "")]
+    @State private var customSteps: [String] = [""]
+    @State private var customAllergens: Set<Allergen> = []
+    @State private var customAllergenNone: Bool = false
+
+    private let cuisineOptions = [
+        "Italian", "Japanese", "Mexican", "Chinese", "Indian", "American",
+        "Thai", "Mediterranean", "Korean", "French", "Vietnamese", "Greek",
+        "Spanish", "Middle Eastern", "Moroccan", "Other"
+    ]
+    private let moodOptions = ["Healthy", "Adventurous", "Comforting", "Quick"]
 
     init(prefilledRecipe: Recipe? = nil, onPost: @escaping (CommunityPost) -> Void) {
         self.prefilledRecipe = prefilledRecipe
@@ -74,26 +105,42 @@ struct PostCookView: View {
                         }
                         .buttonStyle(.plain)
 
-                        // Recipe selector
-                        Button {
-                            showRecipePicker = true
-                        } label: {
-                            HStack {
-                                Image(systemName: "fork.knife")
-                                    .foregroundStyle(Color(hex: 0xFF6B35))
-                                Text(selectedRecipe?.name ?? "Pick a recipe")
-                                    .foregroundStyle(.white)
-                                    .lineLimit(1)
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .font(.caption)
-                                    .foregroundStyle(.white.opacity(0.5))
+                        // Source picker: From catalog / My own recipe
+                        Picker("", selection: $source) {
+                            ForEach(PostSource.allCases) { s in
+                                Text(s.label).tag(s)
                             }
-                            .padding(14)
-                            .background(
-                                RoundedRectangle(cornerRadius: 12)
-                                    .fill(Color(hex: 0x141414))
-                            )
+                        }
+                        .pickerStyle(.segmented)
+                        .onChange(of: source) { _, _ in
+                            Haptics.light()
+                            submissionError = nil
+                        }
+
+                        if source == .catalog {
+                            // Recipe selector
+                            Button {
+                                showRecipePicker = true
+                            } label: {
+                                HStack {
+                                    Image(systemName: "fork.knife")
+                                        .foregroundStyle(Color(hex: 0xFF6B35))
+                                    Text(selectedRecipe?.name ?? "Pick a recipe")
+                                        .foregroundStyle(.white)
+                                        .lineLimit(1)
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
+                                        .font(.caption)
+                                        .foregroundStyle(.white.opacity(0.5))
+                                }
+                                .padding(14)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .fill(Color(hex: 0x141414))
+                                )
+                            }
+                        } else {
+                            customRecipeForm
                         }
 
                         // Caption
@@ -149,10 +196,10 @@ struct PostCookView: View {
                             .frame(height: 54)
                             .background(
                                 RoundedRectangle(cornerRadius: 14)
-                                    .fill(selectedRecipe == nil ? Color(hex: 0x333333) : Color(hex: 0xFF6B35))
+                                    .fill(canSubmit ? Color(hex: 0xFF6B35) : Color(hex: 0x333333))
                             )
                         }
-                        .disabled(selectedRecipe == nil || isSubmitting)
+                        .disabled(!canSubmit || isSubmitting)
 
                         Spacer(minLength: 20)
                     }
@@ -215,9 +262,31 @@ struct PostCookView: View {
         .preferredColorScheme(.dark)
     }
 
-    private func postIt() {
-        guard let r = selectedRecipe else { return }
+    // MARK: - Submission gating
 
+    /// Computed enable-state for the Share button. Branches on the
+    /// current source — catalog requires a selected recipe; custom
+    /// requires a name, at least one ingredient, at least one step,
+    /// and an allergen declaration (either specific tags or "none").
+    private var canSubmit: Bool {
+        if isSubmitting { return false }
+        switch source {
+        case .catalog:
+            return selectedRecipe != nil
+        case .custom:
+            let hasName = !customName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            let hasIngredient = customIngredients.contains {
+                !$0.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            }
+            let hasStep = customSteps.contains {
+                !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            }
+            let allergenDeclared = customAllergenNone || !customAllergens.isEmpty
+            return hasName && hasIngredient && hasStep && allergenDeclared
+        }
+    }
+
+    private func postIt() {
         // Client-side Community Guidelines filter (Apple 1.2).
         // Surface a specific, category-tagged error rather than a
         // silent dismiss so the user can fix their caption and retry.
@@ -227,6 +296,16 @@ struct PostCookView: View {
             return
         }
 
+        switch source {
+        case .catalog:
+            postCatalog()
+        case .custom:
+            postCustom()
+        }
+    }
+
+    private func postCatalog() {
+        guard let r = selectedRecipe else { return }
         submissionError = nil
         isSubmitting = true
         Haptics.medium()
@@ -252,5 +331,365 @@ struct PostCookView: View {
                 }
             }
         }
+    }
+
+    private func postCustom() {
+        // Filter the recipe fields too — any of them could contain a
+        // CG violation. ContentFilter.check catches this when called,
+        // but we surface a specific error here instead of a silent nil
+        // return from SupabaseManager.
+        if let reason = ContentFilter.check(customName) {
+            submissionError = reason.userMessage
+            return
+        }
+        for step in customSteps {
+            if let reason = ContentFilter.check(step) {
+                submissionError = reason.userMessage
+                return
+            }
+        }
+
+        // Build a UserRecipe from the draft fields. Skip empty
+        // ingredient and step rows so trailing empty inputs don't
+        // break the schema CHECK constraints.
+        let draft = UserRecipe(
+            id: "",
+            userID: "",
+            name: customName.trimmingCharacters(in: .whitespacesAndNewlines),
+            cuisine: customCuisine == "Other" ? nil : customCuisine,
+            mood: customMood,
+            prepTime: customPrepTime,
+            cookTime: customCookTime,
+            servings: customServings,
+            difficulty: customDifficulty,
+            ingredients: customIngredients.filter {
+                !$0.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            },
+            steps: customSteps
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { !$0.isEmpty },
+            allergens: customAllergenNone ? ["none"] : customAllergens.map { $0.rawValue }.sorted(),
+            photoURL: nil,
+            createdAt: Date()
+        )
+
+        submissionError = nil
+        isSubmitting = true
+        Haptics.medium()
+        let captionCopy = caption
+        let data = photoData
+        Task {
+            if let post = await SupabaseManager.shared.createUserRecipePost(
+                draft,
+                caption: captionCopy,
+                photoData: data
+            ) {
+                await MainActor.run {
+                    onPost(post)
+                    dismiss()
+                }
+            } else {
+                await MainActor.run {
+                    isSubmitting = false
+                    submissionError = "Couldn't share this recipe. Please check your connection and try again, or review our Community Guidelines if you think something was blocked by mistake."
+                }
+            }
+        }
+    }
+
+    // MARK: - Custom recipe form
+
+    @ViewBuilder
+    private var customRecipeForm: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            // Name
+            labeledField("Recipe name") {
+                TextField("e.g. Mom's Sunday Braise", text: $customName)
+                    .foregroundStyle(.white)
+                    .padding(12)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(Color(hex: 0x141414)))
+            }
+
+            // Cuisine + Mood
+            HStack(spacing: 10) {
+                labeledField("Cuisine") {
+                    Menu {
+                        ForEach(cuisineOptions, id: \.self) { c in
+                            Button(c) { customCuisine = c }
+                        }
+                    } label: {
+                        HStack {
+                            Text(customCuisine).foregroundStyle(.white)
+                            Spacer()
+                            Image(systemName: "chevron.down")
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.5))
+                        }
+                        .padding(12)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(Color(hex: 0x141414)))
+                    }
+                }
+                labeledField("Mood") {
+                    Menu {
+                        ForEach(moodOptions, id: \.self) { m in
+                            Button(m) { customMood = m }
+                        }
+                    } label: {
+                        HStack {
+                            Text(customMood).foregroundStyle(.white)
+                            Spacer()
+                            Image(systemName: "chevron.down")
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.5))
+                        }
+                        .padding(12)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(Color(hex: 0x141414)))
+                    }
+                }
+            }
+
+            // Time / servings / difficulty — compact row
+            HStack(spacing: 10) {
+                compactStepper("Prep", unit: "min", value: $customPrepTime, range: 0...240, step: 5)
+                compactStepper("Cook", unit: "min", value: $customCookTime, range: 0...360, step: 5)
+                compactStepper("Serves", unit: "", value: $customServings, range: 1...20, step: 1)
+            }
+
+            // Difficulty segmented
+            labeledField("Difficulty") {
+                Picker("", selection: $customDifficulty) {
+                    Text("Easy").tag(1)
+                    Text("Medium").tag(2)
+                    Text("Hard").tag(3)
+                }
+                .pickerStyle(.segmented)
+            }
+
+            // Ingredients
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("Ingredients")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.8))
+                    Spacer()
+                    Button {
+                        withAnimation {
+                            customIngredients.append(UserIngredient(amount: "", unit: "", name: ""))
+                        }
+                    } label: {
+                        Label("Add", systemImage: "plus.circle.fill")
+                            .font(.caption)
+                            .foregroundStyle(Color(hex: 0xFF6B35))
+                    }
+                }
+                ForEach($customIngredients) { $ing in
+                    HStack(spacing: 6) {
+                        TextField("1", text: $ing.amount)
+                            .frame(width: 48)
+                            .padding(8)
+                            .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: 0x141414)))
+                        TextField("cup", text: $ing.unit)
+                            .frame(width: 56)
+                            .padding(8)
+                            .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: 0x141414)))
+                        TextField("flour", text: $ing.name)
+                            .padding(8)
+                            .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: 0x141414)))
+                        if customIngredients.count > 1 {
+                            Button {
+                                withAnimation {
+                                    customIngredients.removeAll { $0.id == ing.id }
+                                }
+                            } label: {
+                                Image(systemName: "minus.circle.fill")
+                                    .foregroundStyle(.white.opacity(0.4))
+                            }
+                        }
+                    }
+                    .foregroundStyle(.white)
+                }
+            }
+
+            // Steps
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("Instructions")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.8))
+                    Spacer()
+                    Button {
+                        withAnimation { customSteps.append("") }
+                    } label: {
+                        Label("Add", systemImage: "plus.circle.fill")
+                            .font(.caption)
+                            .foregroundStyle(Color(hex: 0xFF6B35))
+                    }
+                }
+                ForEach(customSteps.indices, id: \.self) { i in
+                    HStack(alignment: .top, spacing: 8) {
+                        Text("\(i + 1)")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(width: 24, height: 24)
+                            .background(Circle().fill(Color(hex: 0xFF6B35)))
+                            .padding(.top, 10)
+                        TextField("Describe this step…", text: $customSteps[i], axis: .vertical)
+                            .lineLimit(2...6)
+                            .foregroundStyle(.white)
+                            .padding(10)
+                            .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: 0x141414)))
+                        if customSteps.count > 1 {
+                            Button {
+                                withAnimation {
+                                    _ = customSteps.remove(at: i)
+                                }
+                            } label: {
+                                Image(systemName: "minus.circle.fill")
+                                    .foregroundStyle(.white.opacity(0.4))
+                            }
+                            .padding(.top, 10)
+                        }
+                    }
+                }
+            }
+
+            // Allergen disclosure — REQUIRED (Community Guidelines Rule 4)
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Allergens")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.8))
+                Text("Required. Check every allergen in this recipe, or tap \"No common allergens\" to confirm there are none.")
+                    .font(.caption2)
+                    .foregroundStyle(.white.opacity(0.5))
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Button {
+                    withAnimation {
+                        customAllergenNone.toggle()
+                        if customAllergenNone { customAllergens.removeAll() }
+                    }
+                } label: {
+                    HStack {
+                        Image(systemName: customAllergenNone ? "checkmark.square.fill" : "square")
+                            .foregroundStyle(customAllergenNone ? Color(hex: 0xFF6B35) : .white.opacity(0.5))
+                        Text("No common allergens")
+                            .foregroundStyle(.white)
+                        Spacer()
+                    }
+                    .padding(10)
+                    .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: 0x141414)))
+                }
+
+                if !customAllergenNone {
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
+                        ForEach(Allergen.allCases) { a in
+                            allergenToggle(a)
+                        }
+                    }
+                }
+            }
+
+            // Polish button — deterministic local formatter. See
+            // RecipePolish.swift for the rule set. If you later add an
+            // LLM-backed rewrite via a Supabase Edge Function, swap
+            // the call here and keep the button label the same.
+            Button {
+                Haptics.light()
+                withAnimation { applyPolish() }
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "sparkles")
+                    Text("Polish my recipe")
+                        .fontWeight(.semibold)
+                }
+                .foregroundStyle(Color(hex: 0xFF6B35))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .background(
+                    RoundedRectangle(cornerRadius: 10)
+                        .strokeBorder(Color(hex: 0xFF6B35).opacity(0.6), lineWidth: 1)
+                )
+            }
+
+            Text("Polish formats your recipe to match the MealSwipe style: title-case the name, standardize measurements and units, and tidy up the step descriptions. It runs locally on your device.")
+                .font(.caption2)
+                .foregroundStyle(.white.opacity(0.45))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func allergenToggle(_ a: Allergen) -> some View {
+        let on = customAllergens.contains(a)
+        return Button {
+            Haptics.light()
+            if on { customAllergens.remove(a) } else { customAllergens.insert(a) }
+        } label: {
+            HStack {
+                Image(systemName: on ? "checkmark.square.fill" : "square")
+                    .foregroundStyle(on ? Color(hex: 0xFF6B35) : .white.opacity(0.5))
+                Text(a.displayName)
+                    .font(.system(size: 14))
+                    .foregroundStyle(.white)
+                Spacer()
+            }
+            .padding(8)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Color(hex: 0x141414)))
+        }
+    }
+
+    private func labeledField<Content: View>(_ label: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.6))
+            content()
+        }
+    }
+
+    private func compactStepper(_ label: String, unit: String, value: Binding<Int>, range: ClosedRange<Int>, step: Int) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(label)
+                .font(.caption2)
+                .foregroundStyle(.white.opacity(0.55))
+            HStack {
+                Text("\(value.wrappedValue)\(unit.isEmpty ? "" : " ")\(unit)")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white)
+                Spacer()
+                Stepper("", value: value, in: range, step: step)
+                    .labelsHidden()
+                    .scaleEffect(0.75)
+                    .frame(width: 74)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(RoundedRectangle(cornerRadius: 10).fill(Color(hex: 0x141414)))
+        }
+    }
+
+    private func applyPolish() {
+        // Round-trip the draft through RecipePolish so the rule set
+        // lives in one place and can be swapped for an LLM call later
+        // without touching this view.
+        let draft = UserRecipe(
+            id: "",
+            userID: "",
+            name: customName,
+            cuisine: nil,
+            mood: nil,
+            prepTime: customPrepTime,
+            cookTime: customCookTime,
+            servings: customServings,
+            difficulty: customDifficulty,
+            ingredients: customIngredients,
+            steps: customSteps,
+            allergens: [],
+            photoURL: nil,
+            createdAt: Date()
+        )
+        let polished = RecipePolish.polish(draft)
+        customName = polished.name
+        customIngredients = polished.ingredients
+        customSteps = polished.steps
     }
 }

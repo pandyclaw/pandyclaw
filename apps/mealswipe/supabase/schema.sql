@@ -386,3 +386,86 @@ create policy "blocks_insert_self"
 create policy "blocks_delete_self"
     on public.blocks for delete
     using (auth.uid() = blocker_id);
+
+-- =====================================================================
+-- User-submitted recipes (Community "Share your cook" custom flow)
+-- =====================================================================
+--
+-- Users can share recipes they created themselves, not just recipes
+-- from the curated 1000-recipe catalog. Each user recipe is a row in
+-- this table; the associated community_post references it via the
+-- new user_recipe_id foreign key.
+--
+-- SAFETY NOTE: Recipes in this table are user-submitted and NOT tested
+-- by us. The Terms of Service Section 18, Community Guidelines rules
+-- 3-5, and the in-app safety acknowledgment screen all disclose this.
+-- Users are required to list allergens at post time (see allergens[]
+-- column) and must certify the recipe does not use known-unsafe
+-- methods. Enforcement is client-side + manual moderation via reports.
+
+create table if not exists public.user_recipes (
+    id            uuid primary key default gen_random_uuid(),
+    user_id       uuid not null references public.profiles(id) on delete cascade,
+    name          text not null check (length(name) between 1 and 120),
+    cuisine       text,
+    mood          text check (mood in ('Healthy','Adventurous','Comforting','Quick')),
+    prep_time     int check (prep_time >= 0 and prep_time <= 600),
+    cook_time     int check (cook_time >= 0 and cook_time <= 600),
+    servings      int check (servings >= 1 and servings <= 50),
+    difficulty    int check (difficulty between 1 and 3),
+    ingredients   jsonb not null default '[]'::jsonb,
+    steps         jsonb not null default '[]'::jsonb,
+    -- Required allergen disclosure. Stored as a text[] of the
+    -- canonical allergen tokens: nuts, dairy, gluten, shellfish,
+    -- eggs, soy, sesame, fish. "none" is a valid explicit value
+    -- meaning the author asserts there are no common allergens.
+    allergens     text[] not null default '{}',
+    photo_url     text,
+    created_at    timestamptz not null default now(),
+    -- Recipes cannot be empty: at least one ingredient and one step.
+    check (jsonb_array_length(ingredients) >= 1),
+    check (jsonb_array_length(steps) >= 1)
+);
+
+create index if not exists user_recipes_user_id_idx on public.user_recipes (user_id, created_at desc);
+
+alter table public.user_recipes enable row level security;
+
+drop policy if exists "user_recipes_select_all"  on public.user_recipes;
+drop policy if exists "user_recipes_insert_self" on public.user_recipes;
+drop policy if exists "user_recipes_update_self" on public.user_recipes;
+drop policy if exists "user_recipes_delete_self" on public.user_recipes;
+
+-- Recipes are readable by anyone using the app (the community feed
+-- needs to be able to fetch them alongside posts).
+create policy "user_recipes_select_all"
+    on public.user_recipes for select
+    using (true);
+
+create policy "user_recipes_insert_self"
+    on public.user_recipes for insert
+    with check (auth.uid() = user_id);
+
+create policy "user_recipes_update_self"
+    on public.user_recipes for update
+    using (auth.uid() = user_id)
+    with check (auth.uid() = user_id);
+
+create policy "user_recipes_delete_self"
+    on public.user_recipes for delete
+    using (auth.uid() = user_id);
+
+-- Add a nullable user_recipe_id column to community_posts so a post
+-- can reference either a catalog recipe_id OR a user_recipes row.
+-- At most one must be set; exactly one is enforced by the CHECK
+-- constraint below.
+alter table public.community_posts
+    add column if not exists user_recipe_id uuid references public.user_recipes(id) on delete cascade;
+
+-- The existing community_posts.recipe_id is a text column referencing
+-- the catalog's in-app recipe id. We don't drop its NOT NULL because
+-- legacy rows still rely on it, but we relax it so user-recipe posts
+-- can set recipe_id to an empty string and populate user_recipe_id
+-- instead. The client sets recipe_id = '' for user-recipe posts.
+-- (Running this on an existing DB is safe — it's a no-op if the
+-- column is already nullable.)

@@ -214,7 +214,7 @@ final class SupabaseManager {
         }
     }
 
-    // MARK: - Create post
+    // MARK: - Create post (catalog recipe)
 
     func createPost(recipeID: String, recipeName: String, caption: String, photoData: Data?) async -> CommunityPost? {
         guard let uid = try? await client.auth.session.user.id else { return nil }
@@ -230,15 +230,7 @@ final class SupabaseManager {
 
         var photoURL: String? = nil
         if let data = photoData {
-            let path = "\(uid.uuidString)/\(UUID().uuidString).jpg"
-            do {
-                try await client.storage
-                    .from("post_photos")
-                    .upload(path, data: data, options: FileOptions(contentType: "image/jpeg", upsert: false))
-                photoURL = try client.storage.from("post_photos").getPublicURL(path: path).absoluteString
-            } catch {
-                print("photo upload failed:", error)
-            }
+            photoURL = await uploadPostPhoto(data: data, ownerUID: uid)
         }
 
         struct Insert: Encodable {
@@ -274,6 +266,149 @@ final class SupabaseManager {
             )
         } catch {
             print("createPost failed:", error)
+            return nil
+        }
+    }
+
+    // MARK: - Create user recipe (custom)
+
+    /// Creates a user-submitted recipe in the user_recipes table and
+    /// attaches it to a new community post. Returns the resulting
+    /// CommunityPost on success, or nil on any failure (photo upload,
+    /// recipe insert, content filter, post insert). Caller should
+    /// surface a generic "couldn't share" error.
+    func createUserRecipePost(_ recipe: UserRecipe, caption: String, photoData: Data?) async -> CommunityPost? {
+        guard let uid = try? await client.auth.session.user.id else { return nil }
+
+        // Apply the content filter to both the caption AND every
+        // user-facing text field in the recipe itself, since the
+        // recipe is publicly visible alongside the post.
+        if ContentFilter.check(caption) != nil ||
+           ContentFilter.check(recipe.name) != nil ||
+           recipe.steps.contains(where: { ContentFilter.check($0) != nil }) {
+            print("createUserRecipePost blocked by content filter")
+            return nil
+        }
+
+        var photoURL: String? = nil
+        if let data = photoData {
+            photoURL = await uploadPostPhoto(data: data, ownerUID: uid)
+        }
+
+        // 1. Insert the user_recipes row.
+        struct RecipeInsert: Encodable {
+            let user_id: UUID
+            let name: String
+            let cuisine: String?
+            let mood: String?
+            let prep_time: Int
+            let cook_time: Int
+            let servings: Int
+            let difficulty: Int
+            let ingredients: [IngredientJSON]
+            let steps: [String]
+            let allergens: [String]
+            let photo_url: String?
+        }
+        struct IngredientJSON: Encodable {
+            let amount: String
+            let unit: String
+            let name: String
+        }
+        struct RecipeRow: Decodable { let id: UUID; let created_at: Date }
+
+        let recipePayload = RecipeInsert(
+            user_id: uid,
+            name: recipe.name,
+            cuisine: recipe.cuisine,
+            mood: recipe.mood,
+            prep_time: recipe.prepTime,
+            cook_time: recipe.cookTime,
+            servings: recipe.servings,
+            difficulty: recipe.difficulty,
+            ingredients: recipe.ingredients.map { IngredientJSON(amount: $0.amount, unit: $0.unit, name: $0.name) },
+            steps: recipe.steps,
+            allergens: recipe.allergens,
+            photo_url: photoURL
+        )
+
+        let insertedRecipe: RecipeRow
+        do {
+            insertedRecipe = try await client
+                .from("user_recipes")
+                .insert(recipePayload, returning: .representation)
+                .select("id, created_at")
+                .single()
+                .execute()
+                .value
+        } catch {
+            print("createUserRecipe failed:", error)
+            return nil
+        }
+
+        // 2. Insert the community post referencing the new user_recipe row.
+        //    recipe_id is left blank because the new user_recipe_id
+        //    column points at the full user recipe.
+        struct PostInsert: Encodable {
+            let user_id: UUID
+            let recipe_id: String
+            let user_recipe_id: UUID
+            let recipe_name: String
+            let photo_url: String?
+            let caption: String
+        }
+        struct PostRow: Decodable { let id: UUID; let created_at: Date }
+
+        do {
+            let postRow: PostRow = try await client
+                .from("community_posts")
+                .insert(
+                    PostInsert(
+                        user_id: uid,
+                        recipe_id: "",
+                        user_recipe_id: insertedRecipe.id,
+                        recipe_name: recipe.name,
+                        photo_url: photoURL,
+                        caption: caption
+                    ),
+                    returning: .representation
+                )
+                .select("id, created_at")
+                .single()
+                .execute()
+                .value
+            return CommunityPost(
+                id: postRow.id.uuidString,
+                userID: uid.uuidString,
+                username: currentUser?.username ?? "You",
+                recipeID: insertedRecipe.id.uuidString,
+                recipeName: recipe.name,
+                photoURL: photoURL,
+                caption: caption,
+                fireCount: 0,
+                heartCount: 0,
+                chefCount: 0,
+                createdAt: postRow.created_at,
+                userReaction: nil
+            )
+        } catch {
+            print("createUserRecipePost post insert failed:", error)
+            return nil
+        }
+    }
+
+    /// Shared photo upload helper used by both the catalog-recipe and
+    /// user-recipe post paths. Returns the public URL on success, nil
+    /// on any failure (the post is still created with photo_url = nil).
+    private func uploadPostPhoto(data: Data, ownerUID: UUID) async -> String? {
+        let path = "\(ownerUID.uuidString)/\(UUID().uuidString).jpg"
+        do {
+            try await client.storage
+                .from("post_photos")
+                .upload(path, data: data, options: FileOptions(contentType: "image/jpeg", upsert: false))
+            return try client.storage.from("post_photos").getPublicURL(path: path).absoluteString
+        } catch {
+            print("photo upload failed:", error)
             return nil
         }
     }

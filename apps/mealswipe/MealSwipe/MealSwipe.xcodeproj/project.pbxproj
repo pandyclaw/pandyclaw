@@ -47,6 +47,8 @@
 		A10052 /* ReportPostSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20052 /* ReportPostSheet.swift */; };
 		A10053 /* ContentFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20053 /* ContentFilter.swift */; };
 		A10054 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20054 /* ImagePicker.swift */; };
+		A10055 /* UserRecipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20055 /* UserRecipe.swift */; };
+		A10056 /* RecipePolish.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20056 /* RecipePolish.swift */; };
 		A10099 /* UnsplashCompliance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20099 /* UnsplashCompliance.swift */; };
 /* End PBXBuildFile section */
 
@@ -90,6 +92,8 @@
 		A20052 /* ReportPostSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportPostSheet.swift; sourceTree = "<group>"; };
 		A20053 /* ContentFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentFilter.swift; sourceTree = "<group>"; };
 		A20054 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		A20055 /* UserRecipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRecipe.swift; sourceTree = "<group>"; };
+		A20056 /* RecipePolish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePolish.swift; sourceTree = "<group>"; };
 		A20099 /* UnsplashCompliance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsplashCompliance.swift; sourceTree = "<group>"; };
 		A30001 /* MealSwipe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MealSwipe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -144,6 +148,7 @@
 			children = (
 				A20002 /* Recipe.swift */,
 				A20040 /* CommunityPost.swift */,
+				A20055 /* UserRecipe.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -158,6 +163,7 @@
 				A20099 /* UnsplashCompliance.swift */,
 				A20041 /* SupabaseManager.swift */,
 				A20053 /* ContentFilter.swift */,
+				A20056 /* RecipePolish.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -312,6 +318,8 @@
 				A10052 /* ReportPostSheet.swift in Sources */,
 				A10053 /* ContentFilter.swift in Sources */,
 				A10054 /* ImagePicker.swift in Sources */,
+				A10055 /* UserRecipe.swift in Sources */,
+				A10056 /* RecipePolish.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
