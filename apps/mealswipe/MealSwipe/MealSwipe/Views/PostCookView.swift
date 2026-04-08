@@ -11,6 +11,10 @@ struct PostCookView: View {
     @State private var photoItem: PhotosPickerItem?
     @State private var photoData: Data?
     @State private var showRecipePicker = false
+    /// Inline error surfaced when the caption fails the client-side
+    /// Community Guidelines filter (Apple 1.2) or when submission fails.
+    @State private var submissionError: String?
+    @State private var isSubmitting = false
 
     init(prefilledRecipe: Recipe? = nil, onPost: @escaping (CommunityPost) -> Void) {
         self.prefilledRecipe = prefilledRecipe
@@ -92,21 +96,48 @@ struct PostCookView: View {
                                 )
                         }
 
+                        // Inline validation error (content filter or submit failure)
+                        if let submissionError {
+                            HStack(alignment: .top, spacing: 10) {
+                                Image(systemName: "exclamationmark.triangle.fill")
+                                    .foregroundStyle(.red)
+                                Text(submissionError)
+                                    .font(.caption)
+                                    .foregroundStyle(.white.opacity(0.9))
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            .padding(12)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .fill(Color.red.opacity(0.15))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 10)
+                                            .strokeBorder(Color.red.opacity(0.4), lineWidth: 1)
+                                    )
+                            )
+                        }
+
                         // Post button
                         Button {
                             postIt()
                         } label: {
-                            Text("Share with Community")
-                                .font(.headline)
-                                .foregroundStyle(.white)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 54)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 14)
-                                        .fill(selectedRecipe == nil ? Color(hex: 0x333333) : Color(hex: 0xFF6B35))
-                                )
+                            HStack {
+                                if isSubmitting {
+                                    ProgressView().tint(.white)
+                                }
+                                Text(isSubmitting ? "Sharing..." : "Share with Community")
+                                    .font(.headline)
+                                    .foregroundStyle(.white)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 54)
+                            .background(
+                                RoundedRectangle(cornerRadius: 14)
+                                    .fill(selectedRecipe == nil ? Color(hex: 0x333333) : Color(hex: 0xFF6B35))
+                            )
                         }
-                        .disabled(selectedRecipe == nil)
+                        .disabled(selectedRecipe == nil || isSubmitting)
 
                         Spacer(minLength: 20)
                     }
@@ -140,6 +171,18 @@ struct PostCookView: View {
 
     private func postIt() {
         guard let r = selectedRecipe else { return }
+
+        // Client-side Community Guidelines filter (Apple 1.2).
+        // Surface a specific, category-tagged error rather than a
+        // silent dismiss so the user can fix their caption and retry.
+        if let reason = ContentFilter.check(caption) {
+            submissionError = reason.userMessage
+            Haptics.medium()
+            return
+        }
+
+        submissionError = nil
+        isSubmitting = true
         Haptics.medium()
         let recipeID = r.id
         let recipeName = r.name
@@ -157,7 +200,10 @@ struct PostCookView: View {
                     dismiss()
                 }
             } else {
-                await MainActor.run { dismiss() }
+                await MainActor.run {
+                    isSubmitting = false
+                    submissionError = "Couldn't share this post. Please check your connection and try again, or review our Community Guidelines if you think your post was blocked by mistake."
+                }
             }
         }
     }

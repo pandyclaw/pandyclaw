@@ -219,6 +219,15 @@ final class SupabaseManager {
     func createPost(recipeID: String, recipeName: String, caption: String, photoData: Data?) async -> CommunityPost? {
         guard let uid = try? await client.auth.session.user.id else { return nil }
 
+        // Apple Guideline 1.2 — defense-in-depth content filter. The
+        // client-side PostCookView should also check this before calling
+        // createPost, but we re-check here so bypasses (via URL schemes,
+        // debugger, etc.) still hit the filter.
+        if ContentFilter.check(caption) != nil {
+            print("createPost blocked by content filter")
+            return nil
+        }
+
         var photoURL: String? = nil
         if let data = photoData {
             let path = "\(uid.uuidString)/\(UUID().uuidString).jpg"
