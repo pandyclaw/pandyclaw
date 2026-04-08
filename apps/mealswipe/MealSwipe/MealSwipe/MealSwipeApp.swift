@@ -8,6 +8,11 @@ struct MealSwipeApp: App {
     @State private var showUsernamePrompt = false
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @AppStorage("hasSetUsername") private var hasSetUsername = false
+    /// One-time cooking-safety acknowledgment. Set true when the user taps
+    /// "I Understand" on SafetyAcknowledgmentView. Gating Community access
+    /// on this flag is the strongest evidence in a future cooking-injury
+    /// lawsuit that the user was warned and affirmatively accepted the risks.
+    @AppStorage("hasAcknowledgedSafety") private var hasAcknowledgedSafety = false
 
     init() {
         configureTabBarAppearance()
@@ -49,6 +54,19 @@ struct MealSwipeApp: App {
                         }
                         .sheet(isPresented: $showUsernamePrompt) {
                             UsernameEditSheet(initial: SupabaseManager.shared.currentUser?.username ?? "")
+                        }
+                        // Cooking-safety acknowledgment — blocks the main
+                        // app until the user explicitly accepts.
+                        // fullScreenCover (not .sheet) so users cannot
+                        // swipe it away without tapping "I Understand".
+                        .fullScreenCover(isPresented: .constant(!hasAcknowledgedSafety)) {
+                            SafetyAcknowledgmentView {
+                                withAnimation {
+                                    hasAcknowledgedSafety = true
+                                }
+                            }
+                            .preferredColorScheme(.dark)
+                            .interactiveDismissDisabled(true)
                         }
                 } else {
                     OnboardingView()

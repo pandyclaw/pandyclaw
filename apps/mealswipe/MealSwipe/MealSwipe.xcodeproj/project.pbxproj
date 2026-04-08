@@ -42,6 +42,7 @@
 		A10044 /* PostCookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20044 /* PostCookView.swift */; };
 		A10045 /* RecipePickerSheetSimple.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20045 /* RecipePickerSheetSimple.swift */; };
 		A10046 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20046 /* Secrets.swift */; };
+		A10050 /* SafetyAcknowledgmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20050 /* SafetyAcknowledgmentView.swift */; };
 		A10099 /* UnsplashCompliance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20099 /* UnsplashCompliance.swift */; };
 /* End PBXBuildFile section */
 
@@ -80,6 +81,7 @@
 		A20044 /* PostCookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostCookView.swift; sourceTree = "<group>"; };
 		A20045 /* RecipePickerSheetSimple.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePickerSheetSimple.swift; sourceTree = "<group>"; };
 		A20046 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
+		A20050 /* SafetyAcknowledgmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafetyAcknowledgmentView.swift; sourceTree = "<group>"; };
 		A20099 /* UnsplashCompliance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsplashCompliance.swift; sourceTree = "<group>"; };
 		A30001 /* MealSwipe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MealSwipe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -173,6 +175,7 @@
 				A20042 /* CommunityFeedView.swift */,
 				A20043 /* CommunityPostCard.swift */,
 				A20044 /* PostCookView.swift */,
+				A20050 /* SafetyAcknowledgmentView.swift */,
 				A20045 /* RecipePickerSheetSimple.swift */,
 			);
 			path = Views;
@@ -292,6 +295,7 @@
 				A10044 /* PostCookView.swift in Sources */,
 				A10045 /* RecipePickerSheetSimple.swift in Sources */,
 				A10046 /* Secrets.swift in Sources */,
+				A10050 /* SafetyAcknowledgmentView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
