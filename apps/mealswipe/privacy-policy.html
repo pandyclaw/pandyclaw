@@ -144,7 +144,7 @@
 <ul>
   <li><strong>Username</strong> — you choose a display name when first using community features. You may change or remove it at any time.</li>
   <li><strong>Profile photo</strong> (optional, not currently implemented) — any avatar you upload.</li>
-  <li><strong>Community posts</strong> — photos you upload, captions you write, reactions you give to other users' posts, and the recipe you attribute the post to.</li>
+  <li><strong>Community posts</strong> — photos you upload, captions you write, reactions you give to other users' posts, and the recipe you attribute the post to. <strong>Anyone using MealSwipe can see the public content you post</strong>, including your username, captions, photos, and reactions. Do not post anything you wish to keep private.</li>
   <li><strong>Purchase records</strong> — we receive transaction receipts from Apple when you subscribe to MealSwipe Plus. We do not receive or store your payment method (credit card number, etc.).</li>
   <li><strong>Support communications</strong> — any information you provide when you contact us for support, report content, or request account deletion.</li>
 </ul>
@@ -282,19 +282,54 @@
 </p>
 
 <h2 id="sec8">8. How long do we keep your information?</h2>
-<p><em><strong>In Short:</strong> We keep your information for as long as necessary to fulfill the purposes outlined in this Privacy Notice unless otherwise required by law.</em></p>
-<ul>
-  <li><strong>Community posts and reactions</strong> — retained until you delete them or delete your account.</li>
-  <li><strong>Profile (username)</strong> — retained until account deletion.</li>
-  <li><strong>Uploaded photos</strong> — retained in object storage until the associated post is deleted or your account is deleted.</li>
-  <li><strong>Technical logs and backups</strong> — retained for up to 90 days for security and diagnostic purposes, then automatically purged.</li>
-  <li><strong>Purchase receipts</strong> — retained for the longer of (a) 7 years for tax and accounting purposes, or (b) the length of your subscription.</li>
-  <li><strong>Content removed for policy violations</strong> — may be retained in an internal archive for up to 12 months for abuse prevention, legal compliance, and appeals.</li>
-</ul>
+<p><em><strong>In Short:</strong> We keep your information only as long as necessary to provide you with the Services and for our legitimate and essential business purposes, unless a longer retention period is required or permitted by law.</em></p>
+<p>The following table summarizes our retention schedule for the primary categories of personal information we process:</p>
+<table>
+  <tr>
+    <th>Category</th>
+    <th>Retention period</th>
+  </tr>
+  <tr>
+    <td>Profile (username, anonymous user ID)</td>
+    <td>Until you delete your account.</td>
+  </tr>
+  <tr>
+    <td>Community posts and reactions</td>
+    <td>Until you delete them individually or delete your account.</td>
+  </tr>
+  <tr>
+    <td>Photos uploaded to community posts</td>
+    <td>Until the associated post is deleted or your account is deleted.</td>
+  </tr>
+  <tr>
+    <td>Server logs and diagnostic data</td>
+    <td>Up to 90 days, then automatically purged.</td>
+  </tr>
+  <tr>
+    <td>Support communications</td>
+    <td>Up to 24 months from the date of the most recent communication.</td>
+  </tr>
+  <tr>
+    <td>Data subject requests and related correspondence</td>
+    <td>Up to 24 months after the request is resolved, for appeal, audit, and regulator-inquiry purposes.</td>
+  </tr>
+  <tr>
+    <td>Apple in-app purchase receipts</td>
+    <td>The longer of (a) 7 years for tax and accounting purposes, or (b) the length of your active subscription.</td>
+  </tr>
+  <tr>
+    <td>Content removed for policy violations</td>
+    <td>Up to 12 months in an internal archive for abuse prevention, legal compliance, and appeals.</td>
+  </tr>
+</table>
 <p>
-  When we have no ongoing legitimate business need to process your personal information, we will either delete or anonymize
-  it, or, if this is not possible (for example, because your personal information has been stored in backup archives), we will
-  securely store your personal information and isolate it from any further processing until deletion is possible.
+  <strong>After your account is deleted, we retain a limited subset of data for a short period for very limited purposes</strong>,
+  including compliance with legal obligations (such as tax records), fraud prevention, and the completion of in-flight
+  payment reconciliations. If you request deletion of your information, please note that we retain certain information
+  when required or permitted by applicable law. When we no longer have a legitimate business need to process your personal
+  information, we will delete or anonymize it, or, if this is not possible (for example, because your personal information
+  has been stored in backup archives), we will securely store your personal information and isolate it from any further
+  processing until deletion is possible.
 </p>
 
 <h2 id="sec9">9. How do we keep your information safe?</h2>
@@ -322,9 +357,12 @@
 <h2 id="sec10">10. Do we collect information from minors?</h2>
 <p><em><strong>In Short:</strong> We do not knowingly collect data from or market to children under 13 years of age.</em></p>
 <p>
-  The Services are not directed to, and we do not knowingly collect personal information from, children under the age of 13
-  (or the applicable minimum age under local law — for example, age 16 in certain European jurisdictions under GDPR). If you
-  are under the applicable minimum age, do not use the Services or provide any personal information.
+  The Services are not directed to, and we do not knowingly collect personal information from, children under the age of 13.
+  <strong>If you are based in a state or country with an older minimum age requirement, you may only use the Services if
+  you are at or above the age at which you can provide consent to data processing under applicable law.</strong> This
+  includes (without limitation) age 16 in the European Union, European Economic Area, United Kingdom, and certain US
+  states; and age 14 or 15 in other jurisdictions. If you are under the applicable minimum age, do not use the Services
+  or provide any personal information.
 </p>
 <p>
   If we learn that personal information from users less than the applicable minimum age has been collected, we will deactivate
@@ -358,19 +396,26 @@
   under applicable law, whichever is shorter). We may ask you to verify your identity before fulfilling certain requests.
 </p>
 
-<h2 id="sec12">12. Controls for do-not-track features</h2>
+<h2 id="sec12">12. Controls for do-not-track and global privacy signals</h2>
 <p>
   Most web browsers and some mobile operating systems include a Do-Not-Track ("DNT") feature or setting you can activate to
   signal your privacy preference not to have data about your online browsing activities monitored and collected. At this
   stage, no uniform technology standard for recognizing and implementing DNT signals has been finalized. As such, we do not
-  currently respond to DNT browser signals or any other mechanism that automatically communicates your choice not to be
-  tracked online. If a standard for online tracking is adopted that we must follow in the future, we will inform you about
-  that practice in a revised version of this Privacy Notice.
+  currently respond to DNT browser signals. Because MealSwipe is a mobile application rather than a web browser, DNT signals
+  typically do not apply to the Services.
 </p>
 <p>
-  Apple's App Tracking Transparency framework is respected: MealSwipe does not use third-party advertising trackers and
-  therefore does not present an ATT prompt. If this changes, we will update this Privacy Notice and request permission
-  before any tracking begins.
+  <strong>Global Privacy Control (GPC).</strong> We honor Global Privacy Control ("GPC") signals where technically feasible
+  and where required by applicable law, including California Consumer Privacy Act regulations (Cal. Code Regs. tit. 11,
+  § 7025). Because MealSwipe does not engage in activities that qualify as "selling" or "sharing" personal information for
+  cross-context behavioral advertising under CCPA/CPRA or analogous state laws, there is no "sale" or "share" to opt out
+  of. If this ever changes, we will honor GPC signals transmitted from your browser or mobile operating system as a valid
+  opt-out request.
+</p>
+<p>
+  <strong>Apple's App Tracking Transparency (ATT).</strong> Apple's ATT framework is respected: MealSwipe does not use
+  third-party advertising trackers and therefore does not present an ATT prompt. If this ever changes, we will update this
+  Privacy Notice and request permission before any tracking begins.
 </p>
 
 <h2 id="sec13">13. Do United States residents have specific privacy rights?</h2>
@@ -535,9 +580,20 @@
 </p>
 <ol>
   <li>Open the MealSwipe app</li>
-  <li>Go to <em>Settings → Account → Delete Account</em> (in-app deletion tool)</li>
-  <li>Or email <a href="mailto:privacy@mealswipe.app">privacy@mealswipe.app</a> from any email address with your anonymous user ID (shown in Settings) and we will verify and action your request within 30 days</li>
+  <li>Go to <em>Settings → Account → Delete Account</em> (in-app deletion tool, required by Apple App Store Review Guideline 5.1.1(v))</li>
+  <li>Or email <a href="mailto:privacy@mealswipe.app">privacy@mealswipe.app</a> from any email address with your anonymous user ID (shown in Settings) and we will verify and action your request within 30 days (or the maximum period required under applicable law, whichever is shorter)</li>
 </ol>
+<p>
+  <strong>Verification.</strong> Before processing any request, we may ask you to verify your identity by providing
+  information that matches information we have on file (for example, your anonymous user ID, the approximate date you
+  first used the Services, and confirmation of a recent community post you authored).
+</p>
+<p>
+  <strong>Appeals.</strong> If we deny your request or if you are otherwise dissatisfied with our response, you may appeal
+  our decision by emailing <a href="mailto:privacy@mealswipe.app">privacy@mealswipe.app</a> with the subject line "Appeal"
+  and a brief explanation of your concern. We will respond to appeals within 45 days. If your appeal is denied and you
+  reside in the United States, you may contact your state Attorney General to submit a complaint.
+</p>
 
 <p style="margin-top: 48px; color: var(--mute); font-size: 13px; text-align: center;">
   © 2026 AXIS TECHNOLOGIES LLC (d/b/a MealSwipe) · d/b/a MealSwipe · All rights reserved
