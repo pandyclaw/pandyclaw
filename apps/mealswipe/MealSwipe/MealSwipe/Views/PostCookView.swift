@@ -11,6 +11,11 @@ struct PostCookView: View {
     @State private var photoItem: PhotosPickerItem?
     @State private var photoData: Data?
     @State private var showRecipePicker = false
+    /// Action sheet source picker — triggered by tapping the photo tile.
+    /// Lets users choose between camera capture and photo library.
+    @State private var showPhotoSourceDialog = false
+    @State private var showCamera = false
+    @State private var showLibraryPicker = false
     /// Inline error surfaced when the caption fails the client-side
     /// Community Guidelines filter (Apple 1.2) or when submission fails.
     @State private var submissionError: String?
@@ -29,8 +34,14 @@ struct PostCookView: View {
 
                 ScrollView {
                     VStack(spacing: 20) {
-                        // Photo
-                        PhotosPicker(selection: $photoItem, matching: .images) {
+                        // Photo — tapping the tile opens a confirmation
+                        // dialog letting the user choose between taking a
+                        // new photo with the camera or picking one from
+                        // their library.
+                        Button {
+                            Haptics.light()
+                            showPhotoSourceDialog = true
+                        } label: {
                             ZStack {
                                 RoundedRectangle(cornerRadius: 16)
                                     .fill(Color(hex: 0x141414))
@@ -54,10 +65,14 @@ struct PostCookView: View {
                                         Text("Add a photo")
                                             .font(.subheadline)
                                             .foregroundStyle(.white.opacity(0.7))
+                                        Text("Tap to take a picture or choose one")
+                                            .font(.caption2)
+                                            .foregroundStyle(.white.opacity(0.45))
                                     }
                                 }
                             }
                         }
+                        .buttonStyle(.plain)
 
                         // Recipe selector
                         Button {
@@ -157,6 +172,37 @@ struct PostCookView: View {
                     selectedRecipe = r
                 }
             }
+            .confirmationDialog(
+                "Add a photo",
+                isPresented: $showPhotoSourceDialog,
+                titleVisibility: .visible
+            ) {
+                // Camera is offered even on simulator; CameraPicker
+                // internally falls back to the library if the camera
+                // is unavailable so there is no crash path.
+                Button("Take Photo") {
+                    showCamera = true
+                }
+                Button("Choose from Library") {
+                    showLibraryPicker = true
+                }
+                if photoData != nil {
+                    Button("Remove Photo", role: .destructive) {
+                        photoData = nil
+                        photoItem = nil
+                    }
+                }
+                Button("Cancel", role: .cancel) {}
+            }
+            .sheet(isPresented: $showCamera) {
+                CameraPicker(imageData: $photoData)
+                    .ignoresSafeArea()
+            }
+            .photosPicker(
+                isPresented: $showLibraryPicker,
+                selection: $photoItem,
+                matching: .images
+            )
             .onChange(of: photoItem) { _, newItem in
                 guard let newItem else { return }
                 Task {
