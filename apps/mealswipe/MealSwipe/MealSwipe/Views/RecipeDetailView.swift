@@ -9,6 +9,7 @@ struct RecipeDetailView: View {
     @State private var showCookingMode = false
     @State private var showShareSheet = false
     @State private var showCommunityPost = false
+    @State private var showPaywall = false
     @AppStorage("useImperialUnits") private var useImperialUnits = false
 
     private let columns = [
@@ -250,14 +251,36 @@ struct RecipeDetailView: View {
             .padding(.top, 4)
         }
         .safeAreaInset(edge: .top, alignment: .trailing) {
-            Button {
-                showShareSheet = true
-            } label: {
-                Image(systemName: "square.and.arrow.up")
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
-                    .background(Circle().fill(.ultraThinMaterial))
+            HStack(spacing: 10) {
+                // Save / unsave heart button. Filled orange when saved,
+                // outlined white when not. Free tier is capped at 30
+                // saves — tapping at the cap opens the paywall instead.
+                Button {
+                    Haptics.medium()
+                    if store.isSaved(recipe) {
+                        store.unsaveRecipe(recipe)
+                    } else if store.canSaveRecipe {
+                        store.saveRecipe(recipe)
+                    } else {
+                        showPaywall = true
+                    }
+                } label: {
+                    Image(systemName: store.isSaved(recipe) ? "heart.fill" : "heart")
+                        .font(.headline)
+                        .foregroundStyle(store.isSaved(recipe) ? Color(hex: 0xFF6B35) : .white)
+                        .frame(width: 36, height: 36)
+                        .background(Circle().fill(.ultraThinMaterial))
+                }
+
+                Button {
+                    showShareSheet = true
+                } label: {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(width: 36, height: 36)
+                        .background(Circle().fill(.ultraThinMaterial))
+                }
             }
             .padding(.trailing, 16)
             .padding(.top, 4)
@@ -275,6 +298,9 @@ struct RecipeDetailView: View {
         }
         .sheet(isPresented: $showShareSheet) {
             ShareSheet(items: [shareText])
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
         }
         .sheet(isPresented: $showCommunityPost) {
             PostCookView(prefilledRecipe: recipe) { _ in }

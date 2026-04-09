@@ -369,6 +369,39 @@ struct RecipePickerSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
+                // Always-visible search field. The .searchable modifier
+                // also exists below as a fallback for keyboard users, but
+                // iOS's pull-to-reveal pattern is non-obvious so we keep
+                // the explicit field at the top of the sheet.
+                HStack(spacing: 10) {
+                    Image(systemName: "magnifyingglass")
+                        .foregroundStyle(Color(hex: 0x888888))
+                    TextField(
+                        "",
+                        text: $search,
+                        prompt: Text("Search by name or cuisine...")
+                            .foregroundStyle(Color(hex: 0x666666))
+                    )
+                    .foregroundStyle(.white)
+                    .autocorrectionDisabled(true)
+                    .textInputAutocapitalization(.never)
+                    if !search.isEmpty {
+                        Button {
+                            search = ""
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundStyle(Color(hex: 0x666666))
+                        }
+                    }
+                }
+                .padding(12)
+                .background(
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(Color(hex: 0x1A1A1A))
+                )
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+
                 // Filter mode bar
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -447,7 +480,6 @@ struct RecipePickerSheet: View {
                 }
                 .listStyle(.plain)
             }
-            .searchable(text: $search, prompt: "Search recipes...")
             .navigationTitle("Add \(slot.rawValue)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
