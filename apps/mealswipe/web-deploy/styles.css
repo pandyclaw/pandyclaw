@@ -183,31 +183,44 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* Phone mockup */
 .hero-phone { display: flex; justify-content: center; position: relative; }
+/* iPhone-style frame: thick bezel, rounded corners, dynamic island */
 .phone-frame {
   width: 290px;
-  height: 590px;
-  background: var(--card);
-  border-radius: 44px;
-  border: 3px solid rgba(255,255,255,0.08);
+  height: 600px;
+  background: #1C1C1E;
+  border-radius: 52px;
+  border: 10px solid #2C2C2E;
   overflow: hidden;
   box-shadow:
     0 40px 80px rgba(0,0,0,0.6),
-    0 0 0 1px rgba(255,255,255,0.04),
-    inset 0 1px 0 rgba(255,255,255,0.06);
+    0 0 0 1px rgba(255,255,255,0.06),
+    inset 0 0 0 2px rgba(0,0,0,0.8),
+    inset 0 1px 0 rgba(255,255,255,0.04);
   position: relative;
 }
-/* Notch */
+/* Dynamic Island */
 .phone-frame::before {
   content: '';
   position: absolute;
-  top: 0;
+  top: 10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 120px;
-  height: 28px;
+  width: 90px;
+  height: 24px;
   background: #000;
-  border-radius: 0 0 18px 18px;
+  border-radius: 20px;
   z-index: 2;
+}
+/* Side button (power) */
+.phone-frame::after {
+  content: '';
+  position: absolute;
+  top: 100px;
+  right: -13px;
+  width: 4px;
+  height: 50px;
+  background: #3A3A3C;
+  border-radius: 0 2px 2px 0;
 }
 .phone-screen {
   width: 100%;
@@ -215,6 +228,8 @@ img { max-width: 100%; height: auto; display: block; }
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  background: #000;
+  border-radius: 42px;
 }
 
 /* Mini recipe cards inside the phone */
@@ -615,7 +630,7 @@ img { max-width: 100%; height: auto; display: block; }
   .hero-text p { margin: 0 auto 28px; }
   .hero-cta-group { justify-content: center; }
   .hero-phone { order: -1; }
-  .phone-frame { width: 240px; height: 490px; }
+  .phone-frame { width: 240px; height: 500px; border-width: 8px; border-radius: 44px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat-number { font-size: 32px; }
   .features-grid { grid-template-columns: 1fr !important; }

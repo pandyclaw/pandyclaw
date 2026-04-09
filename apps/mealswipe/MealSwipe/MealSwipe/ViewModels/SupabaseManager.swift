@@ -21,7 +21,16 @@ final class SupabaseManager {
     private init() {
         self.client = SupabaseClient(
             supabaseURL: Secrets.supabaseURL,
-            supabaseKey: Secrets.supabasePublishableKey
+            supabaseKey: Secrets.supabasePublishableKey,
+            options: .init(
+                auth: .init(
+                    autoRefreshToken: true,
+                    // Opt-in to the new session emission behavior per
+                    // supabase-swift#822 — suppresses the deprecation
+                    // warning about local session emission.
+                    emitLocalSessionAsInitialSession: true
+                )
+            )
         )
     }
 
