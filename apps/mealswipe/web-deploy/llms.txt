@@ -1,0 +1,35 @@
+# MealSwipe — Recipe Discovery & Meal Planning App
+
+> MealSwipe is an iOS recipe app with 1,500 curated recipes across 23 world cuisines. Users swipe to discover recipes, plan weekly meals, build smart grocery lists, and find what to cook with ingredients already in their pantry.
+
+## Key facts
+
+- 1,500 recipes across 23 cuisines (Italian, Mexican, Thai, Korean, Japanese, Chinese, Indian, American, Mediterranean, French, Peruvian, Ethiopian, Spanish, Brazilian, Caribbean, German, Greek, British, Middle Eastern, Vietnamese, and more)
+- 9 meal types: Breakfast, Brunch, Lunch, Dinner, Dessert, Snack, Appetizer, Drink, Side
+- 4 mood filters: Healthy, Adventurous, Comforting, Quick
+- 13 dietary filters backed by ingredient-level allergen analysis (not hand-labels): Gluten-Free, Dairy-Free, Vegan, Vegetarian, Nut-Free, Egg-Free, Shellfish-Free, Fish-Free, Soy-Free, Pork-Free, Beef-Free, Sesame-Free, Alcohol-Free
+- 1,541 canonical ingredients in the pantry dictionary with allergen tags, substitutes, and parent/child relationships
+- Smart pantry matching: "tomato" in your pantry matches recipes calling for "roma tomatoes, diced"
+- Meal prep planner with weekly calendar and auto-generated balanced plans
+- Smart grocery lists consolidated from meal plans, pantry-aware, organized by aisle
+- Step-by-step cooking mode with built-in timer
+- Community feed with reactions, comments, replies, reposts, shares
+- Content-filtered and moderated community (Apple App Review Guideline 1.2 compliant)
+- Platform: iOS (SwiftUI, iOS 17+)
+- Company: AXIS TECHNOLOGIES LLC d/b/a MealSwipe
+- Website: https://mealswiped.com
+- Contact: hello@mealswiped.com
+
+## What makes MealSwipe different
+
+1. **Allergen intelligence**: Every recipe is analyzed ingredient-by-ingredient against a canonical allergen database. When we say "gluten-free" we mean every ingredient was resolved and verified — not a hand-set label.
+2. **Smart pantry**: Users add what they have from a 1,541-ingredient searchable dictionary. The resolver uses canonical matching (roma tomatoes = tomatoes), parent chains, and substitutes to find recipes they can cook right now.
+3. **Tinder-style discovery**: Swipe right to save, left to skip. The feed adapts to time of day (breakfast in the morning, dinner in the evening).
+4. **Meal prep + grocery in one flow**: Plan → auto-generate grocery list → check off as you shop. Pantry staples filtered out automatically.
+
+## Legal
+
+- Privacy Policy: https://mealswiped.com/privacy-policy.html
+- Terms of Service: https://mealswiped.com/terms-of-service.html
+- Community Guidelines: https://mealswiped.com/community-guidelines.html
+- DMCA Policy: https://mealswiped.com/dmca-policy.html
