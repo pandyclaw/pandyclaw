@@ -190,6 +190,9 @@
         "garlic-ginger paste",
         "ginger garlic paste",
         "ginger-garlic paste"
+      ],
+      "substitutes": [
+        "garlic"
       ]
     },
     {
@@ -225,6 +228,9 @@
       "allergens": [],
       "aliases": [
         "ginger paste"
+      ],
+      "substitutes": [
+        "ginger"
       ]
     },
     {
@@ -237,6 +243,10 @@
         "galangal",
         "galangal, bruised",
         "galangal, sliced"
+      ],
+      "substitutes": [
+        "ginger",
+        "lemongrass"
       ]
     },
     {
@@ -253,6 +263,10 @@
         "lemongrass, finely chopped",
         "lemongrass, minced",
         "lemongrass, sliced"
+      ],
+      "substitutes": [
+        "lemon_zest",
+        "ginger"
       ]
     },
     {
@@ -268,6 +282,11 @@
         "leeks, chopped",
         "leeks, sliced",
         "leeks, white parts only"
+      ],
+      "substitutes": [
+        "shallot",
+        "scallion",
+        "yellow_onion"
       ]
     },
     {
@@ -373,6 +392,10 @@
         "tomatillo",
         "tomatillos",
         "tomatillos, husked"
+      ],
+      "substitutes": [
+        "tomato",
+        "lime_juice"
       ]
     },
     {
@@ -409,6 +432,10 @@
         "pea eggplants",
         "thai eggplant",
         "thai eggplants"
+      ],
+      "substitutes": [
+        "eggplant",
+        "zucchini"
       ]
     },
     {
@@ -460,6 +487,9 @@
         "piquillo peppers",
         "roasted red pepper",
         "roasted red peppers"
+      ],
+      "substitutes": [
+        "bell_pepper"
       ]
     },
     {
@@ -530,6 +560,9 @@
         "habanero pepper",
         "habanero peppers",
         "habaneros"
+      ],
+      "substitutes": [
+        "scotch_bonnet"
       ]
     },
     {
@@ -544,6 +577,9 @@
         "scotch bonnet pepper",
         "scotch bonnet peppers",
         "scotch bonnets"
+      ],
+      "substitutes": [
+        "habanero"
       ]
     },
     {
@@ -564,6 +600,10 @@
         "red chilies",
         "red chilli",
         "red chillies"
+      ],
+      "substitutes": [
+        "jalapeno",
+        "red_pepper_flakes"
       ]
     },
     {
@@ -578,6 +618,10 @@
         "poblano pepper",
         "poblano peppers",
         "poblanos"
+      ],
+      "substitutes": [
+        "anaheim",
+        "bell_pepper"
       ]
     },
     {
@@ -595,6 +639,10 @@
         "hatch chile",
         "hatch chiles",
         "hatch green chile"
+      ],
+      "substitutes": [
+        "poblano",
+        "bell_pepper"
       ]
     },
     {
@@ -622,6 +670,10 @@
         "chilies, minced",
         "red and green chilies",
         "chilis"
+      ],
+      "substitutes": [
+        "serrano",
+        "arbol"
       ]
     },
     {
@@ -634,6 +686,9 @@
         "shishito pepper",
         "shishito peppers",
         "shishitos"
+      ],
+      "substitutes": [
+        "padron"
       ]
     },
     {
@@ -644,6 +699,9 @@
       "aliases": [
         "padron",
         "padron peppers"
+      ],
+      "substitutes": [
+        "shishito"
       ]
     },
     {
@@ -655,6 +713,9 @@
         "bhut jolokia",
         "ghost pepper",
         "ghost peppers"
+      ],
+      "substitutes": [
+        "habanero"
       ]
     },
     {
@@ -667,7 +728,8 @@
         "banana peppers",
         "hungarian wax pepper",
         "wax pepper"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "spinach",
@@ -739,6 +801,10 @@
         "romaine",
         "romaine hearts",
         "romaine lettuce"
+      ],
+      "substitutes": [
+        "lettuce",
+        "endive"
       ]
     },
     {
@@ -777,6 +843,11 @@
         "rainbow chard",
         "silverbeet",
         "swiss chard"
+      ],
+      "substitutes": [
+        "spinach",
+        "kale",
+        "collard_greens"
       ]
     },
     {
@@ -791,6 +862,11 @@
         "gomen (collard greens)",
         "gomen (collard greens), cooked",
         "greens"
+      ],
+      "substitutes": [
+        "kale",
+        "swiss_chard",
+        "mustard_greens"
       ]
     },
     {
@@ -802,6 +878,11 @@
         "chinese mustard greens",
         "gai choy",
         "mustard greens"
+      ],
+      "substitutes": [
+        "kale",
+        "arugula",
+        "collard_greens"
       ]
     },
     {
@@ -814,6 +895,11 @@
         "bok choy",
         "pak choi",
         "shanghai bok choy"
+      ],
+      "substitutes": [
+        "napa_cabbage",
+        "swiss_chard",
+        "yu_choy"
       ]
     },
     {
@@ -826,6 +912,10 @@
         "napa",
         "napa cabbage",
         "wombok"
+      ],
+      "substitutes": [
+        "cabbage",
+        "bok_choy"
       ]
     },
     {
@@ -856,6 +946,10 @@
         "purple cabbage",
         "red cabbage",
         "red cabbage, shredded"
+      ],
+      "substitutes": [
+        "cabbage",
+        "napa_cabbage"
       ]
     },
     {
@@ -865,6 +959,10 @@
       "allergens": [],
       "aliases": [
         "watercress"
+      ],
+      "substitutes": [
+        "arugula",
+        "spinach"
       ]
     },
     {
@@ -876,6 +974,11 @@
         "belgian endive",
         "endive",
         "witloof"
+      ],
+      "substitutes": [
+        "radicchio",
+        "frisee",
+        "romaine"
       ]
     },
     {
@@ -885,6 +988,10 @@
       "allergens": [],
       "aliases": [
         "radicchio"
+      ],
+      "substitutes": [
+        "endive",
+        "red_cabbage"
       ]
     },
     {
@@ -894,6 +1001,10 @@
       "allergens": [],
       "aliases": [
         "frisee"
+      ],
+      "substitutes": [
+        "arugula",
+        "endive"
       ]
     },
     {
@@ -954,6 +1065,11 @@
       "aliases": [
         "celeriac",
         "celery root"
+      ],
+      "substitutes": [
+        "celery",
+        "turnip",
+        "parsnip"
       ]
     },
     {
@@ -964,6 +1080,11 @@
       "aliases": [
         "parsnip",
         "parsnips"
+      ],
+      "substitutes": [
+        "carrot",
+        "turnip",
+        "celeriac"
       ]
     },
     {
@@ -974,6 +1095,11 @@
       "aliases": [
         "turnip",
         "turnips"
+      ],
+      "substitutes": [
+        "rutabaga",
+        "potato",
+        "parsnip"
       ]
     },
     {
@@ -984,6 +1110,10 @@
       "aliases": [
         "rutabaga",
         "swede"
+      ],
+      "substitutes": [
+        "turnip",
+        "parsnip"
       ]
     },
     {
@@ -996,6 +1126,10 @@
         "radishes",
         "red radish",
         "red radishes"
+      ],
+      "substitutes": [
+        "turnip",
+        "daikon"
       ]
     },
     {
@@ -1008,6 +1142,11 @@
         "daikon radish",
         "mooli",
         "white radish"
+      ],
+      "substitutes": [
+        "radish",
+        "turnip",
+        "jicama"
       ]
     },
     {
@@ -1023,6 +1162,10 @@
         "golden beet",
         "golden beets",
         "red beet"
+      ],
+      "substitutes": [
+        "carrot",
+        "turnip"
       ]
     },
     {
@@ -1103,6 +1246,9 @@
         "true yam",
         "yam",
         "yams"
+      ],
+      "substitutes": [
+        "sweet_potato"
       ]
     },
     {
@@ -1113,6 +1259,10 @@
       "aliases": [
         "taro",
         "taro root"
+      ],
+      "substitutes": [
+        "potato",
+        "yam"
       ]
     },
     {
@@ -1125,6 +1275,10 @@
         "manioc",
         "yuca",
         "yucca"
+      ],
+      "substitutes": [
+        "potato",
+        "taro"
       ]
     },
     {
@@ -1134,6 +1288,10 @@
       "allergens": [],
       "aliases": [
         "jicama"
+      ],
+      "substitutes": [
+        "water_chestnut",
+        "daikon"
       ]
     },
     {
@@ -1143,6 +1301,10 @@
       "allergens": [],
       "aliases": [
         "lotus root"
+      ],
+      "substitutes": [
+        "water_chestnut",
+        "jicama"
       ]
     },
     {
@@ -1155,6 +1317,10 @@
       "aliases": [
         "water chestnut",
         "water chestnuts"
+      ],
+      "substitutes": [
+        "jicama",
+        "celery"
       ]
     },
     {
@@ -1165,6 +1331,10 @@
       "aliases": [
         "bamboo shoot",
         "bamboo shoots"
+      ],
+      "substitutes": [
+        "water_chestnut",
+        "celery"
       ]
     },
     {
@@ -1175,6 +1345,12 @@
       "aliases": [
         "butternut",
         "butternut squash"
+      ],
+      "substitutes": [
+        "sweet_potato",
+        "acorn_squash",
+        "kabocha",
+        "pumpkin"
       ]
     },
     {
@@ -1184,6 +1360,11 @@
       "allergens": [],
       "aliases": [
         "acorn squash"
+      ],
+      "substitutes": [
+        "butternut_squash",
+        "delicata",
+        "kabocha"
       ]
     },
     {
@@ -1195,6 +1376,11 @@
         "japanese pumpkin",
         "kabocha",
         "kabocha squash"
+      ],
+      "substitutes": [
+        "butternut_squash",
+        "acorn_squash",
+        "sweet_potato"
       ]
     },
     {
@@ -1205,6 +1391,10 @@
       "aliases": [
         "delicata",
         "delicata squash"
+      ],
+      "substitutes": [
+        "acorn_squash",
+        "butternut_squash"
       ]
     },
     {
@@ -1217,6 +1407,9 @@
       ],
       "aliases": [
         "spaghetti squash"
+      ],
+      "substitutes": [
+        "zucchini"
       ]
     },
     {
@@ -1230,6 +1423,11 @@
         "pumpkin, cubed",
         "pumpkin, diced",
         "sugar pumpkin"
+      ],
+      "substitutes": [
+        "butternut_squash",
+        "kabocha",
+        "sweet_potato"
       ]
     },
     {
@@ -1262,6 +1460,9 @@
         "crookneck squash",
         "summer squash",
         "yellow squash"
+      ],
+      "substitutes": [
+        "zucchini"
       ]
     },
     {
@@ -1295,7 +1496,8 @@
         "bitter gourd",
         "bitter melon",
         "karela"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "chayote",
@@ -1309,6 +1511,9 @@
         "cho cho",
         "cho cho (chayote)",
         "cho cho (chayote), julienned"
+      ],
+      "substitutes": [
+        "zucchini"
       ]
     },
     {
@@ -1337,6 +1542,11 @@
         "broccolini",
         "sprouting broccoli",
         "tenderstem broccoli"
+      ],
+      "substitutes": [
+        "broccoli",
+        "asparagus",
+        "gai_lan"
       ]
     },
     {
@@ -1348,6 +1558,11 @@
         "broccoli rabe",
         "cime di rapa",
         "rapini"
+      ],
+      "substitutes": [
+        "broccolini",
+        "mustard_greens",
+        "kale"
       ]
     },
     {
@@ -1374,6 +1589,10 @@
       "aliases": [
         "romanesco",
         "romanesco broccoli"
+      ],
+      "substitutes": [
+        "cauliflower",
+        "broccoli"
       ]
     },
     {
@@ -1386,6 +1605,10 @@
         "brussels sprouts",
         "brussels sprouts, halved",
         "brussels sprouts, trimmed"
+      ],
+      "substitutes": [
+        "cabbage",
+        "broccoli"
       ]
     },
     {
@@ -1395,6 +1618,10 @@
       "allergens": [],
       "aliases": [
         "kohlrabi"
+      ],
+      "substitutes": [
+        "turnip",
+        "jicama"
       ]
     },
     {
@@ -1427,6 +1654,9 @@
         "long beans",
         "snake beans",
         "yard long beans"
+      ],
+      "substitutes": [
+        "green_beans"
       ]
     },
     {
@@ -1437,6 +1667,10 @@
       "aliases": [
         "mangetout",
         "snow peas"
+      ],
+      "substitutes": [
+        "sugar_snap_peas",
+        "green_beans"
       ]
     },
     {
@@ -1447,6 +1681,10 @@
       "aliases": [
         "snap peas",
         "sugar snap peas"
+      ],
+      "substitutes": [
+        "snow_peas",
+        "green_beans"
       ]
     },
     {
@@ -1483,6 +1721,11 @@
         "fresh soybeans",
         "soy beans",
         "soybeans, fresh"
+      ],
+      "substitutes": [
+        "english_peas",
+        "fava_fresh",
+        "lima_beans"
       ]
     },
     {
@@ -1496,6 +1739,11 @@
         "fava bean",
         "fava beans",
         "fresh fava beans"
+      ],
+      "substitutes": [
+        "edamame",
+        "lima_beans",
+        "english_peas"
       ]
     },
     {
@@ -1540,6 +1788,10 @@
         "cremini mushrooms",
         "crimini",
         "crimini mushrooms"
+      ],
+      "substitutes": [
+        "button_mushroom",
+        "portobello"
       ]
     },
     {
@@ -1553,6 +1805,10 @@
         "portobello",
         "portobello mushroom",
         "portobello mushrooms"
+      ],
+      "substitutes": [
+        "cremini",
+        "eggplant"
       ]
     },
     {
@@ -1583,6 +1839,10 @@
         "dried shiitake mushrooms",
         "dried shiitakes",
         "shiitake, dried"
+      ],
+      "substitutes": [
+        "shiitake",
+        "dried_porcini"
       ]
     },
     {
@@ -1598,6 +1858,11 @@
         "king trumpet mushrooms",
         "oyster mushroom",
         "oyster mushrooms"
+      ],
+      "substitutes": [
+        "shiitake",
+        "cremini",
+        "maitake"
       ]
     },
     {
@@ -1608,6 +1873,10 @@
       "aliases": [
         "enoki",
         "enoki mushrooms"
+      ],
+      "substitutes": [
+        "bean_sprouts",
+        "oyster_mushroom"
       ]
     },
     {
@@ -1619,6 +1888,10 @@
         "hen of the woods",
         "maitake",
         "maitake mushroom"
+      ],
+      "substitutes": [
+        "oyster_mushroom",
+        "shiitake"
       ]
     },
     {
@@ -1630,6 +1903,9 @@
         "chanterelle",
         "chanterelle mushrooms",
         "chanterelles"
+      ],
+      "substitutes": [
+        "oyster_mushroom"
       ]
     },
     {
@@ -1644,6 +1920,10 @@
         "porcini",
         "porcini mushroom",
         "porcini mushrooms"
+      ],
+      "substitutes": [
+        "shiitake",
+        "cremini"
       ]
     },
     {
@@ -1655,6 +1935,9 @@
         "dried porcini",
         "dried porcini mushrooms",
         "porcini, dried"
+      ],
+      "substitutes": [
+        "dried_shiitake"
       ]
     },
     {
@@ -1666,7 +1949,8 @@
         "morel",
         "morel mushrooms",
         "morels"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "wood_ear",
@@ -1680,6 +1964,9 @@
         "wood ear",
         "wood ear mushroom",
         "wood ear mushrooms"
+      ],
+      "substitutes": [
+        "shiitake"
       ]
     },
     {
@@ -1713,7 +2000,8 @@
         "ladies fingers",
         "okra",
         "okra, sliced"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "artichoke",
@@ -1726,6 +2014,10 @@
         "artichoke hearts",
         "artichokes",
         "baby artichokes"
+      ],
+      "substitutes": [
+        "hearts_of_palm",
+        "asparagus"
       ]
     },
     {
@@ -1755,6 +2047,9 @@
         "fennel bulbs",
         "fennel, shaved",
         "fennel, sliced"
+      ],
+      "substitutes": [
+        "celery"
       ]
     },
     {
@@ -1787,6 +2082,9 @@
         "plantain",
         "plantains",
         "ripe plantains"
+      ],
+      "substitutes": [
+        "banana"
       ]
     },
     {
@@ -1881,6 +2179,10 @@
         "holy basil",
         "thai basil",
         "thai basil leaves"
+      ],
+      "substitutes": [
+        "basil",
+        "mint"
       ]
     },
     {
@@ -1927,6 +2229,10 @@
         "french tarragon",
         "fresh tarragon",
         "tarragon"
+      ],
+      "substitutes": [
+        "chervil",
+        "dill"
       ]
     },
     {
@@ -1937,6 +2243,10 @@
       "aliases": [
         "chervil",
         "fresh chervil"
+      ],
+      "substitutes": [
+        "tarragon",
+        "parsley"
       ]
     },
     {
@@ -2021,6 +2331,10 @@
       "aliases": [
         "fresh marjoram",
         "marjoram"
+      ],
+      "substitutes": [
+        "oregano_fresh",
+        "thyme_fresh"
       ]
     },
     {
@@ -2049,7 +2363,8 @@
         "curry leaf",
         "curry leaves",
         "fresh curry leaves"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "kaffir_lime_leaves",
@@ -2062,6 +2377,10 @@
         "lime leaf",
         "lime leaves",
         "makrut lime leaves"
+      ],
+      "substitutes": [
+        "lime_zest",
+        "lemon_zest"
       ]
     },
     {
@@ -2074,7 +2393,8 @@
         "pandan leaf",
         "pandan leaves",
         "screwpine leaves"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "shiso",
@@ -2086,6 +2406,10 @@
         "perilla leaves",
         "shiso",
         "shiso leaves"
+      ],
+      "substitutes": [
+        "mint",
+        "basil"
       ]
     },
     {
@@ -2096,6 +2420,10 @@
       "aliases": [
         "ngo om",
         "rice paddy herb"
+      ],
+      "substitutes": [
+        "cilantro",
+        "basil"
       ]
     },
     {
@@ -2108,6 +2436,9 @@
         "ngo gai",
         "sawtooth coriander",
         "sawtooth herb"
+      ],
+      "substitutes": [
+        "cilantro"
       ]
     },
     {
@@ -2117,7 +2448,8 @@
       "allergens": [],
       "aliases": [
         "epazote"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "sorrel",
@@ -2127,6 +2459,10 @@
       "aliases": [
         "french sorrel",
         "sorrel"
+      ],
+      "substitutes": [
+        "spinach",
+        "arugula"
       ]
     },
     {
@@ -2138,7 +2474,8 @@
         "culinary lavender",
         "dried lavender",
         "lavender"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "lemon",
@@ -2175,6 +2512,10 @@
         "juice of a lemon",
         "lemon juice",
         "lemon juice, freshly squeezed"
+      ],
+      "substitutes": [
+        "lime_juice",
+        "vinegar_ww"
       ]
     },
     {
@@ -2192,6 +2533,10 @@
         "zested lemon",
         "zest strip",
         "zest strips"
+      ],
+      "substitutes": [
+        "lime_zest",
+        "orange_zest"
       ]
     },
     {
@@ -2226,6 +2571,10 @@
         "juice of 2 limes",
         "juice of a lime",
         "lime juice"
+      ],
+      "substitutes": [
+        "lemon_juice",
+        "vinegar_rice"
       ]
     },
     {
@@ -2238,6 +2587,9 @@
         "lime peel",
         "lime zest",
         "zest of a lime"
+      ],
+      "substitutes": [
+        "lemon_zest"
       ]
     },
     {
@@ -2254,6 +2606,9 @@
         "orange, sliced",
         "oranges",
         "valencia orange"
+      ],
+      "substitutes": [
+        "grapefruit"
       ]
     },
     {
@@ -2266,6 +2621,10 @@
         "freshly squeezed orange juice",
         "juice of an orange",
         "orange juice"
+      ],
+      "substitutes": [
+        "grapefruit_juice",
+        "pineapple_juice"
       ]
     },
     {
@@ -2279,6 +2638,10 @@
         "orange rind",
         "orange zest",
         "zest of an orange"
+      ],
+      "substitutes": [
+        "lemon_zest",
+        "lime_zest"
       ]
     },
     {
@@ -2290,6 +2653,10 @@
         "grapefruit",
         "pink grapefruit",
         "ruby grapefruit"
+      ],
+      "substitutes": [
+        "orange",
+        "pomelo"
       ]
     },
     {
@@ -2301,6 +2668,11 @@
         "fresh yuzu",
         "yuzu",
         "yuzu juice"
+      ],
+      "substitutes": [
+        "lemon",
+        "lime",
+        "grapefruit"
       ]
     },
     {
@@ -2324,6 +2696,9 @@
         "granny smith apples",
         "green apple",
         "honeycrisp"
+      ],
+      "substitutes": [
+        "pear"
       ]
     },
     {
@@ -2338,6 +2713,9 @@
         "bosc pear",
         "pear",
         "pears"
+      ],
+      "substitutes": [
+        "apple"
       ]
     },
     {
@@ -2352,6 +2730,9 @@
         "bananas",
         "ripe banana",
         "ripe bananas"
+      ],
+      "substitutes": [
+        "plantain"
       ]
     },
     {
@@ -2365,6 +2746,10 @@
         "strawberries, hulled",
         "strawberries, sliced",
         "strawberry"
+      ],
+      "substitutes": [
+        "raspberry",
+        "blueberry"
       ]
     },
     {
@@ -2377,6 +2762,10 @@
         "frozen raspberries",
         "raspberries",
         "raspberry"
+      ],
+      "substitutes": [
+        "blackberry",
+        "strawberry"
       ]
     },
     {
@@ -2389,6 +2778,10 @@
         "blueberry",
         "fresh blueberries",
         "frozen blueberries"
+      ],
+      "substitutes": [
+        "blackberry",
+        "raspberry"
       ]
     },
     {
@@ -2399,6 +2792,10 @@
       "aliases": [
         "blackberries",
         "blackberry"
+      ],
+      "substitutes": [
+        "raspberry",
+        "blueberry"
       ]
     },
     {
@@ -2415,6 +2812,9 @@
         "pitted cherries",
         "sour cherries",
         "sweet cherries"
+      ],
+      "substitutes": [
+        "cranberry"
       ]
     },
     {
@@ -2428,7 +2828,8 @@
         "green grapes",
         "red grapes",
         "seedless grapes"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "peach",
@@ -2443,6 +2844,11 @@
         "ripe peaches",
         "white peach",
         "yellow peach"
+      ],
+      "substitutes": [
+        "nectarine",
+        "apricot",
+        "mango"
       ]
     },
     {
@@ -2453,6 +2859,10 @@
       "aliases": [
         "nectarine",
         "nectarines"
+      ],
+      "substitutes": [
+        "peach",
+        "apricot"
       ]
     },
     {
@@ -2467,6 +2877,10 @@
         "plum",
         "plums",
         "red plum"
+      ],
+      "substitutes": [
+        "apricot",
+        "peach"
       ]
     },
     {
@@ -2478,6 +2892,11 @@
         "apricot",
         "apricots",
         "fresh apricots"
+      ],
+      "substitutes": [
+        "peach",
+        "nectarine",
+        "plum"
       ]
     },
     {
@@ -2495,6 +2914,11 @@
         "mangoes",
         "mangos",
         "ripe mango"
+      ],
+      "substitutes": [
+        "peach",
+        "papaya",
+        "pineapple"
       ]
     },
     {
@@ -2508,6 +2932,9 @@
         "pineapple chunks",
         "pineapple, diced",
         "pineapple, sliced"
+      ],
+      "substitutes": [
+        "mango"
       ]
     },
     {
@@ -2519,6 +2946,9 @@
         "green papaya",
         "papaya",
         "ripe papaya"
+      ],
+      "substitutes": [
+        "mango"
       ]
     },
     {
@@ -2530,7 +2960,8 @@
         "kiwi",
         "kiwi fruit",
         "kiwifruit"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "watermelon",
@@ -2541,6 +2972,10 @@
         "seedless watermelon",
         "watermelon",
         "watermelon, cubed"
+      ],
+      "substitutes": [
+        "cantaloupe",
+        "honeydew"
       ]
     },
     {
@@ -2551,6 +2986,10 @@
       "aliases": [
         "cantaloupe",
         "rockmelon"
+      ],
+      "substitutes": [
+        "honeydew",
+        "watermelon"
       ]
     },
     {
@@ -2561,6 +3000,9 @@
       "aliases": [
         "honeydew",
         "honeydew melon"
+      ],
+      "substitutes": [
+        "cantaloupe"
       ]
     },
     {
@@ -2573,7 +3015,8 @@
         "pomegranate",
         "pomegranate arils",
         "pomegranate seeds"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "fig",
@@ -2586,6 +3029,9 @@
         "fig",
         "figs",
         "fresh figs"
+      ],
+      "substitutes": [
+        "date"
       ]
     },
     {
@@ -2600,6 +3046,10 @@
         "medjool date",
         "medjool dates",
         "pitted dates"
+      ],
+      "substitutes": [
+        "fig",
+        "prune"
       ]
     },
     {
@@ -2615,6 +3065,9 @@
         "fresh grated coconut",
         "grated coconut",
         "young coconut"
+      ],
+      "substitutes": [
+        "dried_coconut"
       ]
     },
     {
@@ -2625,7 +3078,8 @@
       "aliases": [
         "dragon fruit",
         "pitaya"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "lychee",
@@ -2636,6 +3090,10 @@
         "litchi",
         "lychee",
         "lychees"
+      ],
+      "substitutes": [
+        "longan",
+        "rambutan"
       ]
     },
     {
@@ -2646,6 +3104,9 @@
       "aliases": [
         "longan",
         "longans"
+      ],
+      "substitutes": [
+        "lychee"
       ]
     },
     {
@@ -2655,6 +3116,10 @@
       "allergens": [],
       "aliases": [
         "rambutan"
+      ],
+      "substitutes": [
+        "lychee",
+        "longan"
       ]
     },
     {
@@ -2666,7 +3131,8 @@
         "passion fruit",
         "passion fruit pulp",
         "passionfruit"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "persimmon",
@@ -2678,7 +3144,8 @@
         "hachiya persimmon",
         "persimmon",
         "persimmons"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "quince",
@@ -2688,6 +3155,10 @@
       "aliases": [
         "quince",
         "quinces"
+      ],
+      "substitutes": [
+        "apple",
+        "pear"
       ]
     },
     {
@@ -2698,7 +3169,8 @@
       "aliases": [
         "rhubarb",
         "rhubarb stalks"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "cranberry",
@@ -2710,6 +3182,9 @@
         "cranberry",
         "fresh cranberries",
         "frozen cranberries"
+      ],
+      "substitutes": [
+        "cherry"
       ]
     },
     {
@@ -2720,7 +3195,8 @@
       "aliases": [
         "gooseberries",
         "gooseberry"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "bean_sprouts",
@@ -2731,6 +3207,9 @@
         "bean sprouts",
         "beansprouts",
         "mung bean sprouts"
+      ],
+      "substitutes": [
+        "enoki"
       ]
     },
     {
@@ -2741,6 +3220,10 @@
       "aliases": [
         "alfalfa",
         "alfalfa sprouts"
+      ],
+      "substitutes": [
+        "microgreens",
+        "bean_sprouts"
       ]
     },
     {
@@ -2751,6 +3234,10 @@
       "aliases": [
         "micro greens",
         "microgreens"
+      ],
+      "substitutes": [
+        "alfalfa_sprouts",
+        "arugula"
       ]
     },
     {
@@ -2765,6 +3252,10 @@
         "green olives",
         "manzanilla olives",
         "picholine olives"
+      ],
+      "substitutes": [
+        "olive_black",
+        "caper"
       ]
     },
     {
@@ -2785,6 +3276,9 @@
         "taggiasca olives",
         "taggiasca",
         "olives"
+      ],
+      "substitutes": [
+        "olive_green"
       ]
     },
     {
@@ -2797,6 +3291,9 @@
         "capers",
         "capers, drained",
         "capers, rinsed"
+      ],
+      "substitutes": [
+        "olive_green"
       ]
     },
     {
@@ -2810,6 +3307,10 @@
         "sun-dried tomatoes",
         "sun-dried tomatoes in oil",
         "sundried tomatoes"
+      ],
+      "substitutes": [
+        "tomato_paste",
+        "roasted_red_pepper"
       ]
     },
     {
@@ -2820,6 +3321,10 @@
       "aliases": [
         "banana leaf",
         "banana leaves"
+      ],
+      "substitutes": [
+        "foil",
+        "parchment"
       ]
     },
     {
@@ -2831,7 +3336,8 @@
         "cactus paddles",
         "nopal",
         "nopales"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "chicken_whole",
@@ -2929,6 +3435,9 @@
         "chicken wings",
         "chicken wings, split",
         "wings"
+      ],
+      "substitutes": [
+        "chicken_drumstick"
       ]
     },
     {
@@ -2944,6 +3453,10 @@
         "chicken drumsticks",
         "chicken legs, drumsticks",
         "drumsticks"
+      ],
+      "substitutes": [
+        "chicken_thigh",
+        "chicken_wing"
       ]
     },
     {
@@ -2960,6 +3473,10 @@
         "chicken leg quarters",
         "chicken legs",
         "whole chicken legs"
+      ],
+      "substitutes": [
+        "chicken_thigh",
+        "chicken_drumstick"
       ]
     },
     {
@@ -2976,6 +3493,9 @@
         "chicken tenderloin",
         "chicken tenderloins",
         "chicken tenders"
+      ],
+      "substitutes": [
+        "chicken_breast"
       ]
     },
     {
@@ -2990,6 +3510,9 @@
         "chicken mince",
         "ground chicken",
         "minced chicken"
+      ],
+      "substitutes": [
+        "ground_turkey"
       ]
     },
     {
@@ -3007,6 +3530,9 @@
         "roasted chicken",
         "rotisserie chicken",
         "shredded cooked chicken"
+      ],
+      "substitutes": [
+        "chicken_breast"
       ]
     },
     {
@@ -3024,6 +3550,9 @@
         "chicken feet",
         "chicken frame",
         "chicken necks"
+      ],
+      "substitutes": [
+        "bones_generic"
       ]
     },
     {
@@ -3037,7 +3566,8 @@
       "aliases": [
         "chicken liver",
         "chicken livers"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "chicken_gizzard",
@@ -3051,7 +3581,8 @@
         "chicken gizzard",
         "chicken gizzards",
         "gizzards"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "beef_chuck",
@@ -3098,6 +3629,10 @@
         "stew beef",
         "stewing beef",
         "stewing steak"
+      ],
+      "substitutes": [
+        "beef_chuck",
+        "beef_short_rib"
       ]
     },
     {
@@ -3115,6 +3650,10 @@
         "brisket flat",
         "brisket point",
         "brisket, trimmed"
+      ],
+      "substitutes": [
+        "beef_chuck",
+        "pork_shoulder"
       ]
     },
     {
@@ -3134,6 +3673,10 @@
         "kalbi short ribs",
         "korean short ribs",
         "short ribs"
+      ],
+      "substitutes": [
+        "beef_chuck",
+        "oxtail"
       ]
     },
     {
@@ -3175,6 +3718,10 @@
         "ribeye",
         "ribeye steak",
         "scotch fillet"
+      ],
+      "substitutes": [
+        "ny_strip",
+        "beef_sirloin"
       ]
     },
     {
@@ -3193,6 +3740,10 @@
         "filet mignon",
         "fillet steak",
         "tenderloin"
+      ],
+      "substitutes": [
+        "ny_strip",
+        "ribeye"
       ]
     },
     {
@@ -3207,6 +3758,10 @@
       "aliases": [
         "flank",
         "flank steak"
+      ],
+      "substitutes": [
+        "skirt_steak",
+        "hanger_steak"
       ]
     },
     {
@@ -3223,6 +3778,10 @@
         "outside skirt",
         "skirt",
         "skirt steak"
+      ],
+      "substitutes": [
+        "flank_steak",
+        "hanger_steak"
       ]
     },
     {
@@ -3238,6 +3797,10 @@
         "hanger",
         "hanger steak",
         "onglet"
+      ],
+      "substitutes": [
+        "flank_steak",
+        "skirt_steak"
       ]
     },
     {
@@ -3252,6 +3815,10 @@
       "aliases": [
         "flat iron",
         "flat iron steak"
+      ],
+      "substitutes": [
+        "flank_steak",
+        "beef_sirloin"
       ]
     },
     {
@@ -3269,6 +3836,10 @@
         "ny strip",
         "sirloin strip",
         "strip steak"
+      ],
+      "substitutes": [
+        "ribeye",
+        "beef_sirloin"
       ]
     },
     {
@@ -3285,6 +3856,10 @@
         "porterhouse steak",
         "t-bone",
         "t-bone steak"
+      ],
+      "substitutes": [
+        "ny_strip",
+        "ribeye"
       ]
     },
     {
@@ -3302,6 +3877,10 @@
         "osso buco beef",
         "shin beef",
         "shin of beef"
+      ],
+      "substitutes": [
+        "oxtail",
+        "beef_chuck"
       ]
     },
     {
@@ -3316,6 +3895,10 @@
       "aliases": [
         "oxtail",
         "oxtails"
+      ],
+      "substitutes": [
+        "beef_shank",
+        "beef_short_rib"
       ]
     },
     {
@@ -3330,6 +3913,10 @@
       "aliases": [
         "beef cheek",
         "beef cheeks"
+      ],
+      "substitutes": [
+        "beef_chuck",
+        "oxtail"
       ]
     },
     {
@@ -3345,7 +3932,8 @@
         "beef tongue",
         "lengua",
         "tongue"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "beef_ribs",
@@ -3359,6 +3947,9 @@
       "aliases": [
         "beef back ribs",
         "beef ribs"
+      ],
+      "substitutes": [
+        "beef_short_rib"
       ]
     },
     {
@@ -3403,6 +3994,9 @@
       "aliases": [
         "corned beef",
         "salt beef"
+      ],
+      "substitutes": [
+        "pastrami"
       ]
     },
     {
@@ -3416,6 +4010,9 @@
       ],
       "aliases": [
         "pastrami"
+      ],
+      "substitutes": [
+        "corned_beef"
       ]
     },
     {
@@ -3432,7 +4029,8 @@
         "book tripe",
         "honeycomb tripe",
         "tripe"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "beef_liver",
@@ -3447,7 +4045,8 @@
         "beef liver",
         "calf liver",
         "calves liver"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "beef_marrow_bones",
@@ -3463,6 +4062,9 @@
         "bone marrow",
         "marrow",
         "marrow bones"
+      ],
+      "substitutes": [
+        "beef_bones"
       ]
     },
     {
@@ -3479,6 +4081,10 @@
         "beef neck bones",
         "beef soup bones",
         "knuckle bones"
+      ],
+      "substitutes": [
+        "beef_marrow_bones",
+        "chicken_carcass"
       ]
     },
     {
@@ -3495,6 +4101,10 @@
         "osso buco",
         "veal shank",
         "veal shanks"
+      ],
+      "substitutes": [
+        "beef_shank",
+        "lamb_shank"
       ]
     },
     {
@@ -3510,6 +4120,10 @@
         "veal shoulder",
         "veal stew meat",
         "veal, cubed"
+      ],
+      "substitutes": [
+        "beef_chuck",
+        "pork_shoulder"
       ]
     },
     {
@@ -3525,6 +4139,10 @@
         "ground veal",
         "minced veal",
         "veal mince"
+      ],
+      "substitutes": [
+        "ground_beef",
+        "ground_pork"
       ]
     },
     {
@@ -3542,6 +4160,10 @@
         "veal escalope",
         "veal scaloppine",
         "veal scaloppini"
+      ],
+      "substitutes": [
+        "chicken_breast",
+        "pork_chop"
       ]
     },
     {
@@ -3607,6 +4229,10 @@
         "pork loin",
         "pork loin roast",
         "tonkatsu pork cutlet"
+      ],
+      "substitutes": [
+        "pork_tenderloin",
+        "pork_chop"
       ]
     },
     {
@@ -3622,6 +4248,10 @@
       "aliases": [
         "pork fillet",
         "pork tenderloin"
+      ],
+      "substitutes": [
+        "chicken_breast",
+        "pork_loin"
       ]
     },
     {
@@ -3640,6 +4270,10 @@
         "pork chops",
         "pork loin chops",
         "rib pork chops"
+      ],
+      "substitutes": [
+        "pork_loin",
+        "chicken_thigh"
       ]
     },
     {
@@ -3655,6 +4289,10 @@
         "baby back ribs",
         "back ribs",
         "pork back ribs"
+      ],
+      "substitutes": [
+        "spare_ribs",
+        "country_ribs"
       ]
     },
     {
@@ -3672,6 +4310,10 @@
         "spareribs",
         "st louis ribs",
         "st. louis ribs"
+      ],
+      "substitutes": [
+        "baby_back_ribs",
+        "country_ribs"
       ]
     },
     {
@@ -3686,6 +4328,10 @@
         "country ribs",
         "country style ribs",
         "country-style ribs"
+      ],
+      "substitutes": [
+        "pork_shoulder",
+        "spare_ribs"
       ]
     },
     {
@@ -3703,6 +4349,9 @@
         "pork hock",
         "pork hocks",
         "smoked ham hock"
+      ],
+      "substitutes": [
+        "pork_shoulder"
       ]
     },
     {
@@ -3720,7 +4369,8 @@
         "pork feet",
         "pork trotter",
         "pork trotters"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "ground_pork",
@@ -3758,7 +4408,8 @@
         "cracklings",
         "pork crackling",
         "pork rinds"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "pork_jowl",
@@ -3773,6 +4424,10 @@
         "guanciale (uncured)",
         "jowl",
         "pork jowl"
+      ],
+      "substitutes": [
+        "guanciale",
+        "bacon"
       ]
     },
     {
@@ -3836,6 +4491,10 @@
         "guanciale",
         "guanciale, cubed",
         "guanciale, diced"
+      ],
+      "substitutes": [
+        "pancetta",
+        "bacon"
       ]
     },
     {
@@ -3870,6 +4529,10 @@
       ],
       "aliases": [
         "speck"
+      ],
+      "substitutes": [
+        "prosciutto",
+        "pancetta"
       ]
     },
     {
@@ -3887,6 +4550,10 @@
         "jamon iberico",
         "jamon serrano",
         "serrano ham"
+      ],
+      "substitutes": [
+        "prosciutto",
+        "speck"
       ]
     },
     {
@@ -3927,6 +4594,9 @@
         "capicola",
         "capocollo",
         "coppa"
+      ],
+      "substitutes": [
+        "prosciutto"
       ]
     },
     {
@@ -3944,6 +4614,10 @@
         "hard salami",
         "salami",
         "soppressata"
+      ],
+      "substitutes": [
+        "chorizo_cured",
+        "capicola"
       ]
     },
     {
@@ -3960,6 +4634,9 @@
         "chorizo, sliced",
         "cured chorizo",
         "spanish chorizo"
+      ],
+      "substitutes": [
+        "salami"
       ]
     },
     {
@@ -3976,6 +4653,10 @@
         "chorizo, removed from casing",
         "fresh chorizo",
         "mexican chorizo"
+      ],
+      "substitutes": [
+        "italian_sausage",
+        "merguez"
       ]
     },
     {
@@ -3989,7 +4670,8 @@
       ],
       "aliases": [
         "mortadella"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "lardo",
@@ -4003,7 +4685,8 @@
       "aliases": [
         "cured pork fat",
         "lardo"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "italian_sausage",
@@ -4022,6 +4705,10 @@
         "italian sausage, removed from casing",
         "italian sausages",
         "sweet italian sausage"
+      ],
+      "substitutes": [
+        "chorizo_fresh",
+        "bratwurst"
       ]
     },
     {
@@ -4037,6 +4724,10 @@
         "breakfast sausage",
         "breakfast sausages",
         "pork sausage"
+      ],
+      "substitutes": [
+        "italian_sausage",
+        "ground_pork"
       ]
     },
     {
@@ -4071,6 +4762,10 @@
       "aliases": [
         "brats",
         "bratwurst"
+      ],
+      "substitutes": [
+        "italian_sausage",
+        "kielbasa"
       ]
     },
     {
@@ -4085,6 +4780,10 @@
       "aliases": [
         "kielbasa",
         "polish sausage"
+      ],
+      "substitutes": [
+        "andouille",
+        "bratwurst"
       ]
     },
     {
@@ -4099,6 +4798,10 @@
       "aliases": [
         "andouille",
         "andouille sausage"
+      ],
+      "substitutes": [
+        "kielbasa",
+        "chorizo_fresh"
       ]
     },
     {
@@ -4112,6 +4815,10 @@
       "aliases": [
         "merguez",
         "merguez sausage"
+      ],
+      "substitutes": [
+        "chorizo_fresh",
+        "italian_sausage"
       ]
     },
     {
@@ -4125,6 +4832,9 @@
       "aliases": [
         "longaniza",
         "longganisa"
+      ],
+      "substitutes": [
+        "chorizo_fresh"
       ]
     },
     {
@@ -4139,7 +4849,8 @@
         "chinese sausage",
         "lap cheong",
         "lap xuong"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "hot_dog",
@@ -4156,6 +4867,10 @@
         "hot dogs",
         "wiener",
         "wieners"
+      ],
+      "substitutes": [
+        "bratwurst",
+        "kielbasa"
       ]
     },
     {
@@ -4173,6 +4888,10 @@
         "lamb shoulder, cubed",
         "lamb shoulder, cut into chunks",
         "lamb shoulder, diced"
+      ],
+      "substitutes": [
+        "beef_chuck",
+        "lamb_leg"
       ]
     },
     {
@@ -4189,6 +4908,9 @@
         "lamb leg, bone-in",
         "lamb leg, boneless",
         "leg of lamb"
+      ],
+      "substitutes": [
+        "lamb_shoulder"
       ]
     },
     {
@@ -4202,6 +4924,10 @@
       "aliases": [
         "lamb shank",
         "lamb shanks"
+      ],
+      "substitutes": [
+        "beef_shank",
+        "veal_shank"
       ]
     },
     {
@@ -4215,6 +4941,10 @@
       "aliases": [
         "lamb loin",
         "lamb loin chops"
+      ],
+      "substitutes": [
+        "lamb_chop",
+        "beef_tenderloin"
       ]
     },
     {
@@ -4228,6 +4958,10 @@
       "aliases": [
         "lamb rack",
         "rack of lamb"
+      ],
+      "substitutes": [
+        "lamb_chop",
+        "lamb_loin"
       ]
     },
     {
@@ -4243,6 +4977,10 @@
         "lamb chops",
         "lamb cutlets",
         "lamb rib chops"
+      ],
+      "substitutes": [
+        "lamb_rack",
+        "lamb_loin"
       ]
     },
     {
@@ -4256,6 +4994,10 @@
       "aliases": [
         "lamb neck",
         "lamb neck fillet"
+      ],
+      "substitutes": [
+        "lamb_shoulder",
+        "oxtail"
       ]
     },
     {
@@ -4269,6 +5011,9 @@
       "aliases": [
         "breast of lamb",
         "lamb breast"
+      ],
+      "substitutes": [
+        "lamb_shoulder"
       ]
     },
     {
@@ -4284,6 +5029,10 @@
         "lamb mince",
         "lamb, minced",
         "minced lamb"
+      ],
+      "substitutes": [
+        "ground_beef",
+        "ground_turkey"
       ]
     },
     {
@@ -4297,7 +5046,8 @@
       "aliases": [
         "lamb liver",
         "lamb's liver"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "mutton",
@@ -4311,6 +5061,9 @@
         "mutton",
         "mutton, cubed",
         "mutton, diced"
+      ],
+      "substitutes": [
+        "lamb_shoulder"
       ]
     },
     {
@@ -4326,6 +5079,10 @@
         "chevon",
         "goat",
         "goat meat"
+      ],
+      "substitutes": [
+        "lamb_shoulder",
+        "beef_chuck"
       ]
     },
     {
@@ -4339,6 +5096,9 @@
       "aliases": [
         "deer meat",
         "venison"
+      ],
+      "substitutes": [
+        "beef_sirloin"
       ]
     },
     {
@@ -4353,6 +5113,9 @@
         "rabbit",
         "rabbit, cut into pieces",
         "whole rabbit"
+      ],
+      "substitutes": [
+        "chicken_breast"
       ]
     },
     {
@@ -4367,6 +5130,9 @@
         "duck",
         "duckling",
         "whole duck"
+      ],
+      "substitutes": [
+        "chicken_whole"
       ]
     },
     {
@@ -4381,6 +5147,9 @@
         "duck breast",
         "duck breasts",
         "magret"
+      ],
+      "substitutes": [
+        "chicken_breast"
       ]
     },
     {
@@ -4395,6 +5164,9 @@
         "duck confit",
         "duck leg",
         "duck legs"
+      ],
+      "substitutes": [
+        "chicken_thigh"
       ]
     },
     {
@@ -4408,6 +5180,11 @@
       "aliases": [
         "duck fat",
         "rendered duck fat"
+      ],
+      "substitutes": [
+        "butter_unsalted",
+        "lard",
+        "schmaltz"
       ]
     },
     {
@@ -4421,6 +5198,9 @@
       "aliases": [
         "goose",
         "whole goose"
+      ],
+      "substitutes": [
+        "duck_whole"
       ]
     },
     {
@@ -4434,7 +5214,8 @@
       "aliases": [
         "quail",
         "quails"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "pheasant",
@@ -4446,6 +5227,9 @@
       ],
       "aliases": [
         "pheasant"
+      ],
+      "substitutes": [
+        "chicken_whole"
       ]
     },
     {
@@ -4459,6 +5243,9 @@
       "aliases": [
         "turkey",
         "whole turkey"
+      ],
+      "substitutes": [
+        "chicken_whole"
       ]
     },
     {
@@ -4473,6 +5260,9 @@
         "boneless turkey breast",
         "turkey breast",
         "turkey breasts"
+      ],
+      "substitutes": [
+        "chicken_breast"
       ]
     },
     {
@@ -4487,6 +5277,10 @@
         "ground turkey",
         "minced turkey",
         "turkey mince"
+      ],
+      "substitutes": [
+        "ground_chicken",
+        "ground_beef"
       ]
     },
     {
@@ -4535,6 +5329,9 @@
         "lox",
         "nova lox",
         "smoked salmon"
+      ],
+      "substitutes": [
+        "smoked_trout"
       ]
     },
     {
@@ -4578,6 +5375,9 @@
         "tuna in oil",
         "tuna in water",
         "tuna, drained"
+      ],
+      "substitutes": [
+        "canned_salmon"
       ]
     },
     {
@@ -4619,6 +5419,10 @@
         "halibut fillet",
         "halibut fillets",
         "halibut steak"
+      ],
+      "substitutes": [
+        "cod",
+        "sea_bass"
       ]
     },
     {
@@ -4635,6 +5439,11 @@
         "tilapia fillet",
         "tilapia fillets",
         "tilapia or catfish fillets"
+      ],
+      "substitutes": [
+        "cod",
+        "sole",
+        "catfish"
       ]
     },
     {
@@ -4650,6 +5459,10 @@
         "catfish",
         "catfish fillet",
         "catfish fillets"
+      ],
+      "substitutes": [
+        "tilapia",
+        "cod"
       ]
     },
     {
@@ -4666,6 +5479,11 @@
         "chilean sea bass",
         "european sea bass",
         "sea bass"
+      ],
+      "substitutes": [
+        "branzino",
+        "snapper",
+        "halibut"
       ]
     },
     {
@@ -4680,6 +5498,10 @@
       "aliases": [
         "branzino",
         "european bass"
+      ],
+      "substitutes": [
+        "sea_bass",
+        "snapper"
       ]
     },
     {
@@ -4697,6 +5519,11 @@
         "snapper fillet",
         "snapper fillets",
         "whole snapper"
+      ],
+      "substitutes": [
+        "sea_bass",
+        "branzino",
+        "grouper"
       ]
     },
     {
@@ -4715,6 +5542,10 @@
         "sole",
         "sole fillet",
         "sole fillets"
+      ],
+      "substitutes": [
+        "flounder",
+        "tilapia"
       ]
     },
     {
@@ -4730,6 +5561,10 @@
         "flounder",
         "flounder fillet",
         "flounder fillets"
+      ],
+      "substitutes": [
+        "sole",
+        "tilapia"
       ]
     },
     {
@@ -4745,6 +5580,9 @@
         "finnan haddie",
         "haddock",
         "smoked haddock"
+      ],
+      "substitutes": [
+        "cod"
       ]
     },
     {
@@ -4760,6 +5598,9 @@
         "monkfish",
         "monkfish fillet",
         "monkfish tail"
+      ],
+      "substitutes": [
+        "lobster"
       ]
     },
     {
@@ -4776,6 +5617,10 @@
         "mahi mahi",
         "mahi-mahi",
         "mahimahi"
+      ],
+      "substitutes": [
+        "swordfish",
+        "halibut"
       ]
     },
     {
@@ -4790,6 +5635,10 @@
       "aliases": [
         "grouper",
         "grouper fillet"
+      ],
+      "substitutes": [
+        "snapper",
+        "halibut"
       ]
     },
     {
@@ -4805,6 +5654,10 @@
         "swordfish",
         "swordfish steak",
         "swordfish steaks"
+      ],
+      "substitutes": [
+        "mahi_mahi",
+        "tuna_fresh"
       ]
     },
     {
@@ -4821,6 +5674,10 @@
         "king mackerel",
         "mackerel",
         "spanish mackerel"
+      ],
+      "substitutes": [
+        "sardine",
+        "herring"
       ]
     },
     {
@@ -4838,6 +5695,11 @@
         "sardine",
         "sardines",
         "sardines in oil"
+      ],
+      "substitutes": [
+        "mackerel",
+        "herring",
+        "anchovy"
       ]
     },
     {
@@ -4882,6 +5744,10 @@
         "rollmops",
         "rollmops (cured herring rolls)",
         "cured herring"
+      ],
+      "substitutes": [
+        "mackerel",
+        "sardine"
       ]
     },
     {
@@ -4899,6 +5765,9 @@
         "steelhead",
         "trout",
         "trout fillet"
+      ],
+      "substitutes": [
+        "salmon"
       ]
     },
     {
@@ -4914,6 +5783,10 @@
         "dorade",
         "orata",
         "sea bream"
+      ],
+      "substitutes": [
+        "snapper",
+        "branzino"
       ]
     },
     {
@@ -4928,6 +5801,10 @@
       "aliases": [
         "asian sea bass",
         "barramundi"
+      ],
+      "substitutes": [
+        "sea_bass",
+        "snapper"
       ]
     },
     {
@@ -5123,6 +6000,9 @@
         "dried shrimp",
         "ebi",
         "shrimp, dried"
+      ],
+      "substitutes": [
+        "shrimp_paste"
       ]
     },
     {
@@ -5140,6 +6020,10 @@
         "kapi",
         "shrimp paste",
         "terasi"
+      ],
+      "substitutes": [
+        "fish_sauce",
+        "anchovy_paste"
       ]
     },
     {
@@ -5179,6 +6063,9 @@
         "mussel",
         "mussels",
         "mussels, cleaned"
+      ],
+      "substitutes": [
+        "clam"
       ]
     },
     {
@@ -5201,6 +6088,9 @@
         "littleneck clams",
         "manila clams",
         "razor clams"
+      ],
+      "substitutes": [
+        "mussel"
       ]
     },
     {
@@ -5218,7 +6108,8 @@
         "oysters",
         "oysters, shucked",
         "shucked oysters"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "crab",
@@ -5266,6 +6157,10 @@
         "lobster",
         "lobster meat",
         "whole lobster"
+      ],
+      "substitutes": [
+        "crab",
+        "shrimp"
       ]
     },
     {
@@ -5281,6 +6176,10 @@
         "lobster tail",
         "lobster tails",
         "rock lobster tail"
+      ],
+      "substitutes": [
+        "lobster",
+        "shrimp"
       ]
     },
     {
@@ -5297,6 +6196,10 @@
         "langoustines",
         "norway lobster",
         "scampi"
+      ],
+      "substitutes": [
+        "shrimp",
+        "lobster"
       ]
     },
     {
@@ -5313,6 +6216,9 @@
         "crawfish",
         "crayfish",
         "yabbies"
+      ],
+      "substitutes": [
+        "shrimp"
       ]
     },
     {
@@ -5332,6 +6238,9 @@
         "squid tubes",
         "squid, cleaned",
         "whole squid"
+      ],
+      "substitutes": [
+        "cuttlefish"
       ]
     },
     {
@@ -5348,7 +6257,8 @@
         "octopus",
         "octopus, cleaned",
         "whole octopus"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "cuttlefish",
@@ -5361,6 +6271,9 @@
       "aliases": [
         "cuttlefish",
         "cuttlefish, cleaned"
+      ],
+      "substitutes": [
+        "squid"
       ]
     },
     {
@@ -5374,7 +6287,8 @@
       ],
       "aliases": [
         "abalone"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "sea_urchin",
@@ -5387,7 +6301,8 @@
       "aliases": [
         "sea urchin",
         "uni"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "tofu",
@@ -5448,6 +6363,10 @@
         "seitan",
         "vital wheat gluten",
         "wheat gluten"
+      ],
+      "substitutes": [
+        "tofu",
+        "tempeh"
       ]
     },
     {
@@ -5461,7 +6380,8 @@
       ],
       "aliases": [
         "natto"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "milk_whole",
@@ -5503,6 +6423,10 @@
         "reduced fat milk",
         "reduced-fat milk",
         "semi-skimmed milk"
+      ],
+      "substitutes": [
+        "milk_whole",
+        "milk_skim"
       ]
     },
     {
@@ -5518,6 +6442,9 @@
         "nonfat milk",
         "skim milk",
         "skimmed milk"
+      ],
+      "substitutes": [
+        "milk_2"
       ]
     },
     {
@@ -5576,6 +6503,10 @@
         "pouring cream",
         "single cream",
         "table cream"
+      ],
+      "substitutes": [
+        "half_and_half",
+        "heavy_cream"
       ]
     },
     {
@@ -5689,6 +6620,10 @@
         "labne",
         "labneh",
         "strained yogurt cheese"
+      ],
+      "substitutes": [
+        "yogurt_greek",
+        "cream_cheese"
       ]
     },
     {
@@ -5702,6 +6637,10 @@
       "aliases": [
         "kefir",
         "milk kefir"
+      ],
+      "substitutes": [
+        "buttermilk",
+        "yogurt_plain"
       ]
     },
     {
@@ -5716,7 +6655,8 @@
         "condensed milk",
         "sweetened condensed milk",
         "sweetened condensed milk (395g)"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "evaporated_milk",
@@ -5729,6 +6669,10 @@
       "aliases": [
         "evaporated milk",
         "unsweetened condensed milk"
+      ],
+      "substitutes": [
+        "heavy_cream",
+        "milk_whole"
       ]
     },
     {
@@ -5745,7 +6689,8 @@
         "nonfat dry milk",
         "powdered milk",
         "skim milk powder"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "butter_unsalted",
@@ -5805,6 +6750,9 @@
         "clarified butter",
         "ghee",
         "indian ghee"
+      ],
+      "substitutes": [
+        "butter_unsalted"
       ]
     },
     {
@@ -5819,6 +6767,9 @@
         "cultured butter",
         "european butter",
         "european-style butter"
+      ],
+      "substitutes": [
+        "butter_unsalted"
       ]
     },
     {
@@ -5877,6 +6828,9 @@
       "aliases": [
         "grana",
         "grana padano"
+      ],
+      "substitutes": [
+        "parmesan"
       ]
     },
     {
@@ -5890,6 +6844,10 @@
       "aliases": [
         "asiago",
         "asiago cheese"
+      ],
+      "substitutes": [
+        "parmesan",
+        "pecorino_romano"
       ]
     },
     {
@@ -5947,6 +6905,9 @@
       "aliases": [
         "burrata",
         "burrata cheese"
+      ],
+      "substitutes": [
+        "mozzarella_fresh"
       ]
     },
     {
@@ -5960,6 +6921,9 @@
       "aliases": [
         "buffalo mozzarella",
         "mozzarella buffalo"
+      ],
+      "substitutes": [
+        "mozzarella_fresh"
       ]
     },
     {
@@ -5992,6 +6956,10 @@
       ],
       "aliases": [
         "ricotta salata"
+      ],
+      "substitutes": [
+        "feta",
+        "cotija"
       ]
     },
     {
@@ -6057,6 +7025,11 @@
       "aliases": [
         "quark",
         "quark cheese"
+      ],
+      "substitutes": [
+        "yogurt_greek",
+        "fromage_blanc",
+        "cottage_cheese"
       ]
     },
     {
@@ -6106,6 +7079,11 @@
         "quesillo oaxacan string cheese",
         "quesillo cheese",
         "quesillo cheese, shredded"
+      ],
+      "substitutes": [
+        "mozzarella_low",
+        "colby",
+        "cheddar"
       ]
     },
     {
@@ -6120,6 +7098,9 @@
         "pepper jack",
         "pepper jack cheese",
         "pepperjack"
+      ],
+      "substitutes": [
+        "monterey_jack"
       ]
     },
     {
@@ -6135,6 +7116,10 @@
         "colby cheese",
         "colby jack",
         "colby-jack"
+      ],
+      "substitutes": [
+        "cheddar",
+        "monterey_jack"
       ]
     },
     {
@@ -6149,6 +7134,10 @@
         "american cheese",
         "cheese singles",
         "processed cheese"
+      ],
+      "substitutes": [
+        "cheddar",
+        "colby"
       ]
     },
     {
@@ -6165,6 +7154,10 @@
         "emmenthaler",
         "swiss",
         "swiss cheese"
+      ],
+      "substitutes": [
+        "gruyere",
+        "emmental"
       ]
     },
     {
@@ -6201,6 +7194,10 @@
       ],
       "aliases": [
         "comte"
+      ],
+      "substitutes": [
+        "gruyere",
+        "emmental"
       ]
     },
     {
@@ -6214,6 +7211,10 @@
       "aliases": [
         "raclette",
         "raclette cheese"
+      ],
+      "substitutes": [
+        "gruyere",
+        "fontina"
       ]
     },
     {
@@ -6228,6 +7229,10 @@
         "fontina",
         "fontina cheese",
         "fontina val d'aosta"
+      ],
+      "substitutes": [
+        "gruyere",
+        "provolone"
       ]
     },
     {
@@ -6240,6 +7245,10 @@
       ],
       "aliases": [
         "taleggio"
+      ],
+      "substitutes": [
+        "fontina",
+        "brie"
       ]
     },
     {
@@ -6255,6 +7264,10 @@
         "provolone cheese",
         "provolone dolce",
         "provolone piccante"
+      ],
+      "substitutes": [
+        "mozzarella_low",
+        "monterey_jack"
       ]
     },
     {
@@ -6270,6 +7283,10 @@
         "gouda",
         "gouda cheese",
         "young gouda"
+      ],
+      "substitutes": [
+        "edam",
+        "cheddar"
       ]
     },
     {
@@ -6282,6 +7299,9 @@
       ],
       "aliases": [
         "smoked gouda"
+      ],
+      "substitutes": [
+        "gouda"
       ]
     },
     {
@@ -6295,6 +7315,9 @@
       "aliases": [
         "edam",
         "edam cheese"
+      ],
+      "substitutes": [
+        "gouda"
       ]
     },
     {
@@ -6308,6 +7331,10 @@
       "aliases": [
         "havarti",
         "havarti cheese"
+      ],
+      "substitutes": [
+        "monterey_jack",
+        "fontina"
       ]
     },
     {
@@ -6321,6 +7348,10 @@
       "aliases": [
         "manchego",
         "manchego cheese"
+      ],
+      "substitutes": [
+        "pecorino_romano",
+        "parmesan"
       ]
     },
     {
@@ -6357,6 +7388,9 @@
         "halloumi",
         "halloumi cheese",
         "haloumi"
+      ],
+      "substitutes": [
+        "paneer"
       ]
     },
     {
@@ -6370,6 +7404,10 @@
       "aliases": [
         "fresh mexican cheese",
         "queso fresco"
+      ],
+      "substitutes": [
+        "feta",
+        "ricotta_salata"
       ]
     },
     {
@@ -6382,6 +7420,10 @@
       ],
       "aliases": [
         "queso blanco"
+      ],
+      "substitutes": [
+        "queso_fresco",
+        "paneer"
       ]
     },
     {
@@ -6396,6 +7438,11 @@
         "cotija",
         "cotija cheese",
         "mexican parmesan"
+      ],
+      "substitutes": [
+        "feta",
+        "parmesan",
+        "ricotta_salata"
       ]
     },
     {
@@ -6410,6 +7457,9 @@
         "oaxaca cheese",
         "oaxacan cheese",
         "queso oaxaca"
+      ],
+      "substitutes": [
+        "mozzarella_low"
       ]
     },
     {
@@ -6425,6 +7475,10 @@
         "paneer",
         "paneer, cubed",
         "paneer, diced"
+      ],
+      "substitutes": [
+        "halloumi",
+        "tofu"
       ]
     },
     {
@@ -6479,6 +7533,10 @@
         "gorgonzola",
         "gorgonzola dolce",
         "gorgonzola piccante"
+      ],
+      "substitutes": [
+        "blue_cheese",
+        "roquefort"
       ]
     },
     {
@@ -6491,6 +7549,10 @@
       ],
       "aliases": [
         "roquefort"
+      ],
+      "substitutes": [
+        "blue_cheese",
+        "gorgonzola"
       ]
     },
     {
@@ -6504,6 +7566,10 @@
       "aliases": [
         "english stilton",
         "stilton"
+      ],
+      "substitutes": [
+        "blue_cheese",
+        "gorgonzola"
       ]
     },
     {
@@ -6518,6 +7584,9 @@
         "brie",
         "brie cheese",
         "brie de meaux"
+      ],
+      "substitutes": [
+        "camembert"
       ]
     },
     {
@@ -6531,6 +7600,9 @@
       "aliases": [
         "camembert",
         "camembert cheese"
+      ],
+      "substitutes": [
+        "brie"
       ]
     },
     {
@@ -6584,7 +7656,8 @@
         "yolk",
         "yolk only",
         "yolks"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "egg_white",
@@ -6599,7 +7672,8 @@
         "egg whites",
         "egg whites, beaten",
         "whites"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "quail_egg",
@@ -6612,6 +7686,9 @@
       "aliases": [
         "quail egg",
         "quail eggs"
+      ],
+      "substitutes": [
+        "egg"
       ]
     },
     {
@@ -6625,6 +7702,9 @@
       "aliases": [
         "duck egg",
         "duck eggs"
+      ],
+      "substitutes": [
+        "egg"
       ]
     },
     {
@@ -6640,7 +7720,8 @@
         "century eggs",
         "preserved egg",
         "thousand year egg"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "salted_duck_egg",
@@ -6654,7 +7735,8 @@
         "salted duck egg",
         "salted egg",
         "salted eggs"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "long_grain_rice",
@@ -6685,6 +7767,10 @@
         "calrose rice",
         "medium grain rice",
         "medium-grain rice"
+      ],
+      "substitutes": [
+        "sushi_rice",
+        "arborio_rice"
       ]
     },
     {
@@ -6699,6 +7785,10 @@
         "cooked japanese short-grain rice",
         "steamed japanese rice",
         "short-grain white rice"
+      ],
+      "substitutes": [
+        "sushi_rice",
+        "medium_grain_rice"
       ]
     },
     {
@@ -6761,6 +7851,10 @@
       "aliases": [
         "carnaroli",
         "carnaroli rice"
+      ],
+      "substitutes": [
+        "arborio_rice",
+        "vialone_nano"
       ]
     },
     {
@@ -6771,6 +7865,10 @@
       "aliases": [
         "vialone nano",
         "vialone nano rice"
+      ],
+      "substitutes": [
+        "arborio_rice",
+        "carnaroli_rice"
       ]
     },
     {
@@ -6785,6 +7883,10 @@
         "paella rice",
         "spanish rice",
         "valencia rice"
+      ],
+      "substitutes": [
+        "arborio_rice",
+        "carnaroli_rice"
       ]
     },
     {
@@ -6796,6 +7898,10 @@
         "japanese rice",
         "japanese short grain rice",
         "sushi rice"
+      ],
+      "substitutes": [
+        "short_grain_rice",
+        "medium_grain_rice"
       ]
     },
     {
@@ -6809,7 +7915,8 @@
         "sweet rice",
         "thai sticky rice",
         "glutinous sticky rice"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "black_rice",
@@ -6819,7 +7926,8 @@
       "aliases": [
         "black rice",
         "forbidden rice"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "red_rice",
@@ -6830,6 +7938,9 @@
         "bhutanese red rice",
         "camargue red rice",
         "red rice"
+      ],
+      "substitutes": [
+        "brown_rice"
       ]
     },
     {
@@ -6839,6 +7950,10 @@
       "allergens": [],
       "aliases": [
         "wild rice"
+      ],
+      "substitutes": [
+        "brown_rice",
+        "farro"
       ]
     },
     {
@@ -6864,6 +7979,10 @@
       "aliases": [
         "converted rice",
         "parboiled rice"
+      ],
+      "substitutes": [
+        "long_grain_rice",
+        "basmati_rice"
       ]
     },
     {
@@ -6874,6 +7993,9 @@
       "aliases": [
         "rice flour",
         "white rice flour"
+      ],
+      "substitutes": [
+        "glutinous_rice_flour"
       ]
     },
     {
@@ -6885,6 +8007,10 @@
         "glutinous rice flour",
         "mochiko",
         "sweet rice flour"
+      ],
+      "substitutes": [
+        "rice_flour",
+        "tapioca_starch"
       ]
     },
     {
@@ -6920,6 +8046,9 @@
         "steel cut oats",
         "steel-cut oats",
         "pinhead oatmeal"
+      ],
+      "substitutes": [
+        "oats_rolled"
       ]
     },
     {
@@ -6933,6 +8062,9 @@
         "instant oats",
         "quick oats",
         "quick-cooking oats"
+      ],
+      "substitutes": [
+        "oats_rolled"
       ]
     },
     {
@@ -6984,6 +8116,10 @@
         "israeli couscous",
         "pearl couscous",
         "ptitim"
+      ],
+      "substitutes": [
+        "orzo",
+        "farro"
       ]
     },
     {
@@ -7017,6 +8153,10 @@
       "aliases": [
         "cracked freekeh",
         "freekeh"
+      ],
+      "substitutes": [
+        "bulgur",
+        "farro"
       ]
     },
     {
@@ -7031,6 +8171,11 @@
         "emmer",
         "farro",
         "spelt berries"
+      ],
+      "substitutes": [
+        "barley",
+        "wheat_berries",
+        "freekeh"
       ]
     },
     {
@@ -7060,6 +8205,10 @@
       "aliases": [
         "hulled millet",
         "millet"
+      ],
+      "substitutes": [
+        "quinoa",
+        "couscous"
       ]
     },
     {
@@ -7071,6 +8220,10 @@
         "buckwheat",
         "buckwheat groats",
         "kasha"
+      ],
+      "substitutes": [
+        "quinoa",
+        "millet"
       ]
     },
     {
@@ -7080,6 +8233,10 @@
       "allergens": [],
       "aliases": [
         "amaranth"
+      ],
+      "substitutes": [
+        "quinoa",
+        "millet"
       ]
     },
     {
@@ -7091,7 +8248,8 @@
         "teff",
         "teff flour",
         "teff grain"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "rye_berries",
@@ -7103,6 +8261,10 @@
       "aliases": [
         "rye",
         "rye berries"
+      ],
+      "substitutes": [
+        "wheat_berries",
+        "farro"
       ]
     },
     {
@@ -7116,6 +8278,10 @@
       "aliases": [
         "wheat berries",
         "wheatberries"
+      ],
+      "substitutes": [
+        "farro",
+        "rye_berries"
       ]
     },
     {
@@ -7145,6 +8311,9 @@
         "grits",
         "hominy grits",
         "stone ground grits"
+      ],
+      "substitutes": [
+        "polenta"
       ]
     },
     {
@@ -7158,6 +8327,9 @@
         "hominy",
         "posole",
         "pozole corn"
+      ],
+      "substitutes": [
+        "corn"
       ]
     },
     {
@@ -7170,7 +8342,8 @@
         "instant corn masa",
         "masa",
         "masa harina"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "spaghetti",
@@ -7203,6 +8376,10 @@
       "aliases": [
         "linguine",
         "linguini"
+      ],
+      "substitutes": [
+        "spaghetti",
+        "fettuccine"
       ]
     },
     {
@@ -7233,6 +8410,10 @@
       ],
       "aliases": [
         "pappardelle"
+      ],
+      "substitutes": [
+        "tagliatelle",
+        "fettuccine"
       ]
     },
     {
@@ -7245,6 +8426,10 @@
       ],
       "aliases": [
         "tagliatelle"
+      ],
+      "substitutes": [
+        "fettuccine",
+        "pappardelle"
       ]
     },
     {
@@ -7258,6 +8443,9 @@
       "aliases": [
         "bucatini",
         "perciatelli"
+      ],
+      "substitutes": [
+        "spaghetti"
       ]
     },
     {
@@ -7272,6 +8460,10 @@
         "angel hair",
         "capelli d'angelo",
         "capellini"
+      ],
+      "substitutes": [
+        "spaghetti",
+        "rice_vermicelli"
       ]
     },
     {
@@ -7304,6 +8496,10 @@
       ],
       "aliases": [
         "rigatoni"
+      ],
+      "substitutes": [
+        "penne",
+        "ziti"
       ]
     },
     {
@@ -7316,6 +8512,10 @@
       ],
       "aliases": [
         "ziti"
+      ],
+      "substitutes": [
+        "penne",
+        "rigatoni"
       ]
     },
     {
@@ -7330,6 +8530,10 @@
         "bow tie pasta",
         "bow-tie pasta",
         "farfalle"
+      ],
+      "substitutes": [
+        "fusilli",
+        "penne"
       ]
     },
     {
@@ -7344,6 +8548,10 @@
         "fusilli",
         "rotini",
         "spiral pasta"
+      ],
+      "substitutes": [
+        "penne",
+        "farfalle"
       ]
     },
     {
@@ -7357,6 +8565,10 @@
       "aliases": [
         "orzo",
         "risoni"
+      ],
+      "substitutes": [
+        "pearl_couscous",
+        "ditalini"
       ]
     },
     {
@@ -7370,6 +8582,10 @@
       "aliases": [
         "ditalini",
         "tubetti"
+      ],
+      "substitutes": [
+        "orzo",
+        "elbow_macaroni"
       ]
     },
     {
@@ -7382,6 +8598,10 @@
       ],
       "aliases": [
         "orecchiette"
+      ],
+      "substitutes": [
+        "fusilli",
+        "pasta_shells"
       ]
     },
     {
@@ -7395,6 +8615,10 @@
       "aliases": [
         "cavatappi",
         "cellentani"
+      ],
+      "substitutes": [
+        "fusilli",
+        "penne"
       ]
     },
     {
@@ -7410,6 +8634,10 @@
         "jumbo shells",
         "pasta shells",
         "shells"
+      ],
+      "substitutes": [
+        "orecchiette",
+        "fusilli"
       ]
     },
     {
@@ -7425,6 +8653,10 @@
         "elbows",
         "macaroni",
         "maccheroni"
+      ],
+      "substitutes": [
+        "ditalini",
+        "penne"
       ]
     },
     {
@@ -7441,7 +8673,8 @@
         "lasagne noodles",
         "lasagne sheets",
         "no-boil lasagna"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "cannelloni",
@@ -7451,6 +8684,9 @@
       "aliases": [
         "cannelloni",
         "cannelloni tubes"
+      ],
+      "substitutes": [
+        "manicotti"
       ]
     },
     {
@@ -7460,6 +8696,9 @@
       "allergens": [],
       "aliases": [
         "manicotti"
+      ],
+      "substitutes": [
+        "cannelloni"
       ]
     },
     {
@@ -7472,6 +8711,9 @@
       "aliases": [
         "gnocchi",
         "potato gnocchi"
+      ],
+      "substitutes": [
+        "pasta_shells"
       ]
     },
     {
@@ -7487,6 +8729,9 @@
       "aliases": [
         "cheese tortellini",
         "tortellini"
+      ],
+      "substitutes": [
+        "ravioli"
       ]
     },
     {
@@ -7502,6 +8747,9 @@
       "aliases": [
         "cheese ravioli",
         "ravioli"
+      ],
+      "substitutes": [
+        "tortellini"
       ]
     },
     {
@@ -7558,6 +8806,10 @@
         "thick wheat noodles",
         "udon",
         "udon noodles"
+      ],
+      "substitutes": [
+        "ramen",
+        "lo_mein"
       ]
     },
     {
@@ -7572,6 +8824,10 @@
         "buckwheat noodles",
         "soba",
         "soba noodles"
+      ],
+      "substitutes": [
+        "ramen",
+        "spaghetti"
       ]
     },
     {
@@ -7585,6 +8841,10 @@
       "aliases": [
         "somen",
         "somen noodles"
+      ],
+      "substitutes": [
+        "angel_hair",
+        "rice_vermicelli"
       ]
     },
     {
@@ -7605,6 +8865,10 @@
         "mung bean vermicelli",
         "dangmyeon glass noodles",
         "dangmyeon"
+      ],
+      "substitutes": [
+        "rice_stick",
+        "glass_noodles"
       ]
     },
     {
@@ -7618,6 +8882,10 @@
         "pho noodles",
         "rice stick",
         "rice stick noodles"
+      ],
+      "substitutes": [
+        "flat_rice_noodle",
+        "rice_vermicelli"
       ]
     },
     {
@@ -7631,6 +8899,10 @@
         "ho fun",
         "sen yai",
         "wide rice noodles"
+      ],
+      "substitutes": [
+        "rice_stick",
+        "fettuccine"
       ]
     },
     {
@@ -7677,6 +8949,9 @@
         "mung bean noodles",
         "saifun",
         "sweet potato noodles"
+      ],
+      "substitutes": [
+        "rice_vermicelli"
       ]
     },
     {
@@ -7721,6 +8996,10 @@
       "aliases": [
         "lo mein",
         "lo mein noodles"
+      ],
+      "substitutes": [
+        "udon",
+        "spaghetti"
       ]
     },
     {
@@ -7736,6 +9015,9 @@
       "aliases": [
         "chow mein",
         "chow mein noodles"
+      ],
+      "substitutes": [
+        "lo_mein"
       ]
     },
     {
@@ -7751,6 +9033,10 @@
       "aliases": [
         "hokkien",
         "hokkien noodles"
+      ],
+      "substitutes": [
+        "udon",
+        "lo_mein"
       ]
     },
     {
@@ -7762,7 +9048,8 @@
         "konjac noodles",
         "shirataki",
         "shirataki noodles"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "mung_bean_sheets",
@@ -7784,6 +9071,9 @@
         "dried chickpeas",
         "dried garbanzo beans",
         "garbanzo beans, dried"
+      ],
+      "substitutes": [
+        "chickpeas_canned"
       ]
     },
     {
@@ -7886,6 +9176,10 @@
       "aliases": [
         "great northern",
         "great northern beans"
+      ],
+      "substitutes": [
+        "cannellini",
+        "navy_beans"
       ]
     },
     {
@@ -7896,6 +9190,10 @@
       "aliases": [
         "haricot beans",
         "navy beans"
+      ],
+      "substitutes": [
+        "great_northern",
+        "cannellini"
       ]
     },
     {
@@ -7922,6 +9220,9 @@
       "allergens": [],
       "aliases": [
         "pink beans"
+      ],
+      "substitutes": [
+        "pinto_beans"
       ]
     },
     {
@@ -7934,7 +9235,8 @@
         "black eyed peas",
         "black-eyed peas",
         "cowpeas"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "lima_beans",
@@ -7946,6 +9248,11 @@
         "butter beans",
         "large lima beans",
         "lima beans"
+      ],
+      "substitutes": [
+        "cannellini",
+        "edamame",
+        "fava_dried"
       ]
     },
     {
@@ -7957,6 +9264,10 @@
         "dried fava beans",
         "fava beans, dried",
         "ful medames"
+      ],
+      "substitutes": [
+        "lima_beans",
+        "cannellini"
       ]
     },
     {
@@ -7968,7 +9279,8 @@
         "adzuki",
         "adzuki beans",
         "red beans (japanese)"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "mung_beans",
@@ -7978,6 +9290,9 @@
       "aliases": [
         "green gram",
         "mung beans"
+      ],
+      "substitutes": [
+        "lentil_green"
       ]
     },
     {
@@ -8006,6 +9321,9 @@
         "masoor dal",
         "red lentils",
         "split red lentils"
+      ],
+      "substitutes": [
+        "lentil_green"
       ]
     },
     {
@@ -8018,6 +9336,9 @@
         "french lentils",
         "lentilles du puy",
         "puy lentils"
+      ],
+      "substitutes": [
+        "lentil_green"
       ]
     },
     {
@@ -8028,6 +9349,10 @@
       "aliases": [
         "beluga lentils",
         "black lentils"
+      ],
+      "substitutes": [
+        "lentil_french",
+        "lentil_green"
       ]
     },
     {
@@ -8041,6 +9366,10 @@
         "split peas",
         "split yellow peas",
         "yellow split peas"
+      ],
+      "substitutes": [
+        "lentil_green",
+        "lentil_red"
       ]
     },
     {
@@ -8053,6 +9382,10 @@
         "pigeon peas",
         "toor dal",
         "tuvar dal"
+      ],
+      "substitutes": [
+        "chana_dal",
+        "lentil_red"
       ]
     },
     {
@@ -8064,6 +9397,10 @@
         "bengal gram",
         "chana dal",
         "split chickpeas"
+      ],
+      "substitutes": [
+        "toor_dal",
+        "split_pea"
       ]
     },
     {
@@ -8075,6 +9412,9 @@
         "black gram",
         "split urad",
         "urad dal"
+      ],
+      "substitutes": [
+        "moong_dal"
       ]
     },
     {
@@ -8086,6 +9426,10 @@
         "moong dal",
         "split mung beans",
         "yellow moong dal"
+      ],
+      "substitutes": [
+        "urad_dal",
+        "lentil_red"
       ]
     },
     {
@@ -8158,6 +9502,10 @@
       "aliases": [
         "pastry flour",
         "whole wheat pastry flour"
+      ],
+      "substitutes": [
+        "cake_flour",
+        "ap_flour"
       ]
     },
     {
@@ -8174,6 +9522,10 @@
         "italian 00",
         "tipo 00",
         "tipo 00 flour"
+      ],
+      "substitutes": [
+        "ap_flour",
+        "bread_flour"
       ]
     },
     {
@@ -8206,6 +9558,10 @@
       "aliases": [
         "durum flour",
         "durum wheat flour"
+      ],
+      "substitutes": [
+        "semolina",
+        "bread_flour"
       ]
     },
     {
@@ -8222,6 +9578,10 @@
         "whole grain flour",
         "whole wheat flour",
         "wholemeal flour"
+      ],
+      "substitutes": [
+        "spelt_flour",
+        "ap_flour"
       ]
     },
     {
@@ -8236,6 +9596,9 @@
         "light rye flour",
         "medium rye flour",
         "rye flour"
+      ],
+      "substitutes": [
+        "whole_wheat_flour"
       ]
     },
     {
@@ -8248,6 +9611,9 @@
       ],
       "aliases": [
         "spelt flour"
+      ],
+      "substitutes": [
+        "whole_wheat_flour"
       ]
     },
     {
@@ -8262,7 +9628,8 @@
         "almond meal",
         "blanched almond flour",
         "ground almonds"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "coconut_flour",
@@ -8273,7 +9640,8 @@
       ],
       "aliases": [
         "coconut flour"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "chickpea_flour",
@@ -8285,7 +9653,8 @@
         "chickpea flour",
         "garbanzo flour",
         "gram flour"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "cornstarch",
@@ -8312,6 +9681,10 @@
       "allergens": [],
       "aliases": [
         "potato starch"
+      ],
+      "substitutes": [
+        "cornstarch",
+        "tapioca_starch"
       ]
     },
     {
@@ -8322,6 +9695,11 @@
       "aliases": [
         "tapioca flour",
         "tapioca starch"
+      ],
+      "substitutes": [
+        "cornstarch",
+        "potato_starch",
+        "arrowroot"
       ]
     },
     {
@@ -8333,6 +9711,10 @@
         "arrowroot",
         "arrowroot powder",
         "arrowroot starch"
+      ],
+      "substitutes": [
+        "cornstarch",
+        "tapioca_starch"
       ]
     },
     {
@@ -8344,6 +9726,10 @@
       ],
       "aliases": [
         "oat flour"
+      ],
+      "substitutes": [
+        "whole_wheat_flour",
+        "ap_flour"
       ]
     },
     {
@@ -8360,6 +9746,10 @@
         "sliced bread",
         "toast bread",
         "white bread"
+      ],
+      "substitutes": [
+        "sourdough",
+        "baguette"
       ]
     },
     {
@@ -8410,6 +9800,10 @@
       "aliases": [
         "ciabatta",
         "ciabatta bread"
+      ],
+      "substitutes": [
+        "baguette",
+        "sourdough"
       ]
     },
     {
@@ -8422,6 +9816,10 @@
       ],
       "aliases": [
         "focaccia"
+      ],
+      "substitutes": [
+        "ciabatta",
+        "pita"
       ]
     },
     {
@@ -8505,6 +9903,10 @@
         "hard taco shells",
         "taco shell",
         "taco shells"
+      ],
+      "substitutes": [
+        "tortilla_corn",
+        "tostada"
       ]
     },
     {
@@ -8515,6 +9917,10 @@
       "aliases": [
         "tostada",
         "tostada shells"
+      ],
+      "substitutes": [
+        "taco_shell",
+        "tortilla_corn"
       ]
     },
     {
@@ -8528,6 +9934,10 @@
       "aliases": [
         "lavash",
         "lavash bread"
+      ],
+      "substitutes": [
+        "pita",
+        "tortilla_flour"
       ]
     },
     {
@@ -8545,7 +9955,8 @@
         "phyllo dough",
         "yufka",
         "yufka or phyllo dough"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "puff_pastry",
@@ -8561,7 +9972,8 @@
         "puff pastry",
         "puff pastry sheets",
         "pastry puffs"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "wonton_wrappers",
@@ -8578,6 +9990,10 @@
         "wonton wrappers",
         "shumai dumpling wrappers",
         "shumai wrappers"
+      ],
+      "substitutes": [
+        "dumpling_wrappers",
+        "spring_roll_wrappers"
       ]
     },
     {
@@ -8593,6 +10009,9 @@
         "dumpling wrappers",
         "gyoza wrappers",
         "potsticker wrappers"
+      ],
+      "substitutes": [
+        "wonton_wrappers"
       ]
     },
     {
@@ -8606,6 +10025,9 @@
       "aliases": [
         "spring roll skins",
         "spring roll wrappers"
+      ],
+      "substitutes": [
+        "rice_paper"
       ]
     },
     {
@@ -8617,6 +10039,9 @@
         "banh trang",
         "rice paper",
         "rice paper wrappers"
+      ],
+      "substitutes": [
+        "spring_roll_wrappers"
       ]
     },
     {
@@ -8669,6 +10094,10 @@
       ],
       "aliases": [
         "croutons"
+      ],
+      "substitutes": [
+        "breadcrumbs",
+        "stale_bread"
       ]
     },
     {
@@ -8684,6 +10113,10 @@
         "stale bread",
         "stale tuscan bread, torn",
         "torn bread"
+      ],
+      "substitutes": [
+        "breadcrumbs",
+        "croutons"
       ]
     },
     {
@@ -8696,6 +10129,9 @@
         "saltine crackers",
         "saltines",
         "water crackers"
+      ],
+      "substitutes": [
+        "breadcrumbs"
       ]
     },
     {
@@ -8716,6 +10152,10 @@
         "slivered almonds",
         "toasted almonds",
         "whole almonds"
+      ],
+      "substitutes": [
+        "cashew",
+        "hazelnut"
       ]
     },
     {
@@ -8732,6 +10172,9 @@
         "walnut halves",
         "walnuts",
         "walnuts, chopped"
+      ],
+      "substitutes": [
+        "pecan"
       ]
     },
     {
@@ -8747,6 +10190,9 @@
         "pecan halves",
         "pecans",
         "pecans, chopped"
+      ],
+      "substitutes": [
+        "walnut"
       ]
     },
     {
@@ -8762,7 +10208,8 @@
         "pistachios, chopped",
         "shelled pistachios",
         "unsalted pistachios"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "cashew",
@@ -8777,6 +10224,10 @@
         "cashews, chopped",
         "raw cashews",
         "roasted cashews"
+      ],
+      "substitutes": [
+        "almond",
+        "macadamia"
       ]
     },
     {
@@ -8792,6 +10243,9 @@
         "hazelnut",
         "hazelnuts",
         "toasted hazelnuts"
+      ],
+      "substitutes": [
+        "almond"
       ]
     },
     {
@@ -8804,6 +10258,9 @@
       "aliases": [
         "macadamia",
         "macadamia nuts"
+      ],
+      "substitutes": [
+        "cashew"
       ]
     },
     {
@@ -8816,7 +10273,8 @@
       "aliases": [
         "brazil nut",
         "brazil nuts"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "pine_nut",
@@ -8830,6 +10288,10 @@
         "pine nut",
         "pine nuts",
         "pinoli"
+      ],
+      "substitutes": [
+        "cashew",
+        "almond"
       ]
     },
     {
@@ -8849,7 +10311,8 @@
         "roasted peanuts",
         "skinless peanuts",
         "unsalted peanuts"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "chestnut",
@@ -8863,7 +10326,8 @@
         "chestnuts",
         "peeled chestnuts",
         "roasted chestnuts"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "sunflower_seed",
@@ -8874,6 +10338,9 @@
         "pepitas de girasol",
         "sunflower seed",
         "sunflower seeds"
+      ],
+      "substitutes": [
+        "pumpkin_seed"
       ]
     },
     {
@@ -8885,6 +10352,9 @@
         "pepitas",
         "pumpkin seed",
         "pumpkin seeds"
+      ],
+      "substitutes": [
+        "sunflower_seed"
       ]
     },
     {
@@ -8899,6 +10369,9 @@
         "sesame seeds",
         "toasted sesame seeds",
         "white sesame seeds"
+      ],
+      "substitutes": [
+        "black_sesame"
       ]
     },
     {
@@ -8911,6 +10384,9 @@
       "aliases": [
         "black sesame",
         "black sesame seeds"
+      ],
+      "substitutes": [
+        "sesame_seed"
       ]
     },
     {
@@ -8921,7 +10397,8 @@
       "aliases": [
         "poppy seed",
         "poppy seeds"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "chia_seed",
@@ -8932,6 +10409,9 @@
         "chia",
         "chia seed",
         "chia seeds"
+      ],
+      "substitutes": [
+        "flax_seed"
       ]
     },
     {
@@ -8946,6 +10426,9 @@
         "flaxseed",
         "ground flax",
         "linseed"
+      ],
+      "substitutes": [
+        "chia_seed"
       ]
     },
     {
@@ -8957,6 +10440,9 @@
         "hemp",
         "hemp hearts",
         "hemp seeds"
+      ],
+      "substitutes": [
+        "sunflower_seed"
       ]
     },
     {
@@ -8969,7 +10455,8 @@
         "kalonji",
         "nigella",
         "nigella seeds"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "peanut_butter",
@@ -8999,6 +10486,10 @@
       ],
       "aliases": [
         "almond butter"
+      ],
+      "substitutes": [
+        "peanut_butter",
+        "cashew_butter"
       ]
     },
     {
@@ -9010,6 +10501,10 @@
       ],
       "aliases": [
         "cashew butter"
+      ],
+      "substitutes": [
+        "almond_butter",
+        "peanut_butter"
       ]
     },
     {
@@ -9021,6 +10516,10 @@
         "sunbutter",
         "sunflower butter",
         "sunflower seed butter"
+      ],
+      "substitutes": [
+        "peanut_butter",
+        "almond_butter"
       ]
     },
     {
@@ -9036,6 +10535,10 @@
         "raisin",
         "raisins",
         "sultanas"
+      ],
+      "substitutes": [
+        "dried_cranberry",
+        "dried_cherry"
       ]
     },
     {
@@ -9048,6 +10551,10 @@
       "aliases": [
         "craisins",
         "dried cranberries"
+      ],
+      "substitutes": [
+        "raisin",
+        "dried_cherry"
       ]
     },
     {
@@ -9060,6 +10567,9 @@
       "aliases": [
         "dried apricot",
         "dried apricots"
+      ],
+      "substitutes": [
+        "dried_mango"
       ]
     },
     {
@@ -9070,6 +10580,10 @@
       "aliases": [
         "dried cherries",
         "dried sour cherries"
+      ],
+      "substitutes": [
+        "dried_cranberry",
+        "raisin"
       ]
     },
     {
@@ -9079,6 +10593,9 @@
       "allergens": [],
       "aliases": [
         "dried blueberries"
+      ],
+      "substitutes": [
+        "dried_cranberry"
       ]
     },
     {
@@ -9092,6 +10609,10 @@
         "dried plums",
         "prune",
         "prunes"
+      ],
+      "substitutes": [
+        "date",
+        "dried_fig"
       ]
     },
     {
@@ -9104,6 +10625,10 @@
       "aliases": [
         "dried fig",
         "dried figs"
+      ],
+      "substitutes": [
+        "date",
+        "prune"
       ]
     },
     {
@@ -9114,6 +10639,9 @@
       "aliases": [
         "dried mango",
         "dried mangoes"
+      ],
+      "substitutes": [
+        "dried_apricot"
       ]
     },
     {
@@ -9141,6 +10669,9 @@
         "shredded coconut",
         "sweetened coconut",
         "unsweetened coconut"
+      ],
+      "substitutes": [
+        "coconut_fresh"
       ]
     },
     {
@@ -9152,7 +10683,8 @@
         "goji",
         "goji berries",
         "wolfberries"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "olive_oil",
@@ -9167,6 +10699,10 @@
         "oil",
         "oil for double-frying",
         "cooking oil"
+      ],
+      "substitutes": [
+        "avocado_oil",
+        "vegetable_oil"
       ]
     },
     {
@@ -9181,6 +10717,9 @@
         "extra-virgin olive oil",
         "good olive oil",
         "good quality olive oil"
+      ],
+      "substitutes": [
+        "olive_oil"
       ]
     },
     {
@@ -9197,6 +10736,11 @@
         "vegetable oil",
         "vegetable oil for frying",
         "vegetable oil, plus extra for cooking"
+      ],
+      "substitutes": [
+        "canola_oil",
+        "sunflower_oil",
+        "grapeseed_oil"
       ]
     },
     {
@@ -9207,6 +10751,10 @@
       "aliases": [
         "canola oil",
         "rapeseed oil"
+      ],
+      "substitutes": [
+        "vegetable_oil",
+        "sunflower_oil"
       ]
     },
     {
@@ -9217,6 +10765,10 @@
       "aliases": [
         "high oleic sunflower oil",
         "sunflower oil"
+      ],
+      "substitutes": [
+        "canola_oil",
+        "vegetable_oil"
       ]
     },
     {
@@ -9226,6 +10778,10 @@
       "allergens": [],
       "aliases": [
         "safflower oil"
+      ],
+      "substitutes": [
+        "sunflower_oil",
+        "canola_oil"
       ]
     },
     {
@@ -9235,6 +10791,10 @@
       "allergens": [],
       "aliases": [
         "grapeseed oil"
+      ],
+      "substitutes": [
+        "canola_oil",
+        "vegetable_oil"
       ]
     },
     {
@@ -9244,6 +10804,10 @@
       "allergens": [],
       "aliases": [
         "corn oil"
+      ],
+      "substitutes": [
+        "vegetable_oil",
+        "canola_oil"
       ]
     },
     {
@@ -9274,6 +10838,10 @@
         "coconut oil",
         "refined coconut oil",
         "virgin coconut oil"
+      ],
+      "substitutes": [
+        "vegetable_oil",
+        "butter_unsalted"
       ]
     },
     {
@@ -9302,7 +10870,8 @@
       "allergens": [],
       "aliases": [
         "mustard oil"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "avocado_oil",
@@ -9330,6 +10899,10 @@
         "dendê (red palm) oil",
         "dendê (red palm) oil, for frying",
         "dende oil"
+      ],
+      "substitutes": [
+        "coconut_oil",
+        "vegetable_oil"
       ]
     },
     {
@@ -9358,6 +10931,10 @@
         "chilli oil",
         "la-yu",
         "rayu"
+      ],
+      "substitutes": [
+        "sichuan_chili_oil",
+        "red_pepper_flakes"
       ]
     },
     {
@@ -9371,6 +10948,9 @@
         "chiu chow chili oil",
         "sichuan chile oil",
         "sichuan chili oil"
+      ],
+      "substitutes": [
+        "chili_oil"
       ]
     },
     {
@@ -9381,7 +10961,8 @@
       "aliases": [
         "achiote oil",
         "annatto oil"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "shortening",
@@ -9392,6 +10973,11 @@
         "crisco",
         "shortening",
         "vegetable shortening"
+      ],
+      "substitutes": [
+        "lard",
+        "butter_unsalted",
+        "coconut_oil"
       ]
     },
     {
@@ -9409,6 +10995,10 @@
         "manteca",
         "pork lard",
         "rendered pork fat"
+      ],
+      "substitutes": [
+        "shortening",
+        "butter_unsalted"
       ]
     },
     {
@@ -9425,6 +11015,10 @@
         "beef tallow",
         "dripping",
         "tallow"
+      ],
+      "substitutes": [
+        "lard",
+        "shortening"
       ]
     },
     {
@@ -9439,6 +11033,10 @@
         "chicken fat",
         "rendered chicken fat",
         "schmaltz"
+      ],
+      "substitutes": [
+        "duck_fat",
+        "butter_unsalted"
       ]
     },
     {
@@ -9532,6 +11130,10 @@
       "aliases": [
         "canned pumpkin",
         "pumpkin puree"
+      ],
+      "substitutes": [
+        "butternut_squash",
+        "sweet_potato"
       ]
     },
     {
@@ -9564,6 +11166,10 @@
       "aliases": [
         "coconut cream",
         "thick coconut cream"
+      ],
+      "substitutes": [
+        "coconut_milk",
+        "heavy_cream"
       ]
     },
     {
@@ -9575,7 +11181,8 @@
       ],
       "aliases": [
         "coconut water"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "chicken_stock",
@@ -9632,6 +11239,10 @@
       "aliases": [
         "brown veal stock",
         "veal stock"
+      ],
+      "substitutes": [
+        "beef_stock",
+        "chicken_stock"
       ]
     },
     {
@@ -9668,6 +11279,10 @@
         "lobster stock",
         "seafood stock",
         "shrimp stock"
+      ],
+      "substitutes": [
+        "dashi",
+        "vegetable_stock"
       ]
     },
     {
@@ -9678,6 +11293,10 @@
       "aliases": [
         "mushroom broth",
         "mushroom stock"
+      ],
+      "substitutes": [
+        "vegetable_stock",
+        "beef_stock"
       ]
     },
     {
@@ -9693,6 +11312,10 @@
         "dashi",
         "dashi broth",
         "dashi stock"
+      ],
+      "substitutes": [
+        "fish_stock",
+        "vegetable_stock"
       ]
     },
     {
@@ -9708,6 +11331,10 @@
         "dashi powder",
         "hondashi",
         "instant dashi"
+      ],
+      "substitutes": [
+        "dashi",
+        "fish_stock"
       ]
     },
     {
@@ -9730,7 +11357,8 @@
         "warm water",
         "water",
         "water or broth"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "bouillon",
@@ -9752,6 +11380,10 @@
         "chicken bouillon",
         "stock cube",
         "stock cubes"
+      ],
+      "substitutes": [
+        "chicken_stock",
+        "vegetable_stock"
       ]
     },
     {
@@ -9779,7 +11411,8 @@
         "salt to taste",
         "sea salt",
         "table salt"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "pepper_black",
@@ -9796,6 +11429,9 @@
         "peppercorns",
         "tellicherry peppercorns",
         "whole black peppercorns"
+      ],
+      "substitutes": [
+        "pepper_white"
       ]
     },
     {
@@ -9807,6 +11443,9 @@
         "ground white pepper",
         "white pepper",
         "white peppercorns"
+      ],
+      "substitutes": [
+        "pepper_black"
       ]
     },
     {
@@ -9818,7 +11457,8 @@
         "pink pepper",
         "pink peppercorn",
         "pink peppercorns"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "pepper_green",
@@ -9828,6 +11468,9 @@
       "aliases": [
         "green peppercorn",
         "green peppercorns"
+      ],
+      "substitutes": [
+        "pepper_black"
       ]
     },
     {
@@ -9841,7 +11484,8 @@
         "sichuan peppercorn powder",
         "sichuan peppercorns",
         "szechuan peppercorns"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "long_pepper",
@@ -9851,6 +11495,9 @@
       "aliases": [
         "long pepper",
         "pippali"
+      ],
+      "substitutes": [
+        "pepper_black"
       ]
     },
     {
@@ -9861,6 +11508,9 @@
       "aliases": [
         "grains of paradise",
         "melegueta pepper"
+      ],
+      "substitutes": [
+        "pepper_black"
       ]
     },
     {
@@ -9925,6 +11575,10 @@
       "aliases": [
         "ancho chile powder",
         "ancho powder"
+      ],
+      "substitutes": [
+        "chili_powder",
+        "chipotle_powder"
       ]
     },
     {
@@ -9936,6 +11590,10 @@
         "chipotle chile powder",
         "chipotle powder",
         "ground chipotle"
+      ],
+      "substitutes": [
+        "smoked_paprika",
+        "ancho_powder"
       ]
     },
     {
@@ -9948,6 +11606,11 @@
         "aleppo pepper",
         "halaby pepper",
         "pul biber"
+      ],
+      "substitutes": [
+        "urfa",
+        "red_pepper_flakes",
+        "gochugaru"
       ]
     },
     {
@@ -9959,6 +11622,9 @@
         "urfa",
         "urfa biber",
         "urfa pepper"
+      ],
+      "substitutes": [
+        "aleppo"
       ]
     },
     {
@@ -9971,6 +11637,10 @@
         "korean chile flakes",
         "korean chili flakes",
         "korean red pepper flakes"
+      ],
+      "substitutes": [
+        "aleppo",
+        "red_pepper_flakes"
       ]
     },
     {
@@ -9983,6 +11653,9 @@
         "kashmiri chili",
         "kashmiri chili powder",
         "kashmiri red chili"
+      ],
+      "substitutes": [
+        "paprika"
       ]
     },
     {
@@ -9997,6 +11670,10 @@
         "ancho chili",
         "ancho chilies",
         "dried ancho"
+      ],
+      "substitutes": [
+        "guajillo",
+        "pasilla"
       ]
     },
     {
@@ -10010,6 +11687,10 @@
         "guajillo chile",
         "guajillo chiles",
         "guajillo chili"
+      ],
+      "substitutes": [
+        "ancho_dried",
+        "pasilla"
       ]
     },
     {
@@ -10022,6 +11703,10 @@
         "pasilla",
         "pasilla chile",
         "pasilla negro"
+      ],
+      "substitutes": [
+        "ancho_dried",
+        "guajillo"
       ]
     },
     {
@@ -10033,6 +11718,9 @@
         "chipotle",
         "chipotle chile",
         "dried chipotle"
+      ],
+      "substitutes": [
+        "chipotle_adobo"
       ]
     },
     {
@@ -10044,6 +11732,10 @@
         "chipotle in adobo",
         "chipotle in adobo sauce",
         "chipotles in adobo"
+      ],
+      "substitutes": [
+        "chipotle_powder",
+        "smoked_paprika"
       ]
     },
     {
@@ -10055,6 +11747,10 @@
         "arbol",
         "chile de arbol",
         "dried arbol"
+      ],
+      "substitutes": [
+        "thai_dried_chili",
+        "cayenne"
       ]
     },
     {
@@ -10065,6 +11761,9 @@
       "aliases": [
         "cascabel",
         "cascabel chile"
+      ],
+      "substitutes": [
+        "guajillo"
       ]
     },
     {
@@ -10075,6 +11774,9 @@
       "aliases": [
         "morita",
         "morita chile"
+      ],
+      "substitutes": [
+        "chipotle_dried"
       ]
     },
     {
@@ -10087,6 +11789,9 @@
         "dried thai chili",
         "dried thai chilies",
         "prik haeng"
+      ],
+      "substitutes": [
+        "arbol"
       ]
     },
     {
@@ -10102,6 +11807,10 @@
         "dried tianjin chili",
         "tianjin",
         "tianjin chile"
+      ],
+      "substitutes": [
+        "arbol",
+        "thai_dried_chili"
       ]
     },
     {
@@ -10129,6 +11838,9 @@
         "cumin seed",
         "cumin seeds",
         "whole cumin"
+      ],
+      "substitutes": [
+        "cumin_ground"
       ]
     },
     {
@@ -10156,6 +11868,9 @@
         "coriander seed",
         "coriander seeds",
         "whole coriander"
+      ],
+      "substitutes": [
+        "coriander_ground"
       ]
     },
     {
@@ -10183,6 +11898,9 @@
       "aliases": [
         "fresh turmeric",
         "turmeric root"
+      ],
+      "substitutes": [
+        "turmeric"
       ]
     },
     {
@@ -10246,6 +11964,9 @@
         "cinnamon stick",
         "cinnamon sticks",
         "whole cinnamon"
+      ],
+      "substitutes": [
+        "cinnamon_ground"
       ]
     },
     {
@@ -10274,6 +11995,9 @@
       "aliases": [
         "ground mace",
         "mace"
+      ],
+      "substitutes": [
+        "nutmeg"
       ]
     },
     {
@@ -10284,6 +12008,10 @@
       "aliases": [
         "clove powder",
         "ground cloves"
+      ],
+      "substitutes": [
+        "cloves_whole",
+        "allspice"
       ]
     },
     {
@@ -10309,6 +12037,9 @@
       "aliases": [
         "cardamom powder",
         "ground cardamom"
+      ],
+      "substitutes": [
+        "cardamom_pod"
       ]
     },
     {
@@ -10337,7 +12068,8 @@
       "aliases": [
         "black cardamom",
         "black cardamom pods"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "allspice",
@@ -10380,6 +12112,10 @@
         "fennel seed",
         "fennel seeds",
         "ground fennel"
+      ],
+      "substitutes": [
+        "anise_seed",
+        "star_anise"
       ]
     },
     {
@@ -10392,6 +12128,10 @@
         "anise seed",
         "anise seeds",
         "aniseed"
+      ],
+      "substitutes": [
+        "fennel_seed",
+        "star_anise"
       ]
     },
     {
@@ -10403,6 +12143,10 @@
         "caraway",
         "caraway seed",
         "caraway seeds"
+      ],
+      "substitutes": [
+        "fennel_seed",
+        "cumin_seed"
       ]
     },
     {
@@ -10413,6 +12157,9 @@
       "aliases": [
         "ajwain",
         "carom seeds"
+      ],
+      "substitutes": [
+        "caraway"
       ]
     },
     {
@@ -10424,7 +12171,8 @@
         "fenugreek",
         "fenugreek seeds",
         "methi seeds"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "fenugreek_leaf",
@@ -10436,7 +12184,8 @@
         "fenugreek leaves",
         "kasuri methi",
         "methi leaves"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "mustard_seed",
@@ -10449,6 +12198,9 @@
         "mustard seed",
         "mustard seeds",
         "yellow mustard seeds"
+      ],
+      "substitutes": [
+        "mustard_ground"
       ]
     },
     {
@@ -10462,6 +12214,9 @@
         "english mustard powder",
         "ground mustard",
         "mustard powder"
+      ],
+      "substitutes": [
+        "mustard_seed"
       ]
     },
     {
@@ -10472,6 +12227,9 @@
       "aliases": [
         "ginger powder",
         "ground ginger"
+      ],
+      "substitutes": [
+        "ginger"
       ]
     },
     {
@@ -10514,6 +12272,10 @@
       "aliases": [
         "ras el hanout",
         "ras-el-hanout"
+      ],
+      "substitutes": [
+        "garam_masala",
+        "baharat"
       ]
     },
     {
@@ -10523,7 +12285,8 @@
       "allergens": [],
       "aliases": [
         "berbere"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "harissa_powder",
@@ -10533,6 +12296,10 @@
       "aliases": [
         "dried harissa",
         "harissa powder"
+      ],
+      "substitutes": [
+        "cayenne",
+        "red_pepper_flakes"
       ]
     },
     {
@@ -10604,6 +12371,9 @@
         "togarashi",
         "seven-spice",
         "seven-spice mix"
+      ],
+      "substitutes": [
+        "red_pepper_flakes"
       ]
     },
     {
@@ -10614,6 +12384,9 @@
       "aliases": [
         "old bay",
         "old bay seasoning"
+      ],
+      "substitutes": [
+        "cajun_seasoning"
       ]
     },
     {
@@ -10625,6 +12398,10 @@
         "cajun seasoning",
         "cajun spice",
         "cajun spice blend"
+      ],
+      "substitutes": [
+        "creole_seasoning",
+        "old_bay"
       ]
     },
     {
@@ -10636,6 +12413,9 @@
         "creole seasoning",
         "creole spice",
         "tony chachere's"
+      ],
+      "substitutes": [
+        "cajun_seasoning"
       ]
     },
     {
@@ -10654,6 +12434,10 @@
         "mixed spice",
         "bouquet garni",
         "garni"
+      ],
+      "substitutes": [
+        "herbes_de_provence",
+        "dried_basil"
       ]
     },
     {
@@ -10665,6 +12449,10 @@
         "herbes de provence",
         "herbs de provence",
         "provence herbs"
+      ],
+      "substitutes": [
+        "italian_seasoning",
+        "dried_thyme"
       ]
     },
     {
@@ -10674,6 +12462,10 @@
       "allergens": [],
       "aliases": [
         "poultry seasoning"
+      ],
+      "substitutes": [
+        "dried_sage",
+        "dried_thyme"
       ]
     },
     {
@@ -10697,7 +12489,8 @@
         "jerk rub",
         "jerk seasoning",
         "jerk spice"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "taco_seasoning",
@@ -10706,6 +12499,10 @@
       "allergens": [],
       "aliases": [
         "taco seasoning"
+      ],
+      "substitutes": [
+        "chili_powder",
+        "cumin_ground"
       ]
     },
     {
@@ -10716,7 +12513,8 @@
       "aliases": [
         "dukka",
         "dukkah"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "baharat",
@@ -10725,6 +12523,10 @@
       "allergens": [],
       "aliases": [
         "baharat"
+      ],
+      "substitutes": [
+        "ras_el_hanout",
+        "garam_masala"
       ]
     },
     {
@@ -10736,6 +12538,9 @@
         "adobo",
         "adobo all-purpose",
         "adobo seasoning"
+      ],
+      "substitutes": [
+        "sazon"
       ]
     },
     {
@@ -10746,6 +12551,9 @@
       "aliases": [
         "sazon",
         "sazon seasoning"
+      ],
+      "substitutes": [
+        "adobo"
       ]
     },
     {
@@ -10760,6 +12568,10 @@
         "annatto powder",
         "annatto seeds",
         "bijol"
+      ],
+      "substitutes": [
+        "turmeric",
+        "paprika"
       ]
     },
     {
@@ -10788,7 +12600,8 @@
         "ground mastic",
         "mastic",
         "mastic tears"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "galangal_powder",
@@ -10810,6 +12623,9 @@
         "dried lime",
         "limoo amani",
         "loomi"
+      ],
+      "substitutes": [
+        "lime_zest"
       ]
     },
     {
@@ -10837,6 +12653,11 @@
         "greek oregano",
         "mexican oregano",
         "oregano, dried"
+      ],
+      "substitutes": [
+        "dried_basil",
+        "italian_seasoning",
+        "dried_marjoram"
       ]
     },
     {
@@ -10876,6 +12697,9 @@
       "aliases": [
         "dried mint",
         "mint, dried"
+      ],
+      "substitutes": [
+        "mint"
       ]
     },
     {
@@ -10887,6 +12711,10 @@
         "dried sage",
         "rubbed sage",
         "sage, dried"
+      ],
+      "substitutes": [
+        "sage_fresh",
+        "poultry_seasoning"
       ]
     },
     {
@@ -10898,6 +12726,9 @@
         "dill, dried",
         "dried dill",
         "dried dill weed"
+      ],
+      "substitutes": [
+        "dill"
       ]
     },
     {
@@ -10908,6 +12739,9 @@
       "aliases": [
         "dried tarragon",
         "tarragon, dried"
+      ],
+      "substitutes": [
+        "tarragon"
       ]
     },
     {
@@ -10918,6 +12752,10 @@
       "aliases": [
         "dried marjoram",
         "marjoram, dried"
+      ],
+      "substitutes": [
+        "dried_oregano",
+        "dried_thyme"
       ]
     },
     {
@@ -10929,6 +12767,10 @@
         "bay leaves, dried",
         "dried bay leaf",
         "dried bay leaves"
+      ],
+      "substitutes": [
+        "bay_leaf_fresh",
+        "dried_thyme"
       ]
     },
     {
@@ -10940,6 +12782,9 @@
         "dried parsley",
         "parsley flakes",
         "parsley, dried"
+      ],
+      "substitutes": [
+        "parsley"
       ]
     },
     {
@@ -10950,6 +12795,9 @@
       "aliases": [
         "dried cilantro",
         "dried coriander leaf"
+      ],
+      "substitutes": [
+        "cilantro"
       ]
     },
     {
@@ -10959,6 +12807,10 @@
       "allergens": [],
       "aliases": [
         "dried lemongrass"
+      ],
+      "substitutes": [
+        "lemongrass",
+        "lemon_zest"
       ]
     },
     {
@@ -10973,6 +12825,9 @@
         "gim",
         "gim (nori seaweed)",
         "gim (nori)"
+      ],
+      "substitutes": [
+        "wakame"
       ]
     },
     {
@@ -10983,6 +12838,9 @@
       "aliases": [
         "dried wakame",
         "wakame"
+      ],
+      "substitutes": [
+        "nori"
       ]
     },
     {
@@ -10994,7 +12852,8 @@
         "dried kombu",
         "kombu",
         "kombu seaweed"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "hijiki",
@@ -11003,6 +12862,9 @@
       "allergens": [],
       "aliases": [
         "hijiki"
+      ],
+      "substitutes": [
+        "wakame"
       ]
     },
     {
@@ -11012,6 +12874,9 @@
       "allergens": [],
       "aliases": [
         "dulse"
+      ],
+      "substitutes": [
+        "nori"
       ]
     },
     {
@@ -11026,7 +12891,8 @@
       "aliases": [
         "bonito flakes",
         "katsuobushi"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "furikake",
@@ -11037,7 +12903,8 @@
       ],
       "aliases": [
         "furikake"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "vinegar_rw",
@@ -11084,6 +12951,9 @@
         "distilled vinegar",
         "distilled white vinegar",
         "white vinegar"
+      ],
+      "substitutes": [
+        "vinegar_ww"
       ]
     },
     {
@@ -11162,6 +13032,10 @@
       ],
       "aliases": [
         "sherry vinegar"
+      ],
+      "substitutes": [
+        "vinegar_rw",
+        "vinegar_balsamic"
       ]
     },
     {
@@ -11174,6 +13048,10 @@
       ],
       "aliases": [
         "champagne vinegar"
+      ],
+      "substitutes": [
+        "vinegar_ww",
+        "vinegar_rice"
       ]
     },
     {
@@ -11185,6 +13063,9 @@
       ],
       "aliases": [
         "malt vinegar"
+      ],
+      "substitutes": [
+        "vinegar_cider"
       ]
     },
     {
@@ -11196,7 +13077,8 @@
         "black vinegar",
         "chinese black vinegar",
         "chinkiang vinegar"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "vinegar_coconut",
@@ -11207,6 +13089,10 @@
       ],
       "aliases": [
         "coconut vinegar"
+      ],
+      "substitutes": [
+        "vinegar_cider",
+        "vinegar_rice"
       ]
     },
     {
@@ -11218,7 +13104,8 @@
         "ume plum vinegar",
         "ume vinegar",
         "umeboshi vinegar"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "soy_sauce",
@@ -11255,6 +13142,9 @@
       "aliases": [
         "dark soy",
         "dark soy sauce"
+      ],
+      "substitutes": [
+        "soy_sauce"
       ]
     },
     {
@@ -11268,6 +13158,10 @@
         "kecap manis",
         "sweet soy",
         "sweet soy sauce"
+      ],
+      "substitutes": [
+        "soy_sauce",
+        "ketjap_manis"
       ]
     },
     {
@@ -11296,6 +13190,10 @@
       "aliases": [
         "coconut aminos",
         "liquid aminos"
+      ],
+      "substitutes": [
+        "tamari",
+        "soy_sauce"
       ]
     },
     {
@@ -11351,6 +13249,9 @@
         "mushroom sauce",
         "mushroom stir-fry sauce",
         "vegetarian oyster sauce"
+      ],
+      "substitutes": [
+        "oyster_sauce"
       ]
     },
     {
@@ -11386,6 +13287,10 @@
       "aliases": [
         "ponzu",
         "ponzu sauce"
+      ],
+      "substitutes": [
+        "soy_sauce",
+        "lime_juice"
       ]
     },
     {
@@ -11399,6 +13304,10 @@
       "aliases": [
         "aji mirin",
         "mirin"
+      ],
+      "substitutes": [
+        "sake",
+        "rice_wine"
       ]
     },
     {
@@ -11413,6 +13322,10 @@
         "cooking sake",
         "ryorishu",
         "sake"
+      ],
+      "substitutes": [
+        "white_wine",
+        "mirin"
       ]
     },
     {
@@ -11428,6 +13341,10 @@
         "shaoxing",
         "shaoxing rice wine",
         "shaoxing wine"
+      ],
+      "substitutes": [
+        "sherry",
+        "sake"
       ]
     },
     {
@@ -11460,6 +13377,9 @@
       "aliases": [
         "doenjang",
         "korean soybean paste"
+      ],
+      "substitutes": [
+        "miso_red"
       ]
     },
     {
@@ -11469,6 +13389,10 @@
       "allergens": [],
       "aliases": [
         "ssamjang"
+      ],
+      "substitutes": [
+        "gochujang",
+        "doenjang"
       ]
     },
     {
@@ -11483,6 +13407,9 @@
         "la doubanjiang",
         "pixian",
         "toban djan"
+      ],
+      "substitutes": [
+        "gochujang"
       ]
     },
     {
@@ -11498,6 +13425,9 @@
         "sweet bean sauce",
         "sweet flour paste",
         "tianmianjiang"
+      ],
+      "substitutes": [
+        "hoisin"
       ]
     },
     {
@@ -11508,6 +13438,9 @@
       "aliases": [
         "ground bean sauce",
         "yellow bean sauce"
+      ],
+      "substitutes": [
+        "miso_white"
       ]
     },
     {
@@ -11520,6 +13453,9 @@
         "douchi",
         "fermented black beans",
         "salted black beans"
+      ],
+      "substitutes": [
+        "hoisin"
       ]
     },
     {
@@ -11614,6 +13550,10 @@
         "kecap",
         "ketjap",
         "ketjap manis"
+      ],
+      "substitutes": [
+        "sweet_soy",
+        "soy_sauce"
       ]
     },
     {
@@ -11656,6 +13596,10 @@
       ],
       "aliases": [
         "anchovy paste"
+      ],
+      "substitutes": [
+        "anchovy",
+        "fish_sauce"
       ]
     },
     {
@@ -11681,7 +13625,8 @@
       "aliases": [
         "xo",
         "xo sauce"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "ketchup",
@@ -11722,6 +13667,9 @@
         "american mustard",
         "prepared mustard",
         "yellow mustard"
+      ],
+      "substitutes": [
+        "mustard_dijon"
       ]
     },
     {
@@ -11747,6 +13695,9 @@
         "colman's mustard",
         "english mustard",
         "hot english mustard"
+      ],
+      "substitutes": [
+        "mustard_dijon"
       ]
     },
     {
@@ -11781,6 +13732,9 @@
       "aliases": [
         "aioli",
         "garlic aioli"
+      ],
+      "substitutes": [
+        "mayonnaise"
       ]
     },
     {
@@ -11820,6 +13774,11 @@
         "louisiana hot sauce",
         "tabasco",
         "valentina"
+      ],
+      "substitutes": [
+        "sriracha",
+        "sambal",
+        "cayenne"
       ]
     },
     {
@@ -11831,6 +13790,11 @@
         "harissa",
         "harissa paste",
         "rose harissa"
+      ],
+      "substitutes": [
+        "sambal",
+        "gochujang",
+        "sriracha"
       ]
     },
     {
@@ -11842,6 +13806,9 @@
         "horseradish",
         "horseradish root",
         "prepared horseradish"
+      ],
+      "substitutes": [
+        "wasabi"
       ]
     },
     {
@@ -11853,6 +13820,9 @@
         "wasabi",
         "wasabi paste",
         "wasabi powder"
+      ],
+      "substitutes": [
+        "horseradish"
       ]
     },
     {
@@ -11864,7 +13834,8 @@
         "pickle relish",
         "relish",
         "sweet relish"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "chutney",
@@ -11877,7 +13848,8 @@
         "mango chutney",
         "mint chutney",
         "tamarind chutney"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "pesto",
@@ -11891,6 +13863,9 @@
         "pesto rosso",
         "pesto, store-bought",
         "red pesto"
+      ],
+      "substitutes": [
+        "chimichurri"
       ]
     },
     {
@@ -11901,6 +13876,9 @@
       "aliases": [
         "chimichurri",
         "chimichurri sauce"
+      ],
+      "substitutes": [
+        "pesto"
       ]
     },
     {
@@ -11913,7 +13891,8 @@
         "salsa",
         "salsa verde (mexican)",
         "tomato salsa"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "enchilada_sauce",
@@ -11923,6 +13902,9 @@
       "aliases": [
         "enchilada sauce",
         "red enchilada sauce"
+      ],
+      "substitutes": [
+        "tomato_sauce"
       ]
     },
     {
@@ -11934,7 +13916,8 @@
         "mole negro",
         "mole paste",
         "mole poblano paste"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "adobo_sauce",
@@ -11944,6 +13927,9 @@
       "aliases": [
         "adobo sauce",
         "filipino adobo sauce"
+      ],
+      "substitutes": [
+        "chipotle_adobo"
       ]
     },
     {
@@ -11954,7 +13940,8 @@
       "aliases": [
         "barbecue sauce",
         "bbq sauce"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "steak_sauce",
@@ -11986,6 +13973,10 @@
       "aliases": [
         "tartar sauce",
         "tartare sauce"
+      ],
+      "substitutes": [
+        "mayonnaise",
+        "aioli"
       ]
     },
     {
@@ -12001,6 +13992,9 @@
         "buttermilk ranch",
         "ranch",
         "ranch dressing"
+      ],
+      "substitutes": [
+        "mayonnaise"
       ]
     },
     {
@@ -12028,7 +14022,8 @@
         "french vinaigrette",
         "italian dressing",
         "vinaigrette"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "tahini",
@@ -12059,7 +14054,8 @@
       "aliases": [
         "pomegranate molasses",
         "pomegranate syrup"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "tamarind",
@@ -12072,6 +14068,9 @@
         "tamarind paste",
         "tamarind pulp",
         "tamarind water"
+      ],
+      "substitutes": [
+        "lime_juice"
       ]
     },
     {
@@ -12083,6 +14082,10 @@
         "moroccan preserved lemon",
         "preserved lemon",
         "preserved lemons"
+      ],
+      "substitutes": [
+        "lemon_zest",
+        "lemon"
       ]
     },
     {
@@ -12094,6 +14097,9 @@
         "baechu kimchi",
         "kimchi",
         "napa kimchi"
+      ],
+      "substitutes": [
+        "sauerkraut"
       ]
     },
     {
@@ -12103,6 +14109,9 @@
       "allergens": [],
       "aliases": [
         "sauerkraut"
+      ],
+      "substitutes": [
+        "kimchi"
       ]
     },
     {
@@ -12252,6 +14261,10 @@
         "raw sugar",
         "turbinado",
         "turbinado sugar"
+      ],
+      "substitutes": [
+        "sugar_granulated",
+        "sugar_muscovado"
       ]
     },
     {
@@ -12262,6 +14275,9 @@
       "aliases": [
         "muscovado",
         "muscovado sugar"
+      ],
+      "substitutes": [
+        "sugar_brown"
       ]
     },
     {
@@ -12273,7 +14289,8 @@
         "belgian pearl sugar",
         "pearl sugar",
         "swedish pearl sugar"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "sugar_coconut",
@@ -12284,6 +14301,9 @@
       ],
       "aliases": [
         "coconut sugar"
+      ],
+      "substitutes": [
+        "sugar_brown"
       ]
     },
     {
@@ -12295,6 +14315,10 @@
         "gula melaka",
         "jaggery",
         "palm sugar"
+      ],
+      "substitutes": [
+        "sugar_coconut",
+        "sugar_brown"
       ]
     },
     {
@@ -12305,7 +14329,8 @@
       "aliases": [
         "simple syrup",
         "sugar syrup"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "honey",
@@ -12359,6 +14384,10 @@
         "light molasses",
         "molasses",
         "treacle"
+      ],
+      "substitutes": [
+        "golden_syrup",
+        "honey"
       ]
     },
     {
@@ -12370,6 +14399,10 @@
         "corn syrup",
         "dark corn syrup",
         "light corn syrup"
+      ],
+      "substitutes": [
+        "golden_syrup",
+        "honey"
       ]
     },
     {
@@ -12381,6 +14414,10 @@
         "golden syrup",
         "light treacle",
         "lyle's golden syrup"
+      ],
+      "substitutes": [
+        "corn_syrup",
+        "honey"
       ]
     },
     {
@@ -12392,6 +14429,10 @@
         "agave",
         "agave nectar",
         "agave syrup"
+      ],
+      "substitutes": [
+        "honey",
+        "maple_syrup"
       ]
     },
     {
@@ -12401,6 +14442,10 @@
       "allergens": [],
       "aliases": [
         "stevia"
+      ],
+      "substitutes": [
+        "monk_fruit",
+        "erythritol"
       ]
     },
     {
@@ -12411,6 +14456,10 @@
       "aliases": [
         "monk fruit",
         "monk fruit sweetener"
+      ],
+      "substitutes": [
+        "stevia",
+        "erythritol"
       ]
     },
     {
@@ -12420,6 +14469,10 @@
       "allergens": [],
       "aliases": [
         "erythritol"
+      ],
+      "substitutes": [
+        "stevia",
+        "monk_fruit"
       ]
     },
     {
@@ -12430,7 +14483,8 @@
       "aliases": [
         "rose water",
         "rosewater"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "orange_blossom",
@@ -12440,7 +14494,8 @@
       "aliases": [
         "orange blossom water",
         "orange flower water"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "baking_powder",
@@ -12450,7 +14505,8 @@
       "aliases": [
         "baking powder",
         "double acting baking powder"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "baking_soda",
@@ -12462,7 +14518,8 @@
         "bicarb",
         "bicarbonate of soda",
         "sodium bicarbonate"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "cream_of_tartar",
@@ -12471,7 +14528,8 @@
       "allergens": [],
       "aliases": [
         "cream of tartar"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "yeast_instant",
@@ -12486,6 +14544,9 @@
         "instant yeast",
         "quick yeast",
         "rapid rise yeast"
+      ],
+      "substitutes": [
+        "yeast_active_dry"
       ]
     },
     {
@@ -12496,6 +14557,9 @@
       "aliases": [
         "active dry yeast",
         "dry yeast"
+      ],
+      "substitutes": [
+        "yeast_instant"
       ]
     },
     {
@@ -12507,6 +14571,10 @@
         "cake yeast",
         "compressed yeast",
         "fresh yeast"
+      ],
+      "substitutes": [
+        "yeast_instant",
+        "yeast_active_dry"
       ]
     },
     {
@@ -12521,7 +14589,8 @@
         "levain",
         "sourdough starter",
         "starter"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "cocoa_powder",
@@ -12584,7 +14653,8 @@
       "allergens": [],
       "aliases": [
         "white chocolate"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "chocolate_unsweetened",
@@ -12595,6 +14665,9 @@
         "baker's chocolate",
         "baking chocolate",
         "unsweetened chocolate"
+      ],
+      "substitutes": [
+        "cocoa_powder"
       ]
     },
     {
@@ -12613,6 +14686,9 @@
         "milk chocolate chips",
         "semi-sweet chocolate chips",
         "white chocolate chips"
+      ],
+      "substitutes": [
+        "chocolate_dark"
       ]
     },
     {
@@ -12623,7 +14699,8 @@
       "aliases": [
         "cacao nibs",
         "cocoa nibs"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "vanilla_extract",
@@ -12657,6 +14734,10 @@
         "vanilla pod",
         "vanilla pods",
         "vanilla seeds"
+      ],
+      "substitutes": [
+        "vanilla_extract",
+        "vanilla_paste"
       ]
     },
     {
@@ -12667,6 +14748,10 @@
       "aliases": [
         "vanilla bean paste",
         "vanilla paste"
+      ],
+      "substitutes": [
+        "vanilla_extract",
+        "vanilla_bean"
       ]
     },
     {
@@ -12693,7 +14778,8 @@
       "aliases": [
         "mint extract",
         "peppermint extract"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "lemon_extract",
@@ -12702,6 +14788,9 @@
       "allergens": [],
       "aliases": [
         "lemon extract"
+      ],
+      "substitutes": [
+        "lemon_zest"
       ]
     },
     {
@@ -12714,7 +14803,8 @@
         "food coloring",
         "food colouring",
         "gel food coloring"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "gelatin",
@@ -12731,6 +14821,9 @@
         "powdered gelatin",
         "sheet gelatin",
         "gelatine"
+      ],
+      "substitutes": [
+        "agar"
       ]
     },
     {
@@ -12742,6 +14835,9 @@
         "agar",
         "agar agar",
         "agar-agar"
+      ],
+      "substitutes": [
+        "gelatin"
       ]
     },
     {
@@ -12752,7 +14848,8 @@
       "aliases": [
         "fruit pectin",
         "pectin"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "xanthan",
@@ -12762,6 +14859,9 @@
       "aliases": [
         "xanthan",
         "xanthan gum"
+      ],
+      "substitutes": [
+        "guar"
       ]
     },
     {
@@ -12771,6 +14871,9 @@
       "allergens": [],
       "aliases": [
         "guar gum"
+      ],
+      "substitutes": [
+        "xanthan"
       ]
     },
     {
@@ -12786,7 +14889,8 @@
         "graham cracker",
         "graham cracker crumbs",
         "graham crackers"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "ladyfingers",
@@ -12797,7 +14901,8 @@
         "ladyfingers",
         "savoiardi",
         "sponge fingers"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "marshmallow",
@@ -12808,7 +14913,8 @@
         "marshmallow",
         "marshmallows",
         "mini marshmallows"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "sprinkles",
@@ -12845,6 +14951,9 @@
         "cotes du rhone wine",
         "rioja",
         "rioja red wine"
+      ],
+      "substitutes": [
+        "beef_stock"
       ]
     },
     {
@@ -12861,6 +14970,10 @@
         "pinot grigio",
         "sauvignon blanc",
         "white wine"
+      ],
+      "substitutes": [
+        "chicken_stock",
+        "vinegar_ww"
       ]
     },
     {
@@ -12874,6 +14987,9 @@
       "aliases": [
         "rose",
         "rose wine"
+      ],
+      "substitutes": [
+        "white_wine"
       ]
     },
     {
@@ -12889,6 +15005,9 @@
         "champagne",
         "prosecco",
         "sparkling wine"
+      ],
+      "substitutes": [
+        "white_wine"
       ]
     },
     {
@@ -12904,6 +15023,10 @@
         "port wine",
         "ruby port",
         "tawny port"
+      ],
+      "substitutes": [
+        "red_wine",
+        "brandy"
       ]
     },
     {
@@ -12922,6 +15045,10 @@
         "oloroso",
         "pedro ximenez",
         "sherry"
+      ],
+      "substitutes": [
+        "marsala",
+        "madeira"
       ]
     },
     {
@@ -12935,6 +15062,10 @@
       "aliases": [
         "madeira",
         "madeira wine"
+      ],
+      "substitutes": [
+        "marsala",
+        "sherry"
       ]
     },
     {
@@ -12950,6 +15081,10 @@
         "marsala",
         "marsala wine",
         "sweet marsala"
+      ],
+      "substitutes": [
+        "sherry",
+        "madeira"
       ]
     },
     {
@@ -12965,6 +15100,9 @@
         "noilly prat",
         "sweet vermouth",
         "vermouth"
+      ],
+      "substitutes": [
+        "white_wine"
       ]
     },
     {
@@ -12987,6 +15125,9 @@
         "stout",
         "real ale",
         "cask ale"
+      ],
+      "substitutes": [
+        "chicken_stock"
       ]
     },
     {
@@ -12997,6 +15138,10 @@
       "aliases": [
         "cider",
         "hard cider"
+      ],
+      "substitutes": [
+        "apple_juice",
+        "beer"
       ]
     },
     {
@@ -13012,6 +15157,10 @@
         "brandy",
         "calvados",
         "cognac"
+      ],
+      "substitutes": [
+        "whiskey",
+        "rum"
       ]
     },
     {
@@ -13029,6 +15178,10 @@
         "rum",
         "spiced rum",
         "white rum"
+      ],
+      "substitutes": [
+        "brandy",
+        "bourbon_whiskey"
       ]
     },
     {
@@ -13046,6 +15199,10 @@
         "scotch",
         "whiskey",
         "whisky"
+      ],
+      "substitutes": [
+        "brandy",
+        "bourbon_whiskey"
       ]
     },
     {
@@ -13057,7 +15214,8 @@
       ],
       "aliases": [
         "vodka"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "gin",
@@ -13069,7 +15227,8 @@
       "aliases": [
         "gin",
         "london dry gin"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "tequila",
@@ -13083,6 +15242,9 @@
         "blanco tequila",
         "reposado",
         "tequila"
+      ],
+      "substitutes": [
+        "mezcal"
       ]
     },
     {
@@ -13094,6 +15256,9 @@
       ],
       "aliases": [
         "mezcal"
+      ],
+      "substitutes": [
+        "tequila"
       ]
     },
     {
@@ -13105,6 +15270,9 @@
       ],
       "aliases": [
         "pisco"
+      ],
+      "substitutes": [
+        "brandy"
       ]
     },
     {
@@ -13117,6 +15285,9 @@
       "aliases": [
         "cachaca",
         "cachaça"
+      ],
+      "substitutes": [
+        "rum"
       ]
     },
     {
@@ -13133,7 +15304,8 @@
         "pastis",
         "pernod",
         "raki"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "bitters",
@@ -13145,7 +15317,8 @@
         "angostura bitters",
         "bitters",
         "orange bitters"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "grand_marnier",
@@ -13160,6 +15333,9 @@
         "grand marnier",
         "orange liqueur",
         "triple sec"
+      ],
+      "substitutes": [
+        "amaretto"
       ]
     },
     {
@@ -13171,6 +15347,9 @@
       ],
       "aliases": [
         "amaretto"
+      ],
+      "substitutes": [
+        "almond_extract"
       ]
     },
     {
@@ -13183,6 +15362,9 @@
       "aliases": [
         "coffee liqueur",
         "kahlua"
+      ],
+      "substitutes": [
+        "coffee"
       ]
     },
     {
@@ -13195,7 +15377,8 @@
       "aliases": [
         "frangelico",
         "hazelnut liqueur"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "creme_de_cassis",
@@ -13229,6 +15412,9 @@
         "instant coffee",
         "instant espresso",
         "strong coffee"
+      ],
+      "substitutes": [
+        "espresso_coffee"
       ]
     },
     {
@@ -13240,6 +15426,9 @@
         "black tea",
         "earl grey",
         "english breakfast tea"
+      ],
+      "substitutes": [
+        "black_tea"
       ]
     },
     {
@@ -13251,6 +15440,9 @@
         "green tea",
         "matcha",
         "matcha powder"
+      ],
+      "substitutes": [
+        "green_tea"
       ]
     },
     {
@@ -13260,6 +15452,9 @@
       "allergens": [],
       "aliases": [
         "jasmine tea"
+      ],
+      "substitutes": [
+        "green_tea"
       ]
     },
     {
@@ -13293,6 +15488,10 @@
       "aliases": [
         "almond milk",
         "unsweetened almond milk"
+      ],
+      "substitutes": [
+        "milk_oat",
+        "milk_soy"
       ]
     },
     {
@@ -13305,6 +15504,10 @@
       "aliases": [
         "soy milk",
         "soya milk"
+      ],
+      "substitutes": [
+        "milk_almond",
+        "milk_oat"
       ]
     },
     {
@@ -13316,6 +15519,10 @@
       ],
       "aliases": [
         "oat milk"
+      ],
+      "substitutes": [
+        "milk_almond",
+        "milk_soy"
       ]
     },
     {
@@ -13325,6 +15532,9 @@
       "allergens": [],
       "aliases": [
         "rice milk"
+      ],
+      "substitutes": [
+        "milk_almond"
       ]
     },
     {
@@ -13335,7 +15545,8 @@
       "aliases": [
         "apple cider",
         "apple juice"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "cranberry_juice",
@@ -13344,7 +15555,8 @@
       "allergens": [],
       "aliases": [
         "cranberry juice"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "tomato_juice",
@@ -13354,7 +15566,8 @@
       "aliases": [
         "tomato juice",
         "v8"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "soda_water",
@@ -13367,6 +15580,9 @@
         "soda water",
         "sparkling water",
         "tonic water"
+      ],
+      "substitutes": [
+        "mineral_water"
       ]
     },
     {
@@ -13379,7 +15595,8 @@
         "coke",
         "cola",
         "pepsi"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "ginger_ale",
@@ -13392,6 +15609,9 @@
       "aliases": [
         "ginger ale",
         "ginger beer"
+      ],
+      "substitutes": [
+        "soda_water"
       ]
     },
     {
@@ -13403,7 +15623,8 @@
         "crushed ice",
         "ice",
         "ice cubes"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "ice_cream",
@@ -13416,7 +15637,8 @@
       "aliases": [
         "ice cream",
         "vanilla ice cream"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "whipped_cream",
@@ -13429,7 +15651,8 @@
       "aliases": [
         "chantilly",
         "whipped cream"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "wood_chips",
@@ -13444,7 +15667,8 @@
         "wood chips",
         "wood chunks",
         "wood chunks oak"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "charcoal",
@@ -13456,7 +15680,8 @@
         "charcoal",
         "hardwood charcoal",
         "lump charcoal"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "parchment",
@@ -13467,7 +15692,8 @@
         "baking paper",
         "parchment",
         "parchment paper"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "foil",
@@ -13479,7 +15705,8 @@
         "aluminum foil",
         "foil",
         "tin foil"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "skewers",
@@ -13491,7 +15718,8 @@
         "metal skewers",
         "skewers",
         "wooden skewers"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "toothpicks",
@@ -13501,7 +15729,8 @@
       "aliases": [
         "cocktail sticks",
         "toothpicks"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "butchers_twine",
@@ -13513,7 +15742,8 @@
         "butchers twine",
         "cooking twine",
         "kitchen twine"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "cheesecloth",
@@ -13524,7 +15754,8 @@
         "cheesecloth",
         "muslin",
         "muslin cloth"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "pizza_dough",
@@ -13537,6 +15768,10 @@
       "aliases": [
         "pizza base",
         "pizza dough"
+      ],
+      "substitutes": [
+        "flatbread",
+        "naan"
       ]
     },
     {
@@ -13553,6 +15788,10 @@
         "saj bread",
         "shrak flatbread",
         "taboon bread"
+      ],
+      "substitutes": [
+        "naan",
+        "pita"
       ]
     },
     {
@@ -13565,7 +15804,8 @@
         "crepes",
         "french crepes",
         "thin crepes"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "aji_amarillo",
@@ -13576,6 +15816,9 @@
         "aji amarillo",
         "aji amarillo paste",
         "yellow peruvian chili"
+      ],
+      "substitutes": [
+        "aji_dulce"
       ]
     },
     {
@@ -13586,7 +15829,8 @@
       "aliases": [
         "aji panca",
         "aji panca paste"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "aji_limo",
@@ -13596,6 +15840,9 @@
       "aliases": [
         "aji limo",
         "aji limo chili"
+      ],
+      "substitutes": [
+        "aji_amarillo"
       ]
     },
     {
@@ -13609,6 +15856,9 @@
       "aliases": [
         "hake",
         "merluza"
+      ],
+      "substitutes": [
+        "cod"
       ]
     },
     {
@@ -13625,6 +15875,10 @@
         "catfish or pangasius fillets",
         "pangasius",
         "swai"
+      ],
+      "substitutes": [
+        "tilapia",
+        "cod"
       ]
     },
     {
@@ -13642,6 +15896,9 @@
         "baccala",
         "salt cod",
         "salt cod, desalted and cut into fingers"
+      ],
+      "substitutes": [
+        "cod"
       ]
     },
     {
@@ -13651,7 +15908,8 @@
       "allergens": [],
       "aliases": [
         "ackee"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "fromage_blanc",
@@ -13663,6 +15921,10 @@
       ],
       "aliases": [
         "fromage blanc"
+      ],
+      "substitutes": [
+        "quark",
+        "yogurt_greek"
       ]
     },
     {
@@ -13775,6 +16037,9 @@
         "shawarma seasoning",
         "shawarma spice",
         "shawarma spice blend"
+      ],
+      "substitutes": [
+        "baharat"
       ]
     },
     {
@@ -14027,7 +16292,8 @@
         "aspic",
         "green jelly",
         "meat jelly"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "pork_knuckle",
@@ -14113,6 +16379,10 @@
         "yellow curry paste",
         "southern yellow curry paste",
         "khao soi curry paste"
+      ],
+      "substitutes": [
+        "green_curry_paste",
+        "red_curry_paste"
       ]
     },
     {
@@ -14123,6 +16393,9 @@
       "aliases": [
         "massaman curry paste",
         "massaman paste"
+      ],
+      "substitutes": [
+        "red_curry_paste"
       ]
     },
     {
@@ -14133,6 +16406,9 @@
       "aliases": [
         "panang curry paste",
         "panang paste"
+      ],
+      "substitutes": [
+        "red_curry_paste"
       ]
     },
     {
@@ -14142,6 +16418,9 @@
       "allergens": [],
       "aliases": [
         "laksa paste"
+      ],
+      "substitutes": [
+        "red_curry_paste"
       ]
     },
     {
@@ -14224,6 +16503,9 @@
         "pork broth",
         "pork stock",
         "tonkotsu broth"
+      ],
+      "substitutes": [
+        "chicken_stock"
       ]
     },
     {
@@ -14332,7 +16614,8 @@
         "green jackfruit",
         "jackfruit",
         "young jackfruit"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "juniper",
@@ -14342,7 +16625,8 @@
       "aliases": [
         "juniper",
         "juniper berries"
-      ]
+      ],
+      "substitutes": []
     },
     {
       "id": "mahlab",
@@ -14498,6 +16782,9 @@
         "french fries",
         "freshly fried fries",
         "fries"
+      ],
+      "substitutes": [
+        "potato"
       ]
     },
     {
@@ -14615,6 +16902,10 @@
         "broth",
         "leftover broth",
         "stock"
+      ],
+      "substitutes": [
+        "chicken_stock",
+        "vegetable_stock"
       ]
     },
     {
@@ -14660,6 +16951,9 @@
       "allergens": [],
       "aliases": [
         "yuzu kosho"
+      ],
+      "substitutes": [
+        "wasabi"
       ]
     },
     {
@@ -14852,6 +17146,10 @@
         "amaranth leaves",
         "callaloo",
         "callaloo leaves"
+      ],
+      "substitutes": [
+        "spinach",
+        "swiss_chard"
       ]
     },
     {
@@ -14955,6 +17253,10 @@
         "inside round",
         "london broil",
         "top round"
+      ],
+      "substitutes": [
+        "beef_sirloin",
+        "flank_steak"
       ]
     },
     {
@@ -15014,7 +17316,10 @@
         "emmenthal",
         "swiss cheese"
       ],
-      "substitutes": []
+      "substitutes": [
+        "swiss_cheese",
+        "gruyere"
+      ]
     },
     {
       "id": "kasseri",
@@ -15465,7 +17770,9 @@
         "aji dulce peppers, sliced",
         "ají dulce"
       ],
-      "substitutes": []
+      "substitutes": [
+        "bell_pepper"
+      ]
     },
     {
       "id": "rocoto",
@@ -15477,7 +17784,9 @@
         "rocoto peppers",
         "rocoto chili"
       ],
-      "substitutes": []
+      "substitutes": [
+        "habanero"
+      ]
     },
     {
       "id": "mulato_chili",
@@ -15501,7 +17810,9 @@
         "breadfruit",
         "breadfruit, ripe but firm"
       ],
-      "substitutes": []
+      "substitutes": [
+        "potato"
+      ]
     },
     {
       "id": "calabaza",
@@ -15514,7 +17825,10 @@
         "calabaza squash (joumou), peeled and cubed",
         "west indian pumpkin"
       ],
-      "substitutes": []
+      "substitutes": [
+        "butternut_squash",
+        "pumpkin"
+      ]
     },
     {
       "id": "chirimoya",
@@ -15558,7 +17872,9 @@
         "culantro",
         "recao"
       ],
-      "substitutes": []
+      "substitutes": [
+        "cilantro"
+      ]
     },
     {
       "id": "huacatay",
@@ -15585,7 +17901,10 @@
         "kangkong",
         "ong choy"
       ],
-      "substitutes": []
+      "substitutes": [
+        "spinach",
+        "bok_choy"
+      ]
     },
     {
       "id": "deodeok",
@@ -15610,7 +17929,9 @@
         "dried barberries (zereshk)",
         "zereshk"
       ],
-      "substitutes": []
+      "substitutes": [
+        "cranberry"
+      ]
     },
     {
       "id": "candlenut",
@@ -15692,7 +18013,10 @@
         "refried beans",
         "refried black beans"
       ],
-      "substitutes": []
+      "substitutes": [
+        "pinto_beans",
+        "black_beans"
+      ]
     },
     {
       "id": "puffed_rice",
@@ -15834,7 +18158,9 @@
         "chinese black vinegar",
         "zhenjiang vinegar"
       ],
-      "substitutes": []
+      "substitutes": [
+        "vinegar_balsamic"
+      ]
     },
     {
       "id": "cassareep",
@@ -16108,7 +18434,10 @@
         "savory",
         "summer savory"
       ],
-      "substitutes": []
+      "substitutes": [
+        "dried_thyme",
+        "dried_marjoram"
+      ]
     },
     {
       "id": "dried_tangerine_peel",
@@ -16148,7 +18477,9 @@
         "loose leaf english breakfast tea",
         "breakfast tea"
       ],
-      "substitutes": []
+      "substitutes": [
+        "tea_black"
+      ]
     },
     {
       "id": "green_tea",
@@ -16161,7 +18492,9 @@
         "gunpowder tea",
         "sencha"
       ],
-      "substitutes": []
+      "substitutes": [
+        "tea_green"
+      ]
     },
     {
       "id": "rice_wine",
@@ -16176,7 +18509,10 @@
         "mirin substitute",
         "chinese rice wine"
       ],
-      "substitutes": []
+      "substitutes": [
+        "mirin",
+        "sake"
+      ]
     },
     {
       "id": "sacha_inchi_oil",
@@ -16613,7 +18949,9 @@
         "nacho chips",
         "tortilla chips"
       ],
-      "substitutes": []
+      "substitutes": [
+        "corn_chips"
+      ]
     },
     {
       "id": "pita_chips",
@@ -16628,7 +18966,9 @@
         "pita chips",
         "pita crisps"
       ],
-      "substitutes": []
+      "substitutes": [
+        "crackers"
+      ]
     },
     {
       "id": "corn_chips",
@@ -16640,7 +18980,9 @@
         "frito chips",
         "fritos"
       ],
-      "substitutes": []
+      "substitutes": [
+        "tortilla_chips"
+      ]
     },
     {
       "id": "rice_cakes",
@@ -16722,7 +19064,10 @@
         "guldens",
         "spicy brown mustard"
       ],
-      "substitutes": []
+      "substitutes": [
+        "mustard_dijon",
+        "mustard_whole_grain"
+      ]
     },
     {
       "id": "honey_mustard",
@@ -16736,7 +19081,9 @@
         "honey mustard",
         "honey mustard sauce"
       ],
-      "substitutes": []
+      "substitutes": [
+        "mustard_dijon"
+      ]
     },
     {
       "id": "kansas_city_bbq_sauce",
@@ -16966,7 +19313,9 @@
         "cold brew coffee",
         "cold brew concentrate"
       ],
-      "substitutes": []
+      "substitutes": [
+        "espresso_coffee"
+      ]
     },
     {
       "id": "chai_tea",
@@ -17007,7 +19356,9 @@
         "sierra mist",
         "sprite"
       ],
-      "substitutes": []
+      "substitutes": [
+        "soda_water"
+      ]
     },
     {
       "id": "orange_soda",
@@ -17077,7 +19428,9 @@
       "aliases": [
         "grapefruit juice"
       ],
-      "substitutes": []
+      "substitutes": [
+        "orange_juice"
+      ]
     },
     {
       "id": "pineapple_juice",
@@ -17087,7 +19440,9 @@
       "aliases": [
         "pineapple juice"
       ],
-      "substitutes": []
+      "substitutes": [
+        "orange_juice"
+      ]
     },
     {
       "id": "amba",
@@ -17190,7 +19545,10 @@
         "japanese brown sauce",
         "tonkatsu sauce"
       ],
-      "substitutes": []
+      "substitutes": [
+        "worcestershire",
+        "bbq_sauce"
+      ]
     },
     {
       "id": "okonomiyaki_sauce",
@@ -17388,7 +19746,9 @@
         "maggi sauce",
         "maggi seasoning"
       ],
-      "substitutes": []
+      "substitutes": [
+        "soy_sauce"
+      ]
     },
     {
       "id": "knorr_seasoning",
@@ -17492,7 +19852,9 @@
         "goat milk caramel",
         "mexican caramel"
       ],
-      "substitutes": []
+      "substitutes": [
+        "dulce_de_leche"
+      ]
     },
     {
       "id": "dulce_de_leche",
@@ -17508,7 +19870,9 @@
         "manjar blanco",
         "milk caramel"
       ],
-      "substitutes": []
+      "substitutes": [
+        "cajeta"
+      ]
     },
     {
       "id": "skyr",
@@ -17523,7 +19887,9 @@
         "siggis",
         "skyr"
       ],
-      "substitutes": []
+      "substitutes": [
+        "yogurt_greek"
+      ]
     },
     {
       "id": "creme_epaisse",
@@ -17549,7 +19915,9 @@
         "olive tapenade",
         "tapenade"
       ],
-      "substitutes": []
+      "substitutes": [
+        "olive_black"
+      ]
     },
     {
       "id": "pistou",
@@ -17640,7 +20008,10 @@
         "buffalo meat",
         "ground bison"
       ],
-      "substitutes": []
+      "substitutes": [
+        "beef_sirloin",
+        "ground_beef"
+      ]
     },
     {
       "id": "elk",
@@ -17656,7 +20027,10 @@
         "elk meat",
         "elk steak"
       ],
-      "substitutes": []
+      "substitutes": [
+        "venison",
+        "beef_sirloin"
+      ]
     },
     {
       "id": "wild_boar",
@@ -17671,7 +20045,9 @@
         "boar meat",
         "wild boar"
       ],
-      "substitutes": []
+      "substitutes": [
+        "pork_shoulder"
+      ]
     },
     {
       "id": "sweetbreads",
@@ -17834,7 +20210,9 @@
         "hot smoked trout",
         "smoked trout"
       ],
-      "substitutes": []
+      "substitutes": [
+        "smoked_salmon"
+      ]
     },
     {
       "id": "smoked_mackerel",
@@ -17848,7 +20226,9 @@
       "aliases": [
         "smoked mackerel"
       ],
-      "substitutes": []
+      "substitutes": [
+        "smoked_trout"
+      ]
     },
     {
       "id": "clotted_cream",
@@ -17864,7 +20244,10 @@
         "cornish clotted cream",
         "devonshire cream"
       ],
-      "substitutes": []
+      "substitutes": [
+        "creme_fraiche",
+        "heavy_cream"
+      ]
     },
     {
       "id": "lactose_free_milk",
@@ -17879,7 +20262,9 @@
         "lactose free milk",
         "lactose-free milk"
       ],
-      "substitutes": []
+      "substitutes": [
+        "milk_whole"
+      ]
     },
     {
       "id": "a2_milk",
@@ -18028,7 +20413,9 @@
         "fiddlehead ferns",
         "fiddleheads"
       ],
-      "substitutes": []
+      "substitutes": [
+        "asparagus"
+      ]
     },
     {
       "id": "ramps",
@@ -18040,7 +20427,10 @@
         "wild garlic",
         "wild leeks"
       ],
-      "substitutes": []
+      "substitutes": [
+        "scallion",
+        "leek"
+      ]
     },
     {
       "id": "garlic_scapes",
@@ -18052,7 +20442,10 @@
         "garlic stems",
         "green garlic scapes"
       ],
-      "substitutes": []
+      "substitutes": [
+        "scallion",
+        "garlic"
+      ]
     },
     {
       "id": "pea_shoots",
@@ -18064,7 +20457,10 @@
         "pea shoots",
         "pea tendrils"
       ],
-      "substitutes": []
+      "substitutes": [
+        "spinach",
+        "watercress"
+      ]
     },
     {
       "id": "purslane",
@@ -18075,7 +20471,10 @@
         "purslane",
         "verdolaga"
       ],
-      "substitutes": []
+      "substitutes": [
+        "spinach",
+        "watercress"
+      ]
     },
     {
       "id": "dandelion_greens",
@@ -18086,7 +20485,10 @@
         "dandelion greens",
         "dandelion leaves"
       ],
-      "substitutes": []
+      "substitutes": [
+        "arugula",
+        "mustard_greens"
+      ]
     },
     {
       "id": "mizuna",
@@ -18098,7 +20500,10 @@
         "mizuna",
         "spider mustard"
       ],
-      "substitutes": []
+      "substitutes": [
+        "arugula",
+        "tatsoi"
+      ]
     },
     {
       "id": "tatsoi",
@@ -18110,7 +20515,10 @@
         "spoon mustard",
         "tatsoi"
       ],
-      "substitutes": []
+      "substitutes": [
+        "spinach",
+        "bok_choy"
+      ]
     },
     {
       "id": "komatsuna",
@@ -18121,7 +20529,10 @@
         "japanese mustard spinach",
         "komatsuna"
       ],
-      "substitutes": []
+      "substitutes": [
+        "bok_choy",
+        "spinach"
+      ]
     },
     {
       "id": "yu_choy",
@@ -18134,7 +20545,10 @@
         "yu choi",
         "yu choy"
       ],
-      "substitutes": []
+      "substitutes": [
+        "bok_choy",
+        "gai_lan"
+      ]
     },
     {
       "id": "gai_lan",
@@ -18146,7 +20560,10 @@
         "gai lan",
         "kai lan"
       ],
-      "substitutes": []
+      "substitutes": [
+        "broccolini",
+        "broccoli"
+      ]
     },
     {
       "id": "pawpaw",
@@ -18214,7 +20631,9 @@
         "pomelo",
         "pummelo"
       ],
-      "substitutes": []
+      "substitutes": [
+        "grapefruit"
+      ]
     },
     {
       "id": "kumquat",
@@ -18265,7 +20684,9 @@
         "caviar lime",
         "finger lime"
       ],
-      "substitutes": []
+      "substitutes": [
+        "lime"
+      ]
     },
     {
       "id": "buddhas_hand",
@@ -18289,7 +20710,9 @@
         "beyond meat burger",
         "beyond patty"
       ],
-      "substitutes": []
+      "substitutes": [
+        "impossible_burger"
+      ]
     },
     {
       "id": "impossible_burger",
@@ -18301,7 +20724,9 @@
         "impossible meat burger",
         "impossible patty"
       ],
-      "substitutes": []
+      "substitutes": [
+        "beyond_burger"
+      ]
     },
     {
       "id": "beyond_ground",
@@ -18313,7 +20738,9 @@
         "beyond meat ground",
         "plant ground beyond"
       ],
-      "substitutes": []
+      "substitutes": [
+        "impossible_ground"
+      ]
     },
     {
       "id": "impossible_ground",
@@ -18325,7 +20752,9 @@
         "impossible meat",
         "plant ground impossible"
       ],
-      "substitutes": []
+      "substitutes": [
+        "beyond_ground"
+      ]
     },
     {
       "id": "plant_based_chicken",
@@ -18338,7 +20767,10 @@
         "plant based chicken",
         "vegan chicken"
       ],
-      "substitutes": []
+      "substitutes": [
+        "tofu",
+        "seitan"
+      ]
     },
     {
       "id": "plant_based_sausage",
@@ -18382,7 +20814,10 @@
         "butler soy curls",
         "soy curls"
       ],
-      "substitutes": []
+      "substitutes": [
+        "seitan",
+        "tofu"
+      ]
     },
     {
       "id": "soy_protein_isolate",
@@ -18449,7 +20884,10 @@
         "plant butter",
         "vegan butter"
       ],
-      "substitutes": []
+      "substitutes": [
+        "coconut_oil",
+        "olive_oil"
+      ]
     },
     {
       "id": "vegan_cheese",
@@ -18477,7 +20915,10 @@
         "cashew cream",
         "vegan cream"
       ],
-      "substitutes": []
+      "substitutes": [
+        "coconut_cream",
+        "heavy_cream"
+      ]
     },
     {
       "id": "whey_protein_powder",
@@ -18540,7 +20981,9 @@
         "soba flour",
         "kuttu atta"
       ],
-      "substitutes": []
+      "substitutes": [
+        "whole_wheat_flour"
+      ]
     },
     {
       "id": "brown_rice_flour",
@@ -18550,7 +20993,9 @@
       "aliases": [
         "whole grain rice flour"
       ],
-      "substitutes": []
+      "substitutes": [
+        "rice_flour"
+      ]
     },
     {
       "id": "millet_flour",
@@ -18560,7 +21005,9 @@
       "aliases": [
         "ground millet"
       ],
-      "substitutes": []
+      "substitutes": [
+        "rice_flour"
+      ]
     },
     {
       "id": "sorghum_flour",
@@ -18571,7 +21018,9 @@
         "jowar flour",
         "milo flour"
       ],
-      "substitutes": []
+      "substitutes": [
+        "rice_flour"
+      ]
     },
     {
       "id": "amaranth_flour",
@@ -18581,7 +21030,9 @@
       "aliases": [
         "ground amaranth"
       ],
-      "substitutes": []
+      "substitutes": [
+        "buckwheat_flour"
+      ]
     },
     {
       "id": "cassava_flour",
@@ -18592,7 +21043,9 @@
         "yuca flour",
         "manioc flour"
       ],
-      "substitutes": []
+      "substitutes": [
+        "tapioca_starch"
+      ]
     },
     {
       "id": "self_raising_flour",
@@ -18606,7 +21059,9 @@
         "self rising flour",
         "self-rising flour"
       ],
-      "substitutes": []
+      "substitutes": [
+        "ap_flour"
+      ]
     },
     {
       "id": "italian_breadcrumbs",
@@ -18836,7 +21291,9 @@
         "margarine stick",
         "baking margarine"
       ],
-      "substitutes": []
+      "substitutes": [
+        "butter_unsalted"
+      ]
     },
     {
       "id": "tub_margarine",
@@ -18847,7 +21304,9 @@
         "soft margarine",
         "spreadable margarine"
       ],
-      "substitutes": []
+      "substitutes": [
+        "butter_unsalted"
+      ]
     },
     {
       "id": "cooking_spray",
@@ -18880,7 +21339,9 @@
         "white vinegar",
         "distilled vinegar"
       ],
-      "substitutes": []
+      "substitutes": [
+        "vinegar_distilled"
+      ]
     },
     {
       "id": "aged_balsamic_vinegar",
@@ -18906,7 +21367,9 @@
         "balsamic reduction",
         "crema di balsamico"
       ],
-      "substitutes": []
+      "substitutes": [
+        "vinegar_balsamic"
+      ]
     },
     {
       "id": "cane_vinegar",
@@ -18929,7 +21392,9 @@
         "canned sweet corn",
         "tinned corn"
       ],
-      "substitutes": []
+      "substitutes": [
+        "corn"
+      ]
     },
     {
       "id": "canned_cream_corn",
@@ -18951,7 +21416,9 @@
         "tinned green beans",
         "cut green beans canned"
       ],
-      "substitutes": []
+      "substitutes": [
+        "green_beans"
+      ]
     },
     {
       "id": "canned_peas",
@@ -18962,7 +21429,9 @@
         "tinned peas",
         "canned sweet peas"
       ],
-      "substitutes": []
+      "substitutes": [
+        "english_peas"
+      ]
     },
     {
       "id": "canned_carrots",
@@ -19006,7 +21475,9 @@
         "artichoke hearts in water",
         "tinned artichoke hearts"
       ],
-      "substitutes": []
+      "substitutes": [
+        "artichoke"
+      ]
     },
     {
       "id": "marinated_artichoke_hearts",
@@ -19017,7 +21488,9 @@
         "artichoke hearts in oil",
         "jarred artichokes"
       ],
-      "substitutes": []
+      "substitutes": [
+        "canned_artichoke_hearts"
+      ]
     },
     {
       "id": "hearts_of_palm",
@@ -19028,7 +21501,9 @@
         "palmitos",
         "canned hearts of palm"
       ],
-      "substitutes": []
+      "substitutes": [
+        "artichoke"
+      ]
     },
     {
       "id": "canned_water_chestnuts",
@@ -19039,7 +21514,9 @@
         "sliced water chestnuts",
         "tinned water chestnuts"
       ],
-      "substitutes": []
+      "substitutes": [
+        "water_chestnut"
+      ]
     },
     {
       "id": "canned_mushrooms",
@@ -19050,7 +21527,9 @@
         "tinned mushrooms",
         "sliced canned mushrooms"
       ],
-      "substitutes": []
+      "substitutes": [
+        "button_mushroom"
+      ]
     },
     {
       "id": "canned_mixed_vegetables",
@@ -19093,7 +21572,10 @@
         "roasted red peppers in jar",
         "fire roasted red peppers jarred"
       ],
-      "substitutes": []
+      "substitutes": [
+        "roasted_red_pepper",
+        "bell_pepper"
+      ]
     },
     {
       "id": "pickled_jalapenos",
@@ -19127,7 +21609,9 @@
         "dill spears",
         "whole dill cucumbers"
       ],
-      "substitutes": []
+      "substitutes": [
+        "sweet_cucumbers"
+      ]
     },
     {
       "id": "sweet_cucumbers",
@@ -19138,7 +21622,9 @@
         "sweet gherkins",
         "sweet preserved cucumbers"
       ],
-      "substitutes": []
+      "substitutes": [
+        "dill_cucumbers"
+      ]
     },
     {
       "id": "bread_butter_cukes",
@@ -19357,7 +21843,10 @@
         "tuna in water",
         "tinned tuna water"
       ],
-      "substitutes": []
+      "substitutes": [
+        "canned_tuna_oil",
+        "canned_albacore_tuna"
+      ]
     },
     {
       "id": "canned_tuna_oil",
@@ -19372,7 +21861,10 @@
         "tuna in oil",
         "olive oil tuna"
       ],
-      "substitutes": []
+      "substitutes": [
+        "canned_tuna_water",
+        "canned_albacore_tuna"
+      ]
     },
     {
       "id": "canned_albacore_tuna",
@@ -19387,7 +21879,9 @@
         "white tuna canned",
         "albacore solid white"
       ],
-      "substitutes": []
+      "substitutes": [
+        "canned_tuna_water"
+      ]
     },
     {
       "id": "canned_salmon",
@@ -19403,7 +21897,9 @@
         "pink salmon canned",
         "red salmon canned"
       ],
-      "substitutes": []
+      "substitutes": [
+        "tuna_canned"
+      ]
     },
     {
       "id": "sardines_in_water",
@@ -19417,7 +21913,9 @@
       "aliases": [
         "tinned sardines water"
       ],
-      "substitutes": []
+      "substitutes": [
+        "canned_mackerel"
+      ]
     },
     {
       "id": "sardines_in_tomato",
@@ -19460,7 +21958,9 @@
         "tinned mackerel",
         "jack mackerel canned"
       ],
-      "substitutes": []
+      "substitutes": [
+        "sardines_in_water"
+      ]
     },
     {
       "id": "rolled_anchovies",
@@ -19519,7 +22019,9 @@
         "crab meat canned",
         "lump crab canned"
       ],
-      "substitutes": []
+      "substitutes": [
+        "crab"
+      ]
     },
     {
       "id": "lumpfish_caviar",
@@ -19617,7 +22119,9 @@
         "marinara in jar",
         "pasta sauce marinara"
       ],
-      "substitutes": []
+      "substitutes": [
+        "tomato_sauce"
+      ]
     },
     {
       "id": "jarred_vodka_sauce",
@@ -19681,7 +22185,9 @@
         "pizza sauce",
         "canned pizza sauce"
       ],
-      "substitutes": []
+      "substitutes": [
+        "tomato_sauce"
+      ]
     },
     {
       "id": "jarred_pesto_genovese",
@@ -19721,7 +22227,9 @@
       "aliases": [
         "frozen broccoli florets"
       ],
-      "substitutes": []
+      "substitutes": [
+        "broccoli"
+      ]
     },
     {
       "id": "frozen_cauliflower",
@@ -19731,7 +22239,9 @@
       "aliases": [
         "frozen cauliflower florets"
       ],
-      "substitutes": []
+      "substitutes": [
+        "cauliflower"
+      ]
     },
     {
       "id": "frozen_spinach",
@@ -19742,7 +22252,9 @@
         "frozen chopped spinach",
         "frozen spinach block"
       ],
-      "substitutes": []
+      "substitutes": [
+        "spinach"
+      ]
     },
     {
       "id": "frozen_edamame",
@@ -19755,7 +22267,9 @@
         "frozen shelled edamame",
         "frozen edamame pods"
       ],
-      "substitutes": []
+      "substitutes": [
+        "edamame"
+      ]
     },
     {
       "id": "frozen_stir_fry_mix",
@@ -19766,7 +22280,9 @@
         "stir fry blend",
         "asian vegetable blend"
       ],
-      "substitutes": []
+      "substitutes": [
+        "mixed_vegetables"
+      ]
     },
     {
       "id": "frozen_hash_browns",
@@ -19777,7 +22293,9 @@
         "shredded hash browns",
         "frozen shredded potatoes"
       ],
-      "substitutes": []
+      "substitutes": [
+        "potato"
+      ]
     },
     {
       "id": "frozen_tater_tots",
@@ -19830,7 +22348,9 @@
         "frozen berry mix",
         "frozen triple berry"
       ],
-      "substitutes": []
+      "substitutes": [
+        "frozen_strawberries"
+      ]
     },
     {
       "id": "frozen_strawberries",
@@ -19841,7 +22361,10 @@
         "frozen whole strawberries",
         "frozen sliced strawberries"
       ],
-      "substitutes": []
+      "substitutes": [
+        "strawberry",
+        "frozen_mixed_berries"
+      ]
     },
     {
       "id": "frozen_mango_chunks",
@@ -19852,7 +22375,9 @@
         "frozen mango",
         "diced frozen mango"
       ],
-      "substitutes": []
+      "substitutes": [
+        "mango"
+      ]
     },
     {
       "id": "frozen_pineapple_chunks",
@@ -19862,7 +22387,9 @@
       "aliases": [
         "frozen pineapple"
       ],
-      "substitutes": []
+      "substitutes": [
+        "pineapple"
+      ]
     },
     {
       "id": "frozen_peach_slices",
@@ -19872,7 +22399,9 @@
       "aliases": [
         "frozen sliced peaches"
       ],
-      "substitutes": []
+      "substitutes": [
+        "peach"
+      ]
     },
     {
       "id": "frozen_cherries",
@@ -19883,7 +22412,9 @@
         "frozen dark sweet cherries",
         "frozen pitted cherries"
       ],
-      "substitutes": []
+      "substitutes": [
+        "cherry"
+      ]
     },
     {
       "id": "frozen_puff_pastry",
@@ -20046,7 +22577,10 @@
         "ancho chile peppers",
         "dried poblano chiles"
       ],
-      "substitutes": []
+      "substitutes": [
+        "ancho_dried",
+        "guajillo"
+      ]
     },
     {
       "id": "dried_guajillo_chilies",
@@ -20056,7 +22590,9 @@
       "aliases": [
         "guajillo chile peppers"
       ],
-      "substitutes": []
+      "substitutes": [
+        "guajillo"
+      ]
     },
     {
       "id": "dried_pasilla_chilies",
@@ -20067,7 +22603,9 @@
         "pasilla negro",
         "chile negro"
       ],
-      "substitutes": []
+      "substitutes": [
+        "pasilla"
+      ]
     },
     {
       "id": "dried_chipotle_chilies",
@@ -20078,7 +22616,9 @@
         "chipotle peppers dried",
         "chipotle meco"
       ],
-      "substitutes": []
+      "substitutes": [
+        "chipotle_dried"
+      ]
     },
     {
       "id": "dried_cascabel_chilies",
@@ -20431,7 +22971,9 @@
         "granulated garlic",
         "dried garlic powder"
       ],
-      "substitutes": []
+      "substitutes": [
+        "garlic"
+      ]
     },
     {
       "id": "onion_powder_canonical",
@@ -20442,7 +22984,9 @@
         "dried onion powder",
         "granulated onion"
       ],
-      "substitutes": []
+      "substitutes": [
+        "yellow_onion"
+      ]
     },
     {
       "id": "dried_minced_onion",
@@ -20453,7 +22997,10 @@
         "minced dried onion",
         "dehydrated onion"
       ],
-      "substitutes": []
+      "substitutes": [
+        "onion_powder_canonical",
+        "yellow_onion"
+      ]
     },
     {
       "id": "celery_salt",
@@ -20463,7 +23010,9 @@
       "aliases": [
         "ground celery salt"
       ],
-      "substitutes": []
+      "substitutes": [
+        "celery_seed"
+      ]
     },
     {
       "id": "celery_seed",
@@ -20473,7 +23022,9 @@
       "aliases": [
         "whole celery seed"
       ],
-      "substitutes": []
+      "substitutes": [
+        "celery_salt"
+      ]
     },
     {
       "id": "yellow_mustard_seed",
@@ -20483,7 +23034,10 @@
       "aliases": [
         "white mustard seed"
       ],
-      "substitutes": []
+      "substitutes": [
+        "mustard_seed",
+        "brown_mustard_seed"
+      ]
     },
     {
       "id": "brown_mustard_seed",
@@ -20494,7 +23048,10 @@
         "indian mustard seed",
         "rai"
       ],
-      "substitutes": []
+      "substitutes": [
+        "yellow_mustard_seed",
+        "mustard_seed"
+      ]
     },
     {
       "id": "black_mustard_seed",
@@ -20504,7 +23061,10 @@
       "aliases": [
         "kali sarson"
       ],
-      "substitutes": []
+      "substitutes": [
+        "brown_mustard_seed",
+        "mustard_seed"
+      ]
     },
     {
       "id": "dill_seed",
@@ -20514,7 +23074,10 @@
       "aliases": [
         "dill seed whole"
       ],
-      "substitutes": []
+      "substitutes": [
+        "caraway",
+        "celery_seed"
+      ]
     },
     {
       "id": "ceylon_cinnamon",
@@ -20525,7 +23088,9 @@
         "true cinnamon",
         "sri lankan cinnamon"
       ],
-      "substitutes": []
+      "substitutes": [
+        "cinnamon_ground"
+      ]
     },
     {
       "id": "cassia_cinnamon",
@@ -20535,7 +23100,9 @@
       "aliases": [
         "chinese cinnamon"
       ],
-      "substitutes": []
+      "substitutes": [
+        "cinnamon_ground"
+      ]
     },
     {
       "id": "vietnamese_cinnamon",
@@ -20545,7 +23112,9 @@
       "aliases": [
         "saigon cinnamon"
       ],
-      "substitutes": []
+      "substitutes": [
+        "cinnamon_ground"
+      ]
     },
     {
       "id": "whole_allspice",
@@ -20556,7 +23125,9 @@
         "allspice berries",
         "pimento berries"
       ],
-      "substitutes": []
+      "substitutes": [
+        "allspice"
+      ]
     },
     {
       "id": "crystallized_ginger",
@@ -20578,7 +23149,9 @@
         "five spice powder",
         "wu xiang fen"
       ],
-      "substitutes": []
+      "substitutes": [
+        "five_spice"
+      ]
     },
     {
       "id": "jamaican_curry_powder",
@@ -20588,7 +23161,9 @@
       "aliases": [
         "jamaican curry"
       ],
-      "substitutes": []
+      "substitutes": [
+        "curry_powder"
+      ]
     },
     {
       "id": "chaat_masala",
@@ -20658,7 +23233,9 @@
       "aliases": [
         "fajita spice mix"
       ],
-      "substitutes": []
+      "substitutes": [
+        "taco_seasoning"
+      ]
     },
     {
       "id": "ranch_seasoning",
@@ -20720,7 +23297,9 @@
         "pre ground coffee",
         "drip grind coffee"
       ],
-      "substitutes": []
+      "substitutes": [
+        "espresso_coffee"
+      ]
     },
     {
       "id": "espresso_coffee",
@@ -20732,7 +23311,9 @@
         "espresso beans",
         "espresso ground"
       ],
-      "substitutes": []
+      "substitutes": [
+        "coffee"
+      ]
     },
     {
       "id": "decaf_coffee",
@@ -20742,7 +23323,9 @@
       "aliases": [
         "decaffeinated coffee"
       ],
-      "substitutes": []
+      "substitutes": [
+        "coffee"
+      ]
     },
     {
       "id": "chicory_coffee",
@@ -20753,7 +23336,9 @@
         "roasted chicory root",
         "new orleans coffee"
       ],
-      "substitutes": []
+      "substitutes": [
+        "coffee"
+      ]
     },
     {
       "id": "oolong_tea",
@@ -20836,7 +23421,9 @@
       "aliases": [
         "still mineral water"
       ],
-      "substitutes": []
+      "substitutes": [
+        "soda_water"
+      ]
     },
     {
       "id": "grenadine",
@@ -20898,7 +23485,9 @@
         "silver tequila",
         "white tequila"
       ],
-      "substitutes": []
+      "substitutes": [
+        "tequila"
+      ]
     },
     {
       "id": "tequila_reposado",
@@ -20910,7 +23499,9 @@
       "aliases": [
         "rested tequila"
       ],
-      "substitutes": []
+      "substitutes": [
+        "tequila"
+      ]
     },
     {
       "id": "tequila_anejo",
@@ -20922,7 +23513,9 @@
       "aliases": [
         "aged tequila"
       ],
-      "substitutes": []
+      "substitutes": [
+        "tequila"
+      ]
     },
     {
       "id": "bourbon_whiskey",
@@ -20936,7 +23529,9 @@
         "kentucky bourbon",
         "bourbon"
       ],
-      "substitutes": []
+      "substitutes": [
+        "whiskey"
+      ]
     },
     {
       "id": "scotch_whisky",
@@ -20951,7 +23546,9 @@
         "single malt scotch",
         "blended scotch"
       ],
-      "substitutes": []
+      "substitutes": [
+        "whiskey"
+      ]
     },
     {
       "id": "japanese_whisky",
@@ -20964,7 +23561,9 @@
       "aliases": [
         "japanese whiskey"
       ],
-      "substitutes": []
+      "substitutes": [
+        "whiskey"
+      ]
     },
     {
       "id": "canadian_whisky",
@@ -20978,7 +23577,9 @@
         "canadian whiskey",
         "rye canadian"
       ],
-      "substitutes": []
+      "substitutes": [
+        "whiskey"
+      ]
     },
     {
       "id": "aquavit",
@@ -21238,7 +23839,10 @@
       "aliases": [
         "hickory smoke flavoring"
       ],
-      "substitutes": []
+      "substitutes": [
+        "liquid_smoke_mesquite",
+        "smoked_paprika"
+      ]
     },
     {
       "id": "liquid_smoke_mesquite",
@@ -21248,7 +23852,9 @@
       "aliases": [
         "mesquite smoke flavoring"
       ],
-      "substitutes": []
+      "substitutes": [
+        "liquid_smoke_hickory"
+      ]
     },
     {
       "id": "rose_extract",
