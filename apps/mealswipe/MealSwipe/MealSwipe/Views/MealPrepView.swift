@@ -4,37 +4,79 @@ struct MealPrepView: View {
     @Environment(RecipeStore.self) private var store
     @Environment(SubscriptionManager.self) private var subscriptions
     @State private var showPaywall = false
-    @State private var selectedDay: Int = {
-        let weekday = Calendar.current.component(.weekday, from: Date())
-        return (weekday + 5) % 7 // Convert to Mon=0 index
-    }()
+
+    /// The currently selected date. Drives every meal slot card, the
+    /// weekly summary, the grocery list, and the generate-plan button.
+    /// Defaults to today so the first launch lands on the current day.
+    @State private var selectedDate: Date = Date()
+
     @State private var showRecipePicker = false
     @State private var pickingSlot: MealSlot = .breakfast
     @State private var showGroceryList = false
     @State private var selectedRecipeDetail: Recipe?
 
-    private let days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    /// Confirmation alerts for destructive actions.
+    @State private var showClearWeekAlert = false
+    @State private var showClearAllAlert = false
+
+    /// Monday of the week containing selectedDate.
+    private var visibleWeekStart: Date {
+        RecipeStore.weekStart(for: selectedDate)
+    }
+
+    /// The 7 real Date objects for Mon..Sun of the visible week.
+    private var visibleWeekDates: [Date] {
+        RecipeStore.datesInWeek(containing: selectedDate)
+    }
+
+    /// Localized short weekday labels ("Mon", "Tue", ...).
+    private let weekdaySymbols = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+    /// "This week", "Next week", "Last week", or an explicit date range
+    /// for weeks further out. Used as the header text above the day pills.
+    private var weekLabel: String {
+        let cal = Calendar.current
+        let thisWeekStart = RecipeStore.weekStart(for: Date())
+        let diff = cal.dateComponents([.weekOfYear], from: thisWeekStart, to: visibleWeekStart).weekOfYear ?? 0
+        switch diff {
+        case 0:  return "This week"
+        case 1:  return "Next week"
+        case -1: return "Last week"
+        case 2...: return "In \(diff) weeks"
+        default: return "\(-diff) weeks ago"
+        }
+    }
+
+    private var weekRangeText: String {
+        let fmt = DateFormatter()
+        fmt.dateFormat = "MMM d"
+        let start = visibleWeekDates.first ?? Date()
+        let end = visibleWeekDates.last ?? Date()
+        return "\(fmt.string(from: start)) – \(fmt.string(from: end))"
+    }
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 24) {
                 header
-                if !store.hasMealsPlanned {
+                weekNavigator
+                if !store.hasMealsPlanned(for: visibleWeekStart) {
                     mealPrepEmptyState
                 }
                 weekSelector
                 mealSlots
                 weeklySummary
                 generateButtons
-                Color.clear.frame(height: 20)
+                clearButtons
+                Color.clear.frame(height: 40)
             }
         }
         .background(Color(hex: 0x0F0F0F))
         .sheet(isPresented: $showRecipePicker) {
-            RecipePickerSheet(slot: pickingSlot, dayIndex: selectedDay)
+            RecipePickerSheet(slot: pickingSlot, date: selectedDate)
         }
         .sheet(isPresented: $showGroceryList) {
-            GroceryListView()
+            GroceryListView(weekStart: visibleWeekStart)
         }
         .fullScreenCover(item: $selectedRecipeDetail) { recipe in
             RecipeDetailView(recipe: recipe)
@@ -42,6 +84,73 @@ struct MealPrepView: View {
         .sheet(isPresented: $showPaywall) {
             PaywallView()
         }
+        .alert("Clear this week?", isPresented: $showClearWeekAlert) {
+            Button("Cancel", role: .cancel) {}
+            Button("Clear Week", role: .destructive) {
+                withAnimation {
+                    store.clearWeek(visibleWeekStart)
+                }
+            }
+        } message: {
+            Text("This will remove every meal planned for \(weekRangeText). You can't undo this.")
+        }
+        .alert("Clear all meal plans?", isPresented: $showClearAllAlert) {
+            Button("Cancel", role: .cancel) {}
+            Button("Clear Everything", role: .destructive) {
+                withAnimation {
+                    store.clearAllMealPlans()
+                }
+            }
+        } message: {
+            Text("This wipes every meal planned across every week — past, present, and future. You can't undo this.")
+        }
+    }
+
+    // MARK: - Week navigator (prev / this week / next)
+
+    private var weekNavigator: some View {
+        HStack(spacing: 12) {
+            Button {
+                Haptics.light()
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                    if let newDate = Calendar.current.date(byAdding: .weekOfYear, value: -1, to: selectedDate) {
+                        selectedDate = newDate
+                    }
+                }
+            } label: {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 34, height: 34)
+                    .background(Circle().fill(Color(hex: 0x1A1A1A)))
+            }
+
+            VStack(spacing: 2) {
+                Text(weekLabel)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+                Text(weekRangeText)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color(hex: 0x888888))
+            }
+            .frame(maxWidth: .infinity)
+
+            Button {
+                Haptics.light()
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                    if let newDate = Calendar.current.date(byAdding: .weekOfYear, value: 1, to: selectedDate) {
+                        selectedDate = newDate
+                    }
+                }
+            } label: {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 34, height: 34)
+                    .background(Circle().fill(Color(hex: 0x1A1A1A)))
+            }
+        }
+        .padding(.horizontal, 16)
     }
 
     // MARK: - Header
@@ -81,36 +190,56 @@ struct MealPrepView: View {
         .padding(.horizontal, 16)
     }
 
-    // MARK: - Week Selector
+    // MARK: - Day selector — one pill per day with real date
 
     private var weekSelector: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                ForEach(0..<7, id: \.self) { index in
-                    Button {
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
-                            selectedDay = index
-                        }
-                    } label: {
-                        VStack(spacing: 4) {
-                            Text(days[index])
-                                .font(.system(size: 13, weight: .medium))
-                                .minimumScaleFactor(0.8)
-                            let plan = store.weekPlan[index]
-                            let count = plan.allRecipeIDs.count
-                            Text("\(count)/3")
-                                .font(.system(size: 11))
-                                .foregroundStyle(selectedDay == index ? .white.opacity(0.8) : Color(hex: 0x666666))
-                        }
-                        .frame(width: 52, height: 56)
-                        .background(selectedDay == index ? Color(hex: 0xFF6B35) : Color(hex: 0x1A1A1A))
-                        .foregroundStyle(selectedDay == index ? .white : Color(hex: 0x888888))
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .scaleEffect(selectedDay == index ? 1.05 : 1.0)
-                    }
+                ForEach(Array(visibleWeekDates.enumerated()), id: \.offset) { idx, date in
+                    dayPill(date: date, weekdayLabel: weekdaySymbols[idx])
                 }
             }
             .padding(.horizontal, 16)
+        }
+    }
+
+    private func dayPill(date: Date, weekdayLabel: String) -> some View {
+        let isSelected = Calendar.current.isDate(date, inSameDayAs: selectedDate)
+        let isToday = Calendar.current.isDateInToday(date)
+        let plan = store.plan(for: date)
+        let count = plan.allRecipeIDs.count
+        let dayNumber = Calendar.current.component(.day, from: date)
+
+        return Button {
+            Haptics.light()
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
+                selectedDate = date
+            }
+        } label: {
+            VStack(spacing: 2) {
+                Text(weekdayLabel)
+                    .font(.system(size: 11, weight: .semibold))
+                    .minimumScaleFactor(0.8)
+                Text("\(dayNumber)")
+                    .font(.system(size: 18, weight: .bold))
+                Text("\(count)/3")
+                    .font(.system(size: 10))
+                    .foregroundStyle(isSelected ? .white.opacity(0.85) : Color(hex: 0x666666))
+            }
+            .frame(width: 52, height: 68)
+            .background(
+                ZStack {
+                    (isSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x1A1A1A))
+                    if isToday && !isSelected {
+                        // Subtle ring around today when it's not selected
+                        RoundedRectangle(cornerRadius: 12)
+                            .strokeBorder(Color(hex: 0xFF6B35).opacity(0.5), lineWidth: 1.5)
+                    }
+                }
+            )
+            .foregroundStyle(isSelected ? .white : Color(hex: 0xAAAAAA))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .scaleEffect(isSelected ? 1.05 : 1.0)
         }
     }
 
@@ -126,7 +255,7 @@ struct MealPrepView: View {
     }
 
     private func mealSlotCard(slot: MealSlot) -> some View {
-        let plan = store.weekPlan[selectedDay]
+        let plan = store.plan(for: selectedDate)
         let recipeID = plan.recipeID(for: slot)
         let recipe = recipeID.flatMap { id in store.allRecipes.first { $0.id == id } }
 
@@ -138,7 +267,7 @@ struct MealPrepView: View {
                 Spacer()
                 if recipe != nil {
                     Button {
-                        store.removeFromMealPlan(day: selectedDay, slot: slot)
+                        store.removeFromMealPlan(date: selectedDate, slot: slot)
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(Color(hex: 0x666666))
@@ -198,7 +327,7 @@ struct MealPrepView: View {
     // MARK: - Weekly Summary
 
     private var weeklySummary: some View {
-        let stats = store.weeklyStats
+        let stats = store.weeklyStats(for: visibleWeekStart)
         return VStack(alignment: .leading, spacing: 12) {
             Text("Weekly Summary")
                 .font(.system(size: 18, weight: .semibold))
@@ -246,7 +375,7 @@ struct MealPrepView: View {
             Button {
                 if subscriptions.canAccessMealPrep {
                     withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
-                        store.generateWeeklyPlan()
+                        store.generateWeeklyPlan(weekStart: visibleWeekStart)
                     }
                 } else {
                     showPaywall = true
@@ -306,6 +435,73 @@ struct MealPrepView: View {
         }
         .padding(.horizontal, 16)
     }
+
+    // MARK: - Clear buttons (this week / all)
+
+    private var clearButtons: some View {
+        VStack(spacing: 10) {
+            HStack(spacing: 10) {
+                if !Calendar.current.isDate(selectedDate, inSameDayAs: Date()) {
+                    Button {
+                        Haptics.light()
+                        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                            selectedDate = Date()
+                        }
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "location")
+                            Text("Jump to today")
+                        }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Color(hex: 0xFF6B35))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(
+                            RoundedRectangle(cornerRadius: 10)
+                                .strokeBorder(Color(hex: 0xFF6B35).opacity(0.4), lineWidth: 1)
+                        )
+                    }
+                }
+
+                if store.hasMealsPlanned(for: visibleWeekStart) {
+                    Button {
+                        Haptics.light()
+                        showClearWeekAlert = true
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "eraser")
+                            Text("Clear week")
+                        }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Color(hex: 0xFFB347))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(
+                            RoundedRectangle(cornerRadius: 10)
+                                .strokeBorder(Color(hex: 0xFFB347).opacity(0.4), lineWidth: 1)
+                        )
+                    }
+                }
+            }
+
+            if store.hasMealsPlanned {
+                Button {
+                    Haptics.light()
+                    showClearAllAlert = true
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "trash")
+                        Text("Clear all meal plans")
+                    }
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Color(hex: 0x888888))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+                }
+            }
+        }
+        .padding(.horizontal, 16)
+    }
 }
 
 // MARK: - Recipe Picker Sheet
@@ -323,7 +519,7 @@ struct RecipePickerSheet: View {
     @Environment(RecipeStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     let slot: MealSlot
-    let dayIndex: Int
+    let date: Date
     @State private var search = ""
     @State private var filterMode: RecipePickerFilter = .all
     @State private var selectedCuisine: String? = nil
@@ -453,7 +649,7 @@ struct RecipePickerSheet: View {
 
                 List(filteredRecipes) { recipe in
                     Button {
-                        store.addToMealPlan(recipeID: recipe.id, day: dayIndex, slot: slot)
+                        store.addToMealPlan(recipeID: recipe.id, date: date, slot: slot)
                         dismiss()
                     } label: {
                         HStack(spacing: 12) {

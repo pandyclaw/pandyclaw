@@ -4,9 +4,16 @@ struct GroceryListView: View {
     @Environment(RecipeStore.self) private var store
     @Environment(SubscriptionManager.self) private var subscriptions
     @Environment(\.dismiss) private var dismiss
+    /// Monday of the week whose grocery list we're displaying. Defaults
+    /// to the current week for callers that don't supply one.
+    let weekStart: Date
     @State private var groceryItems: [GroceryItem] = []
     @State private var initialized = false
     @State private var showPaywall = false
+
+    init(weekStart: Date = RecipeStore.weekStart(for: Date())) {
+        self.weekStart = weekStart
+    }
 
     var body: some View {
         NavigationStack {
@@ -51,7 +58,7 @@ struct GroceryListView: View {
             }
             .onAppear {
                 if !initialized {
-                    groceryItems = store.generateGroceryList()
+                    groceryItems = store.generateGroceryList(for: weekStart)
                     initialized = true
                 }
             }

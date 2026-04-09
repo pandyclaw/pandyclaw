@@ -35,7 +35,14 @@ final class RecipeStore {
     }
     var currentFeedRecipes: [Recipe] = []
     var currentIndex: Int = 0
-    var weekPlan: [DayPlan] = (0..<7).map { DayPlan(id: "day\($0)") }
+
+    /// Meal plans keyed by ISO date string ("yyyy-MM-dd"). A missing key
+    /// means "no meals planned for that day". Storing by date (instead of
+    /// the previous weekday-index array) lets the app keep multiple weeks
+    /// of plans simultaneously — so a user can plan Wednesday of this
+    /// week while also planning Monday of next week, without losing
+    /// either when they navigate between weeks.
+    var mealPlans: [String: DayPlan] = [:]
 
     // Save cap — free tier gets 30 saved recipes
     static let savedRecipeCap = 30
@@ -45,7 +52,39 @@ final class RecipeStore {
     var canSaveRecipe: Bool { isPremium || savedCount < Self.savedRecipeCap }
 
     private let savedKey = "savedRecipeIDs"
-    private let mealPlanKey = "weekMealPlan"
+    /// New key; old `weekMealPlan` key is abandoned since the format
+    /// changed from [DayPlan] to [String: DayPlan]. Pre-launch so there
+    /// is no production data to migrate.
+    private let mealPlansKey = "mealPlansByDate"
+
+    // MARK: - Date helpers for meal plans
+
+    /// ISO date key used to index into mealPlans.
+    static func dayKey(for date: Date) -> String {
+        let fmt = ISO8601DateFormatter()
+        fmt.formatOptions = [.withFullDate]
+        fmt.timeZone = .current
+        return fmt.string(from: date)
+    }
+
+    /// Monday of the calendar week containing the given date. Uses the
+    /// user's current calendar so it respects locale (some regions start
+    /// the week on Sunday — we force Monday for consistency because the
+    /// MealPrep UI shows Mon–Sun).
+    static func weekStart(for date: Date) -> Date {
+        var cal = Calendar(identifier: .gregorian)
+        cal.firstWeekday = 2 // 1=Sun, 2=Mon
+        let comps = cal.dateComponents([.yearForWeekOfYear, .weekOfYear], from: date)
+        return cal.date(from: comps) ?? date
+    }
+
+    /// Array of 7 dates starting at Monday of the given date's week.
+    static func datesInWeek(containing date: Date) -> [Date] {
+        let start = weekStart(for: date)
+        return (0..<7).compactMap {
+            Calendar(identifier: .gregorian).date(byAdding: .day, value: $0, to: start)
+        }
+    }
 
     init() {
         loadRecipes()
@@ -209,19 +248,36 @@ final class RecipeStore {
 
     // MARK: - Meal Prep
 
-    func addToMealPlan(recipeID: String, day: Int, slot: MealSlot) {
-        guard day >= 0, day < 7 else { return }
-        weekPlan[day].setRecipe(recipeID, for: slot)
+    /// Returns the DayPlan for a given date. If no plan exists for that
+    /// date, returns an empty placeholder (not persisted until mutated).
+    func plan(for date: Date) -> DayPlan {
+        let key = Self.dayKey(for: date)
+        return mealPlans[key] ?? DayPlan(id: key)
+    }
+
+    func addToMealPlan(recipeID: String, date: Date, slot: MealSlot) {
+        let key = Self.dayKey(for: date)
+        var plan = mealPlans[key] ?? DayPlan(id: key)
+        plan.setRecipe(recipeID, for: slot)
+        mealPlans[key] = plan
         persistMealPlan()
     }
 
-    func removeFromMealPlan(day: Int, slot: MealSlot) {
-        guard day >= 0, day < 7 else { return }
-        weekPlan[day].setRecipe(nil, for: slot)
+    func removeFromMealPlan(date: Date, slot: MealSlot) {
+        let key = Self.dayKey(for: date)
+        guard var plan = mealPlans[key] else { return }
+        plan.setRecipe(nil, for: slot)
+        if plan.allRecipeIDs.isEmpty {
+            mealPlans.removeValue(forKey: key)
+        } else {
+            mealPlans[key] = plan
+        }
         persistMealPlan()
     }
 
-    func generateWeeklyPlan() {
+    /// Auto-generate a week of meals starting from the given Monday.
+    /// Overwrites any existing plans for that week's 7 days.
+    func generateWeeklyPlan(weekStart: Date) {
         let healthy = allRecipes.filter { $0.moodCategory == .healthy }.shuffled()
         let quick = allRecipes.filter { $0.moodCategory == .quick }.shuffled()
         let comforting = allRecipes.filter { $0.moodCategory == .comforting }.shuffled()
@@ -233,34 +289,37 @@ final class RecipeStore {
             pool.first { !usedIDs.contains($0.id) }
         }
 
-        for day in 0..<7 {
-            // Breakfast → quick recipes
+        let dates = Self.datesInWeek(containing: weekStart)
+        for (dayIndex, date) in dates.enumerated() {
             let breakfast = pick(from: quick) ?? quick.first
             if let b = breakfast { usedIDs.insert(b.id) }
 
-            // Lunch → healthy recipes
             let lunch = pick(from: healthy) ?? healthy.first
             if let l = lunch { usedIDs.insert(l.id) }
 
-            // Dinner → alternate comforting / adventurous
-            let dinnerPool = day % 2 == 0 ? comforting : adventurous
+            let dinnerPool = dayIndex % 2 == 0 ? comforting : adventurous
             let dinner = pick(from: dinnerPool) ?? comforting.first ?? adventurous.first
             if let d = dinner { usedIDs.insert(d.id) }
 
-            weekPlan[day].setRecipe(breakfast?.id, for: .breakfast)
-            weekPlan[day].setRecipe(lunch?.id, for: .lunch)
-            weekPlan[day].setRecipe(dinner?.id, for: .dinner)
+            let key = Self.dayKey(for: date)
+            var plan = DayPlan(id: key)
+            plan.setRecipe(breakfast?.id, for: .breakfast)
+            plan.setRecipe(lunch?.id, for: .lunch)
+            plan.setRecipe(dinner?.id, for: .dinner)
+            mealPlans[key] = plan
         }
         persistMealPlan()
     }
 
-    var weeklyStats: (totalCalories: Int, totalPrepTime: Int, uniqueIngredients: Int, mealsPlanned: Int) {
+    /// Stats for a specific week (Monday..Sunday of the given week).
+    func weeklyStats(for weekStart: Date) -> (totalCalories: Int, totalPrepTime: Int, uniqueIngredients: Int, mealsPlanned: Int) {
         var calories = 0
         var prepTime = 0
         var ingredients: Set<String> = []
         var meals = 0
 
-        for plan in weekPlan {
+        for date in Self.datesInWeek(containing: weekStart) {
+            let plan = self.plan(for: date)
             for recipeID in plan.allRecipeIDs {
                 if let recipe = allRecipes.first(where: { $0.id == recipeID }) {
                     calories += recipe.nutrition.calories
@@ -275,10 +334,32 @@ final class RecipeStore {
         return (calories, prepTime, ingredients.count, meals)
     }
 
-    func generateGroceryList() -> [GroceryItem] {
+    /// True if the given week has any meals scheduled.
+    func hasMealsPlanned(for weekStart: Date) -> Bool {
+        Self.datesInWeek(containing: weekStart)
+            .contains { !plan(for: $0).allRecipeIDs.isEmpty }
+    }
+
+    /// Clear all meals in the given week. The user confirms this in UI.
+    func clearWeek(_ weekStart: Date) {
+        for date in Self.datesInWeek(containing: weekStart) {
+            mealPlans.removeValue(forKey: Self.dayKey(for: date))
+        }
+        persistMealPlan()
+    }
+
+    /// Wipe every meal plan across every week. User confirms in UI.
+    func clearAllMealPlans() {
+        mealPlans.removeAll()
+        persistMealPlan()
+    }
+
+    /// Grocery list compiled from the given week's plans.
+    func generateGroceryList(for weekStart: Date) -> [GroceryItem] {
         var combined: [String: (amount: String, unit: String, category: GroceryCategory)] = [:]
 
-        for plan in weekPlan {
+        for date in Self.datesInWeek(containing: weekStart) {
+            let plan = self.plan(for: date)
             for recipeID in plan.allRecipeIDs {
                 guard let recipe = allRecipes.first(where: { $0.id == recipeID }) else { continue }
                 for ingredient in recipe.ingredients {
@@ -303,16 +384,16 @@ final class RecipeStore {
     }
 
     private func persistMealPlan() {
-        if let data = try? JSONEncoder().encode(weekPlan) {
-            UserDefaults.standard.set(data, forKey: mealPlanKey)
+        if let data = try? JSONEncoder().encode(mealPlans) {
+            UserDefaults.standard.set(data, forKey: mealPlansKey)
         }
     }
 
     private func loadMealPlan() {
-        guard let data = UserDefaults.standard.data(forKey: mealPlanKey),
-              let plan = try? JSONDecoder().decode([DayPlan].self, from: data),
-              plan.count == 7 else { return }
-        weekPlan = plan
+        guard let data = UserDefaults.standard.data(forKey: mealPlansKey),
+              let decoded = try? JSONDecoder().decode([String: DayPlan].self, from: data)
+        else { return }
+        mealPlans = decoded
     }
 
     func resetSavedRecipes() {
@@ -320,13 +401,15 @@ final class RecipeStore {
         persistSavedIDs()
     }
 
+    /// Wipe every meal plan across every week. Matches clearAllMealPlans
+    /// (kept as an alias so older Settings code compiles).
     func resetMealPlans() {
-        weekPlan = (0..<7).map { DayPlan(id: "day\($0)") }
-        persistMealPlan()
+        clearAllMealPlans()
     }
 
+    /// True if any meal is planned on any date across all stored weeks.
     var hasMealsPlanned: Bool {
-        weekPlan.contains { !$0.allRecipeIDs.isEmpty }
+        mealPlans.values.contains { !$0.allRecipeIDs.isEmpty }
     }
 
     // MARK: - Tonight Mode
