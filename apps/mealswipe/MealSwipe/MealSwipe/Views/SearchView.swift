@@ -7,6 +7,7 @@ struct SearchView: View {
     @State private var selectedRecipe: Recipe?
     @State private var byIngredient: Bool = false
     @State private var excludedAllergens: Set<String> = []
+    @State private var selectedMealTypes: Set<MealType> = []
     @FocusState private var isSearchFocused: Bool
 
     /// Dietary filters the user can tap to exclude. Each entry maps a
@@ -33,15 +34,21 @@ struct SearchView: View {
     private var filteredRecipes: [Recipe] {
         var pool = store.allRecipes
 
-        // 1. Allergen exclusion — fail-safe. Recipe must have complete
+        // 1. MealType filter — inclusive OR across the set. User can
+        //    pick "Breakfast" + "Brunch" to see both.
+        if !selectedMealTypes.isEmpty {
+            pool = pool.filter { selectedMealTypes.contains($0.effectiveMealType) }
+        }
+
+        // 2. Allergen exclusion — fail-safe. Recipe must have complete
         //    allergen resolution AND must not contain any excluded tag.
         if !excludedAllergens.isEmpty {
             pool = pool.filter { $0.isSafe(avoiding: excludedAllergens) }
         }
 
-        // 2. Text search
+        // 3. Text search
         if searchText.isEmpty {
-            return excludedAllergens.isEmpty ? [] : pool
+            return (excludedAllergens.isEmpty && selectedMealTypes.isEmpty) ? [] : pool
         }
         let query = searchText.lowercased()
         if byIngredient {
@@ -78,6 +85,42 @@ struct SearchView: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 4)
+    }
+
+    /// Horizontal chip bar for the meal-type axis. Orthogonal to the
+    /// dietary bar below — user can combine "Breakfast" with
+    /// "Gluten-Free" for example. Multi-select (inclusive OR): picking
+    /// Breakfast + Brunch shows both.
+    private var mealTypeFilterBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(MealType.allCases.sorted { $0.displayOrder < $1.displayOrder }, id: \.self) { mt in
+                    let isSelected = selectedMealTypes.contains(mt)
+                    Button {
+                        Haptics.light()
+                        withAnimation(.spring(response: 0.3)) {
+                            if isSelected {
+                                selectedMealTypes.remove(mt)
+                            } else {
+                                selectedMealTypes.insert(mt)
+                            }
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text(mt.emoji).font(.system(size: 12))
+                            Text(mt.displayName)
+                                .font(.system(size: 12, weight: .semibold))
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Capsule().fill(isSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A)))
+                        .foregroundStyle(isSelected ? .white : Color(hex: 0xAAAAAA))
+                    }
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 6)
+        }
     }
 
     /// Horizontal chip bar for dietary exclusions. Each chip is a
@@ -125,9 +168,10 @@ struct SearchView: View {
                 Color(hex: 0x0F0F0F).ignoresSafeArea()
 
                 VStack(spacing: 0) {
+                    mealTypeFilterBar
                     dietaryFilterBar
                     ingredientToggleBar
-                if searchText.isEmpty && excludedAllergens.isEmpty {
+                if searchText.isEmpty && excludedAllergens.isEmpty && selectedMealTypes.isEmpty {
                     VStack(spacing: 16) {
                         Image(systemName: "magnifyingglass")
                             .font(.system(size: 48))
