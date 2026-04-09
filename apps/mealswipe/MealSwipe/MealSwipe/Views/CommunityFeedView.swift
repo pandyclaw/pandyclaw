@@ -10,6 +10,10 @@ struct CommunityFeedView: View {
     @State private var hasLoaded = false
     @State private var reportingPostID: String?
     @State private var blockedUserIDs: Set<String> = []
+    /// Seed post currently being viewed in SeedPostDetailSheet (full
+    /// discussion view with nested comments). Identifiable wrapper
+    /// so .sheet(item:) can drive the presentation.
+    @State private var openedSeedPost: SeedCommunity.SeedPost?
 
     /// Posts filtered through local moderation: drops anything the user
     /// has reported or anything posted by a user they've blocked.
@@ -39,31 +43,40 @@ struct CommunityFeedView: View {
                         .padding(.horizontal, 16)
                         .padding(.top, 4)
 
-                        if !visiblePosts.isEmpty {
-                            // Social-proof counter — cheap dopamine, zero backend cost.
-                            socialProofStrip
-                                .padding(.horizontal, 16)
+                        // Social-proof counter — cheap dopamine, zero backend cost.
+                        // Always shown because the seed feed guarantees there's
+                        // always content to react to.
+                        socialProofStrip
+                            .padding(.horizontal, 16)
 
-                            ForEach(visiblePosts) { post in
-                                CommunityPostCard(
-                                    post: post,
-                                    onReact: { reaction in
-                                        react(postID: post.id, reaction: reaction)
-                                    },
-                                    onReport: {
-                                        Haptics.light()
-                                        reportingPostID = post.id
-                                    },
-                                    onBlockUser: {
-                                        Task { await blockUser(post.userID) }
-                                    }
-                                )
+                        // Real posts come first (newest → oldest), then seed
+                        // posts below them. As real users post, seed content
+                        // naturally fades further down the scroll.
+                        ForEach(visiblePosts) { post in
+                            CommunityPostCard(
+                                post: post,
+                                onReact: { reaction in
+                                    react(postID: post.id, reaction: reaction)
+                                },
+                                onReport: {
+                                    Haptics.light()
+                                    reportingPostID = post.id
+                                },
+                                onBlockUser: {
+                                    Task { await blockUser(post.userID) }
+                                }
+                            )
+                            .padding(.horizontal, 16)
+                        }
+
+                        // Seed posts — bundled community content so the feed
+                        // is never empty and always feels active.
+                        ForEach(SeedCommunity.shared.posts) { seedPost in
+                            SeedPostCard(post: seedPost) {
+                                Haptics.light()
+                                openedSeedPost = seedPost
                             }
                             .padding(.horizontal, 16)
-                        } else if hasLoaded {
-                            emptyState
-                                .padding(.horizontal, 16)
-                                .padding(.top, 24)
                         }
                     }
                     .padding(.bottom, 100)
@@ -99,6 +112,9 @@ struct CommunityFeedView: View {
                 // onReported: local filter will drop the post on next render
                 // because LocalModeration.hiddenPostIDs now contains it.
             }
+        }
+        .sheet(item: $openedSeedPost) { seedPost in
+            SeedPostDetailSheet(post: seedPost)
         }
     }
 

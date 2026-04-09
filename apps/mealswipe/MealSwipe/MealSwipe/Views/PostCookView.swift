@@ -338,6 +338,33 @@ struct PostCookView: View {
             return
         }
 
+        // Food photo validation (Vision framework) — catches selfies
+        // and clearly-non-food photos before upload. Fail-open on
+        // Vision errors so we never block a legitimate upload because
+        // of a decoder hiccup. If the user has no photo attached, we
+        // skip the check entirely.
+        if let data = photoData {
+            Task {
+                let result = await FoodPhotoValidator.validate(data)
+                if case .rejected(let reason) = result {
+                    await MainActor.run {
+                        submissionError = reason
+                        Haptics.medium()
+                    }
+                    return
+                }
+                // Photo passed — continue with the normal flow on the
+                // main actor.
+                await MainActor.run {
+                    switch source {
+                    case .catalog: postCatalog()
+                    case .custom:  postCustom()
+                    }
+                }
+            }
+            return
+        }
+
         switch source {
         case .catalog:
             postCatalog()

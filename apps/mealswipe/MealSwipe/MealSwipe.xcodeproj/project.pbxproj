@@ -51,6 +51,11 @@
 		A10056 /* RecipePolish.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20056 /* RecipePolish.swift */; };
 		A10057 /* PhotoSanitizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20057 /* PhotoSanitizer.swift */; };
 		A10058 /* PantryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20058 /* PantryView.swift */; };
+		A10059 /* FoodPhotoValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20059 /* FoodPhotoValidator.swift */; };
+		A10060 /* SeedCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20060 /* SeedCommunity.swift */; };
+		A10061 /* SeedPostCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20061 /* SeedPostCard.swift */; };
+		A10062 /* SeedPostDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20062 /* SeedPostDetailSheet.swift */; };
+		A10063 /* seed-community.json in Resources */ = {isa = PBXBuildFile; fileRef = A20063 /* seed-community.json */; };
 		A10099 /* UnsplashCompliance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20099 /* UnsplashCompliance.swift */; };
 /* End PBXBuildFile section */
 
@@ -98,6 +103,11 @@
 		A20056 /* RecipePolish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePolish.swift; sourceTree = "<group>"; };
 		A20057 /* PhotoSanitizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSanitizer.swift; sourceTree = "<group>"; };
 		A20058 /* PantryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PantryView.swift; sourceTree = "<group>"; };
+		A20059 /* FoodPhotoValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodPhotoValidator.swift; sourceTree = "<group>"; };
+		A20060 /* SeedCommunity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedCommunity.swift; sourceTree = "<group>"; };
+		A20061 /* SeedPostCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedPostCard.swift; sourceTree = "<group>"; };
+		A20062 /* SeedPostDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedPostDetailSheet.swift; sourceTree = "<group>"; };
+		A20063 /* seed-community.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "seed-community.json"; sourceTree = "<group>"; };
 		A20099 /* UnsplashCompliance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsplashCompliance.swift; sourceTree = "<group>"; };
 		A30001 /* MealSwipe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MealSwipe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -169,6 +179,8 @@
 				A20053 /* ContentFilter.swift */,
 				A20056 /* RecipePolish.swift */,
 				A20057 /* PhotoSanitizer.swift */,
+				A20059 /* FoodPhotoValidator.swift */,
+				A20060 /* SeedCommunity.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -200,6 +212,8 @@
 				A20052 /* ReportPostSheet.swift */,
 				A20054 /* ImagePicker.swift */,
 				A20058 /* PantryView.swift */,
+				A20061 /* SeedPostCard.swift */,
+				A20062 /* SeedPostDetailSheet.swift */,
 				A20045 /* RecipePickerSheetSimple.swift */,
 			);
 			path = Views;
@@ -209,6 +223,7 @@
 			isa = PBXGroup;
 			children = (
 				A20010 /* recipes.json */,
+				A20063 /* seed-community.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -275,6 +290,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10010 /* recipes.json in Resources */,
+				A10063 /* seed-community.json in Resources */,
 				A10011 /* Assets.xcassets in Resources */,
 				A10026 /* Configuration.storekit in Resources */,
 			);
@@ -328,6 +344,10 @@
 				A10056 /* RecipePolish.swift in Sources */,
 				A10057 /* PhotoSanitizer.swift in Sources */,
 				A10058 /* PantryView.swift in Sources */,
+				A10059 /* FoodPhotoValidator.swift in Sources */,
+				A10060 /* SeedCommunity.swift in Sources */,
+				A10061 /* SeedPostCard.swift in Sources */,
+				A10062 /* SeedPostDetailSheet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
