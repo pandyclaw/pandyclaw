@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MealSwipe — Your Personal Chef, One Swipe Away</title>
+<meta name="description" content="Discover recipes you'll love — one swipe at a time. 1,500 recipes, smart allergen filters, meal prep, and a pantry that actually works.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="MealSwipe — Your Personal Chef, One Swipe Away">
+<meta property="og:description" content="Discover recipes you'll love — one swipe at a time. 1,500 recipes across 23 cuisines with smart allergen filters.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mealswiped.com">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<meta property="og:image" content="https://images.pexels.com/photos/29173114/pexels-photo-29173114.jpeg?auto=compress&cs=tinysrgb&w=1200">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">MealSwipe</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#dietary">Dietary</a>
+      <a href="#safety">Safety</a>
+      <a href="mailto:hello@mealswiped.com?subject=MealSwipe%20Waitlist" class="nav-cta">Join waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <section class="hero">
+    <div class="hero-text reveal">
+      <h1>Your personal chef, <span>one swipe away</span></h1>
+      <p>Discover recipes you'll love — one swipe at a time. Meal prep your whole week, build smart grocery lists, and find what to cook with what's already in your kitchen.</p>
+      <div class="hero-cta-group">
+        <a href="mailto:hello@mealswiped.com?subject=MealSwipe%20Waitlist" class="btn-primary">
+          Join the waitlist
+        </a>
+        <span class="btn-secondary">Coming soon to iOS</span>
+      </div>
+    </div>
+    <div class="hero-phone reveal reveal-delay-2">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="mini-feed">
+            <div class="mini-card">
+              <div class="mini-card-img" style="background-image: url('https://images.pexels.com/photos/10756648/pexels-photo-10756648.jpeg?auto=compress&cs=tinysrgb&h=350');"></div>
+              <div class="mini-card-body">
+                <h4>Pad Thai</h4>
+                <div class="mini-meta">25 min &middot; Thai &middot; 420 cal</div>
+                <div class="mini-tags"><span class="mini-tag">Quick</span><span class="mini-tag">Gluten-Free</span></div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-img" style="background-image: url('https://images.pexels.com/photos/35479268/pexels-photo-35479268.jpeg?auto=compress&cs=tinysrgb&h=350');"></div>
+              <div class="mini-card-body">
+                <h4>Mediterranean Bowl</h4>
+                <div class="mini-meta">15 min &middot; Mediterranean &middot; 380 cal</div>
+                <div class="mini-tags"><span class="mini-tag">Healthy</span><span class="mini-tag">Vegan</span></div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-img" style="background-image: url('https://images.pexels.com/photos/29683251/pexels-photo-29683251.jpeg?auto=compress&cs=tinysrgb&h=350');"></div>
+              <div class="mini-card-body">
+                <h4>Tiramisu</h4>
+                <div class="mini-meta">40 min &middot; Italian &middot; 450 cal</div>
+                <div class="mini-tags"><span class="mini-tag">Dessert</span><span class="mini-tag">No-Bake</span></div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-img" style="background-image: url('https://images.pexels.com/photos/29173114/pexels-photo-29173114.jpeg?auto=compress&cs=tinysrgb&h=350');"></div>
+              <div class="mini-card-body">
+                <h4>Chicken Tikka Masala</h4>
+                <div class="mini-meta">45 min &middot; Indian &middot; 520 cal</div>
+                <div class="mini-tags"><span class="mini-tag">Comforting</span></div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-img" style="background-image: url('https://images.pexels.com/photos/30591631/pexels-photo-30591631.jpeg?auto=compress&cs=tinysrgb&h=350');"></div>
+              <div class="mini-card-body">
+                <h4>Classic Margarita</h4>
+                <div class="mini-meta">5 min &middot; Mexican &middot; 180 cal</div>
+                <div class="mini-tags"><span class="mini-tag">Drink</span><span class="mini-tag">Quick</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat reveal">
+    <div class="stat-number" data-target="1500">0</div>
+    <div class="stat-label">Curated recipes</div>
+  </div>
+  <div class="stat reveal reveal-delay-1">
+    <div class="stat-number" data-target="23">0</div>
+    <div class="stat-label">World cuisines</div>
+  </div>
+  <div class="stat reveal reveal-delay-2">
+    <div class="stat-number" data-target="13">0</div>
+    <div class="stat-label">Dietary filters</div>
+  </div>
+  <div class="stat reveal reveal-delay-3">
+    <div class="stat-number" data-target="1500">0</div>
+    <div class="stat-label">Ingredients recognized</div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="features" style="padding-bottom: 40px;">
+  <div class="section-label reveal">How it works</div>
+  <h2 class="section-title reveal">Four steps to dinner</h2>
+  <div class="features-grid" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="feature-card reveal" style="text-align: center;">
+      <div class="feature-icon" style="margin: 0 auto 16px; font-size: 32px;">1</div>
+      <h3>Set your needs</h3>
+      <p>Tell us your dietary needs — gluten-free, vegan, nut allergy. We filter everything for you.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1" style="text-align: center;">
+      <div class="feature-icon" style="margin: 0 auto 16px; font-size: 32px;">2</div>
+      <h3>Swipe to discover</h3>
+      <p>Browse recipes one swipe at a time. Right to save, left to skip. Your cookbook fills itself.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2" style="text-align: center;">
+      <div class="feature-icon" style="margin: 0 auto 16px; font-size: 32px;">3</div>
+      <h3>Plan your week</h3>
+      <p>Drag recipes into your meal prep calendar. Auto-generate a balanced week with one tap.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-3" style="text-align: center;">
+      <div class="feature-icon" style="margin: 0 auto 16px; font-size: 32px;">4</div>
+      <h3>Shop &amp; cook</h3>
+      <p>One-tap grocery list, pantry-aware. Then step-by-step cooking mode with built-in timer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features" style="padding-top: 40px;">
+  <div class="section-label reveal">Features</div>
+  <h2 class="section-title reveal">Everything you need to cook with confidence</h2>
+  <p class="section-desc reveal">From discovering your next favorite recipe to checking off every item at the grocery store.</p>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">👆</div>
+      <h3>Swipe to discover</h3>
+      <p>Browse recipes like dating — swipe right to save, left to skip. Filter by mood (Healthy, Adventurous, Comforting, Quick) or meal type (Breakfast, Lunch, Dinner, Dessert, Drinks).</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">📅</div>
+      <h3>Meal prep made easy</h3>
+      <p>Plan your whole week in minutes. Auto-generate a balanced plan with one tap, or handpick each meal. Navigate between weeks and see nutrition at a glance.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🛒</div>
+      <h3>Smart grocery lists</h3>
+      <p>Automatically consolidated from your meal plan — organized by category, quantities combined, pantry staples filtered out. Check off as you shop.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">🥘</div>
+      <h3>My Pantry</h3>
+      <p>Add what you have from our 1,500-ingredient dictionary. We find recipes you can cook right now — with smart matching that knows roma tomatoes count when you have tomatoes.</p>
+    </div>
+    <div class="feature-card wide reveal">
+      <div>
+        <div class="feature-icon">⚠️</div>
+        <h3>Allergen intelligence</h3>
+        <p>Every recipe is analyzed ingredient-by-ingredient against a canonical allergen database. Not hand-labels — real computed analysis. Gluten-free means actually gluten-free.</p>
+      </div>
+      <div class="feature-visual">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="sc-tag sc-tag-green">Gluten-Free</span>
+          <span class="sc-tag sc-tag-green">Dairy-Free</span>
+          <span class="sc-tag sc-tag-green">Vegan</span>
+          <span class="sc-tag sc-tag-green">Vegetarian</span>
+          <span class="sc-tag sc-tag-orange">Nut-Free</span>
+          <span class="sc-tag sc-tag-orange">Egg-Free</span>
+          <span class="sc-tag sc-tag-blue">Shellfish-Free</span>
+          <span class="sc-tag sc-tag-blue">Fish-Free</span>
+          <span class="sc-tag sc-tag-orange">Soy-Free</span>
+          <span class="sc-tag sc-tag-blue">Sesame-Free</span>
+          <span class="sc-tag sc-tag-orange">Pork-Free</span>
+          <span class="sc-tag sc-tag-blue">Alcohol-Free</span>
+          <span class="sc-tag sc-tag-green">Beef-Free</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">13 dietary filters backed by ingredient-level analysis</p>
+      </div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">👩‍🍳</div>
+      <h3>Step-by-step cooking</h3>
+      <p>Full-screen cooking mode with built-in timer. Share recipes with your household or the community.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-icon">👥</div>
+      <h3>Community</h3>
+      <p>Share your cooks, react with fire/heart/chef, comment, and discover what others are making. Content-filtered and moderated.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPE SHOWCASE -->
+<section class="showcase" id="recipes">
+  <div class="showcase-inner">
+    <div class="section-label reveal">Browse by meal type</div>
+    <h2 class="section-title reveal">From breakfast to dessert</h2>
+  </div>
+  <div class="showcase-scroll">
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/22882256/pexels-photo-22882256.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍳</span></div>
+      <div class="showcase-body">
+        <h4>Breakfast</h4>
+        <div class="sc-meta">111 recipes &middot; Eggs, pancakes, oats, pastries</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-orange">Morning fuel</span></div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/31793136/pexels-photo-31793136.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🥐</span></div>
+      <div class="showcase-body">
+        <h4>Brunch</h4>
+        <div class="sc-meta">52 recipes &middot; Frittatas, quiches, baked eggs</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-orange">Weekend vibes</span></div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/8165371/pexels-photo-8165371.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🥗</span></div>
+      <div class="showcase-body">
+        <h4>Lunch</h4>
+        <div class="sc-meta">115 recipes &middot; Salads, soups, grain bowls</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-green">Light &amp; fresh</span></div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/30112336/pexels-photo-30112336.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍽️</span></div>
+      <div class="showcase-body">
+        <h4>Dinner</h4>
+        <div class="sc-meta">857 recipes &middot; Mains from 23 cuisines</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-blue">The main event</span></div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/31336127/pexels-photo-31336127.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍰</span></div>
+      <div class="showcase-body">
+        <h4>Dessert</h4>
+        <div class="sc-meta">199 recipes &middot; Cakes, cookies, frozen treats</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-orange">Sweet tooth</span></div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/29006837/pexels-photo-29006837.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍹</span></div>
+      <div class="showcase-body">
+        <h4>Drinks</h4>
+        <div class="sc-meta">55 recipes &middot; Smoothies, cocktails, lattes</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-blue">Sip something</span></div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/34279947/pexels-photo-34279947.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🥨</span></div>
+      <div class="showcase-body">
+        <h4>Snacks</h4>
+        <div class="sc-meta">106 recipes &middot; Appetizers, dips, bites</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-orange">Quick bites</span></div>
+      </div>
+    </div>
+    <!-- Duplicate set for seamless loop -->
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/22882256/pexels-photo-22882256.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍳</span></div>
+      <div class="showcase-body">
+        <h4>Breakfast</h4>
+        <div class="sc-meta">111 recipes &middot; Eggs, pancakes, oats, pastries</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-orange">Morning fuel</span></div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/31793136/pexels-photo-31793136.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🥐</span></div>
+      <div class="showcase-body">
+        <h4>Brunch</h4>
+        <div class="sc-meta">52 recipes &middot; Frittatas, quiches, baked eggs</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-orange">Weekend vibes</span></div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/8165371/pexels-photo-8165371.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🥗</span></div>
+      <div class="showcase-body">
+        <h4>Lunch</h4>
+        <div class="sc-meta">115 recipes &middot; Salads, soups, grain bowls</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-green">Light &amp; fresh</span></div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/30112336/pexels-photo-30112336.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍽️</span></div>
+      <div class="showcase-body">
+        <h4>Dinner</h4>
+        <div class="sc-meta">857 recipes &middot; Mains from 23 cuisines</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-blue">The main event</span></div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/31336127/pexels-photo-31336127.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍰</span></div>
+      <div class="showcase-body">
+        <h4>Dessert</h4>
+        <div class="sc-meta">199 recipes &middot; Cakes, cookies, frozen treats</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-orange">Sweet tooth</span></div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/29006837/pexels-photo-29006837.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍹</span></div>
+      <div class="showcase-body">
+        <h4>Drinks</h4>
+        <div class="sc-meta">55 recipes &middot; Smoothies, cocktails, lattes</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-blue">Sip something</span></div>
+      </div>
+    </div>
+    <div class="showcase-card">
+      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/34279947/pexels-photo-34279947.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🥨</span></div>
+      <div class="showcase-body">
+        <h4>Snacks</h4>
+        <div class="sc-meta">106 recipes &middot; Appetizers, dips, bites</div>
+        <div class="sc-tags"><span class="sc-tag sc-tag-orange">Quick bites</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIETARY -->
+<section class="dietary" id="dietary">
+  <div class="section-label reveal">Dietary needs</div>
+  <h2 class="section-title reveal">Cook for the way you eat</h2>
+  <p class="section-desc reveal">Every recipe is ingredient-analyzed, not hand-labeled. Filter with confidence.</p>
+  <div class="dietary-grid">
+    <div class="dietary-chip reveal">
+      <div class="chip-emoji">🌾</div>
+      <div class="chip-label">Gluten-Free</div>
+    </div>
+    <div class="dietary-chip reveal reveal-delay-1">
+      <div class="chip-emoji">🥛</div>
+      <div class="chip-label">Dairy-Free</div>
+    </div>
+    <div class="dietary-chip reveal reveal-delay-2">
+      <div class="chip-emoji">🌱</div>
+      <div class="chip-label">Vegan</div>
+    </div>
+    <div class="dietary-chip reveal reveal-delay-3">
+      <div class="chip-emoji">🥬</div>
+      <div class="chip-label">Vegetarian</div>
+    </div>
+    <div class="dietary-chip reveal">
+      <div class="chip-emoji">🥜</div>
+      <div class="chip-label">Nut-Free</div>
+    </div>
+    <div class="dietary-chip reveal reveal-delay-1">
+      <div class="chip-emoji">🥚</div>
+      <div class="chip-label">Egg-Free</div>
+    </div>
+    <div class="dietary-chip reveal reveal-delay-2">
+      <div class="chip-emoji">🐚</div>
+      <div class="chip-label">Shellfish-Free</div>
+    </div>
+    <div class="dietary-chip reveal reveal-delay-3">
+      <div class="chip-emoji">🐟</div>
+      <div class="chip-label">Fish-Free</div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="safety" id="safety">
+  <div class="section-label reveal">Safety &amp; trust</div>
+  <h2 class="section-title reveal" style="margin-bottom: 24px;">We take content seriously</h2>
+  <div class="safety-card reveal">
+    <div class="safety-icon">🛡️</div>
+    <div>
+      <h3>Content-filtered community</h3>
+      <p>Every user post, comment, and reply runs through our content filter before it appears. Users can report and block. Community guidelines are strictly enforced. We built the tools Apple requires for user-generated content — and then went further.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2 class="reveal">Ready to swipe?</h2>
+  <p class="reveal">MealSwipe is coming soon to iOS. Join the waitlist to be the first to know.</p>
+  <a href="mailto:hello@mealswiped.com?subject=MealSwipe%20Waitlist" class="btn-primary reveal reveal-delay-1" style="font-size: 18px; padding: 18px 40px;">
+    Join the waitlist
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">MealSwipe</div>
+      <p class="footer-desc">Your personal chef, one swipe away. 1,500 recipes, smart meal prep, and a pantry that actually understands what you have.</p>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul class="footer-links">
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-of-service.html">Terms of Service</a></li>
+        <li><a href="community-guidelines.html">Community Guidelines</a></li>
+        <li><a href="dmca-policy.html">DMCA Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="mailto:hello@mealswiped.com">hello@mealswiped.com</a></li>
+        <li><a href="mailto:privacy@mealswiped.com">privacy@mealswiped.com</a></li>
+        <li><a href="mailto:report@mealswiped.com">report@mealswiped.com</a></li>
+        <li><a href="mailto:legal@mealswiped.com">legal@mealswiped.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 AXIS TECHNOLOGIES LLC &middot; d/b/a MealSwipe
+  </div>
+</footer>
+
+<!-- SCROLL REVEAL + COUNTER ANIMATION (minimal JS) -->
+<script>
+// Intersection Observer for scroll-reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animated counters
+      if (entry.target.querySelector('[data-target]')) {
+        const el = entry.target.querySelector('[data-target]');
+        const target = parseInt(el.dataset.target);
+        const suffix = target >= 1500 ? '+' : '';
+        let current = 0;
+        const step = Math.ceil(target / 40);
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = current.toLocaleString() + suffix;
+        }, 30);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
