@@ -701,7 +701,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free",
       "vegan",
@@ -776,7 +775,6 @@
     ],
     "tags": [
       "risotto",
-      "vegetarian",
       "mushroom"
     ],
     "imageName": "risotto-funghi",
@@ -1244,7 +1242,6 @@
     "rating": 4.2,
     "isTrending": false,
     "dietaryTags": [
-      "dairy-free",
       "gluten-free",
       "halal",
       "low-carb",
@@ -1336,7 +1333,6 @@
     "isTrending": false,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free",
       "vegetarian"
@@ -2878,7 +2874,7 @@
       "yellow_onion",
       "olive_oil",
       "provolone",
-      "breadcrumbs"
+      "italian_breadcrumbs"
     ],
     "computedAllergens": [
       "animal_product",
@@ -3056,7 +3052,7 @@
       "pork_loin",
       "panko",
       "egg",
-      "hot_sauce",
+      "tonkatsu_sauce",
       "cabbage"
     ],
     "computedAllergens": [
@@ -3332,7 +3328,8 @@
     "computedCanonicalIDs": [
       "octopus",
       "dashi",
-      "hot_sauce",
+      "takoyaki_sauce",
+      "okonomiyaki_sauce",
       "mayonnaise",
       "bonito_flakes"
     ],
@@ -3794,7 +3791,7 @@
       "cabbage",
       "okonomiyaki_mix",
       "pork_belly",
-      "hot_sauce",
+      "okonomiyaki_sauce",
       "mayonnaise"
     ],
     "computedAllergens": [
@@ -4872,7 +4869,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "low-carb",
       "nut-free"
@@ -5974,7 +5970,7 @@
     "ratingCount": 1961,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Chilaquiles_at_the_Grand_Cantina%2C_Windsor%2C_Ontario%2C_2025-09-01_04.jpg/1600px-Chilaquiles_at_the_Grand_Cantina%2C_Windsor%2C_Ontario%2C_2025-09-01_04.jpg",
     "computedCanonicalIDs": [
-      "corn",
+      "tortilla_chips",
       "salsa",
       "egg",
       "queso_fresco",
@@ -6837,7 +6833,6 @@
     ],
     "tags": [
       "tamales",
-      "vegetarian",
       "celebration"
     ],
     "imageName": "tamales",
@@ -7297,7 +7292,6 @@
     "rating": 4.4,
     "isTrending": false,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
@@ -7665,7 +7659,6 @@
     "rating": 4.5,
     "isTrending": false,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "halal",
       "nut-free"
@@ -7754,7 +7747,6 @@
     "rating": 4.3,
     "isTrending": false,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "nut-free"
     ],
@@ -8652,7 +8644,6 @@
     "isTrending": false,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free",
       "vegetarian"
@@ -9476,7 +9467,6 @@
     "rating": 4.7,
     "isTrending": false,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "halal",
       "low-carb",
@@ -10397,9 +10387,7 @@
       "egg-free",
       "gluten-free",
       "halal",
-      "nut-free",
-      "vegan",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 1018,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/MaLaTang.JPG/1600px-MaLaTang.JPG",
@@ -10470,8 +10458,7 @@
     ],
     "tags": [
       "noodles",
-      "celebration",
-      "vegetarian"
+      "celebration"
     ],
     "imageName": "longevity-noodles",
     "unsplashQuery": "longevity noodles stir fried mushroom oyster sauce Chinese",
@@ -10673,7 +10660,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 2372,
@@ -10924,7 +10910,6 @@
       "Season and serve as a main dish with steamed rice for Chinese New Year or any occasion."
     ],
     "tags": [
-      "vegetarian",
       "chinese-new-year",
       "healthy"
     ],
@@ -11124,13 +11109,11 @@
     "rating": 4.4,
     "isTrending": false,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
       "low-carb",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 1028,
@@ -11138,7 +11121,7 @@
     "computedCanonicalIDs": [
       "water_spinach",
       "half_and_half",
-      "tofu",
+      "fermented_red_tofu",
       "garlic",
       "vegetable_oil",
       "salt"
@@ -11933,12 +11916,10 @@
     "rating": 4.6,
     "isTrending": false,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 1429,
@@ -12211,6 +12192,7 @@
     "ratingCount": 894,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/3_types_of_lentil.png/1600px-3_types_of_lentil.png",
     "computedCanonicalIDs": [
+      "yellow_lentils",
       "moong_dal",
       "butter_clarified",
       "cumin_seed",
@@ -12378,10 +12360,8 @@
     "rating": 4.6,
     "isTrending": false,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 1055,
@@ -12559,12 +12539,9 @@
     "rating": 4.7,
     "isTrending": false,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 1242,
@@ -13023,7 +13000,7 @@
       "chickpeas_canned",
       "tomato",
       "chana_masala_powder",
-      "mango",
+      "amchur",
       "vegetable_oil"
     ],
     "computedAllergens": [],
@@ -13463,6 +13440,7 @@
       "white_fish",
       "mackerel",
       "coconut_milk",
+      "kokum",
       "tamarind",
       "kerala_fish_curry_powder",
       "curry_leaves"
@@ -13911,7 +13889,7 @@
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/6/63/Dall_Khichdi.jpg",
     "computedCanonicalIDs": [
       "basmati_rice",
-      "lentil_green",
+      "yellow_lentils",
       "turmeric",
       "butter_clarified",
       "cumin_seed"
@@ -14080,7 +14058,6 @@
     "isTrending": false,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "nut-free",
       "vegetarian"
     ],
@@ -14800,7 +14777,6 @@
     "isTrending": false,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal",
       "low-carb",
       "nut-free"
@@ -14999,7 +14975,7 @@
       "beef_brisket",
       "salt",
       "pepper_black",
-      "garlic",
+      "garlic_powder_canonical",
       "vinegar_cider"
     ],
     "computedAllergens": [
@@ -15077,7 +15053,6 @@
     "rating": 4.1,
     "isTrending": false,
     "dietaryTags": [
-      "gluten-free",
       "halal",
       "low-carb",
       "nut-free"
@@ -15259,7 +15234,6 @@
     "rating": 4.7,
     "isTrending": false,
     "dietaryTags": [
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 1516,
@@ -15268,7 +15242,7 @@
       "pork_shoulder",
       "paprika",
       "sugar_brown",
-      "bbq_sauce",
+      "carolina_bbq_sauce",
       "bread_generic",
       "coleslaw"
     ],
@@ -15351,7 +15325,6 @@
     "isTrending": false,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -15532,7 +15505,6 @@
     "rating": 4.7,
     "isTrending": false,
     "dietaryTags": [
-      "gluten-free",
       "halal",
       "low-carb",
       "nut-free"
@@ -15713,7 +15685,6 @@
     "rating": 4.4,
     "isTrending": false,
     "dietaryTags": [
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 198,
@@ -15901,7 +15872,7 @@
     "computedCanonicalIDs": [
       "spare_ribs",
       "bbq_rub",
-      "bbq_sauce",
+      "kansas_city_bbq_sauce",
       "apple_juice",
       "sugar_brown"
     ],
@@ -16696,7 +16667,6 @@
     "rating": 4.7,
     "isTrending": false,
     "dietaryTags": [
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -16787,7 +16757,6 @@
     "rating": 4.7,
     "isTrending": false,
     "dietaryTags": [
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -16971,7 +16940,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free"
     ],
@@ -17334,7 +17302,6 @@
     "rating": 4.7,
     "isTrending": false,
     "dietaryTags": [
-      "gluten-free",
       "halal",
       "nut-free",
       "vegetarian"
@@ -17437,7 +17404,7 @@
       "stew_beef",
       "egg",
       "dark_soy",
-      "broccoli"
+      "gai_lan"
     ],
     "computedAllergens": [
       "animal_product",
@@ -18429,7 +18396,6 @@
     "isTrending": false,
     "dietaryTags": [
       "dairy-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -19159,7 +19125,6 @@
     "isTrending": false,
     "dietaryTags": [
       "dairy-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -19524,7 +19489,6 @@
     "rating": 4.4,
     "isTrending": false,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "nut-free"
     ],
@@ -19786,7 +19750,6 @@
       "Cook 2-3 minutes total until vegetables are tender-crisp; serve immediately."
     ],
     "tags": [
-      "vegetarian",
       "stir-fry",
       "healthy"
     ],
@@ -19805,7 +19768,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free"
     ],
@@ -19974,7 +19936,6 @@
       "Serve with jasmine rice and fresh Thai basil."
     ],
     "tags": [
-      "vegan",
       "curry",
       "tofu"
     ],
@@ -19994,8 +19955,7 @@
       "egg-free",
       "halal",
       "low-carb",
-      "nut-free",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 2351,
     "resolvedImageURL": "https://images.unsplash.com/photo-1651457157079-756346f088ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MDI0OTN8MHwxfHNlYXJjaHwxfHx2ZWdhbiUyMFRoYWklMjBncmVlbiUyMGN1cnJ5JTIwdG9mdSUyMHZlZ2V0YWJsZXMlMjBjb2NvbnV0JTIwbWlsa3xlbnwxfDB8fHwxNzc1NTIzOTg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -20533,13 +20493,11 @@
     "rating": 4.4,
     "isTrending": false,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
       "low-carb",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 815,
@@ -21171,7 +21129,7 @@
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Tabouleh_1.JPG/1600px-Tabouleh_1.JPG",
     "computedCanonicalIDs": [
       "parsley",
-      "bulgur",
+      "bulgur_fine",
       "tomato",
       "lemon_juice",
       "olive_oil"
@@ -22074,7 +22032,7 @@
       "buffalo_mozzarella",
       "basil",
       "evoo",
-      "vinegar_balsamic"
+      "aged_balsamic_vinegar"
     ],
     "computedAllergens": [
       "animal_product",
@@ -22698,7 +22656,6 @@
       "dairy-free",
       "egg-free",
       "halal",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 1400,
@@ -23608,7 +23565,6 @@
     "isTrending": false,
     "dietaryTags": [
       "dairy-free",
-      "gluten-free",
       "halal",
       "nut-free"
     ],
@@ -23621,6 +23577,7 @@
       "carrot",
       "bean_sprouts",
       "egg",
+      "lemon_lime_soda",
       "gochujang"
     ],
     "computedAllergens": [
@@ -23888,7 +23845,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free"
     ],
@@ -23976,7 +23932,6 @@
     "isTrending": false,
     "dietaryTags": [
       "dairy-free",
-      "gluten-free",
       "halal",
       "nut-free"
     ],
@@ -24348,7 +24303,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 981,
@@ -24804,7 +24758,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -25814,7 +25767,6 @@
     "rating": 4.4,
     "isTrending": false,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "halal",
       "low-carb",
@@ -26093,7 +26045,6 @@
     "rating": 4.6,
     "isTrending": false,
     "dietaryTags": [
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 2301,
@@ -26577,7 +26528,6 @@
     "trending": false,
     "unsplashQuery": "french grilled ham cheese sandwich bechamel",
     "dietaryTags": [
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -26872,7 +26822,6 @@
     "trending": false,
     "unsplashQuery": "french bacon cheese egg pie sliced",
     "dietaryTags": [
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -26972,7 +26921,6 @@
     "unsplashQuery": "french pes dessert food plate close up",
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free"
     ],
@@ -28422,7 +28370,6 @@
     "unsplashQuery": "french cream dessert food plate close up",
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free",
       "vegetarian"
@@ -29306,7 +29253,7 @@
       "egg_white",
       "sugar_granulated",
       "creme_fraiche",
-      "hot_sauce",
+      "caramel_syrup",
       "praline_crushed"
     ],
     "computedAllergens": [
@@ -29525,7 +29472,6 @@
     "rating": 4.4,
     "dietaryTags": [
       "dairy-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -29746,7 +29692,6 @@
     "tags": [
       "vietnamese",
       "healthy",
-      "gluten-free",
       "dairy-free"
     ],
     "imageName": "vietnamese",
@@ -29762,7 +29707,6 @@
     "rating": 4.4,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal"
     ],
     "ratingCount": 2185,
@@ -30128,7 +30072,7 @@
       "fish_sauce",
       "sugar_granulated",
       "garlic",
-      "hot_sauce",
+      "caramel_syrup",
       "shiso",
       "mint",
       "cilantro"
@@ -30565,8 +30509,7 @@
     ],
     "tags": [
       "vietnamese",
-      "quick",
-      "gluten-free"
+      "quick"
     ],
     "imageName": "bo",
     "unsplashQuery": "bo luc lac shaking beef vietnamese",
@@ -31167,7 +31110,6 @@
     "isNew": true,
     "rating": 3.9,
     "dietaryTags": [
-      "dairy-free",
       "nut-free"
     ],
     "ratingCount": 838,
@@ -31862,8 +31804,7 @@
     "tags": [
       "vietnamese",
       "healthy",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "vegetarian",
     "unsplashQuery": "vietnamese beef noodle soup herbs lime",
@@ -31993,7 +31934,6 @@
     "isNew": false,
     "rating": 4.1,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "nut-free"
     ],
@@ -32435,9 +32375,7 @@
     ],
     "tags": [
       "vietnamese",
-      "healthy",
-      "vegan",
-      "gluten-free"
+      "healthy"
     ],
     "imageName": "rau",
     "unsplashQuery": "rau muong morning glory garlic",
@@ -32451,9 +32389,7 @@
     "isNew": false,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "low-carb",
       "nut-free"
@@ -32674,8 +32610,7 @@
     ],
     "tags": [
       "vietnamese",
-      "healthy",
-      "gluten-free"
+      "healthy"
     ],
     "imageName": "nem",
     "unsplashQuery": "vietnamese fresh spring rolls shrimp rice paper",
@@ -32689,9 +32624,7 @@
     "isNew": false,
     "rating": 4.4,
     "dietaryTags": [
-      "dairy-free",
-      "egg-free",
-      "gluten-free"
+      "egg-free"
     ],
     "ratingCount": 1294,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Homemade_spring_rolls_%287010969349%29.jpg/1600px-Homemade_spring_rolls_%287010969349%29.jpg",
@@ -32926,7 +32859,6 @@
     "isNew": false,
     "rating": 4.1,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "nut-free"
@@ -33728,7 +33660,6 @@
     "tags": [
       "vietnamese",
       "comforting",
-      "gluten-free",
       "dairy-free"
     ],
     "imageName": "chao",
@@ -33744,7 +33675,6 @@
     "rating": 4.1,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 701,
@@ -33832,8 +33762,7 @@
     "tags": [
       "vietnamese",
       "healthy",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "tau",
     "unsplashQuery": "vietnamese silken tofu ginger syrup dessert",
@@ -33849,7 +33778,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free",
       "vegan",
       "vegetarian"
@@ -34316,7 +34244,6 @@
     "rating": 4.2,
     "dietaryTags": [
       "dairy-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -34555,7 +34482,7 @@
       "fish_sauce",
       "sugar_granulated",
       "garlic",
-      "hot_sauce",
+      "caramel_syrup",
       "italian_seasoning"
     ],
     "computedAllergens": [
@@ -34862,8 +34789,7 @@
     ],
     "tags": [
       "vietnamese",
-      "quick",
-      "gluten-free"
+      "quick"
     ],
     "imageName": "bo",
     "unsplashQuery": "bo luc lac shaking beef",
@@ -35224,7 +35150,6 @@
     "isNew": true,
     "rating": 4.1,
     "dietaryTags": [
-      "dairy-free",
       "nut-free"
     ],
     "ratingCount": 2235,
@@ -35320,8 +35245,7 @@
     ],
     "tags": [
       "vietnamese",
-      "comforting",
-      "gluten-free"
+      "comforting"
     ],
     "imageName": "chao",
     "unsplashQuery": "chinese rice porridge toppings bowl",
@@ -35336,7 +35260,6 @@
     "rating": 4.3,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 1550,
@@ -35889,8 +35812,7 @@
     "tags": [
       "vietnamese",
       "healthy",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "vegetarian",
     "unsplashQuery": "vietnamese beef noodle soup herbs lime",
@@ -36552,8 +36474,7 @@
     ],
     "tags": [
       "vietnamese",
-      "healthy",
-      "gluten-free"
+      "healthy"
     ],
     "imageName": "nem",
     "unsplashQuery": "vietnamese fresh spring rolls shrimp rice paper",
@@ -36567,8 +36488,7 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "egg-free",
-      "gluten-free"
+      "egg-free"
     ],
     "ratingCount": 335,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Homemade_spring_rolls_%287010969349%29.jpg/1600px-Homemade_spring_rolls_%287010969349%29.jpg",
@@ -36685,7 +36605,6 @@
     "isNew": true,
     "rating": 4.4,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "halal",
       "nut-free"
@@ -37114,8 +37033,7 @@
     "tags": [
       "vietnamese",
       "healthy",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "tau",
     "unsplashQuery": "vietnamese silken tofu ginger syrup dessert",
@@ -37130,7 +37048,6 @@
     "rating": 4.5,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "nut-free",
       "vegetarian"
     ],
@@ -37239,7 +37156,6 @@
     "rating": 4.2,
     "dietaryTags": [
       "dairy-free",
-      "gluten-free",
       "halal",
       "low-carb",
       "nut-free",
@@ -37446,9 +37362,7 @@
     ],
     "tags": [
       "vietnamese",
-      "healthy",
-      "vegan",
-      "gluten-free"
+      "healthy"
     ],
     "imageName": "rau",
     "unsplashQuery": "rau muong morning glory garlic",
@@ -37464,7 +37378,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "low-carb",
       "nut-free"
@@ -37582,7 +37495,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "low-carb",
       "nut-free"
@@ -37795,8 +37707,7 @@
     "tags": [
       "peruvian",
       "healthy",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "ceviche",
     "unsplashQuery": "peruvian raw fish lime cilantro red onion",
@@ -37927,7 +37838,6 @@
     "isNew": true,
     "rating": 4.2,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "nut-free"
     ],
@@ -38148,8 +38058,7 @@
     ],
     "tags": [
       "peruvian",
-      "comforting",
-      "gluten-free"
+      "comforting"
     ],
     "imageName": "pollo",
     "unsplashQuery": "pollo brasa rotisserie chicken",
@@ -38267,8 +38176,7 @@
     ],
     "tags": [
       "peruvian",
-      "adventurous",
-      "vegetarian"
+      "adventurous"
     ],
     "imageName": "causa",
     "unsplashQuery": "peruvian layered yellow potato salad",
@@ -38508,7 +38416,6 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "low-carb",
@@ -38520,7 +38427,7 @@
     "photographerURL": "https://unsplash.com/@j4net999?utm_source=mealswipe&utm_medium=referral",
     "unsplashDownloadLocation": "https://api.unsplash.com/photos/xlf1tNGcBH0/download?ixid=M3w5MDI0OTN8MHwxfHNlYXJjaHwxfHxwZXJ1dmlhbiUyMGdyaWxsZWQlMjBiZWVmJTIwaGVhcnQlMjBza2V3ZXJzfGVufDF8MHx8fDE3NzU1MjQwMDB8MA",
     "computedCanonicalIDs": [
-      "stew_beef",
+      "beef_heart",
       "half_and_half",
       "aji_panca",
       "vinegar_rw",
@@ -38745,7 +38652,6 @@
     "rating": 4.3,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free",
       "vegetarian"
@@ -38846,8 +38752,7 @@
     ],
     "tags": [
       "peruvian",
-      "quick",
-      "vegan"
+      "quick"
     ],
     "imageName": "picarones",
     "unsplashQuery": "peruvian potato flour food plate close up",
@@ -39196,8 +39101,7 @@
     "tags": [
       "peruvian",
       "comforting",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "mazamorra",
     "unsplashQuery": "mazamorra morada purple corn",
@@ -39213,7 +39117,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free",
       "vegan",
@@ -40001,8 +39904,7 @@
     ],
     "tags": [
       "peruvian",
-      "comforting",
-      "gluten-free"
+      "comforting"
     ],
     "imageName": "secos",
     "unsplashQuery": "secos de cordero lamb cilantro",
@@ -40016,9 +39918,7 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 2288,
@@ -40698,8 +40598,7 @@
     ],
     "tags": [
       "peruvian",
-      "comforting",
-      "gluten-free"
+      "comforting"
     ],
     "imageName": "arroz",
     "unsplashQuery": "arroz con pato duck rice",
@@ -40715,7 +40614,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 1492,
@@ -40922,8 +40820,7 @@
     ],
     "tags": [
       "peruvian",
-      "comforting",
-      "gluten-free"
+      "comforting"
     ],
     "imageName": "caldo",
     "unsplashQuery": "caldo gallina hen soup",
@@ -40937,7 +40834,6 @@
     "isNew": true,
     "rating": 4.4,
     "dietaryTags": [
-      "dairy-free",
       "halal",
       "nut-free"
     ],
@@ -41037,8 +40933,7 @@
     "tags": [
       "peruvian",
       "healthy",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "chicha",
     "unsplashQuery": "peruvian purple corn drink glass",
@@ -41054,7 +40949,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free",
       "vegan",
@@ -41168,12 +41062,10 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 2151,
@@ -41286,7 +41178,6 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
@@ -41955,8 +41846,7 @@
     ],
     "tags": [
       "peruvian",
-      "comforting",
-      "gluten-free"
+      "comforting"
     ],
     "imageName": "inchicapi",
     "unsplashQuery": "inchicapi peanut chicken soup",
@@ -41971,7 +41861,6 @@
     "rating": 4.9,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal"
     ],
     "ratingCount": 327,
@@ -42174,9 +42063,7 @@
     ],
     "tags": [
       "peruvian",
-      "healthy",
-      "vegan",
-      "gluten-free"
+      "healthy"
     ],
     "imageName": "dinich",
     "unsplashQuery": "dinich potato stew mild",
@@ -42190,9 +42077,7 @@
     "isNew": true,
     "rating": 4.4,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free"
     ],
@@ -42291,7 +42176,6 @@
     "tags": [
       "peruvian",
       "comforting",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "sango",
@@ -42509,7 +42393,6 @@
     "tags": [
       "peruvian",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "chirimoya",
@@ -42756,7 +42639,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free",
       "vegan",
       "vegetarian"
@@ -42966,8 +42848,7 @@
     "tags": [
       "ethiopian",
       "healthy",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "shiro",
     "unsplashQuery": "shiro wat chickpea stew",
@@ -43187,8 +43068,7 @@
     ],
     "tags": [
       "ethiopian",
-      "healthy",
-      "vegan"
+      "healthy"
     ],
     "imageName": "beyaynetu",
     "unsplashQuery": "beyaynetu vegetarian platter",
@@ -43301,7 +43181,6 @@
     "tags": [
       "ethiopian",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "atkilt",
@@ -43316,12 +43195,10 @@
     "isNew": true,
     "rating": 4.1,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 95,
@@ -43633,7 +43510,6 @@
     "tags": [
       "ethiopian",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "gomen",
@@ -43648,7 +43524,6 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "low-carb",
@@ -44284,8 +44159,7 @@
     ],
     "tags": [
       "ethiopian",
-      "comforting",
-      "gluten-free"
+      "comforting"
     ],
     "imageName": "bozena",
     "unsplashQuery": "bozena shiro chickpea meat",
@@ -44610,8 +44484,7 @@
     ],
     "tags": [
       "ethiopian",
-      "comforting",
-      "vegan"
+      "comforting"
     ],
     "imageName": "kinche",
     "unsplashQuery": "kinche cracked wheat porridge",
@@ -45062,7 +44935,6 @@
     "tags": [
       "ethiopian",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "fosolia",
@@ -45077,12 +44949,10 @@
     "isNew": true,
     "rating": 4.1,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 240,
@@ -45410,8 +45280,7 @@
     "tags": [
       "ethiopian",
       "healthy",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "misir",
     "unsplashQuery": "misir key wat red lentil",
@@ -45427,7 +45296,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free",
       "vegan",
       "vegetarian"
@@ -45514,8 +45382,7 @@
     "tags": [
       "ethiopian",
       "quick",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "tegabino",
     "unsplashQuery": "tegabino chickpea flour porridge",
@@ -46270,8 +46137,7 @@
     ],
     "tags": [
       "ethiopian",
-      "comforting",
-      "gluten-free"
+      "comforting"
     ],
     "imageName": "kikil",
     "unsplashQuery": "kikil lamb trotters stew",
@@ -46285,9 +46151,7 @@
     "isNew": true,
     "rating": 4.6,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -46493,7 +46357,6 @@
     "tags": [
       "ethiopian",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "ye",
@@ -47020,9 +46883,7 @@
     ],
     "tags": [
       "ethiopian",
-      "comforting",
-      "gluten-free",
-      "dairy-free"
+      "comforting"
     ],
     "imageName": "chicken",
     "unsplashQuery": "chicken broth turmeric",
@@ -47037,7 +46898,6 @@
     "rating": 4.2,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -47258,7 +47118,6 @@
     "tags": [
       "spanish",
       "quick",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "patatas",
@@ -47273,11 +47132,9 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 1927,
@@ -47375,7 +47232,6 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "gluten-free",
       "halal",
       "nut-free",
@@ -47473,9 +47329,7 @@
     ],
     "tags": [
       "spanish",
-      "healthy",
-      "vegan",
-      "gluten-free"
+      "healthy"
     ],
     "imageName": "gazpacho",
     "unsplashQuery": "spanish cold tomato soup bowl",
@@ -47489,10 +47343,8 @@
     "isNew": true,
     "rating": 4.2,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 1940,
@@ -47817,7 +47669,6 @@
     "isNew": true,
     "rating": 4.1,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "nut-free"
     ],
@@ -48019,9 +47870,7 @@
       "egg-free",
       "gluten-free",
       "low-carb",
-      "nut-free",
-      "vegan",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 1711,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Rabo_de_toro%2C_C%C3%B3rdoba%2C_2016.jpg/1600px-Rabo_de_toro%2C_C%C3%B3rdoba%2C_2016.jpg",
@@ -48114,8 +47963,7 @@
     "tags": [
       "spanish",
       "comforting",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "fabada",
     "unsplashQuery": "spanish white bean stew chorizo",
@@ -48228,8 +48076,7 @@
     ],
     "tags": [
       "spanish",
-      "healthy",
-      "vegetarian"
+      "healthy"
     ],
     "imageName": "salmorejo",
     "unsplashQuery": "spanish thick cold tomato soup egg ham",
@@ -48243,8 +48090,7 @@
     "isNew": true,
     "rating": 4.5,
     "dietaryTags": [
-      "nut-free",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 1329,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Salmorejo_2.jpg",
@@ -48347,8 +48193,7 @@
     "tags": [
       "spanish",
       "adventurous",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "arroz",
     "unsplashQuery": "arroz negro squid ink rice",
@@ -48362,7 +48207,6 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
@@ -49097,9 +48941,7 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 1413,
@@ -49308,7 +49150,6 @@
     "tags": [
       "spanish",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "lentejas",
@@ -49632,7 +49473,6 @@
     "tags": [
       "spanish",
       "adventurous",
-      "gluten-free",
       "dairy-free"
     ],
     "imageName": "almejas",
@@ -49861,8 +49701,7 @@
     "tags": [
       "spanish",
       "comforting",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "marmitako",
     "unsplashQuery": "marmitako tuna potato basque",
@@ -49876,7 +49715,6 @@
     "isNew": true,
     "rating": 4.5,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
@@ -50098,7 +49936,6 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "nut-free"
     ],
@@ -50546,13 +50383,10 @@
     "isNew": true,
     "rating": 3.8,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "low-carb",
-      "nut-free",
-      "vegan",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 2098,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Plato_de_caracoles_con_salsa.jpg/1600px-Plato_de_caracoles_con_salsa.jpg",
@@ -50871,8 +50705,7 @@
     "tags": [
       "spanish",
       "quick",
-      "vegetarian",
-      "gluten-free"
+      "vegetarian"
     ],
     "imageName": "berenjenas",
     "unsplashQuery": "berenjenas con miel eggplant honey",
@@ -51297,8 +51130,7 @@
     ],
     "tags": [
       "spanish",
-      "quick",
-      "vegetarian"
+      "quick"
     ],
     "imageName": "huevos",
     "unsplashQuery": "huevos rotos broken eggs potato",
@@ -51312,11 +51144,9 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "gluten-free",
       "halal",
-      "nut-free",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 1421,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Huevos_rotos_con_jam%C3%B3n.jpg/1600px-Huevos_rotos_con_jam%C3%B3n.jpg",
@@ -51413,7 +51243,6 @@
     "isNew": true,
     "rating": 4.1,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "low-carb",
@@ -52197,8 +52026,7 @@
     ],
     "tags": [
       "brazilian",
-      "healthy",
-      "vegan"
+      "healthy"
     ],
     "imageName": "acai",
     "unsplashQuery": "acai bowl fresh fruit granola",
@@ -52213,7 +52041,6 @@
     "rating": 4.2,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal",
       "low-carb",
       "nut-free",
@@ -52326,7 +52153,7 @@
       "picanha",
       "salt",
       "pepper_black",
-      "garlic",
+      "garlic_powder_canonical",
       "olive_oil"
     ],
     "computedAllergens": [
@@ -52414,8 +52241,7 @@
     "tags": [
       "brazilian",
       "adventurous",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "bobo",
     "unsplashQuery": "brazilian shrimp coconut onion food plate close up",
@@ -52527,9 +52353,7 @@
     ],
     "tags": [
       "brazilian",
-      "healthy",
-      "vegan",
-      "gluten-free"
+      "healthy"
     ],
     "imageName": "caldinho",
     "unsplashQuery": "brazilian beans onion garlic food plate close up",
@@ -52545,7 +52369,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 2098,
@@ -52965,8 +52788,7 @@
     "tags": [
       "brazilian",
       "adventurous",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "caruru",
     "unsplashQuery": "caruru okra shrimp dendê oil",
@@ -52980,7 +52802,6 @@
     "isNew": true,
     "rating": 4.9,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "low-carb"
@@ -53097,9 +52918,7 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 1766,
@@ -53222,7 +53041,7 @@
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/7/70/Feijoada_%C3%A0_brasileira_-02.jpg",
     "computedCanonicalIDs": [
       "broth_generic",
-      "cassava",
+      "cassava_flour",
       "egg",
       "pork_chop",
       "collard_greens",
@@ -53310,7 +53129,6 @@
     "tags": [
       "brazilian",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "tutu",
@@ -53334,7 +53152,7 @@
     "computedCanonicalIDs": [
       "pinto_beans",
       "broth_generic",
-      "cassava",
+      "cassava_flour",
       "bacon",
       "yellow_onion",
       "garlic",
@@ -53447,7 +53265,7 @@
       "pinto_beans",
       "bacon",
       "pork_sausage",
-      "cassava",
+      "cassava_flour",
       "egg",
       "yellow_onion",
       "garlic",
@@ -53539,8 +53357,7 @@
     "tags": [
       "brazilian",
       "quick",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "caipirinha",
     "unsplashQuery": "caipirinha lime shrimp lime",
@@ -53773,7 +53590,7 @@
       "pinto_beans",
       "bacon",
       "breakfast_sausage",
-      "cassava",
+      "cassava_flour",
       "egg",
       "yellow_onion",
       "collard_greens",
@@ -53997,13 +53814,9 @@
     "isNew": true,
     "rating": 4.4,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
-      "nut-free",
-      "vegan",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 1687,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/8/89/HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E4%B8%AD_303_Queen%27s_Road_Central_%E6%AC%8A%E8%A8%98%E9%9B%B2%E5%90%9E%E9%BA%B5_Wonton_noodle_soup_shop_June_2020_SS2_10.jpg",
@@ -54123,9 +53936,7 @@
       "egg-free",
       "gluten-free",
       "low-carb",
-      "nut-free",
-      "vegan",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 177,
     "resolvedImageURL": "https://source.unsplash.com/640x480/?rabada%20oxtail%20stew%20brazilian",
@@ -54576,7 +54387,6 @@
     "isNew": true,
     "rating": 4.1,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
@@ -54671,8 +54481,7 @@
     "tags": [
       "brazilian",
       "adventurous",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "acaraje",
     "unsplashQuery": "brazilian onion shrimp food plate close up",
@@ -54686,7 +54495,6 @@
     "isNew": true,
     "rating": 4.9,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
@@ -54783,7 +54591,6 @@
     "tags": [
       "brazilian",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "quibebe",
@@ -55230,7 +55037,6 @@
     "tags": [
       "brazilian",
       "quick",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "pamonha",
@@ -55326,8 +55132,7 @@
     "tags": [
       "brazilian",
       "quick",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "cocada",
     "unsplashQuery": "cocada coconut sweet candy",
@@ -55343,7 +55148,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free",
       "vegan",
@@ -55856,7 +55660,6 @@
     "tags": [
       "brazilian",
       "quick",
-      "gluten-free",
       "dairy-free"
     ],
     "imageName": "torresmo",
@@ -55873,7 +55676,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -55882,7 +55684,7 @@
     "computedCanonicalIDs": [
       "pork_belly",
       "salt",
-      "garlic",
+      "garlic_powder_canonical",
       "water",
       "baking_soda"
     ],
@@ -56287,9 +56089,7 @@
     ],
     "tags": [
       "caribbean",
-      "adventurous",
-      "gluten-free",
-      "dairy-free"
+      "adventurous"
     ],
     "imageName": "jerk",
     "unsplashQuery": "jerk chicken jamaican spicy",
@@ -56303,7 +56103,6 @@
     "isNew": true,
     "rating": 3.8,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "halal",
       "low-carb",
@@ -56769,15 +56568,14 @@
       "egg-free",
       "gluten-free",
       "halal",
-      "nut-free",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 364,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/9/94/Raw_oxtail-01.jpg",
     "computedCanonicalIDs": [
       "oxtail",
       "lima_beans",
-      "hot_sauce",
+      "browning_sauce",
       "scallion",
       "garlic",
       "thyme_fresh",
@@ -56869,8 +56667,7 @@
     "tags": [
       "caribbean",
       "adventurous",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "curry",
     "unsplashQuery": "curry goat jamaican",
@@ -56884,7 +56681,6 @@
     "isNew": true,
     "rating": 4.4,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
@@ -57331,8 +57127,7 @@
     "tags": [
       "caribbean",
       "adventurous",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "escovitch",
     "unsplashQuery": "escovitch fish jamaican pickled",
@@ -57346,7 +57141,6 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
@@ -57458,7 +57252,6 @@
     "isNew": true,
     "rating": 4.5,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "halal",
       "nut-free"
@@ -57710,7 +57503,7 @@
     "resolvedImageURL": "https://www.themealdb.com/images/media/meals/sypxpx1515365095.jpg",
     "computedCanonicalIDs": [
       "chicken_whole",
-      "hot_sauce",
+      "browning_sauce",
       "yellow_onion",
       "tomato",
       "scallion",
@@ -57815,7 +57608,6 @@
     "isNew": true,
     "rating": 4.2,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "nut-free"
@@ -58034,7 +57826,6 @@
     "tags": [
       "caribbean",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "callaloo",
@@ -58358,7 +58149,6 @@
     "tags": [
       "caribbean",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "breadfruit",
@@ -58835,7 +58625,6 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "halal",
       "nut-free"
@@ -58941,8 +58730,7 @@
     "tags": [
       "caribbean",
       "comforting",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "sancocho",
     "unsplashQuery": "sancocho dominican meat stew",
@@ -58956,7 +58744,6 @@
     "isNew": true,
     "rating": 4.1,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
@@ -59051,9 +58838,7 @@
     ],
     "tags": [
       "caribbean",
-      "healthy",
-      "vegan",
-      "gluten-free"
+      "healthy"
     ],
     "imageName": "mangu",
     "unsplashQuery": "mangu mashed plantain dominican",
@@ -59067,7 +58852,6 @@
     "isNew": true,
     "rating": 4.9,
     "dietaryTags": [
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 169,
@@ -59271,7 +59055,7 @@
       "ground_beef",
       "yellow_onion",
       "scallion",
-      "curry_powder",
+      "jamaican_curry_powder",
       "scotch_bonnet"
     ],
     "computedAllergens": [
@@ -59362,8 +59146,7 @@
     "tags": [
       "caribbean",
       "healthy",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "ceviche",
     "unsplashQuery": "peruvian raw fish lime cilantro red onion",
@@ -59598,9 +59381,7 @@
     ],
     "tags": [
       "caribbean",
-      "healthy",
-      "vegan",
-      "gluten-free"
+      "healthy"
     ],
     "imageName": "pineapple",
     "unsplashQuery": "pineapple jerk tofu grilled",
@@ -59614,11 +59395,9 @@
     "isNew": true,
     "rating": 4.4,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "halal",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 256,
@@ -59823,8 +59602,7 @@
     "tags": [
       "caribbean",
       "healthy",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "sorrel",
     "unsplashQuery": "sorrel hibiscus drink caribbean",
@@ -59840,7 +59618,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free",
       "vegan",
       "vegetarian"
@@ -60062,7 +59839,6 @@
     "isNew": true,
     "rating": 4.1,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "halal",
       "nut-free"
@@ -60357,9 +60133,7 @@
     ],
     "tags": [
       "caribbean",
-      "healthy",
-      "vegan",
-      "gluten-free"
+      "healthy"
     ],
     "imageName": "curried",
     "unsplashQuery": "curried chickpeas trinidad",
@@ -60373,12 +60147,9 @@
     "isNew": true,
     "rating": 4.0,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 1961,
@@ -60477,9 +60248,7 @@
     ],
     "tags": [
       "caribbean",
-      "comforting",
-      "vegan",
-      "gluten-free"
+      "comforting"
     ],
     "imageName": "split",
     "unsplashQuery": "split pea soup caribbean",
@@ -60572,7 +60341,6 @@
     "tags": [
       "caribbean",
       "quick",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "bammy",
@@ -60686,8 +60454,7 @@
     "tags": [
       "caribbean",
       "comforting",
-      "vegetarian",
-      "gluten-free"
+      "vegetarian"
     ],
     "imageName": "sweet",
     "unsplashQuery": "sweet potato pudding jamaican",
@@ -60788,8 +60555,7 @@
     "tags": [
       "caribbean",
       "quick",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "coconut",
     "unsplashQuery": "coconut drops jamaican sweet",
@@ -60805,7 +60571,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free",
       "vegan",
       "vegetarian"
@@ -60904,7 +60669,6 @@
     "tags": [
       "caribbean",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "pumpkin",
@@ -61137,7 +60901,6 @@
     "tags": [
       "german",
       "quick",
-      "gluten-free",
       "dairy-free"
     ],
     "imageName": "bratwurst",
@@ -61270,7 +61033,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -61367,8 +61129,7 @@
     ],
     "tags": [
       "german",
-      "quick",
-      "vegan"
+      "quick"
     ],
     "imageName": "bretzel",
     "unsplashQuery": "bretzel soft pretzel german",
@@ -61490,7 +61251,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 1002,
@@ -61585,7 +61345,6 @@
     "tags": [
       "german",
       "adventurous",
-      "gluten-free",
       "dairy-free"
     ],
     "imageName": "schweinshaxe",
@@ -61602,7 +61361,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -62154,7 +61912,6 @@
     "tags": [
       "german",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "rotkohl",
@@ -62272,8 +62029,7 @@
     ],
     "tags": [
       "german",
-      "quick",
-      "vegan"
+      "quick"
     ],
     "imageName": "lebkuchen",
     "unsplashQuery": "lebkuchen german gingerbread",
@@ -62851,7 +62607,6 @@
     "isNew": true,
     "rating": 4.0,
     "dietaryTags": [
-      "dairy-free",
       "halal",
       "nut-free",
       "vegetarian"
@@ -62949,9 +62704,7 @@
     ],
     "tags": [
       "german",
-      "healthy",
-      "vegan",
-      "gluten-free"
+      "healthy"
     ],
     "imageName": "erbsensuppe",
     "unsplashQuery": "erbsensuppe split pea soup german",
@@ -62966,7 +62719,6 @@
     "rating": 3.8,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -64229,7 +63981,6 @@
     "isNew": true,
     "rating": 4.6,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "low-carb",
@@ -64344,7 +64095,6 @@
     "rating": 4.2,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 2206,
@@ -65147,8 +64897,6 @@
     "isNew": true,
     "rating": 4.3,
     "dietaryTags": [
-      "dairy-free",
-      "gluten-free",
       "halal",
       "nut-free"
     ],
@@ -65158,7 +64906,7 @@
       "corned_beef",
       "potato",
       "half_and_half",
-      "beet",
+      "pickled_beets",
       "yellow_onion",
       "egg",
       "p_item",
@@ -65371,7 +65119,6 @@
     "tags": [
       "german",
       "healthy",
-      "vegan",
       "gluten-free"
     ],
     "imageName": "steckrübensuppe",
@@ -65386,7 +65133,6 @@
     "isNew": true,
     "rating": 3.9,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "nut-free"
@@ -65613,7 +65359,7 @@
       "apple",
       "red_onion",
       "p_item",
-      "beet",
+      "pickled_beets",
       "sour_cream",
       "salt"
     ],
@@ -65810,8 +65556,7 @@
     ],
     "tags": [
       "greek",
-      "quick",
-      "gluten-free"
+      "quick"
     ],
     "imageName": "souvlaki",
     "unsplashQuery": "greek grilled meat skewers pita lemon",
@@ -66030,7 +65775,6 @@
     "tags": [
       "greek",
       "comforting",
-      "gluten-free",
       "dairy-free"
     ],
     "imageName": "avgolemono",
@@ -66261,8 +66005,7 @@
     ],
     "tags": [
       "greek",
-      "quick",
-      "gluten-free"
+      "quick"
     ],
     "imageName": "keftedes",
     "unsplashQuery": "keftedes greek meatballs herb",
@@ -66276,7 +66019,6 @@
     "isNew": true,
     "rating": 3.8,
     "dietaryTags": [
-      "dairy-free",
       "nut-free"
     ],
     "ratingCount": 2330,
@@ -67050,8 +66792,7 @@
     "tags": [
       "greek",
       "comforting",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "kleftiko",
     "unsplashQuery": "kleftiko lamb slow baked",
@@ -67174,7 +66915,6 @@
     "isNew": true,
     "rating": 4.4,
     "dietaryTags": [
-      "dairy-free",
       "gluten-free",
       "halal",
       "nut-free"
@@ -67257,8 +66997,7 @@
     "tags": [
       "greek",
       "quick",
-      "vegetarian",
-      "gluten-free"
+      "vegetarian"
     ],
     "imageName": "saganaki",
     "unsplashQuery": "saganaki fried cheese greece",
@@ -67795,8 +67534,7 @@
     ],
     "tags": [
       "greek",
-      "quick",
-      "vegan"
+      "quick"
     ],
     "imageName": "loukoumades",
     "unsplashQuery": "greek honey fried dough balls cinnamon",
@@ -67814,7 +67552,6 @@
       "egg-free",
       "halal",
       "nut-free",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 2359,
@@ -67913,8 +67650,7 @@
     ],
     "tags": [
       "greek",
-      "comforting",
-      "vegan"
+      "comforting"
     ],
     "imageName": "baklava",
     "unsplashQuery": "middle eastern layered phyllo nuts honey",
@@ -68154,7 +67890,6 @@
     "isNew": true,
     "rating": 3.9,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "halal",
       "nut-free"
@@ -68162,6 +67897,7 @@
     "ratingCount": 1919,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Kokore%C3%A7.JPG",
     "computedCanonicalIDs": [
+      "sweetbreads",
       "ground_lamb",
       "half_and_half",
       "olive_oil",
@@ -68172,6 +67908,7 @@
     ],
     "computedAllergens": [
       "animal_product",
+      "beef",
       "dairy",
       "meat"
     ],
@@ -68248,8 +67985,7 @@
     "tags": [
       "greek",
       "healthy",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "psarosoupa",
     "unsplashQuery": "psarosoupa greek fish soup lemon",
@@ -68263,7 +67999,6 @@
     "isNew": true,
     "rating": 4.2,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
@@ -69218,8 +68953,7 @@
     "tags": [
       "greek",
       "healthy",
-      "gluten-free",
-      "dairy-free"
+      "gluten-free"
     ],
     "imageName": "tsipoura",
     "unsplashQuery": "tsipoura sea bream grilled greek",
@@ -69233,7 +68967,6 @@
     "isNew": true,
     "rating": 4.2,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
@@ -69660,8 +69393,7 @@
     "tags": [
       "greek",
       "healthy",
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "imageName": "spanakorizo",
     "unsplashQuery": "spanakorizo spinach rice greek",
@@ -69676,7 +69408,6 @@
     "rating": 4.2,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "nut-free",
       "vegetarian"
     ],
@@ -70847,19 +70578,18 @@
     "isNew": true,
     "rating": 4.8,
     "dietaryTags": [
-      "nut-free",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 1165,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/0/03/Devonshire_tea.jpg",
     "computedCanonicalIDs": [
-      "ap_flour",
+      "self_raising_flour",
       "baking_powder",
       "butter_salted",
       "sugar_granulated",
       "milk_whole",
       "egg",
-      "light_cream",
+      "clotted_cream",
       "jam"
     ],
     "computedAllergens": [
@@ -70867,6 +70597,7 @@
       "dairy",
       "egg",
       "gluten",
+      "meat",
       "wheat"
     ],
     "allergenCoverage": {
@@ -71309,7 +71040,7 @@
       "bread_generic",
       "ham",
       "p_item",
-      "yellow_onion",
+      "pickled_onions",
       "apple",
       "celery",
       "butter_salted"
@@ -71528,7 +71259,7 @@
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/8/80/Victoria_Sponges.jpg",
     "computedCanonicalIDs": [
       "sugar_granulated",
-      "ap_flour",
+      "self_raising_flour",
       "butter_salted",
       "egg",
       "vanilla_extract",
@@ -72208,8 +71939,7 @@
     "dietaryTags": [
       "gluten-free",
       "halal",
-      "nut-free",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 960,
     "resolvedImageURL": "https://www.themealdb.com/images/media/meals/utxqpt1511639216.jpg",
@@ -72312,10 +72042,8 @@
     "rating": 4.2,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal",
-      "nut-free",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 1384,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/4/42/Stornoway_Black_Pudding.jpg",
@@ -72544,13 +72272,12 @@
     "rating": 4.3,
     "dietaryTags": [
       "halal",
-      "nut-free",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 1740,
     "resolvedImageURL": "https://www.themealdb.com/images/media/meals/xqvyqr1511638875.jpg",
     "computedCanonicalIDs": [
-      "ap_flour",
+      "self_raising_flour",
       "suet",
       "sugar_granulated",
       "raisin",
@@ -73105,7 +72832,7 @@
     "computedCanonicalIDs": [
       "stew_beef",
       "potato",
-      "goose",
+      "goose_fat",
       "beef_stock",
       "ap_flour",
       "mustard_english",
@@ -73801,8 +73528,7 @@
     "rating": 4.2,
     "dietaryTags": [
       "halal",
-      "nut-free",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 1824,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Clootie_dumpling.jpg",
@@ -73920,7 +73646,6 @@
     "rating": 3.9,
     "dietaryTags": [
       "dairy-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -74040,7 +73765,6 @@
     "isNew": true,
     "rating": 3.9,
     "dietaryTags": [
-      "gluten-free",
       "halal",
       "vegetarian"
     ],
@@ -74168,7 +73892,7 @@
     "computedCanonicalIDs": [
       "sugar_granulated",
       "butter_salted",
-      "ap_flour",
+      "self_raising_flour",
       "egg",
       "vanilla_extract",
       "food_coloring",
@@ -74285,7 +74009,7 @@
     "resolvedImageURL": "https://www.themealdb.com/images/media/meals/xqqqtu1511637379.jpg",
     "computedCanonicalIDs": [
       "date",
-      "ap_flour",
+      "self_raising_flour",
       "sugar_brown",
       "butter_salted",
       "egg",
@@ -74395,7 +74119,6 @@
     "rating": 4.2,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free"
     ],
@@ -74514,17 +74237,16 @@
     "isNew": true,
     "rating": 4.4,
     "dietaryTags": [
-      "nut-free",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 45,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/0/03/Devonshire_tea.jpg",
     "computedCanonicalIDs": [
-      "ap_flour",
+      "self_raising_flour",
       "butter_salted",
       "sugar_granulated",
       "milk_whole",
-      "light_cream",
+      "clotted_cream",
       "jam",
       "black_tea",
       "egg"
@@ -74534,6 +74256,7 @@
       "dairy",
       "egg",
       "gluten",
+      "meat",
       "wheat"
     ],
     "allergenCoverage": {
@@ -74734,7 +74457,6 @@
     "rating": 4.3,
     "dietaryTags": [
       "dairy-free",
-      "gluten-free",
       "nut-free",
       "vegetarian"
     ],
@@ -75319,7 +75041,6 @@
     "rating": 4.2,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "vegetarian"
     ],
     "ratingCount": 2380,
@@ -75438,7 +75159,7 @@
     "ratingCount": 1221,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Tabouleh_1.JPG",
     "computedCanonicalIDs": [
-      "bulgur",
+      "bulgur_fine",
       "parsley",
       "mint",
       "tomato",
@@ -75658,7 +75379,6 @@
     "isNew": true,
     "rating": 4.0,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "halal",
       "nut-free"
@@ -76362,7 +76082,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free",
       "vegan",
@@ -76832,7 +76551,7 @@
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/8/88/Kibbeh3.jpg",
     "computedCanonicalIDs": [
       "ground_lamb",
-      "bulgur",
+      "bulgur_fine",
       "yellow_onion",
       "pine_nut",
       "allspice",
@@ -78918,7 +78637,7 @@
     "ratingCount": 2330,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Kisir.jpg",
     "computedCanonicalIDs": [
-      "bulgur",
+      "bulgur_fine",
       "tomato_paste",
       "pepper_generic",
       "scallion",
@@ -79732,7 +79451,7 @@
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/9/94/Tire_k%C3%B6ftesi.jpg",
     "computedCanonicalIDs": [
       "lentil_red",
-      "bulgur",
+      "bulgur_fine",
       "yellow_onion",
       "tomato_paste",
       "pepper_generic",
@@ -81337,8 +81056,7 @@
       "Finish with green onions and mix at the table before eating."
     ],
     "tags": [
-      "rice",
-      "vegetarian"
+      "rice"
     ],
     "imageName": "tororo",
     "unsplashQuery": "tororo gohan yamaimo rice",
@@ -81465,9 +81183,7 @@
       "egg-free",
       "halal",
       "low-carb",
-      "nut-free",
-      "vegan",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 2014,
     "resolvedImageURL": "https://source.unsplash.com/640x480/?sanma%20shioyaki%20grilled%20saury",
@@ -81557,8 +81273,7 @@
       "Ladle into bowls and top with green onions."
     ],
     "tags": [
-      "soup",
-      "vegetarian"
+      "soup"
     ],
     "imageName": "miso-soup",
     "unsplashQuery": "hatcho red miso soup japanese",
@@ -82333,7 +82048,6 @@
     "isNew": true,
     "rating": 4.4,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
@@ -82531,7 +82245,6 @@
     ],
     "tags": [
       "oaxacan",
-      "vegetarian",
       "corn"
     ],
     "imageName": "memelas",
@@ -82546,7 +82259,6 @@
     "isNew": true,
     "rating": 4.1,
     "dietaryTags": [
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 2251,
@@ -82763,7 +82475,6 @@
     "rating": 4.8,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal",
       "low-carb",
       "nut-free",
@@ -82978,7 +82689,6 @@
     "rating": 4.5,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -83414,7 +83124,6 @@
     "rating": 4.2,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free",
       "vegetarian"
@@ -83960,7 +83669,6 @@
     "rating": 4.4,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "nut-free",
       "vegetarian"
     ],
@@ -84604,7 +84312,6 @@
     "rating": 4.4,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -85141,7 +84848,6 @@
     "rating": 4.3,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "low-carb",
       "nut-free"
     ],
@@ -85477,11 +85183,11 @@
       "beef_brisket",
       "salt",
       "pepper_black",
-      "garlic",
+      "garlic_powder_canonical",
       "beef_stock",
       "wood_chips",
       "paprika",
-      "yellow_onion"
+      "onion_powder_canonical"
     ],
     "computedAllergens": [
       "animal_product",
@@ -85686,7 +85392,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "low-carb",
       "nut-free"
@@ -85903,7 +85608,6 @@
     "isNew": true,
     "rating": 4.6,
     "dietaryTags": [
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 2243,
@@ -87399,7 +87103,6 @@
       "Drain and serve with sweet chili sauce."
     ],
     "tags": [
-      "vegetarian",
       "fried",
       "corn"
     ],
@@ -87531,6 +87234,7 @@
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Albanian_Meat_Pie_-_Mish_me_Byrek.jpg",
     "computedCanonicalIDs": [
       "phyllo",
+      "frozen_phyllo_dough",
       "spinach",
       "feta",
       "egg",
@@ -87745,7 +87449,7 @@
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/8/88/Kibbeh3.jpg",
     "computedCanonicalIDs": [
       "ground_lamb",
-      "bulgur",
+      "bulgur_fine",
       "yellow_onion",
       "shichimi",
       "olive_oil",
@@ -87954,7 +87658,6 @@
     "rating": 4.2,
     "dietaryTags": [
       "egg-free",
-      "gluten-free",
       "halal",
       "nut-free",
       "vegetarian"
@@ -88394,7 +88097,7 @@
     "ratingCount": 124,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Tamarindus_indica_pods.JPG",
     "computedCanonicalIDs": [
-      "bulgur",
+      "bulgur_coarse",
       "walnut",
       "pomegranate_molasses",
       "roasted_red_pepper",
@@ -88493,12 +88196,10 @@
     "isNew": true,
     "rating": 4.2,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "halal",
       "low-carb",
-      "vegan",
       "vegetarian"
     ],
     "ratingCount": 551,
@@ -88934,7 +88635,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "nut-free"
     ],
     "ratingCount": 1919,
@@ -89479,10 +89179,8 @@
     "rating": 4.2,
     "dietaryTags": [
       "dairy-free",
-      "gluten-free",
       "halal",
-      "nut-free",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 2193,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Kimchi_fried_rice.jpg",
@@ -90113,8 +89811,7 @@
     ],
     "tags": [
       "soup",
-      "cold",
-      "vegetarian"
+      "cold"
     ],
     "imageName": "vichyssoise",
     "unsplashQuery": "french potatoes chicken cream soup food plate close up",
@@ -90249,7 +89946,7 @@
       "lettuce",
       "walnut",
       "shallot",
-      "olive_oil",
+      "walnut_oil",
       "vinegar_sherry",
       "mustard_dijon",
       "pepper_black"
@@ -90774,7 +90471,6 @@
     "isNew": true,
     "rating": 3.9,
     "dietaryTags": [
-      "dairy-free",
       "egg-free",
       "gluten-free",
       "nut-free"
@@ -91545,7 +91241,6 @@
     "dietaryTags": [
       "dairy-free",
       "egg-free",
-      "gluten-free",
       "halal",
       "low-carb",
       "nut-free"
@@ -92100,7 +91795,7 @@
     "ratingCount": 1384,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Albanian_Meat_Pie_-_Mish_me_Byrek.jpg",
     "computedCanonicalIDs": [
-      "phyllo",
+      "frozen_phyllo_dough",
       "spinach",
       "feta",
       "egg",
@@ -92430,7 +92125,7 @@
     "ratingCount": 865,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Turkish_%C3%A7i%C4%9F_k%C3%B6fte.jpg",
     "computedCanonicalIDs": [
-      "bulgur",
+      "bulgur_fine",
       "pepper_generic",
       "tomato_paste",
       "yellow_onion",
@@ -92636,8 +92331,7 @@
     "isNew": true,
     "rating": 4.1,
     "dietaryTags": [
-      "vegetarian",
-      "gluten-free"
+      "vegetarian"
     ],
     "ratingCount": 1276,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Joghurt.jpg",
@@ -92855,7 +92549,7 @@
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Ezogelin_soup%2C_bread%2C_and_water.jpg",
     "computedCanonicalIDs": [
       "lentil_red",
-      "bulgur",
+      "bulgur_fine",
       "jasmine_rice",
       "yellow_onion",
       "pepper_generic",
@@ -93381,9 +93075,7 @@
     "trending": false,
     "isNew": true,
     "rating": 4.3,
-    "dietaryTags": [
-      "gluten-free"
-    ],
+    "dietaryTags": [],
     "ratingCount": 414,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/b/bc/TurkishDelightDisplay.jpg",
     "computedCanonicalIDs": [
@@ -93491,7 +93183,7 @@
     "ratingCount": 1932,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Baklava.jpg",
     "computedCanonicalIDs": [
-      "phyllo",
+      "frozen_phyllo_dough",
       "pistachio",
       "butter_salted",
       "sugar_granulated",
@@ -94867,7 +94559,7 @@
     "ratingCount": 1877,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Meat_burek_%28GAK_bakery%2C_Belgrade%2C_Serbia%29.jpg",
     "computedCanonicalIDs": [
-      "phyllo",
+      "frozen_phyllo_dough",
       "feta",
       "parsley",
       "egg",
@@ -94972,8 +94664,7 @@
     "dietaryTags": [
       "halal",
       "low-carb",
-      "nut-free",
-      "vegetarian"
+      "nut-free"
     ],
     "ratingCount": 1927,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Meat_burek_%28GAK_bakery%2C_Belgrade%2C_Serbia%29.jpg",
@@ -95519,8 +95210,7 @@
     "isNew": true,
     "rating": 4.5,
     "dietaryTags": [
-      "vegetarian",
-      "gluten-free"
+      "vegetarian"
     ],
     "ratingCount": 343,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Mhallabiyyeh_%28Arabic_milk_pudding%29.jpg",
@@ -95745,7 +95435,7 @@
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Bisteeya.jpg",
     "computedCanonicalIDs": [
       "chicken_whole",
-      "phyllo",
+      "frozen_phyllo_dough",
       "almond",
       "egg",
       "yellow_onion",
@@ -96173,9 +95863,7 @@
     "trending": false,
     "isNew": true,
     "rating": 4.6,
-    "dietaryTags": [
-      "vegan"
-    ],
+    "dietaryTags": [],
     "ratingCount": 2151,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Sfenj_in_Marrakesh_Morocco.jpg",
     "computedCanonicalIDs": [
@@ -96811,8 +96499,7 @@
     "isNew": true,
     "rating": 4.4,
     "dietaryTags": [
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "ratingCount": 1932,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/4/42/Bissara_Moroccan_split_pea_and_fava_bean_soup.jpg",
@@ -97025,7 +96712,6 @@
     "rating": 4.3,
     "dietaryTags": [
       "dairy-free",
-      "gluten-free",
       "halal",
       "nut-free"
     ],
@@ -97356,7 +97042,7 @@
     "ratingCount": 2235,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/f/f5/%D9%85%D8%B3%D9%85%D9%86.jpg",
     "computedCanonicalIDs": [
-      "chicken_whole",
+      "lemon_lime_soda",
       "olive_green",
       "preserved_lemon",
       "yellow_onion",
@@ -97365,10 +97051,7 @@
       "saffron",
       "cilantro"
     ],
-    "computedAllergens": [
-      "animal_product",
-      "meat"
-    ],
+    "computedAllergens": [],
     "allergenCoverage": {
       "total": 8,
       "resolved": 8,
@@ -97672,9 +97355,7 @@
     "trending": false,
     "isNew": true,
     "rating": 4.7,
-    "dietaryTags": [
-      "gluten-free"
-    ],
+    "dietaryTags": [],
     "ratingCount": 2317,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Pavillon_Menarag%C3%A4rten.jpg",
     "computedCanonicalIDs": [
@@ -97780,9 +97461,7 @@
     "trending": false,
     "isNew": true,
     "rating": 4.2,
-    "dietaryTags": [
-      "vegan"
-    ],
+    "dietaryTags": [],
     "ratingCount": 2056,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Moroccan_cuscus%2C_from_Casablanca%2C_September_2018.jpg",
     "computedCanonicalIDs": [
@@ -98002,7 +97681,7 @@
     "ratingCount": 2201,
     "resolvedImageURL": "https://source.unsplash.com/640x480/?Pastilla%20Au%20Lait%20Moroccan%20food",
     "computedCanonicalIDs": [
-      "phyllo",
+      "frozen_phyllo_dough",
       "milk_whole",
       "sugar_granulated",
       "cornstarch",
@@ -98521,8 +98200,7 @@
     "isNew": true,
     "rating": 4.4,
     "dietaryTags": [
-      "vegan",
-      "gluten-free"
+      "vegan"
     ],
     "ratingCount": 2251,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/4/41/Tunisian_Tea_with_pine_nuts.jpg",
@@ -98675,7 +98353,6 @@
     ],
     "tags": [
       "spread",
-      "vegan",
       "sweet",
       "moroccan"
     ],
@@ -98755,7 +98432,6 @@
       "A slow morning ritual."
     ],
     "tags": [
-      "vegan",
       "breakfast",
       "berber",
       "moroccan"
@@ -98771,9 +98447,7 @@
     "trending": false,
     "isNew": true,
     "rating": 4.3,
-    "dietaryTags": [
-      "vegan"
-    ],
+    "dietaryTags": [],
     "ratingCount": 1355,
     "resolvedImageURL": "https://images.unsplash.com/photo-1661083098412-054431ab7112?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MDI0OTN8MHwxfHNlYXJjaHwxfHxBcmdhbiUyME9pbCUyMERpcCUyME1vcm9jY2FuJTIwZm9vZHxlbnwxfDB8fHwxNzc1NTIwMDAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
     "computedCanonicalIDs": [
@@ -100805,7 +100479,7 @@
     "ratingCount": 1213,
     "resolvedImageURL": "https://images.unsplash.com/photo-1727404296878-b1c54135cf25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MDI0OTN8MHwxfHNlYXJjaHwxfHxPcG9yJTIwQXlhbSUyMEluZG9uZXNpYW4lMjBmb29kfGVufDF8MHx8fDE3NzU1MjAwMTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
     "computedCanonicalIDs": [
-      "chicken_whole",
+      "lemon_lime_soda",
       "coconut_milk",
       "shallot",
       "garlic",
@@ -100815,8 +100489,6 @@
       "kaffir_lime_leaves"
     ],
     "computedAllergens": [
-      "animal_product",
-      "meat",
       "tree_nut"
     ],
     "allergenCoverage": {
@@ -102816,7 +102488,6 @@
     "isNew": true,
     "rating": 4.4,
     "dietaryTags": [
-      "vegan",
       "gluten-free"
     ],
     "ratingCount": 2396,
@@ -102917,14 +102588,12 @@
     "trending": false,
     "isNew": true,
     "rating": 4.0,
-    "dietaryTags": [
-      "gluten-free"
-    ],
+    "dietaryTags": [],
     "ratingCount": 2019,
     "resolvedImageURL": "https://images.unsplash.com/photo-1726796573992-cb5cd702cf1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MDI0OTN8MHwxfHNlYXJjaHwxfHxFcyUyMENlbmRvbCUyMERlc3NlcnQlMjBJbmRvbmVzaWFuJTIwZm9vZHxlbnwxfDB8fHwxNzc1NTIwMDI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
     "computedCanonicalIDs": [
       "rice_flour",
-      "pandan",
+      "pandan_extract",
       "coconut_milk",
       "sugar_palm",
       "shaved_ice",
@@ -103012,14 +102681,12 @@
     "trending": false,
     "isNew": true,
     "rating": 4.3,
-    "dietaryTags": [
-      "gluten-free"
-    ],
+    "dietaryTags": [],
     "ratingCount": 2056,
     "resolvedImageURL": "https://images.unsplash.com/photo-1752062656538-594204475fb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MDI0OTN8MHwxfHNlYXJjaHwxfHxLbGVwb24lMjBSaWNlJTIwQ2FrZSUyMEluZG9uZXNpYW4lMjBmb29kfGVufDF8MHx8fDE3NzU1MjAwMzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
     "computedCanonicalIDs": [
       "glutinous_rice_flour",
-      "pandan",
+      "pandan_extract",
       "water",
       "sugar_palm",
       "coconut_fresh",
@@ -104383,9 +104050,7 @@
     "trending": false,
     "isNew": true,
     "rating": 4.2,
-    "dietaryTags": [
-      "gluten-free"
-    ],
+    "dietaryTags": [],
     "ratingCount": 2056,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Tumis_kangkung_Makassar.JPG",
     "computedCanonicalIDs": [

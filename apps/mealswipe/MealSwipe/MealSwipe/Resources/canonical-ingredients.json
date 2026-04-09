@@ -7741,7 +7741,12 @@
       "id": "hokkien",
       "name": "Hokkien Noodles",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "egg",
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "hokkien",
         "hokkien noodles"
@@ -8158,7 +8163,10 @@
       "id": "00_flour",
       "name": "00 Flour",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "00 flour",
         "double zero flour",
@@ -8543,6 +8551,8 @@
       "name": "Puff Pastry",
       "category": "pantry_grains",
       "allergens": [
+        "animal_product",
+        "dairy",
         "gluten",
         "wheat"
       ],
@@ -8557,6 +8567,8 @@
       "name": "Wonton Wrappers",
       "category": "pantry_grains",
       "allergens": [
+        "animal_product",
+        "egg",
         "gluten",
         "wheat"
       ],
@@ -8571,7 +8583,10 @@
       "id": "dumpling_wrappers",
       "name": "Dumpling Wrappers",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "dumpling skins",
         "dumpling wrappers",
@@ -8583,7 +8598,10 @@
       "id": "spring_roll_wrappers",
       "name": "Spring Roll Wrappers",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "spring roll skins",
         "spring roll wrappers"
@@ -11469,7 +11487,11 @@
       "id": "tianmianjiang",
       "name": "Sweet Bean Sauce",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "soy",
+        "wheat"
+      ],
       "aliases": [
         "sweet bean sauce",
         "sweet flour paste",
@@ -13797,7 +13819,11 @@
       "id": "kerala_fish_curry_powder",
       "name": "Kerala Fish Curry Powder",
       "category": "spices_herbs",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
       "aliases": [
         "kerala fish curry powder",
         "meen curry powder"
@@ -13934,7 +13960,12 @@
       "id": "yi_mein",
       "name": "Yi Mein",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "egg",
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "e-fu noodles",
         "long thin noodles",
@@ -14257,7 +14288,10 @@
       "id": "reshteh",
       "name": "Reshteh",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "persian noodles",
         "reshteh",
@@ -14387,7 +14421,10 @@
       "id": "tempura_mix",
       "name": "Tempura Batter Mix",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "tempura batter mix",
         "tempura flour",
@@ -14398,7 +14435,10 @@
       "id": "tempura_batter",
       "name": "Tempura Batter",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "tempura batter"
       ]
@@ -15755,7 +15795,12 @@
       "id": "japanese_curry_roux",
       "name": "Japanese Curry Roux",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "japanese curry roux",
         "japanese curry roux (s&b or similar)",
@@ -16294,6 +16339,4960 @@
         "pink food coloring",
         "pink color",
         "rose food coloring"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cornflakes",
+      "name": "Corn Flakes",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "corn flake cereal",
+        "corn flakes",
+        "cornflakes",
+        "kellogg cornflakes",
+        "kellogg's corn flakes"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "rice_crispies_cereal",
+      "name": "Crisped Rice Cereal",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "crisped rice",
+        "crispy rice cereal",
+        "puffed crisp rice",
+        "rice crispies",
+        "rice krispies"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "puffed_wheat",
+      "name": "Puffed Wheat",
+      "category": "pantry_grains",
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "puffed wheat",
+        "puffed wheat cereal",
+        "wheat puffs"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "oat_ring_cereal",
+      "name": "Oat Ring Cereal",
+      "category": "pantry_grains",
+      "allergens": [
+        "gluten"
+      ],
+      "aliases": [
+        "cheerios",
+        "oat ring cereal",
+        "oat rings",
+        "toasted oat cereal",
+        "whole grain oat cereal"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "bran_flakes",
+      "name": "Bran Flakes",
+      "category": "pantry_grains",
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "bran flake cereal",
+        "bran flakes",
+        "wheat bran flakes"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "raisin_bran",
+      "name": "Raisin Bran Cereal",
+      "category": "pantry_grains",
+      "allergens": [
+        "sulfite"
+      ],
+      "aliases": [
+        "bran with raisins",
+        "raisin bran",
+        "raisin bran cereal"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cream_of_wheat",
+      "name": "Cream of Wheat",
+      "category": "pantry_grains",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "cream of wheat",
+        "farina",
+        "semolina porridge",
+        "wheat porridge"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "rice_crackers",
+      "name": "Rice Crackers",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "arare",
+        "japanese rice crackers",
+        "rice crackers",
+        "senbei"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "wheat_crackers",
+      "name": "Wheat Crackers",
+      "category": "pantry_grains",
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "wheat crackers",
+        "wheat thins",
+        "whole wheat crackers"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cream_crackers",
+      "name": "Cream Crackers",
+      "category": "pantry_grains",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "british cream crackers",
+        "cream crackers",
+        "jacob's cream crackers"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "butter_crackers",
+      "name": "Butter Crackers",
+      "category": "pantry_grains",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "butter crackers",
+        "club crackers",
+        "ritz",
+        "ritz crackers",
+        "round butter crackers"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "matzo",
+      "name": "Matzo",
+      "category": "pantry_grains",
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "matzah",
+        "matzo",
+        "matzo cracker",
+        "matzo sheet",
+        "unleavened bread"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "chocolate_sandwich_cookies",
+      "name": "Chocolate Sandwich Cookies",
+      "category": "pantry_grains",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "chocolate sandwich cookies",
+        "cream filled chocolate cookies",
+        "oreo",
+        "oreos"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "shortbread_cookies",
+      "name": "Shortbread Cookies",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "shortbread",
+        "shortbread biscuits",
+        "shortbread cookies",
+        "walkers shortbread"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "biscotti",
+      "name": "Biscotti",
+      "category": "pantry_grains",
+      "allergens": [
+        "tree_nut"
+      ],
+      "aliases": [
+        "biscotti",
+        "cantucci",
+        "italian almond cookies",
+        "twice baked cookies"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pretzels",
+      "name": "Pretzels",
+      "category": "pantry_grains",
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "hard pretzels",
+        "mini pretzels",
+        "pretzel sticks",
+        "pretzel twists",
+        "pretzels"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "potato_chips",
+      "name": "Potato Chips",
+      "category": "prepared_other",
+      "allergens": [],
+      "aliases": [
+        "crisps",
+        "kettle chips",
+        "lays chips",
+        "potato chips",
+        "ruffles"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "tortilla_chips",
+      "name": "Tortilla Chips",
+      "category": "prepared_other",
+      "allergens": [],
+      "aliases": [
+        "corn tortilla chips",
+        "doritos",
+        "nacho chips",
+        "tortilla chips"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pita_chips",
+      "name": "Pita Chips",
+      "category": "prepared_other",
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "baked pita chips",
+        "pita chips",
+        "pita crisps"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "corn_chips",
+      "name": "Corn Chips",
+      "category": "prepared_other",
+      "allergens": [],
+      "aliases": [
+        "corn chips",
+        "frito chips",
+        "fritos"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "rice_cakes",
+      "name": "Rice Cakes",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "plain rice cakes",
+        "puffed rice cakes",
+        "quaker rice cakes",
+        "rice cakes"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "popcorn_kernels",
+      "name": "Popcorn Kernels",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "popcorn kernels",
+        "popcorn seeds",
+        "popping corn",
+        "unpopped popcorn"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "popped_popcorn",
+      "name": "Popped Popcorn",
+      "category": "prepared_other",
+      "allergens": [],
+      "aliases": [
+        "bagged popcorn",
+        "microwave popcorn",
+        "popcorn",
+        "popped popcorn"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "protein_bar",
+      "name": "Protein Bar",
+      "category": "prepared_other",
+      "allergens": [],
+      "aliases": [
+        "clif bar",
+        "protein bar",
+        "protein bars",
+        "quest bar",
+        "rxbar"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "granola_bar",
+      "name": "Granola Bar",
+      "category": "prepared_other",
+      "allergens": [
+        "gluten"
+      ],
+      "aliases": [
+        "chewy bar",
+        "granola bar",
+        "granola bars",
+        "nature valley bar",
+        "oat bar"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "spicy_brown_mustard",
+      "name": "Spicy Brown Mustard",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "brown mustard",
+        "deli mustard",
+        "guldens",
+        "spicy brown mustard"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "honey_mustard",
+      "name": "Honey Mustard",
+      "category": "condiments_sauces",
+      "allergens": [
+        "animal_product"
+      ],
+      "aliases": [
+        "honey dijon",
+        "honey mustard",
+        "honey mustard sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "kansas_city_bbq_sauce",
+      "name": "Kansas City BBQ Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "kansas city bbq sauce",
+        "kc bbq sauce",
+        "sweet bbq sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "carolina_bbq_sauce",
+      "name": "Carolina BBQ Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "carolina bbq sauce",
+        "carolina mustard bbq",
+        "vinegar bbq sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "texas_bbq_sauce",
+      "name": "Texas BBQ Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "texas barbecue sauce",
+        "texas bbq sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "memphis_bbq_sauce",
+      "name": "Memphis BBQ Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "memphis barbecue sauce",
+        "memphis bbq sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cayenne_pepper_hot_sauce",
+      "name": "Cayenne Pepper Hot Sauce",
+      "category": "condiments_sauces",
+      "allergens": [
+        "animal_product",
+        "meat"
+      ],
+      "aliases": [
+        "buffalo hot sauce",
+        "cayenne hot sauce",
+        "frank's redhot",
+        "franks",
+        "franks redhot"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "chipotle_hot_sauce",
+      "name": "Chipotle Hot Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "chipotle hot sauce",
+        "smoky chipotle sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pepper_jelly",
+      "name": "Pepper Jelly",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "hot pepper jelly",
+        "jalapeno jelly",
+        "pepper jelly",
+        "red pepper jelly"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cookie_butter",
+      "name": "Cookie Butter",
+      "category": "condiments_sauces",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "biscoff",
+        "biscoff spread",
+        "cookie butter",
+        "speculoos spread"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "grape_jelly",
+      "name": "Grape Jelly",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "concord grape jelly",
+        "grape jam",
+        "grape jelly"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "peach_preserves",
+      "name": "Peach Preserves",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "peach jam",
+        "peach jelly",
+        "peach preserves"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "blackberry_jam",
+      "name": "Blackberry Jam",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "blackberry jam",
+        "blackberry preserves",
+        "bramble jelly"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "fig_jam",
+      "name": "Fig Jam",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "fig jam",
+        "fig preserves",
+        "fig spread"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "buckwheat_honey",
+      "name": "Buckwheat Honey",
+      "category": "condiments_sauces",
+      "allergens": [
+        "animal_product"
+      ],
+      "aliases": [
+        "buckwheat honey",
+        "dark honey"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pancake_syrup",
+      "name": "Pancake Syrup",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "aunt jemima syrup",
+        "breakfast syrup",
+        "pancake syrup",
+        "table syrup"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "rice_syrup",
+      "name": "Brown Rice Syrup",
+      "category": "condiments_sauces",
+      "allergens": [
+        "gluten"
+      ],
+      "aliases": [
+        "brown rice syrup",
+        "rice malt syrup",
+        "rice syrup"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "sorghum_syrup",
+      "name": "Sorghum Syrup",
+      "category": "condiments_sauces",
+      "allergens": [
+        "sulfite"
+      ],
+      "aliases": [
+        "sorghum",
+        "sorghum molasses",
+        "sorghum syrup"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pumpkin_seed_butter",
+      "name": "Pumpkin Seed Butter",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "pepita butter",
+        "pumpkin seed butter"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cold_brew_concentrate",
+      "name": "Cold Brew Concentrate",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "cold brew",
+        "cold brew coffee",
+        "cold brew concentrate"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "chai_tea",
+      "name": "Chai Tea",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "chai",
+        "chai concentrate",
+        "chai tea",
+        "masala chai"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "root_beer",
+      "name": "Root Beer",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol",
+        "gluten"
+      ],
+      "aliases": [
+        "root beer",
+        "sarsaparilla"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "lemon_lime_soda",
+      "name": "Lemon Lime Soda",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "7up",
+        "lemon lime soda",
+        "lemon-lime soda",
+        "sierra mist",
+        "sprite"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "orange_soda",
+      "name": "Orange Soda",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "fanta",
+        "orange pop",
+        "orange soda"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "wheat_beer",
+      "name": "Wheat Beer",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol",
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "hefeweizen",
+        "wheat beer",
+        "white beer",
+        "witbier"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "belgian_ale",
+      "name": "Belgian Ale",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol",
+        "gluten"
+      ],
+      "aliases": [
+        "belgian ale",
+        "belgian beer",
+        "dubbel",
+        "tripel"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "brown_ale",
+      "name": "Brown Ale",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol",
+        "gluten"
+      ],
+      "aliases": [
+        "brown ale",
+        "english brown ale",
+        "newcastle brown"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "grapefruit_juice",
+      "name": "Grapefruit Juice",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "grapefruit juice"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pineapple_juice",
+      "name": "Pineapple Juice",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "pineapple juice"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "amba",
+      "name": "Amba",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "amba",
+        "iraqi mango sauce",
+        "pickled mango sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "zhug",
+      "name": "Zhug",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "green zhug",
+        "schug",
+        "skhug",
+        "yemeni hot sauce",
+        "zhug"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "toum",
+      "name": "Toum",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "garlic whip",
+        "lebanese garlic sauce",
+        "toum"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "shatta",
+      "name": "Shatta",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "arabic hot sauce",
+        "middle eastern chili paste",
+        "shatta"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "date_molasses",
+      "name": "Date Molasses",
+      "category": "condiments_sauces",
+      "allergens": [
+        "sulfite"
+      ],
+      "aliases": [
+        "date molasses",
+        "date syrup",
+        "dibs",
+        "silan"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "carob_molasses",
+      "name": "Carob Molasses",
+      "category": "condiments_sauces",
+      "allergens": [
+        "sulfite"
+      ],
+      "aliases": [
+        "carob molasses",
+        "carob syrup",
+        "kharoub"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "shio_koji",
+      "name": "Shio Koji",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "fermented rice seasoning",
+        "salt koji",
+        "shio koji"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "tonkatsu_sauce",
+      "name": "Tonkatsu Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "bulldog sauce",
+        "japanese brown sauce",
+        "tonkatsu sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "okonomiyaki_sauce",
+      "name": "Okonomiyaki Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "okonomi sauce",
+        "okonomiyaki sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "takoyaki_sauce",
+      "name": "Takoyaki Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "takoyaki sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "perilla_oil",
+      "name": "Perilla Oil",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "deulgireum",
+        "korean perilla oil",
+        "perilla oil"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "fermented_red_tofu",
+      "name": "Fermented Red Bean Curd",
+      "category": "condiments_sauces",
+      "allergens": [
+        "soy"
+      ],
+      "aliases": [
+        "fermented red tofu",
+        "nam yu",
+        "red bean curd",
+        "red fermented tofu"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "lily_buds",
+      "name": "Dried Lily Buds",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "dried lily buds",
+        "golden needles",
+        "jin zhen",
+        "lily flowers"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_bamboo_shoots",
+      "name": "Dried Bamboo Shoots",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "bamboo shoots dried",
+        "dried bamboo shoots"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "zha_cai",
+      "name": "Sichuan Preserved Vegetable",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "chinese preserved vegetable",
+        "preserved mustard stem",
+        "sichuan preserved vegetable",
+        "zha cai"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_scallops",
+      "name": "Dried Scallops",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "meat"
+      ],
+      "aliases": [
+        "chinese dried scallops",
+        "conpoy",
+        "dried scallops"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "amchur",
+      "name": "Amchur",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "amchoor",
+        "amchur",
+        "dried mango powder",
+        "mango powder"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "kala_namak",
+      "name": "Black Salt",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "black salt",
+        "indian black salt",
+        "kala namak",
+        "sulfur salt"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "kokum",
+      "name": "Kokum",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "dried kokum",
+        "kokum",
+        "kokum rind"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "kala_jeera",
+      "name": "Black Cumin",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "black cumin",
+        "kala jeera",
+        "shahi jeera"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "bhujia",
+      "name": "Bhujia",
+      "category": "prepared_other",
+      "allergens": [],
+      "aliases": [
+        "bhujia",
+        "bikaneri bhujia",
+        "indian snack mix"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "papadum",
+      "name": "Papadum",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "lentil wafer",
+        "papad",
+        "papadum",
+        "poppadom"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "golden_mountain_sauce",
+      "name": "Golden Mountain Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "golden mountain sauce",
+        "thai seasoning sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "maggi_seasoning",
+      "name": "Maggi Seasoning",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "maggi",
+        "maggi sauce",
+        "maggi seasoning"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "knorr_seasoning",
+      "name": "Knorr Liquid Seasoning",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "knorr liquid seasoning",
+        "knorr seasoning"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "guajillo_paste",
+      "name": "Guajillo Paste",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "guajillo chili paste",
+        "guajillo paste"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "red_mole_paste",
+      "name": "Red Mole Paste",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "mole rojo",
+        "red mole",
+        "red mole paste"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "green_mole_paste",
+      "name": "Green Mole Paste",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "green mole",
+        "mole verde"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "huitlacoche",
+      "name": "Huitlacoche",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "corn smut",
+        "cuitlacoche",
+        "huitlacoche",
+        "mexican truffle"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "hoja_santa",
+      "name": "Hoja Santa",
+      "category": "spices_herbs",
+      "allergens": [
+        "alcohol",
+        "gluten"
+      ],
+      "aliases": [
+        "hoja santa",
+        "mexican pepperleaf",
+        "root beer plant"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "queso_para_freir",
+      "name": "Queso Para Freir",
+      "category": "dairy_eggs",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "frying cheese",
+        "queso blanco frying",
+        "queso para freir"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cajeta",
+      "name": "Cajeta",
+      "category": "condiments_sauces",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "meat"
+      ],
+      "aliases": [
+        "cajeta",
+        "goat milk caramel",
+        "mexican caramel"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dulce_de_leche",
+      "name": "Dulce de Leche",
+      "category": "condiments_sauces",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "arequipe",
+        "dulce de leche",
+        "manjar blanco",
+        "milk caramel"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "skyr",
+      "name": "Skyr",
+      "category": "dairy_eggs",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "icelandic yogurt",
+        "siggis",
+        "skyr"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "creme_epaisse",
+      "name": "Creme Epaisse",
+      "category": "dairy_eggs",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "creme epaisse",
+        "french thick cream"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "tapenade",
+      "name": "Tapenade",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "black olive tapenade",
+        "olive tapenade",
+        "tapenade"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pistou",
+      "name": "Pistou",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "french basil sauce",
+        "pistou",
+        "provencal pistou"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "romesco",
+      "name": "Romesco",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "romesco",
+        "romesco sauce",
+        "spanish red pepper sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "ajvar",
+      "name": "Ajvar",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "ajvar",
+        "balkan pepper spread",
+        "red pepper relish"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "scotch_bonnet_paste",
+      "name": "Scotch Bonnet Paste",
+      "category": "condiments_sauces",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "caribbean hot sauce",
+        "scotch bonnet paste",
+        "scotch bonnet sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "green_seasoning",
+      "name": "Green Seasoning",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "caribbean green seasoning",
+        "green seasoning",
+        "trini green seasoning"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "browning_sauce",
+      "name": "Browning Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "browning sauce",
+        "gravy browning",
+        "kitchen bouquet"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "bison",
+      "name": "Bison",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "beef",
+        "meat"
+      ],
+      "aliases": [
+        "bison",
+        "bison steak",
+        "buffalo meat",
+        "ground bison"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "elk",
+      "name": "Elk",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "beef",
+        "meat"
+      ],
+      "aliases": [
+        "elk",
+        "elk meat",
+        "elk steak"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "wild_boar",
+      "name": "Wild Boar",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "meat"
+      ],
+      "aliases": [
+        "boar",
+        "boar meat",
+        "wild boar"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "sweetbreads",
+      "name": "Sweetbreads",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "beef",
+        "meat"
+      ],
+      "aliases": [
+        "sweetbreads",
+        "thymus gland",
+        "veal sweetbreads"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "lamb_kidney",
+      "name": "Lamb Kidney",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "meat"
+      ],
+      "aliases": [
+        "lamb kidney",
+        "lamb kidneys"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "beef_heart",
+      "name": "Beef Heart",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "beef",
+        "meat"
+      ],
+      "aliases": [
+        "beef heart"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "chicken_heart",
+      "name": "Chicken Heart",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "meat"
+      ],
+      "aliases": [
+        "chicken heart",
+        "chicken hearts"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "culatello",
+      "name": "Culatello",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "meat",
+        "pork"
+      ],
+      "aliases": [
+        "culatello",
+        "cured pork rump"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "bresaola",
+      "name": "Bresaola",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "beef",
+        "meat"
+      ],
+      "aliases": [
+        "bresaola",
+        "cured beef",
+        "italian cured beef"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "lonza",
+      "name": "Lonza",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "meat",
+        "pork"
+      ],
+      "aliases": [
+        "cured pork loin",
+        "lonza"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "nduja",
+      "name": "Nduja",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "meat",
+        "pork"
+      ],
+      "aliases": [
+        "nduja",
+        "spicy calabrian sausage",
+        "spreadable salami"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "boudin",
+      "name": "Boudin",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "meat"
+      ],
+      "aliases": [
+        "boudin",
+        "boudin sausage",
+        "cajun boudin"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "orange_roughy",
+      "name": "Orange Roughy",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "meat"
+      ],
+      "aliases": [
+        "orange roughy"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "smoked_trout",
+      "name": "Smoked Trout",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "hot smoked trout",
+        "smoked trout"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "smoked_mackerel",
+      "name": "Smoked Mackerel",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "smoked mackerel"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "clotted_cream",
+      "name": "Clotted Cream",
+      "category": "dairy_eggs",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "meat"
+      ],
+      "aliases": [
+        "clotted cream",
+        "cornish clotted cream",
+        "devonshire cream"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "lactose_free_milk",
+      "name": "Lactose-Free Milk",
+      "category": "dairy_eggs",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "lactaid",
+        "lactose free milk",
+        "lactose-free milk"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "a2_milk",
+      "name": "A2 Milk",
+      "category": "dairy_eggs",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "a2 milk",
+        "a2 protein milk"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "meringue_powder",
+      "name": "Meringue Powder",
+      "category": "baking",
+      "allergens": [
+        "animal_product",
+        "egg"
+      ],
+      "aliases": [
+        "dried egg white powder",
+        "meringue powder"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "malt_powder",
+      "name": "Malt Powder",
+      "category": "baking",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "gluten"
+      ],
+      "aliases": [
+        "diastatic malt",
+        "malt powder",
+        "malted milk powder"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "barley_malt_syrup",
+      "name": "Barley Malt Syrup",
+      "category": "baking",
+      "allergens": [
+        "gluten"
+      ],
+      "aliases": [
+        "barley malt syrup",
+        "malt syrup"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "caramel_syrup",
+      "name": "Caramel Syrup",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "caramel sauce",
+        "caramel syrup"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "ruby_chocolate",
+      "name": "Ruby Chocolate",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "pink chocolate",
+        "ruby chocolate"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "blonde_chocolate",
+      "name": "Blonde Chocolate",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "blonde chocolate",
+        "caramelized white chocolate"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "chocolate_chunks",
+      "name": "Chocolate Chunks",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "chocolate chunk",
+        "chocolate chunks",
+        "chunk chocolate"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "fondant",
+      "name": "Fondant",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "fondant",
+        "rolled fondant",
+        "sugar fondant"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "gum_paste",
+      "name": "Gum Paste",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "flower paste",
+        "gum paste",
+        "pastillage"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "royal_icing",
+      "name": "Royal Icing",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "royal icing",
+        "royal icing mix"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "fiddlehead_ferns",
+      "name": "Fiddlehead Ferns",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "fern tips",
+        "fiddlehead ferns",
+        "fiddleheads"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "ramps",
+      "name": "Ramps",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "ramps",
+        "wild garlic",
+        "wild leeks"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "garlic_scapes",
+      "name": "Garlic Scapes",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "garlic scapes",
+        "garlic stems",
+        "green garlic scapes"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pea_shoots",
+      "name": "Pea Shoots",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "dou miao",
+        "pea shoots",
+        "pea tendrils"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "purslane",
+      "name": "Purslane",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "purslane",
+        "verdolaga"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dandelion_greens",
+      "name": "Dandelion Greens",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "dandelion greens",
+        "dandelion leaves"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "mizuna",
+      "name": "Mizuna",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "japanese mustard greens",
+        "mizuna",
+        "spider mustard"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "tatsoi",
+      "name": "Tatsoi",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "spinach mustard",
+        "spoon mustard",
+        "tatsoi"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "komatsuna",
+      "name": "Komatsuna",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "japanese mustard spinach",
+        "komatsuna"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "yu_choy",
+      "name": "Yu Choy",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "choy sum",
+        "flowering cabbage",
+        "yu choi",
+        "yu choy"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "gai_lan",
+      "name": "Gai Lan",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "chinese broccoli",
+        "gai lan",
+        "kai lan"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pawpaw",
+      "name": "Pawpaw",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "paw paw",
+        "pawpaw"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "soursop",
+      "name": "Soursop",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "graviola",
+        "guanabana",
+        "soursop"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "mangosteen",
+      "name": "Mangosteen",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "mangosteen"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "durian",
+      "name": "Durian",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "durian",
+        "durian fruit"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pink_lady_apple",
+      "name": "Pink Lady Apple",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "cripps pink",
+        "pink lady",
+        "pink lady apple"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pomelo",
+      "name": "Pomelo",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "chinese grapefruit",
+        "pomelo",
+        "pummelo"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "kumquat",
+      "name": "Kumquat",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "kumquat",
+        "kumquats"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "calamondin",
+      "name": "Calamondin",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "calamansi",
+        "calamondin",
+        "philippine lime"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "bergamot_orange",
+      "name": "Bergamot Orange",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "bergamot",
+        "bergamot citrus",
+        "bergamot orange"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "finger_lime",
+      "name": "Finger Lime",
+      "category": "produce",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "australian finger lime",
+        "caviar lime",
+        "finger lime"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "buddhas_hand",
+      "name": "Buddhas Hand",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "buddha's hand",
+        "buddhas hand",
+        "fingered citron"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "beyond_burger",
+      "name": "Beyond Burger",
+      "category": "prepared_other",
+      "allergens": [],
+      "aliases": [
+        "beyond burger",
+        "beyond meat burger",
+        "beyond patty"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "impossible_burger",
+      "name": "Impossible Burger",
+      "category": "prepared_other",
+      "allergens": [],
+      "aliases": [
+        "impossible burger",
+        "impossible meat burger",
+        "impossible patty"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "beyond_ground",
+      "name": "Beyond Ground",
+      "category": "prepared_other",
+      "allergens": [],
+      "aliases": [
+        "beyond ground",
+        "beyond meat ground",
+        "plant ground beyond"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "impossible_ground",
+      "name": "Impossible Ground",
+      "category": "prepared_other",
+      "allergens": [],
+      "aliases": [
+        "impossible ground",
+        "impossible meat",
+        "plant ground impossible"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "plant_based_chicken",
+      "name": "Plant-Based Chicken",
+      "category": "prepared_other",
+      "allergens": [],
+      "aliases": [
+        "chickn",
+        "faux chicken",
+        "plant based chicken",
+        "vegan chicken"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "plant_based_sausage",
+      "name": "Plant-Based Sausage",
+      "category": "prepared_other",
+      "allergens": [],
+      "aliases": [
+        "beyond sausage",
+        "plant based sausage",
+        "vegan sausage"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "plant_based_bacon",
+      "name": "Plant-Based Bacon",
+      "category": "prepared_other",
+      "allergens": [
+        "animal_product",
+        "meat",
+        "pork",
+        "soy",
+        "tree_nut"
+      ],
+      "aliases": [
+        "coconut bacon",
+        "plant based bacon",
+        "tempeh bacon",
+        "vegan bacon"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "soy_curls",
+      "name": "Soy Curls",
+      "category": "prepared_other",
+      "allergens": [
+        "soy"
+      ],
+      "aliases": [
+        "butler soy curls",
+        "soy curls"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "soy_protein_isolate",
+      "name": "Soy Protein Isolate",
+      "category": "pantry_grains",
+      "allergens": [
+        "soy"
+      ],
+      "aliases": [
+        "isolated soy protein",
+        "soy protein isolate"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "tvp",
+      "name": "TVP",
+      "category": "pantry_grains",
+      "allergens": [
+        "soy"
+      ],
+      "aliases": [
+        "textured soy protein",
+        "textured vegetable protein",
+        "tvp"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "egg_replacer",
+      "name": "Egg Replacer",
+      "category": "baking",
+      "allergens": [
+        "animal_product",
+        "egg"
+      ],
+      "aliases": [
+        "bobs red mill egg replacer",
+        "egg replacer",
+        "vegan egg replacer"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "aquafaba",
+      "name": "Aquafaba",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "aquafaba",
+        "bean water",
+        "chickpea water"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "vegan_butter",
+      "name": "Vegan Butter",
+      "category": "dairy_eggs",
+      "allergens": [],
+      "aliases": [
+        "dairy free butter",
+        "miyokos butter",
+        "plant butter",
+        "vegan butter"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "vegan_cheese",
+      "name": "Vegan Cheese",
+      "category": "dairy_eggs",
+      "allergens": [],
+      "aliases": [
+        "dairy free cheese",
+        "plant based cheese",
+        "vegan cheese"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cashew_cream",
+      "name": "Cashew Cream",
+      "category": "dairy_eggs",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "tree_nut"
+      ],
+      "aliases": [
+        "blended cashew cream",
+        "cashew cream",
+        "vegan cream"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "whey_protein_powder",
+      "name": "Whey Protein Powder",
+      "category": "baking",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "whey isolate",
+        "whey protein",
+        "whey protein powder"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "casein_protein_powder",
+      "name": "Casein Protein Powder",
+      "category": "baking",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "casein powder",
+        "casein protein"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pea_protein_powder",
+      "name": "Pea Protein Powder",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "pea protein",
+        "pea protein powder"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "hemp_protein_powder",
+      "name": "Hemp Protein Powder",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "hemp protein",
+        "hemp protein powder"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "buckwheat_flour",
+      "name": "Buckwheat Flour",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "kasha flour",
+        "soba flour",
+        "kuttu atta"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "brown_rice_flour",
+      "name": "Brown Rice Flour",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "whole grain rice flour"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "millet_flour",
+      "name": "Millet Flour",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "ground millet"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "sorghum_flour",
+      "name": "Sorghum Flour",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "jowar flour",
+        "milo flour"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "amaranth_flour",
+      "name": "Amaranth Flour",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "ground amaranth"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cassava_flour",
+      "name": "Cassava Flour",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "yuca flour",
+        "manioc flour"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "self_raising_flour",
+      "name": "Self-Raising Flour",
+      "category": "baking",
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "self rising flour",
+        "self-rising flour"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "italian_breadcrumbs",
+      "name": "Italian Breadcrumbs",
+      "category": "baking",
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "seasoned breadcrumbs",
+        "italian seasoned breadcrumbs"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "maple_sugar",
+      "name": "Maple Sugar",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "granulated maple sugar"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "date_sugar",
+      "name": "Date Sugar",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "ground date sugar"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "sanding_sugar",
+      "name": "Sanding Sugar",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "decorating sugar",
+        "coarse sugar",
+        "colored sugar"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "celtic_grey_salt",
+      "name": "Celtic Grey Salt",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "grey salt",
+        "sel gris",
+        "celtic sea salt"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "smoked_salt",
+      "name": "Smoked Salt",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "hickory smoked salt",
+        "applewood smoked salt"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canning_preserving_salt",
+      "name": "Canning Salt",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "preserving salt",
+        "pure salt for canning"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "virgin_olive_oil",
+      "name": "Virgin Olive Oil",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "pure virgin olive oil"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pomace_olive_oil",
+      "name": "Pomace Olive Oil",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "olive pomace oil"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "soybean_oil",
+      "name": "Soybean Oil",
+      "category": "pantry_grains",
+      "allergens": [
+        "soy"
+      ],
+      "aliases": [
+        "soy oil"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "rice_bran_oil",
+      "name": "Rice Bran Oil",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "rice oil"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "light_sesame_oil",
+      "name": "Light Sesame Oil",
+      "category": "pantry_grains",
+      "allergens": [
+        "sesame"
+      ],
+      "aliases": [
+        "untoasted sesame oil",
+        "raw sesame oil"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "walnut_oil",
+      "name": "Walnut Oil",
+      "category": "pantry_grains",
+      "allergens": [
+        "tree_nut"
+      ],
+      "aliases": [
+        "roasted walnut oil"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "hazelnut_oil",
+      "name": "Hazelnut Oil",
+      "category": "pantry_grains",
+      "allergens": [
+        "tree_nut"
+      ],
+      "aliases": [
+        "noisette oil"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pumpkin_seed_oil",
+      "name": "Pumpkin Seed Oil",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "styrian pumpkin oil",
+        "kurbiskernol"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "flax_oil",
+      "name": "Flaxseed Oil",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "linseed oil food grade",
+        "flax seed oil"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "hemp_oil",
+      "name": "Hemp Seed Oil",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "hempseed oil"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "goose_fat",
+      "name": "Goose Fat",
+      "category": "pantry_grains",
+      "allergens": [
+        "animal_product",
+        "meat"
+      ],
+      "aliases": [
+        "rendered goose fat"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "bacon_fat",
+      "name": "Bacon Fat",
+      "category": "pantry_grains",
+      "allergens": [
+        "animal_product",
+        "meat",
+        "pork"
+      ],
+      "aliases": [
+        "bacon grease",
+        "bacon drippings"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "stick_margarine",
+      "name": "Stick Margarine",
+      "category": "dairy_eggs",
+      "allergens": [],
+      "aliases": [
+        "margarine stick",
+        "baking margarine"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "tub_margarine",
+      "name": "Tub Margarine",
+      "category": "dairy_eggs",
+      "allergens": [],
+      "aliases": [
+        "soft margarine",
+        "spreadable margarine"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cooking_spray",
+      "name": "Cooking Spray",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "non stick cooking spray",
+        "pan spray",
+        "pam"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "olive_oil_spray",
+      "name": "Olive Oil Spray",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "olive oil cooking spray"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "white_distilled_vinegar",
+      "name": "White Distilled Vinegar",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "white vinegar",
+        "distilled vinegar"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "aged_balsamic_vinegar",
+      "name": "Aged Balsamic Vinegar",
+      "category": "condiments_sauces",
+      "allergens": [
+        "sulfite"
+      ],
+      "aliases": [
+        "tradizionale balsamic",
+        "traditional balsamic"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "balsamic_glaze",
+      "name": "Balsamic Glaze",
+      "category": "condiments_sauces",
+      "allergens": [
+        "sulfite"
+      ],
+      "aliases": [
+        "balsamic reduction",
+        "crema di balsamico"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cane_vinegar",
+      "name": "Cane Vinegar",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "sugarcane vinegar",
+        "sukang iloko"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_corn",
+      "name": "Canned Corn",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "whole kernel corn canned",
+        "canned sweet corn",
+        "tinned corn"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_cream_corn",
+      "name": "Canned Cream-Style Corn",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "creamed corn",
+        "cream style corn"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_green_beans",
+      "name": "Canned Green Beans",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "tinned green beans",
+        "cut green beans canned"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_peas",
+      "name": "Canned Peas",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "tinned peas",
+        "canned sweet peas"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_carrots",
+      "name": "Canned Carrots",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "tinned carrots",
+        "sliced canned carrots"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_beets",
+      "name": "Canned Beets",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "tinned beetroot",
+        "sliced canned beets"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_asparagus",
+      "name": "Canned Asparagus",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "tinned asparagus",
+        "canned asparagus spears"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_artichoke_hearts",
+      "name": "Canned Artichoke Hearts",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "artichoke hearts in water",
+        "tinned artichoke hearts"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "marinated_artichoke_hearts",
+      "name": "Marinated Artichoke Hearts",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "artichoke hearts in oil",
+        "jarred artichokes"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "hearts_of_palm",
+      "name": "Hearts of Palm",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "palmitos",
+        "canned hearts of palm"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_water_chestnuts",
+      "name": "Canned Water Chestnuts",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "sliced water chestnuts",
+        "tinned water chestnuts"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_mushrooms",
+      "name": "Canned Mushrooms",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "tinned mushrooms",
+        "sliced canned mushrooms"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_mixed_vegetables",
+      "name": "Canned Mixed Vegetables",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "mixed veg canned",
+        "tinned mixed vegetables"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_sweet_potato",
+      "name": "Canned Sweet Potato",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "tinned sweet potatoes",
+        "canned yams"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_tomatillos",
+      "name": "Canned Tomatillos",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "tinned tomatillos"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "roasted_red_peppers_jarred",
+      "name": "Jarred Roasted Red Peppers",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "roasted red peppers in jar",
+        "fire roasted red peppers jarred"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pickled_jalapenos",
+      "name": "Pickled Jalapenos",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "jarred jalapenos",
+        "nacho jalapenos"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "stuffed_olives",
+      "name": "Stuffed Olives",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "pimento stuffed olives",
+        "olives stuffed with pimento"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dill_cucumbers",
+      "name": "Dill Cucumber Pickles",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "kosher dill",
+        "dill spears",
+        "whole dill cucumbers"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "sweet_cucumbers",
+      "name": "Sweet Cucumber Pickles",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "sweet gherkins",
+        "sweet preserved cucumbers"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "bread_butter_cukes",
+      "name": "Bread and Butter Pickles",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "b and b",
+        "sweet sliced cucumbers"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "half_sour_cukes",
+      "name": "Half-Sour Pickles",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "half sour",
+        "deli half sours"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pickled_beets",
+      "name": "Pickled Beets",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "jarred preserved beets",
+        "pickled beetroot"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pickled_onions",
+      "name": "Pickled Onions",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "jarred pickled red onions"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_peaches",
+      "name": "Canned Peaches",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "peach slices canned",
+        "tinned peaches"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_pears",
+      "name": "Canned Pears",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "pear halves canned",
+        "tinned pears"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_pineapple_rings",
+      "name": "Canned Pineapple Rings",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "pineapple rings in juice",
+        "tinned pineapple rings"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_pineapple_chunks",
+      "name": "Canned Pineapple Chunks",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "pineapple chunks in juice",
+        "tinned pineapple chunks"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_crushed_pineapple",
+      "name": "Canned Crushed Pineapple",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "crushed pineapple"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_mandarin_oranges",
+      "name": "Canned Mandarin Oranges",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "mandarin segments",
+        "tinned mandarins"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_cherries_tart",
+      "name": "Canned Tart Cherries",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "sour cherries canned",
+        "pie cherries"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_fruit_cocktail",
+      "name": "Canned Fruit Cocktail",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "fruit cocktail",
+        "mixed fruit canned"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "applesauce_canonical",
+      "name": "Applesauce",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "apple sauce",
+        "unsweetened applesauce",
+        "cinnamon applesauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cranberry_sauce_whole",
+      "name": "Whole Berry Cranberry Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "whole cranberry sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cranberry_sauce_jellied",
+      "name": "Jellied Cranberry Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "jellied cranberry"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "apple_pie_filling",
+      "name": "Apple Pie Filling",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "canned apple pie filling"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cherry_pie_filling",
+      "name": "Cherry Pie Filling",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "canned cherry pie filling"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "blueberry_pie_filling",
+      "name": "Blueberry Pie Filling",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "canned blueberry pie filling"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pumpkin_pie_filling",
+      "name": "Pumpkin Pie Filling",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "canned pumpkin pie mix",
+        "spiced pumpkin pie filling"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_tuna_water",
+      "name": "Canned Tuna in Water",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "chunk light tuna water",
+        "tuna in water",
+        "tinned tuna water"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_tuna_oil",
+      "name": "Canned Tuna in Oil",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "tuna in oil",
+        "olive oil tuna"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_albacore_tuna",
+      "name": "Canned Albacore Tuna",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "white tuna canned",
+        "albacore solid white"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_salmon",
+      "name": "Canned Salmon",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "tinned salmon",
+        "pink salmon canned",
+        "red salmon canned"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "sardines_in_water",
+      "name": "Sardines in Water",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "tinned sardines water"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "sardines_in_tomato",
+      "name": "Sardines in Tomato Sauce",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "sardines tomato"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "sardines_in_mustard",
+      "name": "Sardines in Mustard Sauce",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "mustard sardines"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_mackerel",
+      "name": "Canned Mackerel",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "tinned mackerel",
+        "jack mackerel canned"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "rolled_anchovies",
+      "name": "Rolled Anchovies",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "rolled anchovy with capers"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_herring",
+      "name": "Canned Herring",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "kippered herring",
+        "herring fillets canned"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "smoked_oysters",
+      "name": "Smoked Oysters",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "meat",
+        "shellfish"
+      ],
+      "aliases": [
+        "canned smoked oysters",
+        "tinned smoked oysters"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canned_crab",
+      "name": "Canned Crab",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "meat",
+        "shellfish"
+      ],
+      "aliases": [
+        "crab meat canned",
+        "lump crab canned"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "lumpfish_caviar",
+      "name": "Lumpfish Caviar",
+      "category": "meat_seafood",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "lumpfish roe",
+        "black caviar inexpensive"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cream_of_mushroom_soup",
+      "name": "Condensed Cream of Mushroom Soup",
+      "category": "pantry_grains",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "campbells cream of mushroom",
+        "cream of mushroom"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cream_of_chicken_soup",
+      "name": "Condensed Cream of Chicken Soup",
+      "category": "pantry_grains",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "gluten",
+        "meat",
+        "wheat"
+      ],
+      "aliases": [
+        "cream of chicken",
+        "campbells cream of chicken"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cream_of_celery_soup",
+      "name": "Condensed Cream of Celery Soup",
+      "category": "pantry_grains",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "cream of celery"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "condensed_tomato_soup",
+      "name": "Condensed Tomato Soup",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "canned tomato soup",
+        "campbells tomato soup"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "french_onion_soup_canned",
+      "name": "Canned French Onion Soup",
+      "category": "pantry_grains",
+      "allergens": [
+        "animal_product",
+        "meat"
+      ],
+      "aliases": [
+        "french onion soup"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "jarred_marinara_sauce",
+      "name": "Jarred Marinara Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "marinara in jar",
+        "pasta sauce marinara"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "jarred_vodka_sauce",
+      "name": "Jarred Vodka Sauce",
+      "category": "condiments_sauces",
+      "allergens": [
+        "alcohol",
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "penne alla vodka sauce",
+        "vodka pasta sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "jarred_arrabbiata_sauce",
+      "name": "Jarred Arrabbiata Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "spicy tomato sauce jarred"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "jarred_puttanesca_sauce",
+      "name": "Jarred Puttanesca Sauce",
+      "category": "condiments_sauces",
+      "allergens": [
+        "animal_product",
+        "fish",
+        "meat"
+      ],
+      "aliases": [
+        "puttanesca pasta sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "jarred_alfredo_sauce",
+      "name": "Jarred Alfredo Sauce",
+      "category": "condiments_sauces",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "alfredo in jar",
+        "creamy parmesan sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "jarred_pizza_sauce",
+      "name": "Jarred Pizza Sauce",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "pizza sauce",
+        "canned pizza sauce"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "jarred_pesto_genovese",
+      "name": "Jarred Basil Pesto",
+      "category": "condiments_sauces",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "tree_nut"
+      ],
+      "aliases": [
+        "pesto alla genovese jar",
+        "green pesto jarred"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "jarred_red_pesto",
+      "name": "Jarred Red Pesto",
+      "category": "condiments_sauces",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "tree_nut"
+      ],
+      "aliases": [
+        "pesto rosso jarred",
+        "sun dried tomato pesto"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_broccoli",
+      "name": "Frozen Broccoli",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "frozen broccoli florets"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_cauliflower",
+      "name": "Frozen Cauliflower",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "frozen cauliflower florets"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_spinach",
+      "name": "Frozen Spinach",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "frozen chopped spinach",
+        "frozen spinach block"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_edamame",
+      "name": "Frozen Edamame",
+      "category": "produce",
+      "allergens": [
+        "soy"
+      ],
+      "aliases": [
+        "frozen shelled edamame",
+        "frozen edamame pods"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_stir_fry_mix",
+      "name": "Frozen Stir-Fry Vegetables",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "stir fry blend",
+        "asian vegetable blend"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_hash_browns",
+      "name": "Frozen Hash Browns",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "shredded hash browns",
+        "frozen shredded potatoes"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_tater_tots",
+      "name": "Frozen Tater Tots",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "tater tots",
+        "potato tots"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_french_fries",
+      "name": "Frozen French Fries",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "frozen fries",
+        "frozen chips uk"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_sweet_potato_fries",
+      "name": "Frozen Sweet Potato Fries",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "sweet potato fries frozen"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_onion_rings",
+      "name": "Frozen Onion Rings",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "battered onion rings frozen"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_mixed_berries",
+      "name": "Frozen Mixed Berries",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "frozen berry mix",
+        "frozen triple berry"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_strawberries",
+      "name": "Frozen Strawberries",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "frozen whole strawberries",
+        "frozen sliced strawberries"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_mango_chunks",
+      "name": "Frozen Mango Chunks",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "frozen mango",
+        "diced frozen mango"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_pineapple_chunks",
+      "name": "Frozen Pineapple Chunks",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "frozen pineapple"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_peach_slices",
+      "name": "Frozen Peach Slices",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "frozen sliced peaches"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_cherries",
+      "name": "Frozen Cherries",
+      "category": "produce",
+      "allergens": [],
+      "aliases": [
+        "frozen dark sweet cherries",
+        "frozen pitted cherries"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_puff_pastry",
+      "name": "Frozen Puff Pastry",
+      "category": "baking",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "puff pastry sheets",
+        "pepperidge farm puff pastry"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_phyllo_dough",
+      "name": "Frozen Phyllo Dough",
+      "category": "baking",
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "filo pastry",
+        "phyllo sheets",
+        "fillo dough"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "frozen_pie_crust",
+      "name": "Frozen Pie Crust",
+      "category": "baking",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "prepared pie crust",
+        "frozen pie shell"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "refrigerated_biscuit_dough",
+      "name": "Refrigerated Biscuit Dough",
+      "category": "baking",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "canned biscuits",
+        "pillsbury biscuits"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "refrigerated_cookie_dough",
+      "name": "Refrigerated Cookie Dough",
+      "category": "baking",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "egg",
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "break and bake cookie dough"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "eggroll_wrappers",
+      "name": "Egg Roll Wrappers",
+      "category": "pantry_grains",
+      "allergens": [
+        "egg",
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "egg roll skins"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cool_whip_topping",
+      "name": "Frozen Whipped Topping",
+      "category": "dairy_eggs",
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "soy"
+      ],
+      "aliases": [
+        "cool whip",
+        "non dairy whipped topping"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_morel_mushrooms",
+      "name": "Dried Morel Mushrooms",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "dried morels",
+        "morchella dried"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_chanterelle_mushrooms",
+      "name": "Dried Chanterelle Mushrooms",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "dried chanterelles",
+        "girolles dried"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_trumpet_mushrooms",
+      "name": "Dried Trumpet Mushrooms",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "dried king trumpet",
+        "dried black trumpet"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_wood_ear_mushrooms",
+      "name": "Dried Wood Ear Mushrooms",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "black fungus dried",
+        "cloud ear mushrooms"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_ancho_chilies",
+      "name": "Dried Ancho Chilies",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "ancho chile peppers",
+        "dried poblano chiles"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_guajillo_chilies",
+      "name": "Dried Guajillo Chilies",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "guajillo chile peppers"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_pasilla_chilies",
+      "name": "Dried Pasilla Chilies",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "pasilla negro",
+        "chile negro"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_chipotle_chilies",
+      "name": "Dried Chipotle Chilies",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "chipotle peppers dried",
+        "chipotle meco"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_cascabel_chilies",
+      "name": "Dried Cascabel Chilies",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "cascabel peppers",
+        "rattle chile"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_mulato_chilies",
+      "name": "Dried Mulato Chilies",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "mulato peppers"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "currants_dried",
+      "name": "Dried Currants",
+      "category": "pantry_grains",
+      "allergens": [
+        "sulfite"
+      ],
+      "aliases": [
+        "zante currants",
+        "dried zante"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "deglet_noor_dates",
+      "name": "Deglet Noor Dates",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "pitted deglet noor",
+        "standard dates"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "date_paste",
+      "name": "Date Paste",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "ground dates",
+        "date puree"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_black_mission_figs",
+      "name": "Dried Black Mission Figs",
+      "category": "pantry_grains",
+      "allergens": [
+        "sulfite"
+      ],
+      "aliases": [
+        "mission figs dried"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_calimyrna_figs",
+      "name": "Dried Calimyrna Figs",
+      "category": "pantry_grains",
+      "allergens": [
+        "sulfite"
+      ],
+      "aliases": [
+        "calimyrna figs",
+        "turkish figs dried"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_tart_cherries",
+      "name": "Dried Tart Cherries",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "dried sour cherries",
+        "montmorency dried"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_sweet_cherries",
+      "name": "Dried Sweet Cherries",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "dried bing cherries"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_papaya",
+      "name": "Dried Papaya",
+      "category": "pantry_grains",
+      "allergens": [
+        "sulfite"
+      ],
+      "aliases": [
+        "dried papaya spears"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_apple_rings",
+      "name": "Dried Apple Rings",
+      "category": "pantry_grains",
+      "allergens": [
+        "sulfite"
+      ],
+      "aliases": [
+        "dried apples"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_pear",
+      "name": "Dried Pear",
+      "category": "pantry_grains",
+      "allergens": [
+        "sulfite"
+      ],
+      "aliases": [
+        "dried pear slices"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "banana_chips",
+      "name": "Banana Chips",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "dried banana chips",
+        "crispy banana chips"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "mulberries_dried",
+      "name": "Dried Mulberries",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "dried white mulberries"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "goji_berries_dried",
+      "name": "Dried Goji Berries",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "wolfberries",
+        "gou qi zi"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "inca_berries",
+      "name": "Inca Berries",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "golden berries",
+        "cape gooseberries dried"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "shredded_coconut_sweetened",
+      "name": "Sweetened Shredded Coconut",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "sweetened flaked coconut",
+        "bakers coconut"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "shredded_coconut_unsweetened",
+      "name": "Unsweetened Shredded Coconut",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "desiccated coconut",
+        "unsweetened flaked coconut"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "coconut_chips",
+      "name": "Coconut Chips",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "toasted coconut chips",
+        "large flake coconut"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "french_green_lentils",
+      "name": "French Green Lentils",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "lentils du puy",
+        "puy lentils"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "yellow_lentils",
+      "name": "Yellow Lentils",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "moong dal yellow",
+        "split yellow moong"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "whole_masoor_dal",
+      "name": "Whole Masoor Dal",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "whole brown lentils indian",
+        "sabut masoor"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "whole_moong_dal",
+      "name": "Whole Moong Dal",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "whole mung beans",
+        "sabut moong"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "bulgur_fine",
+      "name": "Fine Bulgur",
+      "category": "pantry_grains",
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "fine bulgur wheat"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "bulgur_coarse",
+      "name": "Coarse Bulgur",
+      "category": "pantry_grains",
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "coarse bulgur wheat"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "kamut_berries",
+      "name": "Kamut Berries",
+      "category": "pantry_grains",
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
+      "aliases": [
+        "khorasan wheat",
+        "kamut"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "millet_whole",
+      "name": "Whole Millet",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "hulled millet",
+        "proso millet"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "amaranth_whole",
+      "name": "Whole Amaranth",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "amaranth grain",
+        "amaranth seeds"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "teff_whole",
+      "name": "Whole Teff",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "teff grain"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "sorghum_whole",
+      "name": "Whole Sorghum",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "jowar",
+        "milo grain",
+        "whole grain sorghum"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "garlic_powder_canonical",
+      "name": "Garlic Powder",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "granulated garlic",
+        "dried garlic powder"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "onion_powder_canonical",
+      "name": "Onion Powder",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "dried onion powder",
+        "granulated onion"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dried_minced_onion",
+      "name": "Dried Minced Onion",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "minced dried onion",
+        "dehydrated onion"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "celery_salt",
+      "name": "Celery Salt",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "ground celery salt"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "celery_seed",
+      "name": "Celery Seed",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "whole celery seed"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "yellow_mustard_seed",
+      "name": "Yellow Mustard Seed",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "white mustard seed"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "brown_mustard_seed",
+      "name": "Brown Mustard Seed",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "indian mustard seed",
+        "rai"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "black_mustard_seed",
+      "name": "Black Mustard Seed",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "kali sarson"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "dill_seed",
+      "name": "Dill Seed",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "dill seed whole"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "ceylon_cinnamon",
+      "name": "Ceylon Cinnamon",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "true cinnamon",
+        "sri lankan cinnamon"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "cassia_cinnamon",
+      "name": "Cassia Cinnamon",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "chinese cinnamon"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "vietnamese_cinnamon",
+      "name": "Vietnamese Cinnamon",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "saigon cinnamon"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "whole_allspice",
+      "name": "Whole Allspice",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "allspice berries",
+        "pimento berries"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "crystallized_ginger",
+      "name": "Crystallized Ginger",
+      "category": "pantry_grains",
+      "allergens": [],
+      "aliases": [
+        "candied ginger",
+        "sugared ginger"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "chinese_five_spice",
+      "name": "Chinese Five-Spice",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "five spice powder",
+        "wu xiang fen"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "jamaican_curry_powder",
+      "name": "Jamaican Curry Powder",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "jamaican curry"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "chaat_masala",
+      "name": "Chaat Masala",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "chat masala"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "panch_phoron",
+      "name": "Panch Phoron",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "bengali five spice"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "advieh",
+      "name": "Advieh",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "persian spice blend"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "lemon_pepper",
+      "name": "Lemon Pepper",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "lemon pepper seasoning"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "montreal_steak_seasoning",
+      "name": "Montreal Steak Seasoning",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "montreal steak spice"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "montreal_chicken_seasoning",
+      "name": "Montreal Chicken Seasoning",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "montreal chicken spice"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "fajita_seasoning",
+      "name": "Fajita Seasoning",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "fajita spice mix"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "ranch_seasoning",
+      "name": "Ranch Seasoning",
+      "category": "spices_herbs",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "ranch dressing mix",
+        "hidden valley ranch mix"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "everything_bagel_seasoning",
+      "name": "Everything Bagel Seasoning",
+      "category": "spices_herbs",
+      "allergens": [
+        "sesame"
+      ],
+      "aliases": [
+        "everything but the bagel",
+        "everything seasoning"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "gomasio",
+      "name": "Gomasio",
+      "category": "spices_herbs",
+      "allergens": [
+        "sesame"
+      ],
+      "aliases": [
+        "sesame salt",
+        "gomashio"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "coffee_beans_whole",
+      "name": "Whole Coffee Beans",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "roasted coffee beans",
+        "whole bean coffee"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "ground_coffee",
+      "name": "Ground Coffee",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "pre ground coffee",
+        "drip grind coffee"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "espresso_coffee",
+      "name": "Espresso Coffee",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "espresso grind",
+        "espresso beans",
+        "espresso ground"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "decaf_coffee",
+      "name": "Decaf Coffee",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "decaffeinated coffee"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "chicory_coffee",
+      "name": "Chicory Coffee",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "roasted chicory root",
+        "new orleans coffee"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "oolong_tea",
+      "name": "Oolong Tea",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "wulong tea"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "white_tea",
+      "name": "White Tea",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "silver needle tea",
+        "bai hao"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "rooibos_tea",
+      "name": "Rooibos Tea",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "red bush tea",
+        "african red tea"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "hibiscus_tea",
+      "name": "Hibiscus Tea",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "agua de jamaica",
+        "flor de jamaica"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "chamomile_tea",
+      "name": "Chamomile Tea",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "manzanilla tea"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "peppermint_tea",
+      "name": "Peppermint Tea",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "mint tea"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "earl_grey_tea",
+      "name": "Earl Grey Tea",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "bergamot tea"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "mineral_water",
+      "name": "Mineral Water",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "still mineral water"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "grenadine",
+      "name": "Grenadine",
+      "category": "beverages_alcohol",
+      "allergens": [],
+      "aliases": [
+        "pomegranate syrup grenadine",
+        "grenadine syrup"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "orgeat_syrup",
+      "name": "Orgeat Syrup",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "tree_nut"
+      ],
+      "aliases": [
+        "almond orgeat",
+        "orgeat"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "falernum",
+      "name": "Falernum",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "velvet falernum"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "peychauds_bitters",
+      "name": "Peychauds Bitters",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "peychauds",
+        "new orleans bitters"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "tequila_blanco",
+      "name": "Tequila Blanco",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "silver tequila",
+        "white tequila"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "tequila_reposado",
+      "name": "Tequila Reposado",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "rested tequila"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "tequila_anejo",
+      "name": "Tequila Anejo",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "aged tequila"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "bourbon_whiskey",
+      "name": "Bourbon Whiskey",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol",
+        "gluten"
+      ],
+      "aliases": [
+        "kentucky bourbon",
+        "bourbon"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "scotch_whisky",
+      "name": "Scotch Whisky",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol",
+        "gluten"
+      ],
+      "aliases": [
+        "scotch",
+        "single malt scotch",
+        "blended scotch"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "japanese_whisky",
+      "name": "Japanese Whisky",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol",
+        "gluten"
+      ],
+      "aliases": [
+        "japanese whiskey"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "canadian_whisky",
+      "name": "Canadian Whisky",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol",
+        "gluten"
+      ],
+      "aliases": [
+        "canadian whiskey",
+        "rye canadian"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "aquavit",
+      "name": "Aquavit",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "akvavit",
+        "scandinavian spirit"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "grappa",
+      "name": "Grappa",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol",
+        "sulfite"
+      ],
+      "aliases": [
+        "italian grappa"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "baileys_liqueur",
+      "name": "Irish Cream Liqueur",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol",
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "baileys",
+        "irish cream"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "chambord_liqueur",
+      "name": "Chambord",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "black raspberry liqueur"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "elderflower_liqueur",
+      "name": "Elderflower Liqueur",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "st germain",
+        "st-germain"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "amaro_averna",
+      "name": "Amaro",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "averna",
+        "italian amaro",
+        "amaro liqueur"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "fernet_branca",
+      "name": "Fernet",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "fernet branca",
+        "italian fernet"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "blanc_vermouth",
+      "name": "Blanc Vermouth",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol",
+        "sulfite"
+      ],
+      "aliases": [
+        "bianco vermouth"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "lillet_blanc",
+      "name": "Lillet Blanc",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol",
+        "sulfite"
+      ],
+      "aliases": [
+        "lillet"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "campari_liqueur",
+      "name": "Campari",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "italian bitter aperitif"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "aperol_liqueur",
+      "name": "Aperol",
+      "category": "beverages_alcohol",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "italian orange aperitif"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "gelatin_sheets",
+      "name": "Gelatin Sheets",
+      "category": "baking",
+      "allergens": [
+        "animal_product",
+        "meat"
+      ],
+      "aliases": [
+        "leaf gelatin",
+        "sheet gelatin"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "liquid_pectin",
+      "name": "Liquid Pectin",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "liquid fruit pectin"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "buttermilk_powder",
+      "name": "Buttermilk Powder",
+      "category": "baking",
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
+      "aliases": [
+        "dried buttermilk",
+        "powdered buttermilk"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "powdered_eggs",
+      "name": "Powdered Eggs",
+      "category": "baking",
+      "allergens": [
+        "animal_product",
+        "egg"
+      ],
+      "aliases": [
+        "dried whole eggs",
+        "egg powder"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "sunflower_lecithin",
+      "name": "Sunflower Lecithin",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "lecithin sunflower",
+        "soy free lecithin"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "soy_lecithin",
+      "name": "Soy Lecithin",
+      "category": "baking",
+      "allergens": [
+        "soy"
+      ],
+      "aliases": [
+        "lecithin soy"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "citric_acid",
+      "name": "Citric Acid",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "sour salt"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "malic_acid",
+      "name": "Malic Acid",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "apple acid"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "msg_seasoning",
+      "name": "MSG",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "monosodium glutamate",
+        "accent seasoning",
+        "ajinomoto"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "liquid_smoke_hickory",
+      "name": "Hickory Liquid Smoke",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "hickory smoke flavoring"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "liquid_smoke_mesquite",
+      "name": "Mesquite Liquid Smoke",
+      "category": "condiments_sauces",
+      "allergens": [],
+      "aliases": [
+        "mesquite smoke flavoring"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "rose_extract",
+      "name": "Rose Extract",
+      "category": "baking",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "rose water extract",
+        "rose flavoring"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "pandan_extract",
+      "name": "Pandan Extract",
+      "category": "baking",
+      "allergens": [],
+      "aliases": [
+        "pandan flavoring",
+        "pandan essence"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "coffee_extract",
+      "name": "Coffee Extract",
+      "category": "baking",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "coffee flavoring"
+      ],
+      "substitutes": []
+    },
+    {
+      "id": "orange_extract",
+      "name": "Orange Extract",
+      "category": "baking",
+      "allergens": [
+        "alcohol"
+      ],
+      "aliases": [
+        "orange flavoring"
       ],
       "substitutes": []
     }
