@@ -3605,7 +3605,8 @@
       "aliases": [
         "center-cut pork loin",
         "pork loin",
-        "pork loin roast"
+        "pork loin roast",
+        "tonkatsu pork cutlet"
       ]
     },
     {
@@ -9907,7 +9908,8 @@
         "chili powder",
         "chilli powder",
         "ground chile",
-        "ground chili"
+        "ground chili",
+        "chile powder"
       ],
       "substitutes": [
         "paprika_plus_cumin_plus_cayenne",
@@ -21295,6 +21297,36 @@
         "orange flavoring"
       ],
       "substitutes": []
+    },
+    {
+      "id": "rasam_powder",
+      "name": "Rasam Powder",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "rasam powder",
+        "rasam masala",
+        "rasam spice mix"
+      ],
+      "substitutes": [
+        "sambar_powder"
+      ]
+    },
+    {
+      "id": "sambar_powder",
+      "name": "Sambar Powder",
+      "category": "spices_herbs",
+      "allergens": [],
+      "aliases": [
+        "sambar powder",
+        "sambhar powder",
+        "sambar masala",
+        "sambhar masala"
+      ],
+      "substitutes": [
+        "rasam_powder",
+        "curry_powder"
+      ]
     }
   ]
 }

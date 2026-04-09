@@ -4472,6 +4472,7 @@
     "ratingCount": 960,
     "resolvedImageURL": "https://www.themealdb.com/images/media/meals/d8f6qx1604182128.jpg",
     "computedCanonicalIDs": [
+      "pork_loin",
       "yellow_onion",
       "egg",
       "broth_generic",
@@ -4479,14 +4480,14 @@
     ],
     "computedAllergens": [
       "animal_product",
-      "egg"
+      "egg",
+      "meat",
+      "pork"
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "tonkatsu pork cutlet"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -7063,8 +7064,8 @@
       },
       {
         "amount": "3",
-        "unit": "limes",
-        "name": "juiced"
+        "unit": "",
+        "name": "limes, juiced"
       },
       {
         "amount": "6",
@@ -7113,6 +7114,7 @@
     "computedCanonicalIDs": [
       "chicken_whole",
       "chicken_stock",
+      "lime",
       "tortilla_corn",
       "garlic"
     ],
@@ -7122,10 +7124,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "juiced"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -7153,8 +7153,8 @@
       },
       {
         "amount": "1",
-        "unit": "orange",
-        "name": "halved"
+        "unit": "",
+        "name": "orange, halved"
       },
       {
         "amount": "4",
@@ -7205,6 +7205,7 @@
       "pork_shoulder",
       "lard",
       "vegetable_oil",
+      "orange",
       "garlic",
       "oregano_fresh"
     ],
@@ -7215,10 +7216,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "halved"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -7528,8 +7527,8 @@
       },
       {
         "amount": "3",
-        "unit": "pickled jalapeño",
-        "name": "strips"
+        "unit": "",
+        "name": "pickled jalapeño strips"
       }
     ],
     "steps": [
@@ -7583,7 +7582,7 @@
       "total": 5,
       "resolved": 4,
       "unresolved": [
-        "strips"
+        "pickled jalapeño strips"
       ]
     },
     "mealType": "dinner"
@@ -7607,8 +7606,8 @@
       },
       {
         "amount": "6",
-        "unit": "limes",
-        "name": "juiced"
+        "unit": "",
+        "name": "limes, juiced"
       },
       {
         "amount": "2",
@@ -7662,6 +7661,7 @@
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Cebiche_de_corvina.JPG/1600px-Cebiche_de_corvina.JPG",
     "computedCanonicalIDs": [
       "shrimp",
+      "lime",
       "tomato",
       "cucumber",
       "avocado"
@@ -7673,10 +7673,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "juiced"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -7978,8 +7976,8 @@
       },
       {
         "amount": "2",
-        "unit": "limes",
-        "name": "juiced"
+        "unit": "",
+        "name": "limes, juiced"
       },
       {
         "amount": "1",
@@ -8027,6 +8025,7 @@
       "hibiscus",
       "water",
       "sugar_granulated",
+      "lime",
       "cinnamon_ground"
     ],
     "computedAllergens": [
@@ -8035,10 +8034,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "juiced"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "drink"
   },
@@ -8335,8 +8332,8 @@
       },
       {
         "amount": "3",
-        "unit": "limes",
-        "name": "juiced"
+        "unit": "",
+        "name": "limes, juiced"
       },
       {
         "amount": "2",
@@ -8390,6 +8387,7 @@
     "computedCanonicalIDs": [
       "shrimp",
       "tomato_juice",
+      "lime",
       "hot_sauce",
       "avocado"
     ],
@@ -8400,10 +8398,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "juiced"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -9262,8 +9258,8 @@
       },
       {
         "amount": "1",
-        "unit": "cucumber",
-        "name": "julienned"
+        "unit": "",
+        "name": "cucumber, julienned"
       }
     ],
     "steps": [
@@ -9304,7 +9300,8 @@
       "duck_whole",
       "hoisin",
       "bread_generic",
-      "scallion"
+      "scallion",
+      "cucumber"
     ],
     "computedAllergens": [
       "animal_product",
@@ -9316,10 +9313,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "julienned"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -12965,16 +12960,15 @@
     "computedCanonicalIDs": [
       "idli_batter",
       "toor_dal",
+      "sambar_powder",
       "tamarind",
       "mixed_vegetables"
     ],
     "computedAllergens": [],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "sambar powder"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "breakfast"
   },
@@ -13871,16 +13865,15 @@
     "computedCanonicalIDs": [
       "tamarind",
       "tomato",
+      "rasam_powder",
       "pepper_black",
       "curry_leaves"
     ],
     "computedAllergens": [],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "rasam powder"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -16263,13 +16256,13 @@
     "ingredients": [
       {
         "amount": "2",
-        "unit": "ribeye steaks",
-        "name": "250g each"
+        "unit": "",
+        "name": "ribeye steaks"
       },
       {
         "amount": "2",
-        "unit": "lobster tails",
-        "name": "split lengthwise"
+        "unit": "",
+        "name": "lobster tails, split lengthwise"
       },
       {
         "amount": "4",
@@ -16321,21 +16314,23 @@
     "ratingCount": 1877,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/2/22/Surf_and_turf_%281%29.JPG",
     "computedCanonicalIDs": [
+      "ribeye",
+      "lobster_tail",
       "butter_unsalted",
       "garlic",
       "thyme_fresh"
     ],
     "computedAllergens": [
       "animal_product",
-      "dairy"
+      "beef",
+      "dairy",
+      "meat",
+      "shellfish"
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 3,
-      "unresolved": [
-        "250g each",
-        "split lengthwise"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -20240,8 +20235,8 @@
       },
       {
         "amount": "1",
-        "unit": "ripe mango",
-        "name": "sliced"
+        "unit": "",
+        "name": "ripe mango, sliced"
       },
       {
         "amount": "1",
@@ -20287,6 +20282,7 @@
       "glutinous_rice",
       "coconut_cream",
       "sugar_granulated",
+      "mango",
       "salt"
     ],
     "computedAllergens": [
@@ -20294,10 +20290,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "sliced"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dessert"
   },
@@ -21407,8 +21401,8 @@
       },
       {
         "amount": "2",
-        "unit": "lemons",
-        "name": "halved"
+        "unit": "",
+        "name": "lemons, halved"
       },
       {
         "amount": "2",
@@ -21458,6 +21452,7 @@
     "computedCanonicalIDs": [
       "octopus",
       "olive_oil",
+      "lemon",
       "dried_oregano",
       "white_wine"
     ],
@@ -21470,10 +21465,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "halved"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -22691,8 +22684,8 @@
       },
       {
         "amount": "4",
-        "unit": "pita breads",
-        "name": "warmed"
+        "unit": "",
+        "name": "pita breads, warmed"
       },
       {
         "amount": "200",
@@ -22739,17 +22732,19 @@
       "hummus",
       "cacik",
       "olive_black",
+      "pita",
       "cucumber",
       "tomato",
       "radish"
     ],
-    "computedAllergens": [],
+    "computedAllergens": [
+      "gluten",
+      "wheat"
+    ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "warmed"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "drink"
   },
@@ -22767,8 +22762,8 @@
     "ingredients": [
       {
         "amount": "4",
-        "unit": "pita breads",
-        "name": "split open"
+        "unit": "",
+        "name": "pita breads, split open"
       },
       {
         "amount": "400",
@@ -22825,6 +22820,7 @@
     "ratingCount": 396,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Egyptian_meatloaf.jpg/1600px-Egyptian_meatloaf.jpg",
     "computedCanonicalIDs": [
+      "pita",
       "ground_lamb",
       "yellow_onion",
       "shichimi",
@@ -22832,15 +22828,15 @@
     ],
     "computedAllergens": [
       "animal_product",
+      "gluten",
       "meat",
-      "tree_nut"
+      "tree_nut",
+      "wheat"
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "split open"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -26485,8 +26481,8 @@
       {
         "id": "i_8e6308",
         "amount": "1",
-        "unit": "fennel",
-        "name": "bulb sliced"
+        "unit": "",
+        "name": "fennel bulb, sliced"
       },
       {
         "id": "i_670279",
@@ -26545,6 +26541,7 @@
     "computedCanonicalIDs": [
       "half_and_half",
       "diced_tomato",
+      "fennel",
       "saffron",
       "baguette"
     ],
@@ -26556,10 +26553,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "bulb sliced"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -26573,14 +26568,14 @@
       {
         "id": "i_d078a2",
         "amount": "1",
-        "unit": "eggplant",
-        "name": "diced"
+        "unit": "",
+        "name": "eggplant, diced"
       },
       {
         "id": "i_6e6018",
         "amount": "2",
-        "unit": "zucchini",
-        "name": "sliced"
+        "unit": "",
+        "name": "zucchini, sliced"
       },
       {
         "id": "i_8a45e3",
@@ -26643,6 +26638,8 @@
     "ratingCount": 1574,
     "resolvedImageURL": "https://www.themealdb.com/images/media/meals/wrpwuu1511786491.jpg",
     "computedCanonicalIDs": [
+      "eggplant",
+      "zucchini",
       "bell_pepper",
       "tomato",
       "herbes_de_provence"
@@ -26650,11 +26647,8 @@
     "computedAllergens": [],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 3,
-      "unresolved": [
-        "diced",
-        "sliced"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -27664,8 +27658,8 @@
       {
         "id": "i_4cff94",
         "amount": "1",
-        "unit": "vanilla",
-        "name": "pod"
+        "unit": "",
+        "name": "vanilla pod"
       },
       {
         "id": "i_cc41cf",
@@ -27717,6 +27711,7 @@
       "heavy_cream",
       "egg_yolk",
       "sugar_granulated",
+      "vanilla_bean",
       "salt"
     ],
     "computedAllergens": [
@@ -27726,10 +27721,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "pod"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dessert"
   },
@@ -28047,8 +28040,8 @@
       {
         "id": "i_1e1fb1",
         "amount": "1",
-        "unit": "lemon",
-        "name": "halved"
+        "unit": "",
+        "name": "lemon, halved"
       },
       {
         "id": "i_43626b",
@@ -28106,6 +28099,7 @@
     "computedCanonicalIDs": [
       "chicken_whole",
       "butter_salted",
+      "lemon",
       "rosemary_fresh",
       "garlic"
     ],
@@ -28116,10 +28110,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "halved"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -28133,8 +28125,8 @@
       {
         "id": "i_de4120",
         "amount": "2",
-        "unit": "entrecôte",
-        "name": "steaks"
+        "unit": "",
+        "name": "entrecôte steaks"
       },
       {
         "id": "i_6674c5",
@@ -28151,8 +28143,8 @@
       {
         "id": "i_2bde76",
         "amount": "1",
-        "unit": "shallot",
-        "name": "minced"
+        "unit": "",
+        "name": "shallot, minced"
       },
       {
         "id": "i_790fb0",
@@ -28203,6 +28195,7 @@
     "computedCanonicalIDs": [
       "butter_salted",
       "potato",
+      "shallot",
       "parsley"
     ],
     "computedAllergens": [
@@ -28211,10 +28204,9 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 3,
+      "resolved": 4,
       "unresolved": [
-        "steaks",
-        "minced"
+        "entrecôte steaks"
       ]
     },
     "mealType": "dinner"
@@ -28235,8 +28227,8 @@
       {
         "id": "i_8ed372",
         "amount": "4",
-        "unit": "shallots",
-        "name": "finely chopped"
+        "unit": "",
+        "name": "shallots, finely chopped"
       },
       {
         "id": "i_239043",
@@ -28298,6 +28290,7 @@
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Moules-frites_at_Chez_Leon_in_Brussels.jpg/1600px-Moules-frites_at_Chez_Leon_in_Brussels.jpg",
     "computedCanonicalIDs": [
       "mussel",
+      "shallot",
       "white_wine",
       "creme_fraiche",
       "parsley"
@@ -28312,10 +28305,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "finely chopped"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -28347,8 +28338,8 @@
       {
         "id": "i_b01475",
         "amount": "2",
-        "unit": "onions",
-        "name": "thinly sliced"
+        "unit": "",
+        "name": "onions, thinly sliced"
       },
       {
         "id": "i_ed8e44",
@@ -28400,6 +28391,7 @@
       "fromage_blanc",
       "creme_fraiche",
       "bacon",
+      "yellow_onion",
       "nutmeg"
     ],
     "computedAllergens": [
@@ -28412,10 +28404,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "thinly sliced"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dessert"
   },
@@ -28921,8 +28911,8 @@
       {
         "id": "i_b695d2",
         "amount": "4",
-        "unit": "duck",
-        "name": "legs"
+        "unit": "",
+        "name": "duck legs"
       },
       {
         "id": "i_c0ef55",
@@ -28991,6 +28981,7 @@
     "ratingCount": 1824,
     "resolvedImageURL": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Confitdecanard.jpg/1600px-Confitdecanard.jpg",
     "computedCanonicalIDs": [
+      "duck_leg",
       "salt",
       "cloves_whole",
       "thyme_fresh",
@@ -29002,10 +28993,8 @@
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "legs"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -29231,8 +29220,8 @@
       {
         "id": "i_e9c2e3",
         "amount": "4",
-        "unit": "eggs",
-        "name": "separated"
+        "unit": "",
+        "name": "eggs, separated"
       },
       {
         "id": "i_22ca10",
@@ -29284,20 +29273,20 @@
       "butter_salted",
       "ap_flour",
       "milk_whole",
+      "egg",
       "gruyere"
     ],
     "computedAllergens": [
       "animal_product",
       "dairy",
+      "egg",
       "gluten",
       "wheat"
     ],
     "allergenCoverage": {
       "total": 5,
-      "resolved": 4,
-      "unresolved": [
-        "separated"
-      ]
+      "resolved": 5,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -50752,8 +50741,8 @@
       {
         "id": "i5_08bf6",
         "amount": "2",
-        "unit": "bay",
-        "name": "leaves"
+        "unit": "",
+        "name": "bay leaves"
       }
     ],
     "steps": [
@@ -50793,7 +50782,8 @@
       "turnip",
       "half_and_half",
       "chorizo_fresh",
-      "yellow_onion"
+      "yellow_onion",
+      "bay_leaf_fresh"
     ],
     "computedAllergens": [
       "animal_product",
@@ -50803,10 +50793,8 @@
     ],
     "allergenCoverage": {
       "total": 6,
-      "resolved": 5,
-      "unresolved": [
-        "leaves"
-      ]
+      "resolved": 6,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -80512,8 +80500,8 @@
       },
       {
         "amount": "2",
-        "unit": "carrots",
-        "name": "peeled and diced"
+        "unit": "",
+        "name": "carrots, peeled and diced"
       },
       {
         "amount": "4",
@@ -80563,6 +80551,7 @@
       "tomato",
       "yellow_onion",
       "celery",
+      "carrot",
       "olive_oil"
     ],
     "computedAllergens": [
@@ -80572,10 +80561,8 @@
     ],
     "allergenCoverage": {
       "total": 8,
-      "resolved": 7,
-      "unresolved": [
-        "peeled and diced"
-      ]
+      "resolved": 8,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -83608,6 +83595,7 @@
       "corn",
       "mayonnaise",
       "cotija",
+      "chili_powder",
       "lime",
       "butter_salted",
       "salt",
@@ -83620,10 +83608,8 @@
     ],
     "allergenCoverage": {
       "total": 8,
-      "resolved": 7,
-      "unresolved": [
-        "chile powder"
-      ]
+      "resolved": 8,
+      "unresolved": []
     },
     "mealType": "dinner"
   },
@@ -94792,8 +94778,8 @@
       },
       {
         "amount": "1",
-        "unit": "bay",
-        "name": "leaf"
+        "unit": "",
+        "name": "bay leaf"
       },
       {
         "amount": "1",
@@ -94840,6 +94826,7 @@
       "broth_generic",
       "salt",
       "olive_oil",
+      "bay_leaf_fresh",
       "pepper_black"
     ],
     "computedAllergens": [
@@ -94850,10 +94837,8 @@
     ],
     "allergenCoverage": {
       "total": 8,
-      "resolved": 7,
-      "unresolved": [
-        "leaf"
-      ]
+      "resolved": 8,
+      "unresolved": []
     },
     "mealType": "side"
   },

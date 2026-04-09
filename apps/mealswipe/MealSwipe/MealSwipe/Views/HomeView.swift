@@ -24,26 +24,56 @@ struct HomeView: View {
                         selectedRecipe = featured
                     }
                 }
+
+                // Time-contextual meal rail — surfaces the right meal
+                // type for the time of day without the user filtering.
+                timeContextualRail
+
                 rail(
                     title: "Quick tonight",
                     subtitle: "Ready in 30 min or less",
+                    icon: "bolt.fill",
                     recipes: filteredRecipes.filter { $0.totalTime <= 30 }
                 )
                 rail(
                     title: "Trending now",
                     subtitle: "What everyone's cooking",
+                    icon: "flame.fill",
                     recipes: filteredRecipes.filter { $0.trending }
                 )
                 rail(
                     title: "New this week",
                     subtitle: "Fresh additions",
+                    icon: "sparkles",
                     recipes: filteredRecipes.filter { $0.isNew }
+                )
+                rail(
+                    title: "\(MealType.dessert.emoji) Sweet tooth",
+                    subtitle: "Cakes, cookies, and treats",
+                    icon: "birthday.cake",
+                    recipes: filteredRecipes.filter { $0.effectiveMealType == .dessert }
+                )
+                rail(
+                    title: "\(MealType.snack.emoji) Snacks & bites",
+                    subtitle: "Appetizers and quick bites",
+                    icon: "popcorn",
+                    recipes: filteredRecipes.filter {
+                        $0.effectiveMealType == .snack || $0.effectiveMealType == .appetizer
+                    }
+                )
+                rail(
+                    title: "\(MealType.drink.emoji) Drinks",
+                    subtitle: "Smoothies, cocktails, and more",
+                    icon: "wineglass",
+                    recipes: filteredRecipes.filter { $0.effectiveMealType == .drink }
                 )
                 rail(
                     title: "For adventurous eaters",
                     subtitle: "Bold, global flavors",
+                    icon: "globe.americas.fill",
                     recipes: filteredRecipes.filter { $0.moodCategory == .adventurous }
                 )
+                pantryRail
                 Color.clear.frame(height: 80)
             }
             .padding(.top, 8)
@@ -141,10 +171,72 @@ struct HomeView: View {
         return shuffledRecipes.filter { $0.cuisine == selectedCuisine }
     }
 
+    // MARK: - Time-contextual meal rail
+
+    /// Surfaces the right meal type for the time of day. Morning shows
+    /// breakfast, midday shows lunch, evening shows dinner. This is the
+    /// primary way the new MealType axis becomes discoverable without
+    /// the user needing to open Search and tap a filter.
+    @ViewBuilder
+    private var timeContextualRail: some View {
+        let hour = Calendar.current.component(.hour, from: Date())
+        switch hour {
+        case 5..<11:
+            rail(
+                title: "\(MealType.breakfast.emoji) Breakfast ideas",
+                subtitle: "Start your day right",
+                icon: "sun.and.horizon",
+                recipes: filteredRecipes.filter { $0.effectiveMealType == .breakfast || $0.effectiveMealType == .brunch }
+            )
+        case 11..<14:
+            rail(
+                title: "\(MealType.lunch.emoji) Lunch picks",
+                subtitle: "Midday meals and salads",
+                icon: "takeoutbag.and.cup.and.straw",
+                recipes: filteredRecipes.filter { $0.effectiveMealType == .lunch }
+            )
+        case 14..<17:
+            rail(
+                title: "\(MealType.brunch.emoji) Afternoon snack",
+                subtitle: "Something to tide you over",
+                icon: "popcorn",
+                recipes: filteredRecipes.filter { $0.effectiveMealType == .snack || $0.effectiveMealType == .appetizer }
+            )
+        default:
+            rail(
+                title: "\(MealType.dinner.emoji) Dinner tonight",
+                subtitle: "What's cooking?",
+                icon: "fork.knife",
+                recipes: filteredRecipes.filter { $0.effectiveMealType == .dinner }
+            )
+        }
+    }
+
+    // MARK: - Pantry rail
+
+    /// Shows recipes the user can cook with their current pantry, if
+    /// the pantry is non-empty and there are good matches. Surfaces
+    /// the "cook with what you have" feature without requiring the
+    /// user to navigate to the pantry screen.
+    @ViewBuilder
+    private var pantryRail: some View {
+        if !store.pantryIsEmpty {
+            let matches = store.recipesByPantryCoverage(minCoverage: 0.6, limit: 12)
+            if !matches.isEmpty {
+                rail(
+                    title: "From your pantry",
+                    subtitle: "Recipes you can make right now",
+                    icon: "basket.fill",
+                    recipes: matches.map(\.recipe)
+                )
+            }
+        }
+    }
+
     // MARK: - Rail
 
     @ViewBuilder
-    private func rail(title: String, subtitle: String, recipes: [Recipe]) -> some View {
+    private func rail(title: String, subtitle: String, icon: String = "sparkles", recipes: [Recipe]) -> some View {
         if !recipes.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .firstTextBaseline) {
