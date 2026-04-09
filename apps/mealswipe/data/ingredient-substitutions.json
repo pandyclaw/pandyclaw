@@ -1,0 +1,1034 @@
+{
+  "version": 1,
+  "notes": "Substitution data curated from reputable culinary references. Ingredient IDs are snake_case and will be reconciled against canonical-ingredients.json. Quality: excellent = nearly 1:1, good = minor shift, fair = pinch-hitter only.",
+  "sources": [
+    "Serious Eats - https://www.seriouseats.com/ingredient-substitutions-5197748",
+    "Serious Eats - The Food Lab (J. Kenji Lopez-Alt) - https://www.seriouseats.com/the-food-lab",
+    "King Arthur Baking - Ingredient Substitutions - https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+    "King Arthur Baking - Buttermilk Substitutes - https://www.kingarthurbaking.com/blog/2020/04/27/buttermilk-substitutes",
+    "King Arthur Baking - Cake Flour Substitute - https://www.kingarthurbaking.com/blog/2018/10/29/homemade-cake-flour",
+    "America's Test Kitchen - Ingredient Substitutions - https://www.americastestkitchen.com/cooksillustrated/how_tos/5692-ingredient-substitutions",
+    "Cook's Illustrated - Substitution Chart",
+    "Bon Appetit - https://www.bonappetit.com/story/ingredient-substitutions",
+    "Epicurious - Ingredient Substitution Guide - https://www.epicurious.com/ingredients/common-ingredient-substitutions-article",
+    "NYT Cooking - How to Substitute Ingredients - https://cooking.nytimes.com/guides/67-how-to-substitute-ingredients",
+    "BBC Good Food - Ingredient Swaps - https://www.bbcgoodfood.com/howto/guide/ingredient-swaps",
+    "BBC Good Food - Herb and Spice Substitutes - https://www.bbcgoodfood.com/howto/guide/herb-and-spice-substitutes",
+    "Food Network - Kitchen Swaps - https://www.foodnetwork.com/how-to/packages/help-around-the-kitchen/ingredient-substitutions",
+    "The Spruce Eats - Substitution Charts - https://www.thespruceeats.com/common-ingredient-substitutions-1807389",
+    "The Kitchn - Ingredient Substitutions - https://www.thekitchn.com/ingredient-substitutions-guide",
+    "Joy of Cooking (Rombauer) - substitution appendix",
+    "On Food and Cooking (Harold McGee) - dairy, egg, and fat chemistry"
+  ],
+  "substitutions": {
+    "tomato": [
+      { "ingredient": "canned_whole_tomato", "quality": "good", "ratio": "1 cup canned = 1 large fresh", "note": "Best for cooked dishes like sauces, stews, braises. Drain if recipe doesn't want extra liquid.", "context": "cooked_dishes" },
+      { "ingredient": "cherry_tomato", "quality": "excellent", "ratio": "1 cup halved = 1 medium tomato", "note": "Often better than mealy off-season tomatoes, even raw.", "context": "any" },
+      { "ingredient": "roma_tomato", "quality": "excellent", "ratio": "1:1 by volume", "note": "Meatier with less juice; ideal for sauces and salsas.", "context": "any" }
+    ],
+    "roma_tomato": [
+      { "ingredient": "tomato", "quality": "good", "ratio": "1:1", "note": "Standard tomatoes are juicier; seed them if making sauce or salsa.", "context": "any" },
+      { "ingredient": "canned_whole_tomato", "quality": "good", "ratio": "1:1 drained", "note": "Drain well for recipes that need dry flesh.", "context": "cooked_dishes" }
+    ],
+    "cherry_tomato": [
+      { "ingredient": "grape_tomato", "quality": "excellent", "ratio": "1:1", "note": "Slightly firmer and less sweet but interchangeable.", "context": "any" },
+      { "ingredient": "roma_tomato", "quality": "fair", "ratio": "1 roma = ~6 cherry", "note": "Dice roma; won't have the same burst-in-mouth quality when roasted.", "context": "cooked_dishes" }
+    ],
+    "onion": [
+      { "ingredient": "yellow_onion", "quality": "excellent", "ratio": "1:1", "note": "The default 'onion' in most recipes.", "context": "any" },
+      { "ingredient": "shallot", "quality": "good", "ratio": "3 shallots = 1 medium onion", "note": "Milder and slightly sweet; great raw or in delicate sauces.", "context": "any" },
+      { "ingredient": "red_onion", "quality": "good", "ratio": "1:1", "note": "Sharper raw; mellows when cooked. Fine for most savory dishes.", "context": "any" },
+      { "ingredient": "leek", "quality": "good", "ratio": "1 leek (white+light green) = 1 small onion", "note": "Milder and sweeter; excellent in soups and braises.", "context": "cooked_dishes" }
+    ],
+    "red_onion": [
+      { "ingredient": "shallot", "quality": "good", "ratio": "1:1 by volume", "note": "Best raw-substitute; similar mild bite. Lacks red color for visual.", "context": "raw_preparations" },
+      { "ingredient": "yellow_onion", "quality": "fair", "ratio": "1:1", "note": "Sharper raw; soak in cold water 10 min to mellow if using raw.", "context": "any" }
+    ],
+    "yellow_onion": [
+      { "ingredient": "onion", "quality": "excellent", "ratio": "1:1", "note": "Same thing in most recipes.", "context": "any" },
+      { "ingredient": "white_onion", "quality": "excellent", "ratio": "1:1", "note": "Slightly sharper but interchangeable.", "context": "any" },
+      { "ingredient": "shallot", "quality": "good", "ratio": "3 shallots = 1 medium", "note": "Milder, sweeter.", "context": "any" }
+    ],
+    "scallion": [
+      { "ingredient": "chives", "quality": "good", "ratio": "1:1", "note": "Chives for garnish only — milder, no white part.", "context": "garnish" },
+      { "ingredient": "shallot", "quality": "fair", "ratio": "1 tbsp minced = 2 tbsp scallion", "note": "Use raw minced shallot for bite; loses the green color.", "context": "raw_preparations" },
+      { "ingredient": "leek", "quality": "fair", "ratio": "1/4 cup sliced leek = 1 scallion", "note": "Use white and light green parts only; milder.", "context": "cooked_dishes" }
+    ],
+    "shallot": [
+      { "ingredient": "yellow_onion", "quality": "good", "ratio": "1/4 cup minced onion + pinch garlic = 1 shallot", "note": "Add a touch of garlic to approximate shallot's complexity.", "context": "any" },
+      { "ingredient": "red_onion", "quality": "good", "ratio": "1:1", "note": "Closest raw match in bite and sweetness.", "context": "raw_preparations" }
+    ],
+    "garlic": [
+      { "ingredient": "garlic_powder", "quality": "fair", "ratio": "1/8 tsp powder = 1 clove", "note": "Lacks fresh pungency but fine in rubs, marinades, long-cooked dishes.", "context": "cooked_dishes" },
+      { "ingredient": "shallot", "quality": "fair", "ratio": "1 small shallot = 2 cloves", "note": "Only if you need an aromatic base; not a true flavor match.", "context": "cooked_dishes" }
+    ],
+    "ginger": [
+      { "ingredient": "ground_ginger", "quality": "fair", "ratio": "1/4 tsp ground = 1 tbsp fresh", "note": "Works in baking and spice rubs; flat in stir-fries and fresh sauces.", "context": "baking_and_spice_rubs" },
+      { "ingredient": "galangal", "quality": "good", "ratio": "1:1", "note": "Sharper and more piney; common in Thai cooking.", "context": "cooked_dishes" }
+    ],
+    "lemon": [
+      { "ingredient": "lime", "quality": "good", "ratio": "1:1 juice, 1:1 zest", "note": "More floral and slightly less sour; changes flavor profile toward tropical.", "context": "any" },
+      { "ingredient": "white_wine_vinegar", "quality": "fair", "ratio": "1/2 tbsp vinegar = 1 tbsp lemon juice", "note": "For acidity only; no citrus aroma. Reduce amount.", "context": "dressings_sauces" },
+      { "ingredient": "apple_cider_vinegar", "quality": "fair", "ratio": "1/2 tbsp = 1 tbsp juice", "note": "Acid substitute; fruitier than white vinegar.", "context": "cooked_dishes" }
+    ],
+    "lime": [
+      { "ingredient": "lemon", "quality": "good", "ratio": "1:1", "note": "Sharper and more sour; works in most savory applications.", "context": "any" },
+      { "ingredient": "rice_vinegar", "quality": "fair", "ratio": "1/2 tbsp = 1 tbsp lime juice", "note": "For acidity in Asian dishes only; no citrus aroma.", "context": "cooked_dishes" }
+    ],
+    "lettuce": [
+      { "ingredient": "romaine", "quality": "excellent", "ratio": "1:1", "note": "Crisp and neutral; works in almost any salad or sandwich.", "context": "any" },
+      { "ingredient": "cabbage", "quality": "good", "ratio": "1:1 shredded", "note": "Firmer crunch; holds up better in dressings and wraps.", "context": "raw_preparations" },
+      { "ingredient": "spinach", "quality": "good", "ratio": "1:1", "note": "Softer texture; use baby spinach for salads.", "context": "raw_preparations" }
+    ],
+    "spinach": [
+      { "ingredient": "kale", "quality": "good", "ratio": "1:1", "note": "Tougher; massage raw with oil/salt, or cook longer. Great in soups and braises.", "context": "any" },
+      { "ingredient": "chard", "quality": "excellent", "ratio": "1:1", "note": "Nearly identical cooked; stems need more time.", "context": "cooked_dishes" },
+      { "ingredient": "arugula", "quality": "good", "ratio": "1:1", "note": "Peppery; best raw or wilted at end of cooking.", "context": "raw_preparations" }
+    ],
+    "kale": [
+      { "ingredient": "chard", "quality": "excellent", "ratio": "1:1", "note": "Similar sturdy leaf; milder and slightly sweet.", "context": "any" },
+      { "ingredient": "collards", "quality": "excellent", "ratio": "1:1", "note": "Same braising category; needs longer cooking.", "context": "cooked_dishes" },
+      { "ingredient": "spinach", "quality": "fair", "ratio": "1:1", "note": "Much more delicate; add at end of cooking only.", "context": "cooked_dishes" }
+    ],
+    "arugula": [
+      { "ingredient": "watercress", "quality": "excellent", "ratio": "1:1", "note": "Similar peppery bite.", "context": "raw_preparations" },
+      { "ingredient": "spinach", "quality": "fair", "ratio": "1:1 + pinch black pepper", "note": "Milder; add black pepper or radish for bite.", "context": "raw_preparations" }
+    ],
+    "carrot": [
+      { "ingredient": "parsnip", "quality": "good", "ratio": "1:1", "note": "Sweeter and earthier; works in roasts, stocks, mirepoix.", "context": "cooked_dishes" },
+      { "ingredient": "sweet_potato", "quality": "fair", "ratio": "1:1 by volume", "note": "Much sweeter and softer; only in roasts and purees.", "context": "cooked_dishes" }
+    ],
+    "celery": [
+      { "ingredient": "fennel", "quality": "good", "ratio": "1:1", "note": "Adds anise flavor; excellent in mirepoix and braises.", "context": "cooked_dishes" },
+      { "ingredient": "bok_choy_stem", "quality": "fair", "ratio": "1:1", "note": "Similar crunch; different flavor. Works in stir-fries.", "context": "cooked_dishes" },
+      { "ingredient": "green_bell_pepper", "quality": "fair", "ratio": "1:1 in mirepoix", "note": "Only for bulk/crunch in stews; different flavor.", "context": "cooked_dishes" }
+    ],
+    "bell_pepper": [
+      { "ingredient": "poblano", "quality": "good", "ratio": "1:1", "note": "Mild heat; great roasted or in stews.", "context": "cooked_dishes" },
+      { "ingredient": "anaheim", "quality": "good", "ratio": "1:1", "note": "Mild with slight warmth.", "context": "cooked_dishes" }
+    ],
+    "jalapeno": [
+      { "ingredient": "serrano", "quality": "good", "ratio": "1 serrano = 1 jalapeno (but hotter)", "note": "About 2x the heat; reduce quantity or seed it.", "context": "any" },
+      { "ingredient": "fresno", "quality": "excellent", "ratio": "1:1", "note": "Same heat level, slightly fruitier.", "context": "any" },
+      { "ingredient": "red_pepper_flakes", "quality": "fair", "ratio": "1/4 tsp flakes = 1 jalapeno", "note": "Heat only, no fresh flavor or crunch.", "context": "cooked_dishes" }
+    ],
+    "serrano": [
+      { "ingredient": "jalapeno", "quality": "good", "ratio": "2 jalapenos = 1 serrano", "note": "Milder; double the amount for equivalent heat.", "context": "any" },
+      { "ingredient": "thai_chili", "quality": "good", "ratio": "1 thai = 1 serrano", "note": "Hotter; use half if you don't want more burn.", "context": "any" }
+    ],
+    "cucumber": [
+      { "ingredient": "zucchini", "quality": "fair", "ratio": "1:1 raw", "note": "Only raw-shaved or spiralized; cooked is totally different.", "context": "raw_preparations" },
+      { "ingredient": "celery", "quality": "fair", "ratio": "1:1", "note": "Crunch substitute only; different flavor.", "context": "raw_preparations" }
+    ],
+    "zucchini": [
+      { "ingredient": "yellow_squash", "quality": "excellent", "ratio": "1:1", "note": "Interchangeable in nearly all recipes.", "context": "any" },
+      { "ingredient": "eggplant", "quality": "good", "ratio": "1:1", "note": "Meatier; salt first to remove bitterness. Good in stews and ratatouille.", "context": "cooked_dishes" }
+    ],
+    "potato": [
+      { "ingredient": "sweet_potato", "quality": "fair", "ratio": "1:1", "note": "Much sweeter and softer; works in roasts and mash but not fries or gratins the same way.", "context": "roasts_and_mash" },
+      { "ingredient": "turnip", "quality": "good", "ratio": "1:1", "note": "Earthier and lower starch; great roasted or mashed.", "context": "cooked_dishes" },
+      { "ingredient": "cauliflower", "quality": "fair", "ratio": "1:1", "note": "For low-carb mash only; won't brown or crisp like potato.", "context": "mash" }
+    ],
+    "sweet_potato": [
+      { "ingredient": "butternut_squash", "quality": "good", "ratio": "1:1", "note": "Similar sweetness and texture when roasted or pureed.", "context": "cooked_dishes" },
+      { "ingredient": "carrot", "quality": "fair", "ratio": "1:1", "note": "Sweet but firmer; works in roasts and soups.", "context": "cooked_dishes" },
+      { "ingredient": "potato", "quality": "fair", "ratio": "1:1", "note": "Neutral and starchier; loses the sweetness.", "context": "cooked_dishes" }
+    ],
+    "mushroom": [
+      { "ingredient": "button_mushroom", "quality": "excellent", "ratio": "1:1", "note": "The default 'mushroom' in most recipes.", "context": "any" },
+      { "ingredient": "cremini", "quality": "excellent", "ratio": "1:1", "note": "Just baby portobello; slightly deeper flavor than white button.", "context": "any" },
+      { "ingredient": "portobello", "quality": "good", "ratio": "1 large = 4 cremini", "note": "Meatier; dice for stews or grill whole as burger.", "context": "cooked_dishes" }
+    ],
+    "button_mushroom": [
+      { "ingredient": "cremini", "quality": "excellent", "ratio": "1:1", "note": "Same species, browner and more flavorful.", "context": "any" },
+      { "ingredient": "shiitake", "quality": "good", "ratio": "1:1", "note": "Much stronger umami; discard tough stems.", "context": "cooked_dishes" }
+    ],
+    "shiitake": [
+      { "ingredient": "cremini", "quality": "good", "ratio": "1:1", "note": "Less umami; add a splash of soy to compensate.", "context": "cooked_dishes" },
+      { "ingredient": "dried_shiitake", "quality": "excellent", "ratio": "1 oz dried = 4 oz fresh", "note": "Rehydrate 20 min in hot water; save soaking liquid for stock.", "context": "cooked_dishes" },
+      { "ingredient": "porcini", "quality": "good", "ratio": "1:1", "note": "Deeper, earthier; more expensive.", "context": "cooked_dishes" }
+    ],
+    "avocado": [
+      { "ingredient": "edamame_puree", "quality": "fair", "ratio": "1:1 for guacamole", "note": "Similar creamy green but less fatty; boost with olive oil.", "context": "dips" },
+      { "ingredient": "hummus", "quality": "fair", "ratio": "1:1", "note": "For creaminess on toast or sandwich only.", "context": "spreads" }
+    ],
+    "cilantro": [
+      { "ingredient": "parsley", "quality": "fair", "ratio": "1:1", "note": "Color match only; totally different flavor. Add a squeeze of lime to approximate brightness.", "context": "garnish" },
+      { "ingredient": "thai_basil", "quality": "fair", "ratio": "1:1", "note": "Works in Thai and Vietnamese dishes; different flavor entirely.", "context": "cooked_dishes" }
+    ],
+    "parsley": [
+      { "ingredient": "cilantro", "quality": "fair", "ratio": "1:1", "note": "Only if you like cilantro; totally different flavor.", "context": "garnish" },
+      { "ingredient": "basil", "quality": "fair", "ratio": "1:1", "note": "Sweeter; works in Italian contexts.", "context": "garnish" },
+      { "ingredient": "celery_leaves", "quality": "good", "ratio": "1:1", "note": "Nearly identical flavor; the inner celery leaves are the best swap.", "context": "any" }
+    ],
+    "basil": [
+      { "ingredient": "thai_basil", "quality": "good", "ratio": "1:1", "note": "Licorice undertone; great in Asian dishes, okay in Italian.", "context": "any" },
+      { "ingredient": "mint", "quality": "fair", "ratio": "1:2 mint to basil", "note": "Use half; great in salads and with tomato, wrong for pesto.", "context": "raw_preparations" },
+      { "ingredient": "dried_basil", "quality": "fair", "ratio": "1 tsp dried = 1 tbsp fresh", "note": "Flat flavor; only in cooked dishes, never garnish.", "context": "cooked_dishes" }
+    ],
+    "mint": [
+      { "ingredient": "basil", "quality": "fair", "ratio": "1:1", "note": "Different flavor; works in some salads and drinks.", "context": "raw_preparations" }
+    ],
+    "dill": [
+      { "ingredient": "tarragon", "quality": "good", "ratio": "1:1", "note": "Anise-forward but similar delicacy; works with fish and eggs.", "context": "any" },
+      { "ingredient": "fennel_fronds", "quality": "good", "ratio": "1:1", "note": "Closer flavor than most herbs; great with fish.", "context": "any" },
+      { "ingredient": "dried_dill", "quality": "fair", "ratio": "1 tsp dried = 1 tbsp fresh", "note": "Okay in dips and dressings; flat as garnish.", "context": "dips_dressings" }
+    ],
+    "rosemary": [
+      { "ingredient": "thyme", "quality": "good", "ratio": "1:1", "note": "Milder and more floral; works in almost any savory dish.", "context": "any" },
+      { "ingredient": "sage", "quality": "fair", "ratio": "1:1", "note": "Earthier; works with pork, squash, beans.", "context": "cooked_dishes" },
+      { "ingredient": "dried_rosemary", "quality": "good", "ratio": "1 tsp dried = 1 tbsp fresh", "note": "Crush before using; add earlier in cooking.", "context": "cooked_dishes" }
+    ],
+    "thyme": [
+      { "ingredient": "oregano", "quality": "good", "ratio": "1:1", "note": "Sharper and more pungent; works in Mediterranean dishes.", "context": "any" },
+      { "ingredient": "marjoram", "quality": "excellent", "ratio": "1:1", "note": "Closest flavor cousin; slightly sweeter.", "context": "any" },
+      { "ingredient": "dried_thyme", "quality": "good", "ratio": "1 tsp dried = 1 tbsp fresh", "note": "Add early in cooking.", "context": "cooked_dishes" }
+    ],
+    "sage": [
+      { "ingredient": "thyme", "quality": "fair", "ratio": "1:1", "note": "Different flavor; works where sage is background, not feature.", "context": "cooked_dishes" },
+      { "ingredient": "rosemary", "quality": "fair", "ratio": "1:2 rosemary", "note": "Use half; much more aggressive.", "context": "cooked_dishes" },
+      { "ingredient": "dried_sage", "quality": "good", "ratio": "1 tsp dried = 1 tbsp fresh", "note": "Fine in stuffings, sausage, brown butter.", "context": "cooked_dishes" }
+    ],
+    "chives": [
+      { "ingredient": "scallion_greens", "quality": "excellent", "ratio": "1:1 finely sliced", "note": "Green tops only; nearly identical.", "context": "any" },
+      { "ingredient": "dried_chives", "quality": "fair", "ratio": "1 tsp dried = 1 tbsp fresh", "note": "Fine stirred into dips; weak as garnish.", "context": "dips" }
+    ],
+    "corn": [
+      { "ingredient": "frozen_corn", "quality": "excellent", "ratio": "1:1", "note": "Often fresher than out-of-season fresh; no thawing needed.", "context": "cooked_dishes" },
+      { "ingredient": "canned_corn", "quality": "good", "ratio": "1:1 drained", "note": "Softer texture; fine in soups, salsas, chowders.", "context": "cooked_dishes" },
+      { "ingredient": "hominy", "quality": "fair", "ratio": "1:1", "note": "Chewier and nuttier; great in stews and pozole.", "context": "cooked_dishes" }
+    ],
+    "broccoli": [
+      { "ingredient": "cauliflower", "quality": "good", "ratio": "1:1", "note": "Milder; cooks in same time. Lacks chlorophyll flavor.", "context": "any" },
+      { "ingredient": "broccolini", "quality": "excellent", "ratio": "1:1", "note": "Milder and more tender; cooks faster.", "context": "any" },
+      { "ingredient": "broccoli_rabe", "quality": "good", "ratio": "1:1", "note": "Much more bitter; blanch first.", "context": "cooked_dishes" }
+    ],
+    "cauliflower": [
+      { "ingredient": "broccoli", "quality": "good", "ratio": "1:1", "note": "Stronger flavor; same cook time.", "context": "any" },
+      { "ingredient": "romanesco", "quality": "excellent", "ratio": "1:1", "note": "Nuttier cousin; interchangeable.", "context": "any" }
+    ],
+    "cabbage": [
+      { "ingredient": "napa_cabbage", "quality": "good", "ratio": "1:1", "note": "More tender; cooks faster. Great in stir-fries and slaws.", "context": "any" },
+      { "ingredient": "kale", "quality": "fair", "ratio": "1:1", "note": "Tougher; works in long-cooked braises and soups.", "context": "cooked_dishes" },
+      { "ingredient": "brussels_sprouts", "quality": "good", "ratio": "1:1 shredded", "note": "Essentially baby cabbages; great shredded and sauteed.", "context": "cooked_dishes" }
+    ],
+    "eggplant": [
+      { "ingredient": "zucchini", "quality": "good", "ratio": "1:1", "note": "Less meaty; cooks faster. Good in ratatouille, stews.", "context": "cooked_dishes" },
+      { "ingredient": "portobello", "quality": "good", "ratio": "1:1", "note": "Similar meaty texture when grilled or roasted.", "context": "cooked_dishes" }
+    ],
+    "green_beans": [
+      { "ingredient": "asparagus", "quality": "good", "ratio": "1:1", "note": "Similar snap and cook time; different flavor.", "context": "any" },
+      { "ingredient": "snap_peas", "quality": "good", "ratio": "1:1", "note": "Sweeter and faster cooking.", "context": "any" },
+      { "ingredient": "broccolini", "quality": "fair", "ratio": "1:1", "note": "Different flavor but same snap-vegetable role.", "context": "cooked_dishes" }
+    ],
+    "asparagus": [
+      { "ingredient": "green_beans", "quality": "good", "ratio": "1:1", "note": "Similar role; longer cook time.", "context": "any" },
+      { "ingredient": "broccolini", "quality": "good", "ratio": "1:1", "note": "Similar slender shape and cook time.", "context": "any" }
+    ],
+    "peas": [
+      { "ingredient": "frozen_peas", "quality": "excellent", "ratio": "1:1", "note": "Essentially always better than fresh out of season.", "context": "any" },
+      { "ingredient": "edamame", "quality": "good", "ratio": "1:1 shelled", "note": "Firmer and beanier; works in most savory uses.", "context": "any" },
+      { "ingredient": "fava_beans", "quality": "good", "ratio": "1:1", "note": "Meatier and a bit bitter; spring substitute.", "context": "cooked_dishes" }
+    ],
+
+    "chicken_breast": [
+      { "ingredient": "chicken_thigh", "quality": "good", "ratio": "1:1", "note": "Juicier and more forgiving; adjust cook time (thighs take slightly longer).", "context": "any" },
+      { "ingredient": "turkey_breast", "quality": "good", "ratio": "1:1", "note": "Leaner and slightly drier; brine first.", "context": "any" },
+      { "ingredient": "pork_tenderloin", "quality": "good", "ratio": "1:1 by weight", "note": "Similar lean profile; watch for overcooking.", "context": "cooked_dishes" }
+    ],
+    "chicken_thigh": [
+      { "ingredient": "chicken_breast", "quality": "good", "ratio": "1:1", "note": "Leaner; easier to dry out. Reduce cook time and pull early.", "context": "any" },
+      { "ingredient": "turkey_thigh", "quality": "excellent", "ratio": "1:1", "note": "Nearly identical profile.", "context": "any" },
+      { "ingredient": "pork_shoulder", "quality": "good", "ratio": "1:1 in braises", "note": "Similar fat and collagen; longer cook time for pork.", "context": "braises" }
+    ],
+    "whole_chicken": [
+      { "ingredient": "chicken_parts", "quality": "excellent", "ratio": "1:1 by weight", "note": "Use mix of thighs, breasts, legs to approximate.", "context": "any" },
+      { "ingredient": "cornish_hen", "quality": "good", "ratio": "2 hens = 1 chicken", "note": "Faster cook; more per-person presentation.", "context": "roasts" }
+    ],
+    "ground_beef": [
+      { "ingredient": "ground_turkey", "quality": "good", "ratio": "1:1", "note": "Leaner and blander; add fat (olive oil) and season more aggressively.", "context": "any" },
+      { "ingredient": "ground_pork", "quality": "good", "ratio": "1:1", "note": "Fattier and sweeter; great in meatballs, sauces, burgers.", "context": "any" },
+      { "ingredient": "ground_lamb", "quality": "good", "ratio": "1:1", "note": "Richer and gamier; works in Mediterranean dishes.", "context": "any" }
+    ],
+    "beef_chuck": [
+      { "ingredient": "beef_brisket", "quality": "good", "ratio": "1:1", "note": "Similar braising cut; slightly different grain.", "context": "braises" },
+      { "ingredient": "beef_short_rib", "quality": "good", "ratio": "1:1 by weight (boneless)", "note": "Richer; works in stews and braises.", "context": "braises" },
+      { "ingredient": "pork_shoulder", "quality": "good", "ratio": "1:1", "note": "Cross-protein braise sub; similar collagen payoff.", "context": "braises" }
+    ],
+    "beef_sirloin": [
+      { "ingredient": "flank_steak", "quality": "good", "ratio": "1:1", "note": "Leaner; slice against the grain. Good for stir-fries and tacos.", "context": "any" },
+      { "ingredient": "skirt_steak", "quality": "good", "ratio": "1:1", "note": "Similar lean quick-cook steak; slice against grain.", "context": "any" },
+      { "ingredient": "ribeye", "quality": "good", "ratio": "1:1", "note": "Richer and fattier; upgrade if you have it.", "context": "any" }
+    ],
+    "steak": [
+      { "ingredient": "beef_sirloin", "quality": "excellent", "ratio": "1:1", "note": "Standard weeknight steak.", "context": "any" },
+      { "ingredient": "flank_steak", "quality": "good", "ratio": "1:1", "note": "Leaner; slice thin against grain.", "context": "any" }
+    ],
+    "pork_shoulder": [
+      { "ingredient": "pork_butt", "quality": "excellent", "ratio": "1:1", "note": "Same cut — 'Boston butt' is the upper pork shoulder.", "context": "any" },
+      { "ingredient": "beef_chuck", "quality": "good", "ratio": "1:1", "note": "Similar braising cut; different flavor.", "context": "braises" },
+      { "ingredient": "chicken_thigh", "quality": "fair", "ratio": "1:1", "note": "Faster cook; lighter dish.", "context": "braises" }
+    ],
+    "pork_belly": [
+      { "ingredient": "bacon", "quality": "good", "ratio": "1:1 by weight", "note": "Already cured and smoked; reduce added salt. Use slab bacon, not strips.", "context": "any" },
+      { "ingredient": "pancetta", "quality": "good", "ratio": "1:1", "note": "Cured but unsmoked; closer to fresh pork belly flavor.", "context": "any" }
+    ],
+    "bacon": [
+      { "ingredient": "pancetta", "quality": "excellent", "ratio": "1:1", "note": "Unsmoked Italian cousin; use in pasta, soups, sautes.", "context": "any" },
+      { "ingredient": "lardons", "quality": "excellent", "ratio": "1:1", "note": "Same thing, French-cut thicker.", "context": "any" },
+      { "ingredient": "prosciutto", "quality": "fair", "ratio": "1:1", "note": "Leaner and raw-cured; crisp in pan but no rendered fat.", "context": "any" }
+    ],
+    "pancetta": [
+      { "ingredient": "bacon", "quality": "excellent", "ratio": "1:1", "note": "Smokier; blanch in water 1 min first if you want to reduce smoke.", "context": "any" },
+      { "ingredient": "lardons", "quality": "excellent", "ratio": "1:1", "note": "French unsmoked bacon; nearly identical.", "context": "any" },
+      { "ingredient": "guanciale", "quality": "excellent", "ratio": "1:1", "note": "The traditional carbonara cut; richer.", "context": "pasta" }
+    ],
+    "lardons": [
+      { "ingredient": "pancetta", "quality": "excellent", "ratio": "1:1", "note": "Italian version; same role.", "context": "any" },
+      { "ingredient": "bacon", "quality": "excellent", "ratio": "1:1 diced thick", "note": "Use slab bacon cut into batons.", "context": "any" }
+    ],
+    "prosciutto": [
+      { "ingredient": "serrano_ham", "quality": "excellent", "ratio": "1:1", "note": "Spanish cousin; slightly drier and nuttier.", "context": "any" },
+      { "ingredient": "speck", "quality": "good", "ratio": "1:1", "note": "Lightly smoked; closer than bacon.", "context": "any" },
+      { "ingredient": "deli_ham", "quality": "fair", "ratio": "1:1", "note": "Only in sandwiches; lacks the cured complexity.", "context": "sandwiches" }
+    ],
+    "ham": [
+      { "ingredient": "canadian_bacon", "quality": "good", "ratio": "1:1", "note": "Leaner; similar flavor.", "context": "any" },
+      { "ingredient": "prosciutto", "quality": "good", "ratio": "1:1", "note": "Drier and more concentrated; use less.", "context": "any" }
+    ],
+    "sausage": [
+      { "ingredient": "ground_pork", "quality": "good", "ratio": "1:1 + fennel, garlic, salt, pepper flakes", "note": "Season to taste; you're basically making fresh sausage meat.", "context": "cooked_dishes" },
+      { "ingredient": "chorizo", "quality": "good", "ratio": "1:1", "note": "Pre-seasoned and spiced; adjust other seasonings.", "context": "cooked_dishes" }
+    ],
+    "ground_pork": [
+      { "ingredient": "ground_beef", "quality": "good", "ratio": "1:1", "note": "Less sweet; add a pinch of sugar in Asian recipes.", "context": "any" },
+      { "ingredient": "ground_turkey_dark", "quality": "good", "ratio": "1:1 + 1 tbsp olive oil", "note": "Leaner; add fat to compensate.", "context": "any" },
+      { "ingredient": "italian_sausage", "quality": "good", "ratio": "1:1 casings removed", "note": "Pre-seasoned; reduce added spices.", "context": "any" }
+    ],
+    "lamb": [
+      { "ingredient": "beef", "quality": "good", "ratio": "1:1", "note": "Less gamy; add a bit of rosemary and mint to bridge flavor.", "context": "any" },
+      { "ingredient": "goat", "quality": "excellent", "ratio": "1:1", "note": "Closer flavor profile than beef; same braising approach.", "context": "braises" }
+    ],
+    "veal": [
+      { "ingredient": "pork_tenderloin", "quality": "good", "ratio": "1:1", "note": "Mild and tender; similar delicacy.", "context": "any" },
+      { "ingredient": "chicken_breast", "quality": "good", "ratio": "1:1 pounded", "note": "Works for piccata, parmigiana, scallopini.", "context": "cutlets" }
+    ],
+    "tofu": [
+      { "ingredient": "tempeh", "quality": "good", "ratio": "1:1", "note": "Firmer and nuttier; marinates differently. Great in stir-fries.", "context": "any" },
+      { "ingredient": "seitan", "quality": "good", "ratio": "1:1", "note": "Meatier texture; higher protein. Not gluten-free.", "context": "any" },
+      { "ingredient": "paneer", "quality": "fair", "ratio": "1:1", "note": "Dairy not vegan; similar cube-and-sear role in curries.", "context": "curries" }
+    ],
+    "tempeh": [
+      { "ingredient": "tofu", "quality": "good", "ratio": "1:1 extra-firm", "note": "Softer and blander; press first. Marinate longer.", "context": "any" },
+      { "ingredient": "seitan", "quality": "good", "ratio": "1:1", "note": "Chewier, not nutty.", "context": "any" }
+    ],
+    "egg": [
+      { "ingredient": "flax_egg", "quality": "fair", "ratio": "1 tbsp ground flax + 3 tbsp water = 1 egg", "note": "For binding in baked goods only; not for custards or scrambles.", "context": "baking_only" },
+      { "ingredient": "chia_egg", "quality": "fair", "ratio": "1 tbsp chia + 3 tbsp water = 1 egg", "note": "Same as flax egg; binding only.", "context": "baking_only" },
+      { "ingredient": "applesauce", "quality": "fair", "ratio": "1/4 cup = 1 egg", "note": "Vegan baking binder; adds moisture and sweetness.", "context": "baking_only" }
+    ],
+    "shrimp": [
+      { "ingredient": "scallops", "quality": "good", "ratio": "1:1 by weight", "note": "Similar cook time; sweeter and more delicate.", "context": "any" },
+      { "ingredient": "crab", "quality": "good", "ratio": "1:1 by weight", "note": "Already cooked usually; add at end.", "context": "any" },
+      { "ingredient": "firm_white_fish", "quality": "good", "ratio": "1:1", "note": "Cod or halibut chunks in curries and stews.", "context": "cooked_dishes" }
+    ],
+    "salmon": [
+      { "ingredient": "trout", "quality": "excellent", "ratio": "1:1", "note": "Nearly identical flavor and cook time.", "context": "any" },
+      { "ingredient": "arctic_char", "quality": "excellent", "ratio": "1:1", "note": "Same family; interchangeable.", "context": "any" },
+      { "ingredient": "tuna_steak", "quality": "good", "ratio": "1:1", "note": "Meatier and less fatty; cook rare.", "context": "any" }
+    ],
+    "tuna": [
+      { "ingredient": "salmon", "quality": "good", "ratio": "1:1", "note": "Fattier; slightly different flavor profile.", "context": "any" },
+      { "ingredient": "swordfish", "quality": "good", "ratio": "1:1", "note": "Similar meaty texture; works grilled or seared.", "context": "any" }
+    ],
+    "cod": [
+      { "ingredient": "haddock", "quality": "excellent", "ratio": "1:1", "note": "Nearly identical.", "context": "any" },
+      { "ingredient": "halibut", "quality": "excellent", "ratio": "1:1", "note": "Similar flaky white flesh; more expensive.", "context": "any" },
+      { "ingredient": "tilapia", "quality": "good", "ratio": "1:1", "note": "Milder and cheaper; thinner fillets cook faster.", "context": "any" },
+      { "ingredient": "pollock", "quality": "excellent", "ratio": "1:1", "note": "Cod cousin; standard fish-and-chips fish.", "context": "any" }
+    ],
+    "white_fish": [
+      { "ingredient": "cod", "quality": "excellent", "ratio": "1:1", "note": "Default white fish in most recipes.", "context": "any" },
+      { "ingredient": "tilapia", "quality": "excellent", "ratio": "1:1", "note": "Cheap and widely available.", "context": "any" },
+      { "ingredient": "sole", "quality": "good", "ratio": "1:1", "note": "More delicate; cook very gently.", "context": "any" }
+    ],
+    "scallops": [
+      { "ingredient": "shrimp", "quality": "good", "ratio": "1:1 by weight", "note": "Firmer texture; similar sweetness.", "context": "any" },
+      { "ingredient": "monkfish", "quality": "good", "ratio": "1:1 cubed", "note": "Firm 'poor man's lobster' texture.", "context": "cooked_dishes" }
+    ],
+    "crab": [
+      { "ingredient": "lobster", "quality": "excellent", "ratio": "1:1", "note": "Sweeter and firmer; works in any crab recipe.", "context": "any" },
+      { "ingredient": "shrimp", "quality": "good", "ratio": "1:1", "note": "Less sweet; chop to approximate crab texture in cakes.", "context": "any" },
+      { "ingredient": "imitation_crab", "quality": "fair", "ratio": "1:1", "note": "Pollock-based; fine in California rolls and salads, not crab cakes.", "context": "cold_preparations" }
+    ],
+    "anchovy": [
+      { "ingredient": "anchovy_paste", "quality": "excellent", "ratio": "1/2 tsp paste = 1 fillet", "note": "Same ingredient, pre-ground.", "context": "any" },
+      { "ingredient": "fish_sauce", "quality": "good", "ratio": "1/2 tsp fish sauce = 1 fillet", "note": "Pure umami; skip the solid texture.", "context": "cooked_dishes" },
+      { "ingredient": "worcestershire", "quality": "fair", "ratio": "1 tsp = 1 fillet", "note": "Contains anchovy; similar background umami.", "context": "cooked_dishes" },
+      { "ingredient": "miso", "quality": "fair", "ratio": "1 tsp = 1 fillet", "note": "Vegetarian umami alternative; different flavor profile.", "context": "cooked_dishes" }
+    ],
+
+    "milk": [
+      { "ingredient": "whole_milk", "quality": "excellent", "ratio": "1:1", "note": "Assumed default in most recipes.", "context": "any" },
+      { "ingredient": "half_and_half", "quality": "good", "ratio": "3/4 cup half-and-half + 1/4 cup water = 1 cup milk", "note": "Richer; dilute for baking.", "context": "any" },
+      { "ingredient": "evaporated_milk", "quality": "good", "ratio": "1/2 cup evap + 1/2 cup water = 1 cup milk", "note": "Long shelf life; slightly caramelized flavor.", "context": "any" },
+      { "ingredient": "unsweetened_almond_milk", "quality": "fair", "ratio": "1:1", "note": "Thinner; works in savory and most baking. Curdles with high acid.", "context": "any" }
+    ],
+    "whole_milk": [
+      { "ingredient": "milk", "quality": "excellent", "ratio": "1:1", "note": "Default assumption.", "context": "any" },
+      { "ingredient": "two_percent_milk", "quality": "good", "ratio": "1:1", "note": "Slightly less rich; fine for most cooking.", "context": "any" },
+      { "ingredient": "half_and_half", "quality": "good", "ratio": "1/2 cup + 1/2 cup water", "note": "Dilute to approximate whole milk fat.", "context": "any" }
+    ],
+    "heavy_cream": [
+      { "ingredient": "half_and_half", "quality": "fair", "ratio": "1:1", "note": "Won't whip and may break if boiled hard. Fine for finishing sauces and soups.", "context": "sauces_soups" },
+      { "ingredient": "milk_plus_butter", "quality": "good", "ratio": "3/4 cup whole milk + 1/4 cup melted butter = 1 cup heavy cream", "note": "Emergency sub for sauces and baking. Won't whip.", "context": "sauces_baking" },
+      { "ingredient": "evaporated_milk", "quality": "fair", "ratio": "1:1", "note": "Thinner but won't curdle; fine in cooked sauces.", "context": "sauces" },
+      { "ingredient": "coconut_cream", "quality": "good", "ratio": "1:1", "note": "Adds coconut flavor; will whip if chilled.", "context": "any" }
+    ],
+    "half_and_half": [
+      { "ingredient": "milk_plus_cream", "quality": "excellent", "ratio": "3/4 cup whole milk + 1/4 cup heavy cream = 1 cup half-and-half", "note": "Literally what half-and-half is.", "context": "any" },
+      { "ingredient": "whole_milk", "quality": "fair", "ratio": "1:1", "note": "Less rich; fine for coffee and pancake batter.", "context": "any" },
+      { "ingredient": "evaporated_milk", "quality": "good", "ratio": "1:1", "note": "Similar richness; slightly caramelized.", "context": "any" }
+    ],
+    "buttermilk": [
+      { "ingredient": "milk_plus_lemon", "quality": "good", "ratio": "1 cup milk + 1 tbsp lemon juice or white vinegar, rest 5 min", "note": "Classic home sub; curdles for acid + tang. Great for pancakes, biscuits, marinades.", "context": "baking_and_marinades" },
+      { "ingredient": "plain_yogurt_thinned", "quality": "good", "ratio": "3/4 cup yogurt + 1/4 cup milk", "note": "Similar tang and thickness.", "context": "baking_and_marinades" },
+      { "ingredient": "sour_cream_thinned", "quality": "good", "ratio": "3/4 cup sour cream + 1/4 cup milk", "note": "Thicker; works in biscuits and quick breads.", "context": "baking" }
+    ],
+    "butter": [
+      { "ingredient": "unsalted_butter", "quality": "excellent", "ratio": "1:1 + 1/4 tsp salt per stick", "note": "Add salt if recipe assumes salted.", "context": "any" },
+      { "ingredient": "olive_oil", "quality": "good", "ratio": "3/4 cup oil = 1 cup butter", "note": "For sauteing only, not baking where butter creates structure.", "context": "savory_cooking" },
+      { "ingredient": "coconut_oil", "quality": "good", "ratio": "1:1", "note": "Works in baking; adds faint coconut flavor.", "context": "baking" },
+      { "ingredient": "margarine", "quality": "good", "ratio": "1:1", "note": "Stick margarine only (not tub); similar behavior in baking.", "context": "baking" }
+    ],
+    "unsalted_butter": [
+      { "ingredient": "butter", "quality": "excellent", "ratio": "1:1, reduce added salt by 1/4 tsp per stick", "note": "Salted butter works if you adjust.", "context": "any" }
+    ],
+    "sour_cream": [
+      { "ingredient": "greek_yogurt", "quality": "excellent", "ratio": "1:1", "note": "Full-fat preferred; nearly identical for dips, sauces, baking.", "context": "any" },
+      { "ingredient": "creme_fraiche", "quality": "excellent", "ratio": "1:1", "note": "Richer and less tangy; works in every role.", "context": "any" },
+      { "ingredient": "buttermilk", "quality": "fair", "ratio": "3/4 cup buttermilk + 1/4 cup butter", "note": "For baking only; adjust liquid.", "context": "baking" }
+    ],
+    "creme_fraiche": [
+      { "ingredient": "sour_cream", "quality": "excellent", "ratio": "1:1", "note": "Tangier and won't tolerate high heat as well; stir in off-heat.", "context": "any" },
+      { "ingredient": "heavy_cream_plus_buttermilk", "quality": "good", "ratio": "1 cup cream + 2 tbsp buttermilk, rest 12 hr at room temp", "note": "Homemade creme fraiche; classic technique.", "context": "any" },
+      { "ingredient": "mascarpone", "quality": "good", "ratio": "1:1", "note": "Thicker and less tangy.", "context": "any" }
+    ],
+    "greek_yogurt": [
+      { "ingredient": "sour_cream", "quality": "excellent", "ratio": "1:1", "note": "Use full-fat for closest match.", "context": "any" },
+      { "ingredient": "regular_yogurt_strained", "quality": "excellent", "ratio": "2 cups regular yogurt strained 2 hr = 1 cup Greek", "note": "Strain through cheesecloth or coffee filter.", "context": "any" },
+      { "ingredient": "labneh", "quality": "excellent", "ratio": "1:1", "note": "Middle Eastern strained yogurt; same thing, tangier.", "context": "any" }
+    ],
+    "yogurt": [
+      { "ingredient": "greek_yogurt_thinned", "quality": "excellent", "ratio": "3/4 cup Greek + 1/4 cup milk", "note": "Thin Greek to regular yogurt consistency.", "context": "any" },
+      { "ingredient": "buttermilk", "quality": "good", "ratio": "1:1", "note": "Thinner; works in marinades, dressings, baked goods.", "context": "any" },
+      { "ingredient": "sour_cream", "quality": "good", "ratio": "1:1", "note": "Richer and slightly tangier.", "context": "any" }
+    ],
+    "mozzarella": [
+      { "ingredient": "provolone", "quality": "excellent", "ratio": "1:1", "note": "Meltier and slightly sharper.", "context": "any" },
+      { "ingredient": "monterey_jack", "quality": "good", "ratio": "1:1", "note": "Similar mild, melty cheese.", "context": "cooked_dishes" },
+      { "ingredient": "low_moisture_mozzarella", "quality": "excellent", "ratio": "1:1", "note": "Just the shredded-bag version; better melt for pizza.", "context": "pizza_baked" }
+    ],
+    "fresh_mozzarella": [
+      { "ingredient": "burrata", "quality": "excellent", "ratio": "1:1", "note": "Creamier cousin; upgrade for Caprese and pizza.", "context": "any" },
+      { "ingredient": "low_moisture_mozzarella", "quality": "fair", "ratio": "1:1", "note": "Drier; fine on cooked pizza, wrong for Caprese.", "context": "pizza_baked" }
+    ],
+    "parmesan": [
+      { "ingredient": "pecorino_romano", "quality": "excellent", "ratio": "1:1", "note": "Saltier and sharper; reduce added salt.", "context": "any" },
+      { "ingredient": "grana_padano", "quality": "excellent", "ratio": "1:1", "note": "Younger cousin of parmigiano; cheaper, slightly milder.", "context": "any" },
+      { "ingredient": "asiago", "quality": "good", "ratio": "1:1", "note": "Less sharp; works for melting and finishing.", "context": "any" }
+    ],
+    "pecorino": [
+      { "ingredient": "parmesan", "quality": "excellent", "ratio": "1:1", "note": "Milder and less salty; add a pinch more salt.", "context": "any" },
+      { "ingredient": "manchego_aged", "quality": "good", "ratio": "1:1", "note": "Aged sheep cheese; similar sharpness.", "context": "any" }
+    ],
+    "cheddar": [
+      { "ingredient": "monterey_jack", "quality": "good", "ratio": "1:1", "note": "Milder and meltier; lacks cheddar tang.", "context": "any" },
+      { "ingredient": "colby", "quality": "excellent", "ratio": "1:1", "note": "Milder cheddar cousin; melts beautifully.", "context": "any" },
+      { "ingredient": "gruyere", "quality": "good", "ratio": "1:1", "note": "Nuttier and more premium; great in mac and cheese.", "context": "any" }
+    ],
+    "gruyere": [
+      { "ingredient": "emmental", "quality": "excellent", "ratio": "1:1", "note": "Swiss cousin; milder and holier.", "context": "any" },
+      { "ingredient": "comte", "quality": "excellent", "ratio": "1:1", "note": "French cousin; nearly identical.", "context": "any" },
+      { "ingredient": "swiss_cheese", "quality": "good", "ratio": "1:1", "note": "Generic 'Swiss' in US is close to Emmental.", "context": "any" },
+      { "ingredient": "jarlsberg", "quality": "good", "ratio": "1:1", "note": "Nuttier and sweeter; melts well.", "context": "any" }
+    ],
+    "feta": [
+      { "ingredient": "goat_cheese", "quality": "good", "ratio": "1:1", "note": "Creamier and less salty; add a pinch of salt.", "context": "any" },
+      { "ingredient": "queso_fresco", "quality": "good", "ratio": "1:1", "note": "Milder and less tangy; similar crumble.", "context": "any" },
+      { "ingredient": "cotija", "quality": "good", "ratio": "1:1", "note": "Aged Mexican; saltier and drier.", "context": "any" }
+    ],
+    "ricotta": [
+      { "ingredient": "cottage_cheese_pureed", "quality": "good", "ratio": "1:1 pureed smooth", "note": "Blend to smooth; similar fresh curd profile.", "context": "baking_and_fillings" },
+      { "ingredient": "mascarpone", "quality": "good", "ratio": "1:1", "note": "Richer and denser; works in sweet applications.", "context": "sweet_applications" },
+      { "ingredient": "cream_cheese_thinned", "quality": "fair", "ratio": "1 cup cream cheese + 3 tbsp milk", "note": "Denser and tangier; works as lasagna filling.", "context": "fillings" }
+    ],
+    "cream_cheese": [
+      { "ingredient": "mascarpone", "quality": "good", "ratio": "1:1", "note": "Richer and less tangy; works in cheesecakes and frostings.", "context": "any" },
+      { "ingredient": "neufchatel", "quality": "excellent", "ratio": "1:1", "note": "Lower-fat cream cheese; nearly identical.", "context": "any" },
+      { "ingredient": "ricotta_blended", "quality": "fair", "ratio": "1:1 blended smooth with pinch salt", "note": "Less tangy; works in some savory applications.", "context": "savory_spreads" }
+    ],
+    "mascarpone": [
+      { "ingredient": "cream_cheese_softened", "quality": "good", "ratio": "8 oz cream cheese + 1/4 cup heavy cream + 2 tbsp butter", "note": "Beat together; approximates mascarpone's richness.", "context": "any" },
+      { "ingredient": "creme_fraiche", "quality": "good", "ratio": "1:1", "note": "Tangier; works in some applications but not tiramisu.", "context": "any" }
+    ],
+    "cottage_cheese": [
+      { "ingredient": "ricotta", "quality": "good", "ratio": "1:1", "note": "Drier and finer curd; common swap in lasagna.", "context": "any" },
+      { "ingredient": "fromage_blanc", "quality": "excellent", "ratio": "1:1", "note": "Similar fresh curd cheese.", "context": "any" }
+    ],
+    "goat_cheese": [
+      { "ingredient": "feta", "quality": "good", "ratio": "1:1", "note": "Saltier and crumblier; similar tang.", "context": "any" },
+      { "ingredient": "cream_cheese_plus_lemon", "quality": "fair", "ratio": "1 cup cream cheese + 1 tsp lemon juice", "note": "Approximates tang; lacks the distinctive goat flavor.", "context": "spreads" }
+    ],
+    "blue_cheese": [
+      { "ingredient": "gorgonzola", "quality": "excellent", "ratio": "1:1", "note": "Italian blue; interchangeable.", "context": "any" },
+      { "ingredient": "roquefort", "quality": "excellent", "ratio": "1:1", "note": "Sheep's milk blue; stronger.", "context": "any" },
+      { "ingredient": "stilton", "quality": "excellent", "ratio": "1:1", "note": "British cow's milk blue; crumblier.", "context": "any" }
+    ],
+
+    "white_rice": [
+      { "ingredient": "jasmine_rice", "quality": "excellent", "ratio": "1:1", "note": "Slightly more fragrant; same cook method.", "context": "any" },
+      { "ingredient": "basmati_rice", "quality": "excellent", "ratio": "1:1", "note": "Longer grain, more separate when cooked.", "context": "any" },
+      { "ingredient": "brown_rice", "quality": "fair", "ratio": "1:1 but add 15 min cook time + extra liquid", "note": "Chewier; needs longer cooking. Changes texture of dish.", "context": "any" }
+    ],
+    "brown_rice": [
+      { "ingredient": "farro", "quality": "good", "ratio": "1:1", "note": "Chewier and nuttier; similar whole-grain role.", "context": "any" },
+      { "ingredient": "quinoa", "quality": "good", "ratio": "1:1", "note": "Faster cooking (15 min) and higher protein.", "context": "any" },
+      { "ingredient": "wild_rice", "quality": "good", "ratio": "1:1", "note": "Chewier and more flavorful; longer cook.", "context": "any" }
+    ],
+    "jasmine_rice": [
+      { "ingredient": "white_rice", "quality": "excellent", "ratio": "1:1", "note": "Any long-grain white rice works.", "context": "any" },
+      { "ingredient": "basmati_rice", "quality": "good", "ratio": "1:1", "note": "Less sticky and more aromatic in a different way.", "context": "any" }
+    ],
+    "basmati_rice": [
+      { "ingredient": "jasmine_rice", "quality": "good", "ratio": "1:1", "note": "Stickier and sweeter; less separate grains.", "context": "any" },
+      { "ingredient": "white_rice", "quality": "good", "ratio": "1:1", "note": "Any long-grain works.", "context": "any" }
+    ],
+    "arborio_rice": [
+      { "ingredient": "carnaroli", "quality": "excellent", "ratio": "1:1", "note": "The 'king of risotto rice'; even better than arborio.", "context": "risotto" },
+      { "ingredient": "sushi_rice", "quality": "fair", "ratio": "1:1", "note": "Short-grain; makes a decent risotto but stickier.", "context": "risotto" },
+      { "ingredient": "farro", "quality": "good", "ratio": "1:1", "note": "Makes farrotto — not risotto, but similar technique and creamy result.", "context": "risotto" }
+    ],
+    "pasta": [
+      { "ingredient": "egg_noodles", "quality": "good", "ratio": "1:1", "note": "Softer and richer; works in soups and casseroles.", "context": "any" },
+      { "ingredient": "gnocchi", "quality": "good", "ratio": "1:1", "note": "Different texture; works with pasta sauces.", "context": "sauced" },
+      { "ingredient": "rice_noodles", "quality": "good", "ratio": "1:1", "note": "Gluten-free; best with Asian-style sauces.", "context": "any" }
+    ],
+    "spaghetti": [
+      { "ingredient": "linguine", "quality": "excellent", "ratio": "1:1", "note": "Slightly flatter; interchangeable.", "context": "any" },
+      { "ingredient": "fettuccine", "quality": "good", "ratio": "1:1", "note": "Wider; better with creamy sauces.", "context": "any" },
+      { "ingredient": "bucatini", "quality": "excellent", "ratio": "1:1", "note": "Thicker hollow strand; upgrade for meaty sauces.", "context": "any" }
+    ],
+    "fettuccine": [
+      { "ingredient": "linguine", "quality": "excellent", "ratio": "1:1", "note": "Thinner but similar long-flat shape.", "context": "any" },
+      { "ingredient": "tagliatelle", "quality": "excellent", "ratio": "1:1", "note": "Essentially the same pasta, different region.", "context": "any" },
+      { "ingredient": "pappardelle", "quality": "good", "ratio": "1:1", "note": "Wider; better with rich meat ragus.", "context": "any" }
+    ],
+    "penne": [
+      { "ingredient": "rigatoni", "quality": "excellent", "ratio": "1:1", "note": "Bigger tube; holds chunky sauces better.", "context": "any" },
+      { "ingredient": "ziti", "quality": "excellent", "ratio": "1:1", "note": "Smooth tube; interchangeable.", "context": "any" },
+      { "ingredient": "fusilli", "quality": "good", "ratio": "1:1", "note": "Spirals catch sauce differently; works in most recipes.", "context": "any" }
+    ],
+    "noodles": [
+      { "ingredient": "rice_noodles", "quality": "good", "ratio": "1:1", "note": "Gluten-free; great for Asian dishes.", "context": "any" },
+      { "ingredient": "egg_noodles", "quality": "good", "ratio": "1:1", "note": "Richer; works in soups and stroganoff.", "context": "any" },
+      { "ingredient": "udon", "quality": "good", "ratio": "1:1", "note": "Thicker and chewier; Japanese wheat noodle.", "context": "any" }
+    ],
+    "rice_noodles": [
+      { "ingredient": "vermicelli", "quality": "excellent", "ratio": "1:1", "note": "Thin rice noodle; just a size difference.", "context": "any" },
+      { "ingredient": "glass_noodles", "quality": "good", "ratio": "1:1", "note": "Made from mung bean; chewier and transparent.", "context": "any" },
+      { "ingredient": "angel_hair_pasta", "quality": "fair", "ratio": "1:1", "note": "Wheat-based; lacks the chew of rice noodles.", "context": "any" }
+    ],
+    "egg_noodles": [
+      { "ingredient": "fettuccine", "quality": "good", "ratio": "1:1", "note": "Similar width and richness.", "context": "any" },
+      { "ingredient": "tagliatelle", "quality": "good", "ratio": "1:1", "note": "Italian egg noodle cousin.", "context": "any" },
+      { "ingredient": "ramen_noodles", "quality": "fair", "ratio": "1:1", "note": "Chewier alkaline noodle; works in soups.", "context": "soups" }
+    ],
+    "ramen": [
+      { "ingredient": "udon", "quality": "good", "ratio": "1:1", "note": "Thicker and chewier; same role in broth bowls.", "context": "soups" },
+      { "ingredient": "soba", "quality": "good", "ratio": "1:1", "note": "Buckwheat noodles; nuttier and softer.", "context": "soups" },
+      { "ingredient": "egg_noodles", "quality": "fair", "ratio": "1:1", "note": "Less chewy; works in a pinch.", "context": "soups" }
+    ],
+    "bread": [
+      { "ingredient": "sourdough", "quality": "excellent", "ratio": "1:1", "note": "Tangier; works in any bread role.", "context": "any" },
+      { "ingredient": "baguette", "quality": "excellent", "ratio": "1:1", "note": "Crustier; great for toasting and tartines.", "context": "any" },
+      { "ingredient": "ciabatta", "quality": "excellent", "ratio": "1:1", "note": "Airy; great for sandwiches and crostini.", "context": "any" }
+    ],
+    "baguette": [
+      { "ingredient": "ciabatta", "quality": "excellent", "ratio": "1:1", "note": "Italian cousin; similar crust and crumb.", "context": "any" },
+      { "ingredient": "sourdough_batard", "quality": "excellent", "ratio": "1:1", "note": "Tangy and crusty; same role.", "context": "any" }
+    ],
+    "sourdough": [
+      { "ingredient": "rustic_white_bread", "quality": "good", "ratio": "1:1", "note": "Any crusty artisan loaf; lacks the tang.", "context": "any" },
+      { "ingredient": "ciabatta", "quality": "good", "ratio": "1:1", "note": "Less tangy but similar chew.", "context": "any" }
+    ],
+    "flour_tortilla": [
+      { "ingredient": "corn_tortilla", "quality": "good", "ratio": "1:1", "note": "Smaller and sturdier; more authentic for tacos. Warm before using.", "context": "any" },
+      { "ingredient": "pita", "quality": "fair", "ratio": "1:1", "note": "Thicker; works as wrap.", "context": "wraps" },
+      { "ingredient": "lavash", "quality": "good", "ratio": "1:1", "note": "Thinner flatbread; great for wraps.", "context": "wraps" }
+    ],
+    "corn_tortilla": [
+      { "ingredient": "flour_tortilla", "quality": "good", "ratio": "1:1", "note": "Softer and blander; works for most tacos but can't hold enchiladas as well.", "context": "any" }
+    ],
+    "pita": [
+      { "ingredient": "naan", "quality": "good", "ratio": "1:1", "note": "Softer and richer; works as scoop or wrap.", "context": "any" },
+      { "ingredient": "flour_tortilla", "quality": "good", "ratio": "1:1", "note": "Thinner; works as wrap.", "context": "wraps" },
+      { "ingredient": "lavash", "quality": "good", "ratio": "1:1", "note": "Thinner Middle Eastern flatbread.", "context": "any" }
+    ],
+    "naan": [
+      { "ingredient": "pita", "quality": "good", "ratio": "1:1", "note": "Less rich; works as scoop and base.", "context": "any" },
+      { "ingredient": "flour_tortilla", "quality": "fair", "ratio": "1:1", "note": "Thinner; warm and brush with butter to approximate.", "context": "scoops" },
+      { "ingredient": "flatbread", "quality": "excellent", "ratio": "1:1", "note": "Any soft flatbread works.", "context": "any" }
+    ],
+    "all_purpose_flour": [
+      { "ingredient": "bread_flour", "quality": "good", "ratio": "1:1", "note": "Higher protein; chewier result. Use in rustic breads, pizza, pasta.", "context": "yeast_breads" },
+      { "ingredient": "cake_flour", "quality": "fair", "ratio": "1 cup AP = 1 cup + 2 tbsp cake flour", "note": "Lower protein; tender result. Use in cakes and cookies.", "context": "tender_baking" },
+      { "ingredient": "whole_wheat_plus_ap", "quality": "good", "ratio": "1/2 whole wheat + 1/2 AP", "note": "Nuttier and denser; don't use 100% whole wheat without adjusting liquid.", "context": "baking" }
+    ],
+    "bread_flour": [
+      { "ingredient": "all_purpose_flour_plus_gluten", "quality": "excellent", "ratio": "1 cup AP + 1 tsp vital wheat gluten per cup", "note": "Adds protein to match bread flour.", "context": "bread_baking" },
+      { "ingredient": "all_purpose_flour", "quality": "good", "ratio": "1:1", "note": "Slightly less chew; fine for most breads.", "context": "bread_baking" }
+    ],
+    "cake_flour": [
+      { "ingredient": "ap_flour_plus_cornstarch", "quality": "excellent", "ratio": "1 cup = 7/8 cup AP + 2 tbsp cornstarch, sifted", "note": "Classic King Arthur homemade cake flour substitute.", "context": "baking" },
+      { "ingredient": "pastry_flour", "quality": "excellent", "ratio": "1:1", "note": "Similar low-protein profile.", "context": "baking" }
+    ],
+    "semolina": [
+      { "ingredient": "durum_flour", "quality": "excellent", "ratio": "1:1", "note": "Same wheat, finer grind.", "context": "any" },
+      { "ingredient": "fine_cornmeal", "quality": "fair", "ratio": "1:1", "note": "For dusting pizza peels only; won't work for pasta dough.", "context": "dusting" },
+      { "ingredient": "bread_flour", "quality": "fair", "ratio": "1:1", "note": "For pasta dough only; softer texture.", "context": "pasta_dough" }
+    ],
+    "oats": [
+      { "ingredient": "rolled_oats", "quality": "excellent", "ratio": "1:1", "note": "The default 'oats' in most recipes.", "context": "any" },
+      { "ingredient": "quick_oats", "quality": "good", "ratio": "1:1", "note": "Finer; absorbs liquid faster. Fine for oatmeal, not overnight oats.", "context": "cooked_oatmeal" },
+      { "ingredient": "steel_cut_oats", "quality": "fair", "ratio": "1:1 by weight but longer cook", "note": "Chewier; can't sub for rolled in baking.", "context": "oatmeal_only" }
+    ],
+    "quinoa": [
+      { "ingredient": "couscous", "quality": "good", "ratio": "1:1", "note": "Faster cooking; lower protein but similar role.", "context": "any" },
+      { "ingredient": "bulgur", "quality": "good", "ratio": "1:1", "note": "Nuttier; similar grain-salad role.", "context": "any" },
+      { "ingredient": "rice", "quality": "good", "ratio": "1:1", "note": "Lower protein; similar role as base grain.", "context": "any" },
+      { "ingredient": "farro", "quality": "good", "ratio": "1:1", "note": "Chewier and longer cook.", "context": "any" }
+    ],
+    "couscous": [
+      { "ingredient": "quinoa", "quality": "good", "ratio": "1:1", "note": "Higher protein; slightly longer cook.", "context": "any" },
+      { "ingredient": "bulgur", "quality": "excellent", "ratio": "1:1", "note": "Similar grain size and fluffy texture.", "context": "any" },
+      { "ingredient": "orzo", "quality": "good", "ratio": "1:1", "note": "Pasta version; richer and heavier.", "context": "any" }
+    ],
+    "bulgur": [
+      { "ingredient": "couscous", "quality": "excellent", "ratio": "1:1", "note": "Similar role; less nutty.", "context": "any" },
+      { "ingredient": "cracked_wheat", "quality": "excellent", "ratio": "1:1 but longer cook", "note": "Unparboiled cousin; needs actual cooking.", "context": "any" },
+      { "ingredient": "quinoa", "quality": "good", "ratio": "1:1", "note": "Gluten-free option.", "context": "any" }
+    ],
+    "polenta": [
+      { "ingredient": "coarse_cornmeal", "quality": "excellent", "ratio": "1:1", "note": "Same thing, sometimes different grind. Check package.", "context": "any" },
+      { "ingredient": "grits", "quality": "excellent", "ratio": "1:1", "note": "Southern US cousin; interchangeable.", "context": "any" }
+    ],
+    "barley": [
+      { "ingredient": "farro", "quality": "excellent", "ratio": "1:1", "note": "Similar chewy whole grain; farro is slightly firmer.", "context": "any" },
+      { "ingredient": "wheat_berries", "quality": "excellent", "ratio": "1:1", "note": "Nearly identical texture and cook time.", "context": "any" },
+      { "ingredient": "brown_rice", "quality": "good", "ratio": "1:1", "note": "Less chewy; similar cook time.", "context": "any" }
+    ],
+
+    "canned_tomatoes": [
+      { "ingredient": "fresh_tomato", "quality": "good", "ratio": "1.5 lb fresh = 28 oz can", "note": "Core and score, blanch 30 sec, peel. Only worth it with good summer tomatoes.", "context": "cooked_dishes" },
+      { "ingredient": "crushed_tomatoes", "quality": "excellent", "ratio": "1:1", "note": "Smoother texture; break up with spoon if recipe wants chunks.", "context": "cooked_dishes" },
+      { "ingredient": "tomato_passata", "quality": "good", "ratio": "1:1", "note": "Strained and smoother; no chunks.", "context": "cooked_dishes" }
+    ],
+    "crushed_tomatoes": [
+      { "ingredient": "canned_whole_tomato_crushed", "quality": "excellent", "ratio": "1:1", "note": "Crush by hand or pulse in food processor. Often better than canned 'crushed'.", "context": "cooked_dishes" },
+      { "ingredient": "tomato_puree", "quality": "good", "ratio": "1:1", "note": "Smoother and more concentrated; dilute slightly if needed.", "context": "cooked_dishes" },
+      { "ingredient": "tomato_passata", "quality": "good", "ratio": "1:1", "note": "Smoother; fine for sauces.", "context": "cooked_dishes" }
+    ],
+    "tomato_paste": [
+      { "ingredient": "tomato_sauce_reduced", "quality": "fair", "ratio": "3 tbsp sauce reduced to 1 tbsp", "note": "Reduce in pan until thick; concentrates flavor.", "context": "cooked_dishes" },
+      { "ingredient": "ketchup", "quality": "fair", "ratio": "1 tbsp + pinch less sugar elsewhere", "note": "Already has sugar and vinegar; use sparingly and adjust other seasonings.", "context": "emergency" }
+    ],
+    "tomato_sauce": [
+      { "ingredient": "tomato_paste_plus_water", "quality": "good", "ratio": "3/4 cup water + 1/2 cup paste = 1 cup sauce", "note": "Season with salt and pinch of sugar.", "context": "cooked_dishes" },
+      { "ingredient": "crushed_tomatoes", "quality": "excellent", "ratio": "1:1 simmered and seasoned", "note": "Simmer briefly to thicken.", "context": "cooked_dishes" },
+      { "ingredient": "tomato_passata", "quality": "excellent", "ratio": "1:1", "note": "Nearly the same thing.", "context": "cooked_dishes" }
+    ],
+    "tomato_passata": [
+      { "ingredient": "tomato_sauce", "quality": "excellent", "ratio": "1:1", "note": "Nearly interchangeable; passata is uncooked and unseasoned.", "context": "cooked_dishes" },
+      { "ingredient": "crushed_tomatoes_strained", "quality": "excellent", "ratio": "1:1 strained", "note": "Strain out seeds and skin for smoother result.", "context": "cooked_dishes" }
+    ],
+    "chicken_stock": [
+      { "ingredient": "vegetable_stock", "quality": "good", "ratio": "1:1", "note": "Lighter flavor; fine in most recipes.", "context": "any" },
+      { "ingredient": "bouillon_cube_plus_water", "quality": "good", "ratio": "1 cube + 1 cup water", "note": "Saltier; reduce added salt.", "context": "any" },
+      { "ingredient": "water_plus_herbs", "quality": "fair", "ratio": "1:1 water + bay leaf + dried thyme + garlic", "note": "Emergency sub; less depth.", "context": "emergency" }
+    ],
+    "beef_stock": [
+      { "ingredient": "chicken_stock", "quality": "good", "ratio": "1:1 + 1 tsp soy sauce", "note": "Soy adds umami depth to approximate beef richness.", "context": "any" },
+      { "ingredient": "mushroom_stock", "quality": "good", "ratio": "1:1", "note": "Vegetarian option with similar depth.", "context": "any" },
+      { "ingredient": "bouillon_cube_plus_water", "quality": "good", "ratio": "1 cube + 1 cup water", "note": "Saltier; adjust seasonings.", "context": "any" }
+    ],
+    "vegetable_stock": [
+      { "ingredient": "chicken_stock", "quality": "good", "ratio": "1:1", "note": "If not vegetarian, works in everything.", "context": "any" },
+      { "ingredient": "mushroom_stock", "quality": "good", "ratio": "1:1", "note": "More umami; great in braises.", "context": "any" },
+      { "ingredient": "water_plus_miso", "quality": "good", "ratio": "1 tbsp white miso per cup water", "note": "Quick umami broth.", "context": "cooked_dishes" }
+    ],
+    "coconut_milk": [
+      { "ingredient": "coconut_cream_thinned", "quality": "excellent", "ratio": "1/2 cup coconut cream + 1/2 cup water", "note": "Thicker starting point; dilute.", "context": "any" },
+      { "ingredient": "heavy_cream", "quality": "fair", "ratio": "1:1", "note": "Loses coconut flavor; only works where coconut isn't central.", "context": "cooked_dishes" },
+      { "ingredient": "almond_milk_plus_coconut_oil", "quality": "fair", "ratio": "1 cup almond milk + 1 tbsp coconut oil", "note": "Emergency sub in curries; much thinner.", "context": "emergency" }
+    ],
+    "chickpeas": [
+      { "ingredient": "cannellini_beans", "quality": "good", "ratio": "1:1", "note": "Creamier and less nutty; works in stews and salads.", "context": "any" },
+      { "ingredient": "white_beans", "quality": "good", "ratio": "1:1", "note": "Milder; similar role.", "context": "any" },
+      { "ingredient": "butter_beans", "quality": "good", "ratio": "1:1", "note": "Larger and creamier; great in stews.", "context": "any" }
+    ],
+    "black_beans": [
+      { "ingredient": "pinto_beans", "quality": "good", "ratio": "1:1", "note": "Creamier and milder; common in Mexican cooking.", "context": "any" },
+      { "ingredient": "kidney_beans", "quality": "good", "ratio": "1:1", "note": "Firmer; similar dark color.", "context": "any" }
+    ],
+    "kidney_beans": [
+      { "ingredient": "pinto_beans", "quality": "excellent", "ratio": "1:1", "note": "Interchangeable in chili and stews.", "context": "any" },
+      { "ingredient": "black_beans", "quality": "good", "ratio": "1:1", "note": "Slightly softer; similar role.", "context": "any" },
+      { "ingredient": "cannellini_beans", "quality": "good", "ratio": "1:1", "note": "White and creamier; changes look of dish.", "context": "any" }
+    ],
+    "cannellini_beans": [
+      { "ingredient": "great_northern_beans", "quality": "excellent", "ratio": "1:1", "note": "Nearly identical white bean.", "context": "any" },
+      { "ingredient": "navy_beans", "quality": "excellent", "ratio": "1:1", "note": "Smaller but same creamy white profile.", "context": "any" },
+      { "ingredient": "butter_beans", "quality": "good", "ratio": "1:1", "note": "Larger and creamier.", "context": "any" },
+      { "ingredient": "chickpeas", "quality": "good", "ratio": "1:1", "note": "Firmer and nuttier.", "context": "any" }
+    ],
+    "lentils": [
+      { "ingredient": "brown_lentils", "quality": "excellent", "ratio": "1:1", "note": "The default; green lentils work too.", "context": "any" },
+      { "ingredient": "split_peas", "quality": "good", "ratio": "1:1", "note": "Break down more; good in soups, not salads.", "context": "soups" },
+      { "ingredient": "beans", "quality": "fair", "ratio": "1:1 cooked", "note": "Different texture; use canned beans for shortcut.", "context": "cooked_dishes" }
+    ],
+    "pinto_beans": [
+      { "ingredient": "kidney_beans", "quality": "excellent", "ratio": "1:1", "note": "Firmer but similar role in chili, refried beans, stews.", "context": "any" },
+      { "ingredient": "black_beans", "quality": "good", "ratio": "1:1", "note": "Darker and firmer.", "context": "any" },
+      { "ingredient": "cranberry_beans", "quality": "excellent", "ratio": "1:1", "note": "Nearly identical; seasonal Italian/Portuguese variety.", "context": "any" }
+    ],
+    "sesame_oil": [
+      { "ingredient": "toasted_sesame_oil", "quality": "good", "ratio": "1:2 toasted", "note": "Much stronger; use half.", "context": "any" },
+      { "ingredient": "peanut_oil", "quality": "fair", "ratio": "1:1", "note": "Only for cooking; loses the sesame flavor.", "context": "high_heat_only" }
+    ],
+    "toasted_sesame_oil": [
+      { "ingredient": "sesame_oil", "quality": "good", "ratio": "2:1", "note": "Untoasted; use double for weaker flavor.", "context": "any" },
+      { "ingredient": "tahini_thinned", "quality": "fair", "ratio": "1 tsp tahini + 1 tsp neutral oil", "note": "Emergency; approximates sesame flavor in dressings.", "context": "dressings" }
+    ],
+    "peanut_oil": [
+      { "ingredient": "vegetable_oil", "quality": "excellent", "ratio": "1:1", "note": "Any neutral high-heat oil works.", "context": "any" },
+      { "ingredient": "canola_oil", "quality": "excellent", "ratio": "1:1", "note": "Same smoke point and neutral flavor.", "context": "any" },
+      { "ingredient": "grapeseed_oil", "quality": "excellent", "ratio": "1:1", "note": "High smoke point; neutral.", "context": "any" }
+    ],
+    "avocado_oil": [
+      { "ingredient": "olive_oil", "quality": "excellent", "ratio": "1:1", "note": "Similar healthy fat; olive has more flavor.", "context": "any" },
+      { "ingredient": "grapeseed_oil", "quality": "excellent", "ratio": "1:1", "note": "Neutral and high smoke point.", "context": "high_heat" }
+    ],
+    "truffle_oil": [
+      { "ingredient": "mushroom_powder_in_oil", "quality": "fair", "ratio": "1 tsp porcini powder steeped in 2 tbsp olive oil", "note": "Closer to real mushroom flavor; commercial truffle oil is synthetic anyway.", "context": "finishing" },
+      { "ingredient": "olive_oil_plus_parmesan", "quality": "fair", "ratio": "Olive oil + extra parmesan for umami", "note": "Skip the synthetic truffle flavor; boost umami other ways.", "context": "finishing" }
+    ],
+    "breadcrumbs": [
+      { "ingredient": "panko", "quality": "excellent", "ratio": "1:1", "note": "Crispier and coarser; upgrade for most breadings.", "context": "any" },
+      { "ingredient": "crushed_crackers", "quality": "good", "ratio": "1:1", "note": "Saltines or Ritz; adjust seasoning.", "context": "any" },
+      { "ingredient": "cornflake_crumbs", "quality": "good", "ratio": "1:1", "note": "Crispier and sweeter; great on chicken.", "context": "coatings" },
+      { "ingredient": "toasted_bread_ground", "quality": "excellent", "ratio": "1:1", "note": "Toast stale bread, grind in processor.", "context": "any" }
+    ],
+    "panko": [
+      { "ingredient": "breadcrumbs", "quality": "good", "ratio": "1:1", "note": "Finer and less crispy; fine as binder or coating.", "context": "any" },
+      { "ingredient": "crushed_cornflakes", "quality": "good", "ratio": "1:1", "note": "Great crispy coating; slightly sweet.", "context": "coatings" }
+    ],
+
+    "soy_sauce": [
+      { "ingredient": "tamari", "quality": "excellent", "ratio": "1:1", "note": "Gluten-free version; slightly richer and less salty.", "context": "any" },
+      { "ingredient": "coconut_aminos", "quality": "good", "ratio": "1:1", "note": "Sweeter and less salty; add a pinch of salt.", "context": "any" },
+      { "ingredient": "worcestershire", "quality": "fair", "ratio": "1:1", "note": "More complex and tangy; works in marinades.", "context": "marinades" },
+      { "ingredient": "fish_sauce", "quality": "fair", "ratio": "1:2 fish sauce", "note": "Use half; much stronger umami.", "context": "cooked_dishes" }
+    ],
+    "tamari": [
+      { "ingredient": "soy_sauce", "quality": "excellent", "ratio": "1:1", "note": "Contains wheat; not gluten-free.", "context": "any" },
+      { "ingredient": "coconut_aminos", "quality": "good", "ratio": "1:1", "note": "Gluten-free; sweeter.", "context": "any" }
+    ],
+    "fish_sauce": [
+      { "ingredient": "soy_sauce_plus_anchovy", "quality": "good", "ratio": "1 tbsp soy + 1 minced anchovy fillet", "note": "Closest homemade approximation.", "context": "cooked_dishes" },
+      { "ingredient": "worcestershire", "quality": "fair", "ratio": "1:1", "note": "Contains anchovy; similar umami but different flavor.", "context": "cooked_dishes" },
+      { "ingredient": "soy_sauce", "quality": "fair", "ratio": "1:1", "note": "Missing the funk; add a squeeze of lime.", "context": "cooked_dishes" }
+    ],
+    "oyster_sauce": [
+      { "ingredient": "hoisin_plus_soy", "quality": "good", "ratio": "2 tbsp hoisin + 1 tbsp soy", "note": "Adds sweetness and depth; closer than soy alone.", "context": "cooked_dishes" },
+      { "ingredient": "soy_sauce_plus_sugar", "quality": "fair", "ratio": "1 tbsp soy + 1/2 tsp brown sugar", "note": "Missing seafood depth; works in emergency.", "context": "cooked_dishes" },
+      { "ingredient": "mushroom_stir_fry_sauce", "quality": "excellent", "ratio": "1:1", "note": "Vegetarian version of oyster sauce; nearly identical.", "context": "any" }
+    ],
+    "hoisin": [
+      { "ingredient": "oyster_sauce_plus_sugar", "quality": "fair", "ratio": "1 tbsp oyster + 1/2 tsp brown sugar", "note": "Different flavor profile; works in stir-fries.", "context": "cooked_dishes" },
+      { "ingredient": "peanut_butter_plus_soy", "quality": "fair", "ratio": "1 tbsp PB + 1 tbsp soy + 1 tsp sugar + splash vinegar", "note": "Emergency sub; approximates sweet-savory profile.", "context": "emergency" }
+    ],
+    "sriracha": [
+      { "ingredient": "sambal", "quality": "good", "ratio": "1:1", "note": "Chunkier and less sweet; similar heat.", "context": "any" },
+      { "ingredient": "gochujang", "quality": "good", "ratio": "1:1", "note": "Thicker and funkier; dilute with a splash of vinegar.", "context": "any" },
+      { "ingredient": "hot_sauce_plus_ketchup", "quality": "fair", "ratio": "2 tbsp hot sauce + 1 tbsp ketchup + pinch garlic", "note": "Approximates sweet-tangy heat.", "context": "emergency" }
+    ],
+    "sambal": [
+      { "ingredient": "sriracha", "quality": "good", "ratio": "1:1", "note": "Smoother and sweeter; similar heat.", "context": "any" },
+      { "ingredient": "crushed_red_pepper_in_oil", "quality": "good", "ratio": "1:1", "note": "Italian-style chili oil; works in many roles.", "context": "any" },
+      { "ingredient": "harissa", "quality": "good", "ratio": "1:1", "note": "North African; more complex spice.", "context": "any" }
+    ],
+    "gochujang": [
+      { "ingredient": "sriracha_plus_miso", "quality": "good", "ratio": "1 tbsp sriracha + 1 tsp red miso + pinch sugar", "note": "Approximates funky-sweet-spicy profile.", "context": "cooked_dishes" },
+      { "ingredient": "miso_plus_sriracha", "quality": "good", "ratio": "1:1 blend", "note": "Umami and heat; lacks the fermented chili depth.", "context": "cooked_dishes" }
+    ],
+    "miso": [
+      { "ingredient": "white_miso", "quality": "excellent", "ratio": "1:1", "note": "The default 'miso' in most recipes.", "context": "any" },
+      { "ingredient": "tahini_plus_soy", "quality": "fair", "ratio": "1 tbsp tahini + 1 tsp soy", "note": "Approximates umami and body; different flavor.", "context": "dressings" },
+      { "ingredient": "soy_sauce", "quality": "fair", "ratio": "1 tsp = 1 tbsp miso", "note": "Much saltier; reduce amount.", "context": "cooked_dishes" }
+    ],
+    "white_miso": [
+      { "ingredient": "red_miso", "quality": "good", "ratio": "1:2 red", "note": "Use half; red miso is much stronger.", "context": "any" },
+      { "ingredient": "yellow_miso", "quality": "excellent", "ratio": "1:1", "note": "Very similar; slightly more robust.", "context": "any" }
+    ],
+    "red_miso": [
+      { "ingredient": "white_miso", "quality": "good", "ratio": "2:1 white", "note": "Use double; milder.", "context": "any" },
+      { "ingredient": "brown_miso", "quality": "excellent", "ratio": "1:1", "note": "Very similar aged profile.", "context": "any" }
+    ],
+    "dijon_mustard": [
+      { "ingredient": "whole_grain_mustard", "quality": "good", "ratio": "1:1", "note": "Similar tang with texture; fine in vinaigrettes and sauces.", "context": "any" },
+      { "ingredient": "yellow_mustard", "quality": "fair", "ratio": "1:1", "note": "Milder and more vinegary; lacks Dijon complexity.", "context": "emergency" },
+      { "ingredient": "horseradish_plus_mustard", "quality": "fair", "ratio": "1/2 tsp horseradish + 1/2 tsp yellow mustard", "note": "Approximates the bite.", "context": "emergency" }
+    ],
+    "whole_grain_mustard": [
+      { "ingredient": "dijon_mustard", "quality": "excellent", "ratio": "1:1", "note": "Smoother; same flavor base.", "context": "any" },
+      { "ingredient": "dijon_plus_mustard_seeds", "quality": "excellent", "ratio": "1 tbsp dijon + 1 tsp whole mustard seeds", "note": "Builds the texture back.", "context": "any" }
+    ],
+    "mayonnaise": [
+      { "ingredient": "greek_yogurt", "quality": "good", "ratio": "1:1", "note": "Tangier and lighter; works in dressings and sandwiches.", "context": "any" },
+      { "ingredient": "sour_cream", "quality": "good", "ratio": "1:1", "note": "Similar creamy tang; works in dips and dressings.", "context": "any" },
+      { "ingredient": "aioli", "quality": "excellent", "ratio": "1:1", "note": "Garlicky cousin; upgrade.", "context": "any" }
+    ],
+    "ketchup": [
+      { "ingredient": "tomato_paste_plus_vinegar_sugar", "quality": "good", "ratio": "1 tbsp paste + 1 tsp vinegar + 1 tsp sugar + pinch salt", "note": "Approximates ketchup's sweet-tangy profile.", "context": "cooking" },
+      { "ingredient": "tomato_sauce_reduced", "quality": "fair", "ratio": "1/2 cup reduced tomato sauce + 1 tsp vinegar + 1 tbsp sugar", "note": "Emergency cooking ketchup.", "context": "cooking" }
+    ],
+    "worcestershire": [
+      { "ingredient": "soy_sauce_plus_tamarind", "quality": "good", "ratio": "1 tbsp soy + 1/4 tsp tamarind paste + pinch sugar", "note": "Approximates tangy-umami profile.", "context": "cooked_dishes" },
+      { "ingredient": "soy_sauce_plus_vinegar", "quality": "fair", "ratio": "1 tbsp soy + 1 tsp apple cider vinegar", "note": "Missing spice complexity but similar salty-tangy base.", "context": "cooked_dishes" },
+      { "ingredient": "fish_sauce_plus_vinegar", "quality": "fair", "ratio": "1/2 tbsp fish sauce + 1 tsp vinegar + pinch sugar", "note": "Similar umami-tangy foundation.", "context": "cooked_dishes" }
+    ],
+    "red_wine_vinegar": [
+      { "ingredient": "white_wine_vinegar", "quality": "excellent", "ratio": "1:1", "note": "Lighter; same acidity.", "context": "any" },
+      { "ingredient": "apple_cider_vinegar", "quality": "good", "ratio": "1:1", "note": "Fruitier; works in most dressings and marinades.", "context": "any" },
+      { "ingredient": "sherry_vinegar", "quality": "excellent", "ratio": "1:1", "note": "Deeper and nuttier; upgrade.", "context": "any" }
+    ],
+    "white_wine_vinegar": [
+      { "ingredient": "red_wine_vinegar", "quality": "excellent", "ratio": "1:1", "note": "Deeper color; same acidity.", "context": "any" },
+      { "ingredient": "apple_cider_vinegar", "quality": "excellent", "ratio": "1:1", "note": "Slightly fruitier.", "context": "any" },
+      { "ingredient": "champagne_vinegar", "quality": "excellent", "ratio": "1:1", "note": "Milder upgrade.", "context": "any" },
+      { "ingredient": "lemon_juice", "quality": "good", "ratio": "1:1", "note": "Similar acidity with citrus note.", "context": "dressings" }
+    ],
+    "apple_cider_vinegar": [
+      { "ingredient": "white_wine_vinegar", "quality": "excellent", "ratio": "1:1", "note": "Less fruity; same acidity.", "context": "any" },
+      { "ingredient": "rice_vinegar", "quality": "good", "ratio": "1:1", "note": "Milder; add a pinch more in dressings.", "context": "any" },
+      { "ingredient": "lemon_juice", "quality": "good", "ratio": "1:1", "note": "Similar bright acidity.", "context": "any" }
+    ],
+    "rice_vinegar": [
+      { "ingredient": "white_wine_vinegar_diluted", "quality": "good", "ratio": "2 tsp vinegar + 1 tsp water + pinch sugar", "note": "Rice vinegar is milder and slightly sweet.", "context": "any" },
+      { "ingredient": "apple_cider_vinegar", "quality": "good", "ratio": "1:1", "note": "Fruitier; works in dressings and sushi rice in a pinch.", "context": "any" },
+      { "ingredient": "lemon_juice", "quality": "fair", "ratio": "1:1", "note": "Different flavor but similar mild acidity.", "context": "dressings" }
+    ],
+    "balsamic_vinegar": [
+      { "ingredient": "red_wine_vinegar_plus_sugar", "quality": "good", "ratio": "1 tbsp vinegar + 1/2 tsp brown sugar", "note": "Approximates sweet-tart balsamic profile.", "context": "any" },
+      { "ingredient": "sherry_vinegar_plus_molasses", "quality": "good", "ratio": "1 tbsp sherry vinegar + 1/4 tsp molasses", "note": "Closer to aged balsamic depth.", "context": "finishing" }
+    ],
+    "honey": [
+      { "ingredient": "maple_syrup", "quality": "excellent", "ratio": "1:1", "note": "Thinner and more liquid; same sweetness level.", "context": "any" },
+      { "ingredient": "agave_syrup", "quality": "excellent", "ratio": "1:1", "note": "Thinner and neutral; vegan option.", "context": "any" },
+      { "ingredient": "brown_sugar_plus_water", "quality": "good", "ratio": "1 1/4 cups sugar + 1/4 cup water = 1 cup honey", "note": "For baking; less floral.", "context": "baking" }
+    ],
+    "maple_syrup": [
+      { "ingredient": "honey", "quality": "excellent", "ratio": "1:1", "note": "Thicker and floral; works in most recipes.", "context": "any" },
+      { "ingredient": "brown_sugar_plus_water", "quality": "good", "ratio": "1 cup sugar + 1/4 cup water", "note": "For baking.", "context": "baking" },
+      { "ingredient": "agave_syrup", "quality": "good", "ratio": "1:1", "note": "Neutral sweetness; lacks maple flavor.", "context": "any" }
+    ],
+    "tahini": [
+      { "ingredient": "peanut_butter", "quality": "good", "ratio": "1:1", "note": "Sweeter and nuttier; works in dressings and sauces, not authentic hummus.", "context": "dressings_sauces" },
+      { "ingredient": "sunflower_seed_butter", "quality": "good", "ratio": "1:1", "note": "Nut-free; similar texture.", "context": "any" },
+      { "ingredient": "almond_butter", "quality": "fair", "ratio": "1:1", "note": "Different flavor; works in dressings.", "context": "dressings" }
+    ],
+    "peanut_butter": [
+      { "ingredient": "almond_butter", "quality": "good", "ratio": "1:1", "note": "Milder and sweeter; works in most recipes.", "context": "any" },
+      { "ingredient": "sunflower_seed_butter", "quality": "good", "ratio": "1:1", "note": "Nut-free; darker color in baking.", "context": "any" },
+      { "ingredient": "tahini", "quality": "fair", "ratio": "1:1", "note": "More bitter and savory; works in dressings.", "context": "dressings" }
+    ],
+    "curry_paste": [
+      { "ingredient": "curry_powder_plus_oil", "quality": "fair", "ratio": "1 tbsp powder + 1 tbsp oil + 1 tsp tomato paste", "note": "Very different flavor profile; Indian vs Thai.", "context": "emergency" },
+      { "ingredient": "red_curry_paste", "quality": "excellent", "ratio": "1:1", "note": "Default 'curry paste' in Thai recipes.", "context": "thai_dishes" }
+    ],
+    "red_curry_paste": [
+      { "ingredient": "green_curry_paste", "quality": "good", "ratio": "1:1", "note": "Different flavor profile (basil vs. chili); similar heat level.", "context": "thai_dishes" },
+      { "ingredient": "massaman_paste", "quality": "good", "ratio": "1:1", "note": "Milder and sweeter; different spice profile.", "context": "thai_dishes" }
+    ],
+    "green_curry_paste": [
+      { "ingredient": "red_curry_paste", "quality": "good", "ratio": "1:1", "note": "Spicier and less herbaceous; changes color.", "context": "thai_dishes" },
+      { "ingredient": "yellow_curry_paste", "quality": "good", "ratio": "1:1", "note": "Milder and more turmeric-forward.", "context": "thai_dishes" }
+    ],
+
+    "cumin": [
+      { "ingredient": "ground_coriander", "quality": "fair", "ratio": "1:1", "note": "Citrusy and less earthy; pair with a pinch of chili for warmth.", "context": "cooked_dishes" },
+      { "ingredient": "caraway_seeds_ground", "quality": "good", "ratio": "1:1", "note": "Similar warm earthy profile; more anise-forward.", "context": "cooked_dishes" },
+      { "ingredient": "chili_powder", "quality": "fair", "ratio": "1:1", "note": "Already contains cumin; reduce added chili in recipe.", "context": "cooked_dishes" }
+    ],
+    "paprika": [
+      { "ingredient": "smoked_paprika", "quality": "good", "ratio": "1:1", "note": "Adds smoky note; significant flavor change.", "context": "any" },
+      { "ingredient": "cayenne_plus_sweet_pepper", "quality": "fair", "ratio": "Pinch cayenne + 1 tsp ground sweet pepper", "note": "Approximates color and mild heat.", "context": "cooked_dishes" }
+    ],
+    "smoked_paprika": [
+      { "ingredient": "paprika_plus_liquid_smoke", "quality": "good", "ratio": "1 tsp paprika + 1 drop liquid smoke", "note": "Approximates the smoky depth.", "context": "cooked_dishes" },
+      { "ingredient": "chipotle_powder", "quality": "good", "ratio": "1:2 chipotle", "note": "Use half; much spicier but similar smoke.", "context": "cooked_dishes" },
+      { "ingredient": "paprika", "quality": "fair", "ratio": "1:1", "note": "Loses smoke character but maintains color.", "context": "cooked_dishes" }
+    ],
+    "oregano": [
+      { "ingredient": "marjoram", "quality": "excellent", "ratio": "1:1", "note": "Closest flavor cousin; milder.", "context": "any" },
+      { "ingredient": "thyme", "quality": "good", "ratio": "1:1", "note": "Different character; works in Italian and Mediterranean dishes.", "context": "any" },
+      { "ingredient": "italian_seasoning", "quality": "good", "ratio": "1:1", "note": "Contains oregano plus others; adjust other herbs in recipe.", "context": "cooked_dishes" }
+    ],
+    "dried_basil": [
+      { "ingredient": "dried_oregano", "quality": "good", "ratio": "1:1", "note": "Different flavor; works in tomato sauces and Italian dishes.", "context": "cooked_dishes" },
+      { "ingredient": "italian_seasoning", "quality": "good", "ratio": "1:1", "note": "Contains basil; adjust other herbs.", "context": "cooked_dishes" },
+      { "ingredient": "fresh_basil", "quality": "excellent", "ratio": "1 tbsp fresh = 1 tsp dried", "note": "Add fresh at end of cooking.", "context": "cooked_dishes" }
+    ],
+    "dried_thyme": [
+      { "ingredient": "fresh_thyme", "quality": "excellent", "ratio": "1 tbsp fresh = 1 tsp dried", "note": "Standard fresh-to-dried herb conversion.", "context": "any" },
+      { "ingredient": "dried_oregano", "quality": "good", "ratio": "1:1", "note": "Works in most savory applications.", "context": "cooked_dishes" },
+      { "ingredient": "herbes_de_provence", "quality": "good", "ratio": "1:1", "note": "Contains thyme plus others; adjust seasoning.", "context": "cooked_dishes" }
+    ],
+    "dried_rosemary": [
+      { "ingredient": "fresh_rosemary", "quality": "excellent", "ratio": "1 tbsp fresh = 1 tsp dried", "note": "Standard conversion.", "context": "any" },
+      { "ingredient": "dried_thyme", "quality": "good", "ratio": "1:1", "note": "Milder and more versatile.", "context": "cooked_dishes" }
+    ],
+    "bay_leaf": [
+      { "ingredient": "dried_thyme", "quality": "fair", "ratio": "1/4 tsp thyme = 1 bay leaf", "note": "Different flavor; adds background herb note.", "context": "cooked_dishes" },
+      { "ingredient": "juniper_berries", "quality": "fair", "ratio": "2 berries = 1 bay leaf", "note": "Different flavor; works in game and braises.", "context": "braises" }
+    ],
+    "cinnamon": [
+      { "ingredient": "pumpkin_pie_spice", "quality": "good", "ratio": "1:1", "note": "Contains cinnamon plus nutmeg, ginger, allspice.", "context": "baking" },
+      { "ingredient": "apple_pie_spice", "quality": "good", "ratio": "1:1", "note": "Similar blend with cardamom.", "context": "baking" },
+      { "ingredient": "nutmeg_plus_allspice", "quality": "fair", "ratio": "1/4 tsp each = 1 tsp cinnamon", "note": "Warm spice substitute; different flavor.", "context": "baking" }
+    ],
+    "nutmeg": [
+      { "ingredient": "mace", "quality": "excellent", "ratio": "1:1", "note": "Same plant (the outer shell); nearly identical flavor.", "context": "any" },
+      { "ingredient": "allspice", "quality": "good", "ratio": "1:1", "note": "Different but similar warm background spice.", "context": "any" },
+      { "ingredient": "cinnamon", "quality": "fair", "ratio": "1:1", "note": "Warmer and more prominent.", "context": "baking" }
+    ],
+    "turmeric": [
+      { "ingredient": "curry_powder", "quality": "fair", "ratio": "1:1", "note": "Contains turmeric plus other spices; changes flavor.", "context": "cooked_dishes" },
+      { "ingredient": "saffron", "quality": "fair", "ratio": "Pinch saffron for color", "note": "For color only; different flavor.", "context": "rice_dishes" },
+      { "ingredient": "ground_mustard_plus_paprika", "quality": "fair", "ratio": "1/2 tsp each", "note": "Approximates color only.", "context": "emergency" }
+    ],
+    "coriander": [
+      { "ingredient": "caraway_seeds", "quality": "good", "ratio": "1:1", "note": "Both warm and citrusy with anise note.", "context": "cooked_dishes" },
+      { "ingredient": "cumin_plus_lemon_zest", "quality": "fair", "ratio": "3/4 tsp cumin + pinch lemon zest", "note": "Approximates warm-citrus profile.", "context": "cooked_dishes" },
+      { "ingredient": "fennel_seeds", "quality": "fair", "ratio": "1:1", "note": "More anise; works in some Indian and Mediterranean dishes.", "context": "cooked_dishes" }
+    ],
+    "chili_powder": [
+      { "ingredient": "paprika_plus_cumin_plus_cayenne", "quality": "excellent", "ratio": "2 tsp paprika + 1 tsp cumin + 1/2 tsp cayenne + pinch oregano", "note": "Standard chili powder blend; make your own.", "context": "any" },
+      { "ingredient": "taco_seasoning", "quality": "good", "ratio": "1:1", "note": "Contains chili powder plus others; adjust salt.", "context": "mexican_dishes" },
+      { "ingredient": "ancho_powder", "quality": "excellent", "ratio": "1:1", "note": "Single-pepper powder; cleaner flavor.", "context": "any" }
+    ],
+    "cayenne": [
+      { "ingredient": "red_pepper_flakes", "quality": "good", "ratio": "1 tsp flakes = 1/2 tsp cayenne", "note": "Less concentrated; add texture.", "context": "cooked_dishes" },
+      { "ingredient": "hot_sauce", "quality": "fair", "ratio": "1 tsp hot sauce = 1/4 tsp cayenne", "note": "Adds liquid and vinegar; adjust other ingredients.", "context": "cooked_dishes" },
+      { "ingredient": "chipotle_powder", "quality": "good", "ratio": "1:1", "note": "Smokier; similar heat.", "context": "cooked_dishes" }
+    ],
+    "red_pepper_flakes": [
+      { "ingredient": "cayenne", "quality": "good", "ratio": "1/2 tsp cayenne = 1 tsp flakes", "note": "More concentrated; no texture.", "context": "cooked_dishes" },
+      { "ingredient": "chili_oil", "quality": "good", "ratio": "1 tsp oil = 1/2 tsp flakes", "note": "Adds oil; flavor from chili-infused oil.", "context": "any" },
+      { "ingredient": "fresh_chili_minced", "quality": "good", "ratio": "1 small chili = 1/2 tsp flakes", "note": "Fresher flavor; more heat.", "context": "any" }
+    ],
+    "garam_masala": [
+      { "ingredient": "curry_powder", "quality": "fair", "ratio": "1:1", "note": "Curry powder is milder and has turmeric; different flavor.", "context": "indian_dishes" },
+      { "ingredient": "cumin_plus_coriander_plus_cinnamon", "quality": "good", "ratio": "1 tsp cumin + 1 tsp coriander + 1/4 tsp cinnamon + 1/4 tsp cardamom", "note": "Approximates the warming spice blend.", "context": "indian_dishes" }
+    ],
+    "curry_powder": [
+      { "ingredient": "garam_masala_plus_turmeric", "quality": "good", "ratio": "3/4 tsp garam masala + 1/4 tsp turmeric", "note": "Adds the yellow color and warmth.", "context": "cooked_dishes" },
+      { "ingredient": "cumin_coriander_turmeric", "quality": "good", "ratio": "Equal parts + pinch cayenne", "note": "Homemade curry powder base.", "context": "cooked_dishes" }
+    ],
+    "saffron": [
+      { "ingredient": "turmeric_plus_paprika", "quality": "fair", "ratio": "Pinch turmeric + pinch paprika", "note": "For color only; no saffron flavor.", "context": "rice_dishes" },
+      { "ingredient": "safflower", "quality": "fair", "ratio": "1:1", "note": "Color only; called 'Mexican saffron'. No real saffron flavor.", "context": "rice_dishes" }
+    ],
+    "vanilla_extract": [
+      { "ingredient": "vanilla_bean", "quality": "excellent", "ratio": "1 inch bean = 1 tsp extract", "note": "Scrape seeds; richer and more floral.", "context": "any" },
+      { "ingredient": "vanilla_paste", "quality": "excellent", "ratio": "1:1", "note": "Flecks of seed; stronger vanilla flavor.", "context": "any" },
+      { "ingredient": "maple_syrup", "quality": "fair", "ratio": "1:1", "note": "Different flavor; works in a pinch in baking.", "context": "baking_emergency" },
+      { "ingredient": "bourbon", "quality": "fair", "ratio": "1:1", "note": "Adds different warmth; works in some baked goods.", "context": "baking" }
+    ],
+    "cardamom": [
+      { "ingredient": "cinnamon_plus_nutmeg", "quality": "fair", "ratio": "1/2 tsp each = 1 tsp cardamom", "note": "Different flavor but warm spice substitute.", "context": "baking" },
+      { "ingredient": "ginger_plus_cinnamon", "quality": "fair", "ratio": "1/2 tsp each", "note": "Approximates warmth and brightness.", "context": "baking" }
+    ],
+    "cloves": [
+      { "ingredient": "allspice", "quality": "excellent", "ratio": "1:1", "note": "Very similar warm sweet profile.", "context": "any" },
+      { "ingredient": "nutmeg_plus_cinnamon", "quality": "good", "ratio": "1/2 tsp each", "note": "Warmer substitute; less assertive.", "context": "baking" }
+    ],
+    "allspice": [
+      { "ingredient": "cinnamon_plus_cloves_plus_nutmeg", "quality": "excellent", "ratio": "1/4 tsp each = 1 tsp allspice", "note": "Allspice tastes like this blend.", "context": "any" },
+      { "ingredient": "cloves", "quality": "excellent", "ratio": "1:1", "note": "Nearly identical.", "context": "any" }
+    ],
+    "star_anise": [
+      { "ingredient": "fennel_seeds", "quality": "good", "ratio": "1 tsp seeds = 1 star", "note": "Similar anise flavor; milder.", "context": "cooked_dishes" },
+      { "ingredient": "anise_seeds", "quality": "excellent", "ratio": "1/2 tsp = 1 star", "note": "Different plant, similar flavor.", "context": "cooked_dishes" },
+      { "ingredient": "chinese_five_spice", "quality": "good", "ratio": "1/2 tsp = 1 star", "note": "Contains star anise plus others.", "context": "asian_dishes" }
+    ],
+    "five_spice": [
+      { "ingredient": "star_anise_plus_cinnamon_plus_cloves", "quality": "good", "ratio": "Equal parts ground + pinch fennel + pinch Sichuan pepper", "note": "Homemade approximation.", "context": "cooked_dishes" },
+      { "ingredient": "allspice_plus_star_anise", "quality": "fair", "ratio": "1/2 tsp each", "note": "Emergency sub; close warm spice profile.", "context": "cooked_dishes" }
+    ],
+    "zaatar": [
+      { "ingredient": "thyme_plus_sesame_plus_sumac", "quality": "excellent", "ratio": "2 tsp thyme + 1 tsp sesame + 1 tsp sumac + pinch salt", "note": "Make your own; this is the classic blend.", "context": "any" },
+      { "ingredient": "dried_oregano_plus_sesame_plus_lemon", "quality": "good", "ratio": "2 tsp oregano + 1 tsp sesame + 1 tsp lemon zest", "note": "No sumac substitute; lemon zest adds tang.", "context": "any" }
+    ],
+    "sumac": [
+      { "ingredient": "lemon_zest_plus_salt", "quality": "good", "ratio": "1 tsp zest + pinch salt = 1 tsp sumac", "note": "Similar bright tang; different profile.", "context": "any" },
+      { "ingredient": "tamarind_powder", "quality": "fair", "ratio": "1:1", "note": "Both tart; different flavor.", "context": "cooked_dishes" },
+      { "ingredient": "amchur", "quality": "good", "ratio": "1:1", "note": "Indian dried mango powder; similar tartness.", "context": "cooked_dishes" }
+    ],
+
+    "granulated_sugar": [
+      { "ingredient": "brown_sugar", "quality": "good", "ratio": "1:1", "note": "Molasses flavor and slightly more moisture; fine in most baking.", "context": "baking" },
+      { "ingredient": "coconut_sugar", "quality": "good", "ratio": "1:1", "note": "Caramel flavor; works in most baking.", "context": "baking" },
+      { "ingredient": "honey", "quality": "fair", "ratio": "3/4 cup honey = 1 cup sugar, reduce liquid by 1/4 cup", "note": "Changes texture and browning; works in some recipes.", "context": "baking" },
+      { "ingredient": "maple_syrup", "quality": "fair", "ratio": "3/4 cup = 1 cup sugar, reduce liquid", "note": "Similar adjustments as honey.", "context": "baking" }
+    ],
+    "brown_sugar": [
+      { "ingredient": "granulated_sugar_plus_molasses", "quality": "excellent", "ratio": "1 cup sugar + 1 tbsp molasses = 1 cup brown sugar", "note": "This is literally what brown sugar is.", "context": "baking" },
+      { "ingredient": "granulated_sugar", "quality": "good", "ratio": "1:1", "note": "Loses molasses flavor and slight moisture.", "context": "baking" },
+      { "ingredient": "coconut_sugar", "quality": "excellent", "ratio": "1:1", "note": "Similar caramel depth.", "context": "baking" }
+    ],
+    "powdered_sugar": [
+      { "ingredient": "granulated_sugar_blended", "quality": "excellent", "ratio": "1 cup sugar + 1 tsp cornstarch, blend until fine", "note": "Homemade powdered sugar; blend in clean coffee grinder or high-speed blender.", "context": "baking" }
+    ],
+    "yeast": [
+      { "ingredient": "active_dry_yeast", "quality": "excellent", "ratio": "1:1 with instant (King Arthur); bloom in warm water first", "note": "The default 'yeast' in most recipes.", "context": "bread_baking" },
+      { "ingredient": "instant_yeast", "quality": "excellent", "ratio": "1:1 with active dry", "note": "Add directly to dry ingredients; no blooming needed.", "context": "bread_baking" },
+      { "ingredient": "sourdough_starter", "quality": "fair", "ratio": "1 cup active starter = 1 pkg yeast, reduce flour/water by 1/2 cup each", "note": "Much slower rise (12+ hours); changes flavor significantly.", "context": "bread_baking" }
+    ],
+    "dark_chocolate": [
+      { "ingredient": "semisweet_chocolate", "quality": "excellent", "ratio": "1:1", "note": "Slightly sweeter; interchangeable in most recipes.", "context": "baking" },
+      { "ingredient": "bittersweet_chocolate", "quality": "excellent", "ratio": "1:1", "note": "Slightly more bitter; works everywhere dark chocolate does.", "context": "baking" },
+      { "ingredient": "cocoa_plus_butter_plus_sugar", "quality": "good", "ratio": "3 tbsp cocoa + 1 tbsp butter + 1 tbsp sugar = 1 oz chocolate", "note": "Emergency substitute; melts differently.", "context": "baking_emergency" }
+    ],
+    "milk_chocolate": [
+      { "ingredient": "dark_chocolate_plus_cream", "quality": "fair", "ratio": "1 oz dark + 1 tbsp cream + 1 tsp sugar", "note": "Not a perfect sub; lacks the milk solids.", "context": "baking" },
+      { "ingredient": "semisweet_chocolate", "quality": "fair", "ratio": "1:1", "note": "Darker and less sweet; adjust sugar in recipe.", "context": "baking" }
+    ],
+    "cocoa_powder": [
+      { "ingredient": "unsweetened_chocolate", "quality": "excellent", "ratio": "1 oz = 3 tbsp cocoa + 1 tbsp fat", "note": "Reduce fat in recipe when using melted chocolate.", "context": "baking" },
+      { "ingredient": "dutch_process_cocoa", "quality": "good", "ratio": "1:1", "note": "Different pH; may affect leavening in recipes with baking soda.", "context": "baking" },
+      { "ingredient": "carob_powder", "quality": "fair", "ratio": "1:1", "note": "Naturally sweeter; reduce sugar slightly. Different flavor.", "context": "baking" }
+    ],
+    "almond_extract": [
+      { "ingredient": "vanilla_extract", "quality": "fair", "ratio": "1:1", "note": "Different flavor; works in most recipes but loses almond note.", "context": "baking" },
+      { "ingredient": "amaretto", "quality": "good", "ratio": "2 tsp amaretto = 1/2 tsp extract", "note": "Contains almond flavor; adds liquid.", "context": "baking" }
+    ],
+    "cornstarch": [
+      { "ingredient": "arrowroot", "quality": "excellent", "ratio": "1:1", "note": "Similar thickening; stays clear and doesn't break with acids. Better for fruit sauces.", "context": "thickening" },
+      { "ingredient": "flour", "quality": "good", "ratio": "2 tbsp flour = 1 tbsp cornstarch", "note": "Use double; makes a more opaque sauce.", "context": "thickening" },
+      { "ingredient": "tapioca_starch", "quality": "excellent", "ratio": "1:1", "note": "Same clear thickening; great for pies.", "context": "thickening" },
+      { "ingredient": "potato_starch", "quality": "excellent", "ratio": "1:1", "note": "Clear thickening; similar properties.", "context": "thickening" }
+    ]
+  }
+}

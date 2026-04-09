@@ -56,6 +56,9 @@
 		A10061 /* SeedPostCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20061 /* SeedPostCard.swift */; };
 		A10062 /* SeedPostDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20062 /* SeedPostDetailSheet.swift */; };
 		A10063 /* seed-community.json in Resources */ = {isa = PBXBuildFile; fileRef = A20063 /* seed-community.json */; };
+		A10064 /* CanonicalIngredient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20064 /* CanonicalIngredient.swift */; };
+		A10065 /* IngredientResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20065 /* IngredientResolver.swift */; };
+		A10066 /* canonical-ingredients.json in Resources */ = {isa = PBXBuildFile; fileRef = A20066 /* canonical-ingredients.json */; };
 		A10099 /* UnsplashCompliance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20099 /* UnsplashCompliance.swift */; };
 /* End PBXBuildFile section */
 
@@ -108,6 +111,9 @@
 		A20061 /* SeedPostCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedPostCard.swift; sourceTree = "<group>"; };
 		A20062 /* SeedPostDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedPostDetailSheet.swift; sourceTree = "<group>"; };
 		A20063 /* seed-community.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "seed-community.json"; sourceTree = "<group>"; };
+		A20064 /* CanonicalIngredient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanonicalIngredient.swift; sourceTree = "<group>"; };
+		A20065 /* IngredientResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientResolver.swift; sourceTree = "<group>"; };
+		A20066 /* canonical-ingredients.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "canonical-ingredients.json"; sourceTree = "<group>"; };
 		A20099 /* UnsplashCompliance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsplashCompliance.swift; sourceTree = "<group>"; };
 		A30001 /* MealSwipe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MealSwipe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -163,6 +169,7 @@
 				A20002 /* Recipe.swift */,
 				A20040 /* CommunityPost.swift */,
 				A20055 /* UserRecipe.swift */,
+				A20064 /* CanonicalIngredient.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -181,6 +188,7 @@
 				A20057 /* PhotoSanitizer.swift */,
 				A20059 /* FoodPhotoValidator.swift */,
 				A20060 /* SeedCommunity.swift */,
+				A20065 /* IngredientResolver.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -224,6 +232,7 @@
 			children = (
 				A20010 /* recipes.json */,
 				A20063 /* seed-community.json */,
+				A20066 /* canonical-ingredients.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -291,6 +300,7 @@
 			files = (
 				A10010 /* recipes.json in Resources */,
 				A10063 /* seed-community.json in Resources */,
+				A10066 /* canonical-ingredients.json in Resources */,
 				A10011 /* Assets.xcassets in Resources */,
 				A10026 /* Configuration.storekit in Resources */,
 			);
@@ -346,6 +356,8 @@
 				A10058 /* PantryView.swift in Sources */,
 				A10059 /* FoodPhotoValidator.swift in Sources */,
 				A10060 /* SeedCommunity.swift in Sources */,
+				A10064 /* CanonicalIngredient.swift in Sources */,
+				A10065 /* IngredientResolver.swift in Sources */,
 				A10061 /* SeedPostCard.swift in Sources */,
 				A10062 /* SeedPostDetailSheet.swift in Sources */,
 			);
