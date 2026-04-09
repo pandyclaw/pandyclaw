@@ -204,149 +204,1518 @@
   ],
   "posts": [
     {
-      "id": "seed_post_05",
-      "profileID": "seed_profile_30",
-      "recipeID": "b8c9d0e1-f2a3-4567-bcde-678900000027",
-      "recipeName": "Loukoumades",
-      "cuisine": "Mediterranean",
-      "caption": "This is my grandmother's Loukoumades recipe but I cheated and used the catalog version. Still good but hers was better.",
-      "fireCount": 42,
-      "heartCount": 16,
-      "chefCount": 6,
-      "shareCount": 3,
-      "repostCount": 0,
-      "relativeHoursAgo": 1,
+      "id": "seed_post_10",
+      "profileID": "seed_profile_27",
+      "recipeID": "recipe_43bb104e5c3b",
+      "recipeName": "Bangers and Mash",
+      "cuisine": "British",
+      "caption": "Kids are picky. This passed. Adding Bangers and Mash to the keeper list.",
+      "fireCount": 18,
+      "heartCount": 2,
+      "chefCount": 3,
+      "shareCount": 1,
+      "repostCount": 1,
+      "relativeMinutesAgo": 29,
       "comments": [
         {
-          "id": "seed_comment_05_01",
-          "profileID": "seed_profile_22",
-          "text": "Did you follow the recipe exactly or change anything?",
-          "relativeMinutesAgo": 360,
-          "likeCount": 10,
+          "id": "seed_comment_10_01",
+          "profileID": "seed_profile_35",
+          "text": "Unreal. What cookware did you use?",
+          "relativeMinutesAgo": 17,
+          "likeCount": 6,
+          "replies": [
+            {
+              "id": "seed_reply_10_01_00",
+              "profileID": "seed_profile_21",
+              "text": "Fresh basil at the end is the move.",
+              "relativeMinutesAgo": 7,
+              "likeCount": 2
+            },
+            {
+              "id": "seed_reply_10_01_02",
+              "profileID": "seed_profile_07",
+              "text": "Fresh basil at the end is the move.",
+              "relativeMinutesAgo": 7,
+              "likeCount": 1
+            },
+            {
+              "id": "seed_reply_10_01_01",
+              "profileID": "seed_profile_20",
+              "text": "Good question, I'd love to know.",
+              "relativeMinutesAgo": 3,
+              "likeCount": 3
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_10_00",
+          "profileID": "seed_profile_34",
+          "text": "Unreal. What cookware did you use?",
+          "relativeMinutesAgo": 7,
+          "likeCount": 11,
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "seed_post_08",
+      "profileID": "seed_profile_10",
+      "recipeID": "recipe_b6ec7d021307",
+      "recipeName": "Bastani Ice Cream",
+      "cuisine": "Middle Eastern",
+      "caption": "Bastani Ice Cream in under an hour. Weekday win.",
+      "fireCount": 15,
+      "heartCount": 5,
+      "chefCount": 3,
+      "shareCount": 2,
+      "repostCount": 0,
+      "relativeMinutesAgo": 46,
+      "comments": [
+        {
+          "id": "seed_comment_08_02",
+          "profileID": "seed_profile_24",
+          "text": "I've been wanting to try this cuisine. Is it beginner-friendly?",
+          "relativeMinutesAgo": 36,
+          "likeCount": 3,
           "replies": []
         },
         {
-          "id": "seed_comment_05_00",
-          "profileID": "seed_profile_27",
-          "text": "The color on this is perfect. How long did it take you?",
-          "relativeMinutesAgo": 90,
+          "id": "seed_comment_08_01",
+          "profileID": "seed_profile_02",
+          "text": "Weeknight or weekend cook? Trying to figure out when to plan it.",
+          "relativeMinutesAgo": 32,
+          "likeCount": 10,
+          "replies": [
+            {
+              "id": "seed_reply_08_01_00",
+              "profileID": "seed_profile_23",
+              "text": "Fresh basil at the end is the move.",
+              "relativeMinutesAgo": 7,
+              "likeCount": 3
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_08_00",
+          "profileID": "seed_profile_35",
+          "text": "Okay okay I'm making this tomorrow.",
+          "relativeMinutesAgo": 8,
+          "likeCount": 8,
+          "replies": [
+            {
+              "id": "seed_reply_08_00_00",
+              "profileID": "seed_profile_02",
+              "text": "Good question, I'd love to know.",
+              "relativeMinutesAgo": 5,
+              "likeCount": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_post_12",
+      "profileID": "seed_profile_12",
+      "recipeID": "b79a649d-c71d-4ddf-b361-2e821563b02e",
+      "recipeName": "Lamb Tagine",
+      "cuisine": "Moroccan",
+      "caption": "Tried the Moroccan cuisine filter and Lamb Tagine jumped out. So glad I made it.",
+      "fireCount": 35,
+      "heartCount": 13,
+      "chefCount": 7,
+      "shareCount": 3,
+      "repostCount": 1,
+      "relativeMinutesAgo": 46,
+      "comments": [
+        {
+          "id": "seed_comment_12_00",
+          "profileID": "seed_profile_06",
+          "text": "What temperature did you cook it at?",
+          "relativeMinutesAgo": 31,
+          "likeCount": 2,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_12_01",
+          "profileID": "seed_profile_28",
+          "text": "My kids would devour this. Going on the list.",
+          "relativeMinutesAgo": 16,
+          "likeCount": 0,
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "seed_post_19",
+      "profileID": "seed_profile_03",
+      "recipeID": "c3d4e5f6-a7b8-9012-cdef-123456789032",
+      "recipeName": "Atole de Guayaba",
+      "cuisine": "Mexican",
+      "caption": "First Mexican recipe I've ever tried. Don't think it'll be my last.",
+      "fireCount": 42,
+      "heartCount": 10,
+      "chefCount": 9,
+      "shareCount": 4,
+      "repostCount": 3,
+      "relativeMinutesAgo": 46,
+      "comments": [
+        {
+          "id": "seed_comment_19_01",
+          "profileID": "seed_profile_18",
+          "text": "I've been wanting to try this cuisine. Is it beginner-friendly?",
+          "relativeMinutesAgo": 44,
+          "likeCount": 1,
+          "replies": [
+            {
+              "id": "seed_reply_19_01_01",
+              "profileID": "seed_profile_38",
+              "text": "Haha same, the first time I burnt mine 😅",
+              "relativeMinutesAgo": 32,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_19_01_00",
+              "profileID": "seed_profile_37",
+              "text": "Thanks! Took me a few tries to get there.",
+              "relativeMinutesAgo": 26,
+              "likeCount": 0
+            },
+            {
+              "id": "seed_reply_19_01_02",
+              "profileID": "seed_profile_01",
+              "text": "Haha same, the first time I burnt mine 😅",
+              "relativeMinutesAgo": 2,
+              "likeCount": 2
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_19_03",
+          "profileID": "seed_profile_35",
+          "text": "Had this at a restaurant once and never knew you could make it at home. Game changer.",
+          "relativeMinutesAgo": 40,
+          "likeCount": 7,
+          "replies": [
+            {
+              "id": "seed_reply_19_03_00",
+              "profileID": "seed_profile_20",
+              "text": "Good question, I'd love to know.",
+              "relativeMinutesAgo": 29,
+              "likeCount": 3
+            },
+            {
+              "id": "seed_reply_19_03_01",
+              "profileID": "seed_profile_06",
+              "text": "Totally — that was my experience too.",
+              "relativeMinutesAgo": 8,
+              "likeCount": 5
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_19_00",
+          "profileID": "seed_profile_26",
+          "text": "Mouth is watering. Seriously.",
+          "relativeMinutesAgo": 14,
+          "likeCount": 7,
+          "replies": [
+            {
+              "id": "seed_reply_19_00_00",
+              "profileID": "seed_profile_28",
+              "text": "Good question, I'd love to know.",
+              "relativeMinutesAgo": 2,
+              "likeCount": 4
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_19_02",
+          "profileID": "seed_profile_33",
+          "text": "Heart eyes emoji on the plating.",
+          "relativeMinutesAgo": 8,
           "likeCount": 6,
           "replies": []
         }
       ]
     },
     {
-      "id": "seed_post_21",
-      "profileID": "seed_profile_11",
-      "recipeID": "b8c9d0e1-f2a3-4567-bcde-678900000015",
-      "recipeName": "Tzatziki",
+      "id": "seed_post_05",
+      "profileID": "seed_profile_27",
+      "recipeID": "b8c9d0e1-f2a3-4567-bcde-678900000027",
+      "recipeName": "Loukoumades",
       "cuisine": "Mediterranean",
-      "caption": "Bit ambitious for a Tuesday but Tzatziki happened.",
-      "fireCount": 4,
-      "heartCount": 1,
+      "caption": "New favorite unlocked: Loukoumades. Simple, cheap, satisfying.",
+      "fireCount": 15,
+      "heartCount": 7,
       "chefCount": 0,
-      "shareCount": 1,
-      "repostCount": 1,
-      "relativeHoursAgo": 1,
+      "shareCount": 2,
+      "repostCount": 0,
+      "relativeMinutesAgo": 48,
       "comments": [
         {
-          "id": "seed_comment_21_05",
-          "profileID": "seed_profile_35",
-          "text": "Tried this last month — so underrated of a recipe.",
-          "relativeMinutesAgo": 720,
-          "likeCount": 10,
+          "id": "seed_comment_05_01",
+          "profileID": "seed_profile_15",
+          "text": "Trying this tonight — wish me luck 🙏",
+          "relativeMinutesAgo": 47,
+          "likeCount": 1,
           "replies": []
         },
         {
-          "id": "seed_comment_21_00",
-          "profileID": "seed_profile_31",
-          "text": "Any tips for a first-timer? Looks intimidating but I want to try.",
-          "relativeMinutesAgo": 480,
-          "likeCount": 7,
+          "id": "seed_comment_05_02",
+          "profileID": "seed_profile_12",
+          "text": "Did this take much prep time?",
+          "relativeMinutesAgo": 37,
+          "likeCount": 6,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_05_03",
+          "profileID": "seed_profile_35",
+          "text": "This is making me regret what I'm eating right now.",
+          "relativeMinutesAgo": 22,
+          "likeCount": 0,
           "replies": [
             {
-              "id": "seed_reply_21_00_00",
-              "profileID": "seed_profile_16",
-              "text": "Lower heat is the key for sure.",
-              "relativeMinutesAgo": 429,
-              "likeCount": 5
+              "id": "seed_reply_05_03_00",
+              "profileID": "seed_profile_24",
+              "text": "Double the sauce, trust me.",
+              "relativeMinutesAgo": 13,
+              "likeCount": 3
             }
           ]
         },
         {
-          "id": "seed_comment_21_01",
-          "profileID": "seed_profile_19",
-          "text": "Do you prep the ingredients the night before or same day?",
-          "relativeMinutesAgo": 360,
+          "id": "seed_comment_05_00",
+          "profileID": "seed_profile_06",
+          "text": "Added to my cookbook. Making this weekend.",
+          "relativeMinutesAgo": 19,
+          "likeCount": 2,
+          "replies": [
+            {
+              "id": "seed_reply_05_00_00",
+              "profileID": "seed_profile_30",
+              "text": "Haha same, the first time I burnt mine 😅",
+              "relativeMinutesAgo": 16,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_05_00_01",
+              "profileID": "seed_profile_16",
+              "text": "Yes exactly this!",
+              "relativeMinutesAgo": 15,
+              "likeCount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_post_20",
+      "profileID": "seed_profile_35",
+      "recipeID": "a7b8c9d0-e1f2-3456-abcd-567890000032",
+      "recipeName": "Khanom Buang",
+      "cuisine": "Thai",
+      "caption": "Second attempt at Khanom Buang and I'm finally happy with it. The trick was lower heat and more patience.",
+      "fireCount": 15,
+      "heartCount": 1,
+      "chefCount": 2,
+      "shareCount": 1,
+      "repostCount": 1,
+      "relativeMinutesAgo": 51,
+      "comments": [
+        {
+          "id": "seed_comment_20_00",
+          "profileID": "seed_profile_32",
+          "text": "Weeknight or weekend cook? Trying to figure out when to plan it.",
+          "relativeMinutesAgo": 47,
+          "likeCount": 3,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_20_02",
+          "profileID": "seed_profile_34",
+          "text": "This is making me regret what I'm eating right now.",
+          "relativeMinutesAgo": 37,
+          "likeCount": 4,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_20_03",
+          "profileID": "seed_profile_29",
+          "text": "Okay now I'm hungry. Thanks.",
+          "relativeMinutesAgo": 22,
+          "likeCount": 11,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_20_04",
+          "profileID": "seed_profile_26",
+          "text": "Saving this for Sunday.",
+          "relativeMinutesAgo": 10,
+          "likeCount": 9,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_20_01",
+          "profileID": "seed_profile_00",
+          "text": "The color on this is perfect. How long did it take you?",
+          "relativeMinutesAgo": 2,
+          "likeCount": 7,
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "seed_post_15",
+      "profileID": "seed_profile_22",
+      "recipeID": "recipe_e72ec0ad6036",
+      "recipeName": "Sauerbraten Beef",
+      "cuisine": "German",
+      "caption": "This is my grandmother's Sauerbraten Beef recipe but I cheated and used the catalog version. Still good but hers was better.",
+      "fireCount": 28,
+      "heartCount": 2,
+      "chefCount": 0,
+      "shareCount": 0,
+      "repostCount": 0,
+      "relativeMinutesAgo": 101,
+      "comments": [
+        {
+          "id": "seed_comment_15_01",
+          "profileID": "seed_profile_15",
+          "text": "Trying this tonight — wish me luck 🙏",
+          "relativeMinutesAgo": 87,
+          "likeCount": 9,
+          "replies": [
+            {
+              "id": "seed_reply_15_01_01",
+              "profileID": "seed_profile_25",
+              "text": "Thanks! Took me a few tries to get there.",
+              "relativeMinutesAgo": 77,
+              "likeCount": 5
+            },
+            {
+              "id": "seed_reply_15_01_00",
+              "profileID": "seed_profile_37",
+              "text": "Use whatever you have — it's flexible.",
+              "relativeMinutesAgo": 36,
+              "likeCount": 1
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_15_02",
+          "profileID": "seed_profile_08",
+          "text": "This is my new goal. Mine never looks this good.",
+          "relativeMinutesAgo": 87,
+          "likeCount": 11,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_15_03",
+          "profileID": "seed_profile_31",
+          "text": "Made this last week too — did you use fresh or dried herbs?",
+          "relativeMinutesAgo": 85,
           "likeCount": 12,
           "replies": []
         },
         {
-          "id": "seed_comment_21_03",
-          "profileID": "seed_profile_15",
-          "text": "This looks restaurant quality. Not kidding.",
-          "relativeMinutesAgo": 18,
-          "likeCount": 12,
+          "id": "seed_comment_15_04",
+          "profileID": "seed_profile_07",
+          "text": "Did you follow the recipe exactly or change anything?",
+          "relativeMinutesAgo": 56,
+          "likeCount": 8,
           "replies": [
             {
-              "id": "seed_reply_21_03_01",
-              "profileID": "seed_profile_19",
-              "text": "Totally — that was my experience too.",
-              "relativeMinutesAgo": 5,
-              "likeCount": 2
+              "id": "seed_reply_15_04_00",
+              "profileID": "seed_profile_04",
+              "text": "Good question, I'd love to know.",
+              "relativeMinutesAgo": 14,
+              "likeCount": 0
             },
             {
-              "id": "seed_reply_21_03_00",
-              "profileID": "seed_profile_37",
-              "text": "Agreed, the recipe is forgiving like that.",
-              "relativeMinutesAgo": 3,
-              "likeCount": 5
-            },
-            {
-              "id": "seed_reply_21_03_02",
-              "profileID": "seed_profile_29",
-              "text": "Fresh basil at the end is the move.",
+              "id": "seed_reply_15_04_01",
+              "profileID": "seed_profile_33",
+              "text": "Reporting back — made it tonight, great tip.",
               "relativeMinutesAgo": 1,
               "likeCount": 3
             }
           ]
         },
         {
-          "id": "seed_comment_21_02",
-          "profileID": "seed_profile_02",
-          "text": "The color on this is perfect. How long did it take you?",
-          "relativeMinutesAgo": 10,
+          "id": "seed_comment_15_05",
+          "profileID": "seed_profile_13",
+          "text": "Following for more posts like this.",
+          "relativeMinutesAgo": 45,
+          "likeCount": 5,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_15_00",
+          "profileID": "seed_profile_09",
+          "text": "Can you recommend a substitute for the main protein? Trying to do vegetarian.",
+          "relativeMinutesAgo": 41,
+          "likeCount": 11,
+          "replies": [
+            {
+              "id": "seed_reply_15_00_01",
+              "profileID": "seed_profile_39",
+              "text": "Lower heat is the key for sure.",
+              "relativeMinutesAgo": 33,
+              "likeCount": 1
+            },
+            {
+              "id": "seed_reply_15_00_00",
+              "profileID": "seed_profile_11",
+              "text": "Use whatever you have — it's flexible.",
+              "relativeMinutesAgo": 2,
+              "likeCount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_post_06",
+      "profileID": "seed_profile_27",
+      "recipeID": "b8c9d0e1-f2a3-4567-bcde-678900000005",
+      "recipeName": "Spanakopita",
+      "cuisine": "Mediterranean",
+      "caption": "Tried the Mediterranean cuisine filter and Spanakopita jumped out. So glad I made it.",
+      "fireCount": 35,
+      "heartCount": 16,
+      "chefCount": 2,
+      "shareCount": 1,
+      "repostCount": 2,
+      "relativeMinutesAgo": 179,
+      "comments": [
+        {
+          "id": "seed_comment_06_01",
+          "profileID": "seed_profile_03",
+          "text": "Had this at a restaurant once and never knew you could make it at home. Game changer.",
+          "relativeMinutesAgo": 168,
+          "likeCount": 9,
+          "replies": [
+            {
+              "id": "seed_reply_06_01_01",
+              "profileID": "seed_profile_37",
+              "text": "You'll love it. Low effort big reward.",
+              "relativeMinutesAgo": 115,
+              "likeCount": 5
+            },
+            {
+              "id": "seed_reply_06_01_00",
+              "profileID": "seed_profile_38",
+              "text": "Double the sauce, trust me.",
+              "relativeMinutesAgo": 87,
+              "likeCount": 2
+            },
+            {
+              "id": "seed_reply_06_01_02",
+              "profileID": "seed_profile_34",
+              "text": "Oh interesting, I didn't try that.",
+              "relativeMinutesAgo": 87,
+              "likeCount": 2
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_06_05",
+          "profileID": "seed_profile_31",
+          "text": "This looks restaurant quality. Not kidding.",
+          "relativeMinutesAgo": 160,
           "likeCount": 8,
           "replies": [
             {
-              "id": "seed_reply_21_02_00",
-              "profileID": "seed_profile_18",
-              "text": "I add chili flakes, game changer.",
-              "relativeMinutesAgo": 7,
+              "id": "seed_reply_06_05_00",
+              "profileID": "seed_profile_08",
+              "text": "Double the sauce, trust me.",
+              "relativeMinutesAgo": 142,
+              "likeCount": 1
+            },
+            {
+              "id": "seed_reply_06_05_01",
+              "profileID": "seed_profile_22",
+              "text": "Totally — that was my experience too.",
+              "relativeMinutesAgo": 65,
+              "likeCount": 1
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_06_02",
+          "profileID": "seed_profile_20",
+          "text": "Following for more posts like this.",
+          "relativeMinutesAgo": 145,
+          "likeCount": 10,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_06_03",
+          "profileID": "seed_profile_38",
+          "text": "This looks incredible. Adding to my save list right now.",
+          "relativeMinutesAgo": 98,
+          "likeCount": 12,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_06_04",
+          "profileID": "seed_profile_36",
+          "text": "Did you follow the recipe exactly or change anything?",
+          "relativeMinutesAgo": 61,
+          "likeCount": 9,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_06_00",
+          "profileID": "seed_profile_35",
+          "text": "This is my new goal. Mine never looks this good.",
+          "relativeMinutesAgo": 50,
+          "likeCount": 8,
+          "replies": [
+            {
+              "id": "seed_reply_06_00_01",
+              "profileID": "seed_profile_11",
+              "text": "Reporting back — made it tonight, great tip.",
+              "relativeMinutesAgo": 34,
+              "likeCount": 0
+            },
+            {
+              "id": "seed_reply_06_00_02",
+              "profileID": "seed_profile_04",
+              "text": "Oh interesting, I didn't try that.",
+              "relativeMinutesAgo": 13,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_06_00_00",
+              "profileID": "seed_profile_05",
+              "text": "Agreed, the recipe is forgiving like that.",
+              "relativeMinutesAgo": 11,
+              "likeCount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_post_09",
+      "profileID": "seed_profile_26",
+      "recipeID": "d4e5f6a7-b8c9-0123-defa-234567890009",
+      "recipeName": "Dim Sum Har Gow",
+      "cuisine": "Chinese",
+      "caption": "Made Dim Sum Har Gow for the first time tonight. Took me way longer than I expected but WORTH IT.",
+      "fireCount": 5,
+      "heartCount": 3,
+      "chefCount": 1,
+      "shareCount": 1,
+      "repostCount": 0,
+      "relativeMinutesAgo": 281,
+      "comments": [
+        {
+          "id": "seed_comment_09_01",
+          "profileID": "seed_profile_31",
+          "text": "Had this at a restaurant once and never knew you could make it at home. Game changer.",
+          "relativeMinutesAgo": 166,
+          "likeCount": 0,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_09_02",
+          "profileID": "seed_profile_14",
+          "text": "Love seeing real home cooks post their wins. Keep it up.",
+          "relativeMinutesAgo": 112,
+          "likeCount": 4,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_09_04",
+          "profileID": "seed_profile_30",
+          "text": "I made this once and burnt it. You clearly didn't. Props.",
+          "relativeMinutesAgo": 111,
+          "likeCount": 0,
+          "replies": [
+            {
+              "id": "seed_reply_09_04_00",
+              "profileID": "seed_profile_11",
+              "text": "Yes exactly this!",
+              "relativeMinutesAgo": 77,
+              "likeCount": 0
+            },
+            {
+              "id": "seed_reply_09_04_01",
+              "profileID": "seed_profile_38",
+              "text": "Reporting back — made it tonight, great tip.",
+              "relativeMinutesAgo": 34,
+              "likeCount": 2
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_09_00",
+          "profileID": "seed_profile_02",
+          "text": "Looks like it belongs in a restaurant. Well done.",
+          "relativeMinutesAgo": 101,
+          "likeCount": 4,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_09_03",
+          "profileID": "seed_profile_12",
+          "text": "Added to my cookbook. Making this weekend.",
+          "relativeMinutesAgo": 101,
+          "likeCount": 10,
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "seed_post_23",
+      "profileID": "seed_profile_20",
+      "recipeID": "recipe_e882bbd8c599",
+      "recipeName": "Maultaschen Pasta",
+      "cuisine": "German",
+      "caption": "Friday night German night. Maultaschen Pasta. Glass of wine. Perfect.",
+      "fireCount": 35,
+      "heartCount": 16,
+      "chefCount": 8,
+      "shareCount": 0,
+      "repostCount": 0,
+      "relativeMinutesAgo": 648,
+      "comments": [
+        {
+          "id": "seed_comment_23_00",
+          "profileID": "seed_profile_05",
+          "text": "Do you prep the ingredients the night before or same day?",
+          "relativeMinutesAgo": 545,
+          "likeCount": 7,
+          "replies": [
+            {
+              "id": "seed_reply_23_00_01",
+              "profileID": "seed_profile_02",
+              "text": "Good question, I'd love to know.",
+              "relativeMinutesAgo": 244,
+              "likeCount": 2
+            },
+            {
+              "id": "seed_reply_23_00_00",
+              "profileID": "seed_profile_01",
+              "text": "Lower heat is the key for sure.",
+              "relativeMinutesAgo": 212,
               "likeCount": 0
             }
           ]
         },
         {
-          "id": "seed_comment_21_04",
-          "profileID": "seed_profile_38",
-          "text": "Okay now I'm hungry. Thanks.",
-          "relativeMinutesAgo": 10,
-          "likeCount": 9,
+          "id": "seed_comment_23_01",
+          "profileID": "seed_profile_28",
+          "text": "Tried this last month — so underrated of a recipe.",
+          "relativeMinutesAgo": 498,
+          "likeCount": 3,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_23_02",
+          "profileID": "seed_profile_06",
+          "text": "This looks incredible. Adding to my save list right now.",
+          "relativeMinutesAgo": 463,
+          "likeCount": 2,
           "replies": [
             {
-              "id": "seed_reply_21_04_00",
+              "id": "seed_reply_23_02_02",
+              "profileID": "seed_profile_32",
+              "text": "Totally — that was my experience too.",
+              "relativeMinutesAgo": 227,
+              "likeCount": 5
+            },
+            {
+              "id": "seed_reply_23_02_01",
+              "profileID": "seed_profile_16",
+              "text": "You'll love it. Low effort big reward.",
+              "relativeMinutesAgo": 226,
+              "likeCount": 2
+            },
+            {
+              "id": "seed_reply_23_02_00",
+              "profileID": "seed_profile_25",
+              "text": "Same! I was surprised how fast it came together.",
+              "relativeMinutesAgo": 164,
+              "likeCount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_post_17",
+      "profileID": "seed_profile_37",
+      "recipeID": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "recipeName": "Oyakodon",
+      "cuisine": "Japanese",
+      "caption": "Oyakodon — turned out great, would make again. Only change: double the garlic.",
+      "fireCount": 15,
+      "heartCount": 5,
+      "chefCount": 2,
+      "shareCount": 1,
+      "repostCount": 1,
+      "relativeMinutesAgo": 989,
+      "comments": [
+        {
+          "id": "seed_comment_17_01",
+          "profileID": "seed_profile_16",
+          "text": "The color on this is perfect. How long did it take you?",
+          "relativeMinutesAgo": 886,
+          "likeCount": 3,
+          "replies": [
+            {
+              "id": "seed_reply_17_01_00",
+              "profileID": "seed_profile_11",
+              "text": "Use whatever you have — it's flexible.",
+              "relativeMinutesAgo": 871,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_17_01_01",
               "profileID": "seed_profile_20",
               "text": "Totally — that was my experience too.",
-              "relativeMinutesAgo": 9,
+              "relativeMinutesAgo": 756,
+              "likeCount": 0
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_17_02",
+          "profileID": "seed_profile_14",
+          "text": "That plating is chef-level honestly.",
+          "relativeMinutesAgo": 422,
+          "likeCount": 4,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_17_03",
+          "profileID": "seed_profile_07",
+          "text": "This looks incredible. Adding to my save list right now.",
+          "relativeMinutesAgo": 335,
+          "likeCount": 12,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_17_00",
+          "profileID": "seed_profile_19",
+          "text": "This is making me regret what I'm eating right now.",
+          "relativeMinutesAgo": 250,
+          "likeCount": 3,
+          "replies": [
+            {
+              "id": "seed_reply_17_00_00",
+              "profileID": "seed_profile_35",
+              "text": "Use whatever you have — it's flexible.",
+              "relativeMinutesAgo": 194,
+              "likeCount": 3
+            },
+            {
+              "id": "seed_reply_17_00_01",
+              "profileID": "seed_profile_11",
+              "text": "Use whatever you have — it's flexible.",
+              "relativeMinutesAgo": 179,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_17_00_02",
+              "profileID": "seed_profile_12",
+              "text": "Fresh basil at the end is the move.",
+              "relativeMinutesAgo": 55,
+              "likeCount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_post_03",
+      "profileID": "seed_profile_09",
+      "recipeID": "recipe_0c30e138b328",
+      "recipeName": "Kisir Bulgur Salad",
+      "cuisine": "Middle Eastern",
+      "caption": "Friday night Middle Eastern night. Kisir Bulgur Salad. Glass of wine. Perfect.",
+      "fireCount": 5,
+      "heartCount": 3,
+      "chefCount": 1,
+      "shareCount": 0,
+      "repostCount": 1,
+      "relativeMinutesAgo": 1018,
+      "comments": [
+        {
+          "id": "seed_comment_03_03",
+          "profileID": "seed_profile_07",
+          "text": "Heart eyes emoji on the plating.",
+          "relativeMinutesAgo": 517,
+          "likeCount": 0,
+          "replies": [
+            {
+              "id": "seed_reply_03_03_00",
+              "profileID": "seed_profile_20",
+              "text": "Oh interesting, I didn't try that.",
+              "relativeMinutesAgo": 457,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_03_03_01",
+              "profileID": "seed_profile_16",
+              "text": "Agreed, the recipe is forgiving like that.",
+              "relativeMinutesAgo": 436,
+              "likeCount": 5
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_03_01",
+          "profileID": "seed_profile_36",
+          "text": "Did you follow the recipe exactly or change anything?",
+          "relativeMinutesAgo": 237,
+          "likeCount": 2,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_03_05",
+          "profileID": "seed_profile_18",
+          "text": "Unreal. What cookware did you use?",
+          "relativeMinutesAgo": 233,
+          "likeCount": 2,
+          "replies": [
+            {
+              "id": "seed_reply_03_05_00",
+              "profileID": "seed_profile_36",
+              "text": "Fresh basil at the end is the move.",
+              "relativeMinutesAgo": 165,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_03_05_01",
+              "profileID": "seed_profile_10",
+              "text": "Oh interesting, I didn't try that.",
+              "relativeMinutesAgo": 124,
+              "likeCount": 4
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_03_00",
+          "profileID": "seed_profile_17",
+          "text": "I never comment on these but I had to — this looks amazing.",
+          "relativeMinutesAgo": 230,
+          "likeCount": 10,
+          "replies": [
+            {
+              "id": "seed_reply_03_00_00",
+              "profileID": "seed_profile_28",
+              "text": "Yes exactly this!",
+              "relativeMinutesAgo": 113,
+              "likeCount": 5
+            },
+            {
+              "id": "seed_reply_03_00_01",
+              "profileID": "seed_profile_10",
+              "text": "Use whatever you have — it's flexible.",
+              "relativeMinutesAgo": 5,
+              "likeCount": 2
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_03_04",
+          "profileID": "seed_profile_35",
+          "text": "Added to my cookbook. Making this weekend.",
+          "relativeMinutesAgo": 182,
+          "likeCount": 1,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_03_02",
+          "profileID": "seed_profile_00",
+          "text": "I made this once and burnt it. You clearly didn't. Props.",
+          "relativeMinutesAgo": 126,
+          "likeCount": 10,
+          "replies": [
+            {
+              "id": "seed_reply_03_02_00",
+              "profileID": "seed_profile_33",
+              "text": "Good question, I'd love to know.",
+              "relativeMinutesAgo": 106,
+              "likeCount": 1
+            },
+            {
+              "id": "seed_reply_03_02_01",
+              "profileID": "seed_profile_39",
+              "text": "Lower heat is the key for sure.",
+              "relativeMinutesAgo": 56,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_03_02_02",
+              "profileID": "seed_profile_13",
+              "text": "Yes exactly this!",
+              "relativeMinutesAgo": 8,
+              "likeCount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_post_22",
+      "profileID": "seed_profile_18",
+      "recipeID": "recipe_26f00bcf8d9a",
+      "recipeName": "Cocinado a la Vasca",
+      "cuisine": "Spanish",
+      "caption": "Cocinado a la Vasca in under an hour. Weekday win.",
+      "fireCount": 8,
+      "heartCount": 4,
+      "chefCount": 0,
+      "shareCount": 1,
+      "repostCount": 1,
+      "relativeMinutesAgo": 1190,
+      "comments": [
+        {
+          "id": "seed_comment_22_03",
+          "profileID": "seed_profile_12",
+          "text": "Mouth is watering. Seriously.",
+          "relativeMinutesAgo": 1036,
+          "likeCount": 7,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_22_02",
+          "profileID": "seed_profile_21",
+          "text": "How did you get the sauce that thick? Mine came out runny.",
+          "relativeMinutesAgo": 894,
+          "likeCount": 6,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_22_00",
+          "profileID": "seed_profile_25",
+          "text": "That plating is chef-level honestly.",
+          "relativeMinutesAgo": 711,
+          "likeCount": 12,
+          "replies": [
+            {
+              "id": "seed_reply_22_00_01",
+              "profileID": "seed_profile_24",
+              "text": "Haha same, the first time I burnt mine 😅",
+              "relativeMinutesAgo": 555,
               "likeCount": 0
             },
             {
-              "id": "seed_reply_21_04_01",
-              "profileID": "seed_profile_39",
-              "text": "Oh interesting, I didn't try that.",
-              "relativeMinutesAgo": 1,
+              "id": "seed_reply_22_00_00",
+              "profileID": "seed_profile_31",
+              "text": "You'll love it. Low effort big reward.",
+              "relativeMinutesAgo": 315,
+              "likeCount": 5
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_22_05",
+          "profileID": "seed_profile_39",
+          "text": "Instantly regretting my takeout decision tonight.",
+          "relativeMinutesAgo": 517,
+          "likeCount": 10,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_22_04",
+          "profileID": "seed_profile_15",
+          "text": "Can confirm, this recipe is a banger.",
+          "relativeMinutesAgo": 496,
+          "likeCount": 9,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_22_01",
+          "profileID": "seed_profile_30",
+          "text": "This looks incredible. Adding to my save list right now.",
+          "relativeMinutesAgo": 161,
+          "likeCount": 9,
+          "replies": [
+            {
+              "id": "seed_reply_22_01_00",
+              "profileID": "seed_profile_28",
+              "text": "Fresh basil at the end is the move.",
+              "relativeMinutesAgo": 135,
+              "likeCount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_post_11",
+      "profileID": "seed_profile_26",
+      "recipeID": "recipe_9b5ae298fa9b",
+      "recipeName": "Lahmacun Turkish Pizza",
+      "cuisine": "Middle Eastern",
+      "caption": "Meal plan said Lahmacun Turkish Pizza. Meal plan was right.",
+      "fireCount": 12,
+      "heartCount": 6,
+      "chefCount": 1,
+      "shareCount": 2,
+      "repostCount": 1,
+      "relativeMinutesAgo": 1446,
+      "comments": [
+        {
+          "id": "seed_comment_11_02",
+          "profileID": "seed_profile_28",
+          "text": "Tried this recipe with boneless thighs instead and it worked great.",
+          "relativeMinutesAgo": 1254,
+          "likeCount": 12,
+          "replies": [
+            {
+              "id": "seed_reply_11_02_00",
+              "profileID": "seed_profile_14",
+              "text": "Yes exactly this!",
+              "relativeMinutesAgo": 952,
+              "likeCount": 0
+            },
+            {
+              "id": "seed_reply_11_02_01",
+              "profileID": "seed_profile_12",
+              "text": "Haha same, the first time I burnt mine 😅",
+              "relativeMinutesAgo": 752,
               "likeCount": 4
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_11_03",
+          "profileID": "seed_profile_38",
+          "text": "Tried this last month — so underrated of a recipe.",
+          "relativeMinutesAgo": 513,
+          "likeCount": 6,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_11_01",
+          "profileID": "seed_profile_13",
+          "text": "Beautiful. What side did you serve it with?",
+          "relativeMinutesAgo": 390,
+          "likeCount": 10,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_11_00",
+          "profileID": "seed_profile_18",
+          "text": "This is making me regret what I'm eating right now.",
+          "relativeMinutesAgo": 203,
+          "likeCount": 10,
+          "replies": [
+            {
+              "id": "seed_reply_11_00_01",
+              "profileID": "seed_profile_13",
+              "text": "You'll love it. Low effort big reward.",
+              "relativeMinutesAgo": 159,
+              "likeCount": 0
+            },
+            {
+              "id": "seed_reply_11_00_00",
+              "profileID": "seed_profile_29",
+              "text": "Haha same, the first time I burnt mine 😅",
+              "relativeMinutesAgo": 72,
+              "likeCount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_post_14",
+      "profileID": "seed_profile_10",
+      "recipeID": "c3d4e5f6-a7b8-9012-cdef-123456789026",
+      "recipeName": "Quesabirria Tacos",
+      "cuisine": "Mexican",
+      "caption": "Made Quesabirria Tacos for a dinner party and got three recipe requests. Sending them here.",
+      "fireCount": 68,
+      "heartCount": 9,
+      "chefCount": 17,
+      "shareCount": 0,
+      "repostCount": 3,
+      "relativeMinutesAgo": 1884,
+      "comments": [
+        {
+          "id": "seed_comment_14_01",
+          "profileID": "seed_profile_08",
+          "text": "The color on this is perfect. How long did it take you?",
+          "relativeMinutesAgo": 343,
+          "likeCount": 6,
+          "replies": [
+            {
+              "id": "seed_reply_14_01_00",
+              "profileID": "seed_profile_31",
+              "text": "Use whatever you have — it's flexible.",
+              "relativeMinutesAgo": 333,
+              "likeCount": 4
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_14_00",
+          "profileID": "seed_profile_28",
+          "text": "Love seeing real home cooks post their wins. Keep it up.",
+          "relativeMinutesAgo": 108,
+          "likeCount": 7,
+          "replies": [
+            {
+              "id": "seed_reply_14_00_00",
+              "profileID": "seed_profile_24",
+              "text": "Haha same, the first time I burnt mine 😅",
+              "relativeMinutesAgo": 80,
+              "likeCount": 2
+            },
+            {
+              "id": "seed_reply_14_00_01",
+              "profileID": "seed_profile_20",
+              "text": "Lower heat is the key for sure.",
+              "relativeMinutesAgo": 64,
+              "likeCount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_post_02",
+      "profileID": "seed_profile_14",
+      "recipeID": "a1b2c3d4-e5f6-7890-abcd-ef1234567826",
+      "recipeName": "Brodetto di Pesce",
+      "cuisine": "Italian",
+      "caption": "Meal plan said Brodetto di Pesce. Meal plan was right.",
+      "fireCount": 10,
+      "heartCount": 1,
+      "chefCount": 0,
+      "shareCount": 0,
+      "repostCount": 1,
+      "relativeMinutesAgo": 2524,
+      "comments": [
+        {
+          "id": "seed_comment_02_01",
+          "profileID": "seed_profile_21",
+          "text": "I never comment on these but I had to — this looks amazing.",
+          "relativeMinutesAgo": 1938,
+          "likeCount": 4,
+          "replies": [
+            {
+              "id": "seed_reply_02_01_02",
+              "profileID": "seed_profile_16",
+              "text": "Oh interesting, I didn't try that.",
+              "relativeMinutesAgo": 1196,
+              "likeCount": 1
+            },
+            {
+              "id": "seed_reply_02_01_00",
+              "profileID": "seed_profile_36",
+              "text": "Thanks! Took me a few tries to get there.",
+              "relativeMinutesAgo": 408,
+              "likeCount": 3
+            },
+            {
+              "id": "seed_reply_02_01_01",
+              "profileID": "seed_profile_35",
+              "text": "Thanks! Took me a few tries to get there.",
+              "relativeMinutesAgo": 99,
+              "likeCount": 3
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_02_02",
+          "profileID": "seed_profile_13",
+          "text": "My kids would devour this. Going on the list.",
+          "relativeMinutesAgo": 502,
+          "likeCount": 1,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_02_00",
+          "profileID": "seed_profile_37",
+          "text": "Following for more posts like this.",
+          "relativeMinutesAgo": 479,
+          "likeCount": 6,
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "seed_post_04",
+      "profileID": "seed_profile_19",
+      "recipeID": "c9d0e1f2-a3b4-5678-cdef-789000000026",
+      "recipeName": "Jeon Haemul",
+      "cuisine": "Korean",
+      "caption": "My Korean obsession continues. Last night: Jeon Haemul.",
+      "fireCount": 28,
+      "heartCount": 11,
+      "chefCount": 5,
+      "shareCount": 3,
+      "repostCount": 2,
+      "relativeMinutesAgo": 5501,
+      "comments": [
+        {
+          "id": "seed_comment_04_01",
+          "profileID": "seed_profile_22",
+          "text": "Unreal. What cookware did you use?",
+          "relativeMinutesAgo": 4920,
+          "likeCount": 8,
+          "replies": [
+            {
+              "id": "seed_reply_04_01_00",
+              "profileID": "seed_profile_32",
+              "text": "Use whatever you have — it's flexible.",
+              "relativeMinutesAgo": 3836,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_04_01_02",
+              "profileID": "seed_profile_35",
+              "text": "Lower heat is the key for sure.",
+              "relativeMinutesAgo": 1045,
+              "likeCount": 3
+            },
+            {
+              "id": "seed_reply_04_01_01",
+              "profileID": "seed_profile_13",
+              "text": "Haha same, the first time I burnt mine 😅",
+              "relativeMinutesAgo": 199,
+              "likeCount": 1
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_04_02",
+          "profileID": "seed_profile_01",
+          "text": "Okay okay I'm making this tomorrow.",
+          "relativeMinutesAgo": 4728,
+          "likeCount": 1,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_04_00",
+          "profileID": "seed_profile_04",
+          "text": "Beautiful. What side did you serve it with?",
+          "relativeMinutesAgo": 3615,
+          "likeCount": 9,
+          "replies": [
+            {
+              "id": "seed_reply_04_00_00",
+              "profileID": "seed_profile_03",
+              "text": "Agreed, the recipe is forgiving like that.",
+              "relativeMinutesAgo": 2677,
+              "likeCount": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_post_16",
+      "profileID": "seed_profile_09",
+      "recipeID": "recipe_de2806030107",
+      "recipeName": "Dinich Potato Stew",
+      "cuisine": "Peruvian",
+      "caption": "New favorite unlocked: Dinich Potato Stew. Simple, cheap, satisfying.",
+      "fireCount": 5,
+      "heartCount": 3,
+      "chefCount": 2,
+      "shareCount": 1,
+      "repostCount": 1,
+      "relativeMinutesAgo": 5837,
+      "comments": [
+        {
+          "id": "seed_comment_16_02",
+          "profileID": "seed_profile_18",
+          "text": "Can confirm, this recipe is a banger.",
+          "relativeMinutesAgo": 5753,
+          "likeCount": 8,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_16_03",
+          "profileID": "seed_profile_29",
+          "text": "Can you recommend a substitute for the main protein? Trying to do vegetarian.",
+          "relativeMinutesAgo": 3859,
+          "likeCount": 11,
+          "replies": [
+            {
+              "id": "seed_reply_16_03_01",
+              "profileID": "seed_profile_31",
+              "text": "Totally — that was my experience too.",
+              "relativeMinutesAgo": 3477,
+              "likeCount": 1
+            },
+            {
+              "id": "seed_reply_16_03_02",
+              "profileID": "seed_profile_32",
+              "text": "Use whatever you have — it's flexible.",
+              "relativeMinutesAgo": 2202,
+              "likeCount": 1
+            },
+            {
+              "id": "seed_reply_16_03_00",
+              "profileID": "seed_profile_15",
+              "text": "Lower heat is the key for sure.",
+              "relativeMinutesAgo": 2023,
+              "likeCount": 0
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_16_00",
+          "profileID": "seed_profile_16",
+          "text": "Weeknight or weekend cook? Trying to figure out when to plan it.",
+          "relativeMinutesAgo": 3839,
+          "likeCount": 12,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_16_01",
+          "profileID": "seed_profile_05",
+          "text": "Love seeing real home cooks post their wins. Keep it up.",
+          "relativeMinutesAgo": 2732,
+          "likeCount": 5,
+          "replies": [
+            {
+              "id": "seed_reply_16_01_00",
+              "profileID": "seed_profile_12",
+              "text": "Good question, I'd love to know.",
+              "relativeMinutesAgo": 1863,
+              "likeCount": 2
+            },
+            {
+              "id": "seed_reply_16_01_01",
+              "profileID": "seed_profile_32",
+              "text": "Totally — that was my experience too.",
+              "relativeMinutesAgo": 1337,
+              "likeCount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seed_post_13",
+      "profileID": "seed_profile_29",
+      "recipeID": "recipe_2c9920c0791a",
+      "recipeName": "Ambrosia Custard",
+      "cuisine": "Brazilian",
+      "caption": "Kids actually ate their vegetables for once. Recipe: Ambrosia Custard.",
+      "fireCount": 42,
+      "heartCount": 15,
+      "chefCount": 10,
+      "shareCount": 5,
+      "repostCount": 3,
+      "relativeMinutesAgo": 9710,
+      "comments": [
+        {
+          "id": "seed_comment_13_03",
+          "profileID": "seed_profile_31",
+          "text": "Heart eyes emoji on the plating.",
+          "relativeMinutesAgo": 9661,
+          "likeCount": 5,
+          "replies": [
+            {
+              "id": "seed_reply_13_03_00",
+              "profileID": "seed_profile_26",
+              "text": "Use whatever you have — it's flexible.",
+              "relativeMinutesAgo": 3537,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_13_03_01",
+              "profileID": "seed_profile_35",
+              "text": "Thanks! Took me a few tries to get there.",
+              "relativeMinutesAgo": 3108,
+              "likeCount": 1
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_13_02",
+          "profileID": "seed_profile_10",
+          "text": "Can I use canned instead of fresh? Pressed for time this week.",
+          "relativeMinutesAgo": 9549,
+          "likeCount": 12,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_13_01",
+          "profileID": "seed_profile_28",
+          "text": "Instantly regretting my takeout decision tonight.",
+          "relativeMinutesAgo": 8576,
+          "likeCount": 2,
+          "replies": [
+            {
+              "id": "seed_reply_13_01_02",
+              "profileID": "seed_profile_04",
+              "text": "Oh interesting, I didn't try that.",
+              "relativeMinutesAgo": 8065,
+              "likeCount": 3
+            },
+            {
+              "id": "seed_reply_13_01_00",
+              "profileID": "seed_profile_09",
+              "text": "Reporting back — made it tonight, great tip.",
+              "relativeMinutesAgo": 5177,
+              "likeCount": 2
+            },
+            {
+              "id": "seed_reply_13_01_01",
+              "profileID": "seed_profile_13",
+              "text": "Haha same, the first time I burnt mine 😅",
+              "relativeMinutesAgo": 4130,
+              "likeCount": 3
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_13_04",
+          "profileID": "seed_profile_16",
+          "text": "Had this at a restaurant once and never knew you could make it at home. Game changer.",
+          "relativeMinutesAgo": 7912,
+          "likeCount": 4,
+          "replies": [
+            {
+              "id": "seed_reply_13_04_00",
+              "profileID": "seed_profile_25",
+              "text": "You'll love it. Low effort big reward.",
+              "relativeMinutesAgo": 5158,
+              "likeCount": 5
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_13_00",
+          "profileID": "seed_profile_36",
+          "text": "Can confirm, this recipe is a banger.",
+          "relativeMinutesAgo": 7684,
+          "likeCount": 10,
+          "replies": [
+            {
+              "id": "seed_reply_13_00_01",
+              "profileID": "seed_profile_15",
+              "text": "Oh interesting, I didn't try that.",
+              "relativeMinutesAgo": 5343,
+              "likeCount": 2
+            },
+            {
+              "id": "seed_reply_13_00_02",
+              "profileID": "seed_profile_17",
+              "text": "Good question, I'd love to know.",
+              "relativeMinutesAgo": 4932,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_13_00_00",
+              "profileID": "seed_profile_31",
+              "text": "Agreed, the recipe is forgiving like that.",
+              "relativeMinutesAgo": 4080,
+              "likeCount": 5
             }
           ]
         }
@@ -364,115 +1733,211 @@
       "chefCount": 3,
       "shareCount": 3,
       "repostCount": 2,
-      "relativeHoursAgo": 3,
+      "relativeMinutesAgo": 10505,
       "comments": [
         {
           "id": "seed_comment_00_01",
-          "profileID": "seed_profile_27",
-          "text": "Added to my cookbook. Making this weekend.",
-          "relativeMinutesAgo": 720,
-          "likeCount": 0,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_00_00",
-          "profileID": "seed_profile_10",
-          "text": "Mouth is watering. Seriously.",
-          "relativeMinutesAgo": 55,
-          "likeCount": 4,
+          "profileID": "seed_profile_21",
+          "text": "My kids would devour this. Going on the list.",
+          "relativeMinutesAgo": 9667,
+          "likeCount": 1,
           "replies": [
             {
-              "id": "seed_reply_00_00_00",
-              "profileID": "seed_profile_06",
-              "text": "Reporting back — made it tonight, great tip.",
-              "relativeMinutesAgo": 48,
-              "likeCount": 2
+              "id": "seed_reply_00_01_00",
+              "profileID": "seed_profile_23",
+              "text": "Lower heat is the key for sure.",
+              "relativeMinutesAgo": 7500,
+              "likeCount": 0
             },
             {
-              "id": "seed_reply_00_00_01",
-              "profileID": "seed_profile_05",
-              "text": "I add chili flakes, game changer.",
-              "relativeMinutesAgo": 32,
+              "id": "seed_reply_00_01_01",
+              "profileID": "seed_profile_39",
+              "text": "Haha same, the first time I burnt mine 😅",
+              "relativeMinutesAgo": 3689,
               "likeCount": 4
             }
           ]
+        },
+        {
+          "id": "seed_comment_00_00",
+          "profileID": "seed_profile_27",
+          "text": "Beautiful. What side did you serve it with?",
+          "relativeMinutesAgo": 9231,
+          "likeCount": 3,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_00_02",
+          "profileID": "seed_profile_17",
+          "text": "Weeknight or weekend cook? Trying to figure out when to plan it.",
+          "relativeMinutesAgo": 7404,
+          "likeCount": 1,
+          "replies": []
         }
       ]
     },
     {
-      "id": "seed_post_03",
-      "profileID": "seed_profile_35",
-      "recipeID": "recipe_0c30e138b328",
-      "recipeName": "Kisir Bulgur Salad",
-      "cuisine": "Middle Eastern",
-      "caption": "Made Kisir Bulgur Salad for the first time tonight. Took me way longer than I expected but WORTH IT.",
-      "fireCount": 28,
-      "heartCount": 12,
-      "chefCount": 1,
-      "shareCount": 4,
-      "repostCount": 1,
-      "relativeHoursAgo": 3,
+      "id": "seed_post_01",
+      "profileID": "seed_profile_23",
+      "recipeID": "d4e5f6a7-b8c9-0123-defa-234567890019",
+      "recipeName": "Malatang",
+      "cuisine": "Chinese",
+      "caption": "This is the version of Malatang I've been chasing. Everything finally clicked.",
+      "fireCount": 7,
+      "heartCount": 3,
+      "chefCount": 0,
+      "shareCount": 0,
+      "repostCount": 0,
+      "relativeMinutesAgo": 15309,
       "comments": [
         {
-          "id": "seed_comment_03_01",
-          "profileID": "seed_profile_18",
-          "text": "This is my new goal. Mine never looks this good.",
-          "relativeMinutesAgo": 180,
-          "likeCount": 12,
+          "id": "seed_comment_01_01",
+          "profileID": "seed_profile_25",
+          "text": "Following for more posts like this.",
+          "relativeMinutesAgo": 12276,
+          "likeCount": 5,
           "replies": [
             {
-              "id": "seed_reply_03_01_00",
-              "profileID": "seed_profile_20",
-              "text": "I add chili flakes, game changer.",
-              "relativeMinutesAgo": 139,
+              "id": "seed_reply_01_01_00",
+              "profileID": "seed_profile_04",
+              "text": "Same! I was surprised how fast it came together.",
+              "relativeMinutesAgo": 7074,
               "likeCount": 4
+            },
+            {
+              "id": "seed_reply_01_01_01",
+              "profileID": "seed_profile_39",
+              "text": "Oh interesting, I didn't try that.",
+              "relativeMinutesAgo": 6302,
+              "likeCount": 1
             }
           ]
         },
         {
-          "id": "seed_comment_03_00",
-          "profileID": "seed_profile_07",
-          "text": "Mouth is watering. Seriously.",
-          "relativeMinutesAgo": 120,
-          "likeCount": 0,
+          "id": "seed_comment_01_02",
+          "profileID": "seed_profile_17",
+          "text": "The kind of dinner that makes the whole week feel better.",
+          "relativeMinutesAgo": 12200,
+          "likeCount": 4,
           "replies": []
         },
         {
-          "id": "seed_comment_03_03",
-          "profileID": "seed_profile_10",
-          "text": "Heart eyes emoji on the plating.",
-          "relativeMinutesAgo": 55,
+          "id": "seed_comment_01_00",
+          "profileID": "seed_profile_06",
+          "text": "Saving this for Sunday.",
+          "relativeMinutesAgo": 11594,
+          "likeCount": 10,
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "seed_post_21",
+      "profileID": "seed_profile_19",
+      "recipeID": "b8c9d0e1-f2a3-4567-bcde-678900000015",
+      "recipeName": "Tzatziki",
+      "cuisine": "Mediterranean",
+      "caption": "Bit ambitious for a Tuesday but Tzatziki happened.",
+      "fireCount": 2,
+      "heartCount": 3,
+      "chefCount": 1,
+      "shareCount": 0,
+      "repostCount": 0,
+      "relativeMinutesAgo": 90223,
+      "comments": [
+        {
+          "id": "seed_comment_21_03",
+          "profileID": "seed_profile_18",
+          "text": "My grandma used to make something like this. Thanks for the nostalgia.",
+          "relativeMinutesAgo": 89651,
+          "likeCount": 4,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_21_02",
+          "profileID": "seed_profile_32",
+          "text": "That plating is chef-level honestly.",
+          "relativeMinutesAgo": 88661,
+          "likeCount": 9,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_21_01",
+          "profileID": "seed_profile_09",
+          "text": "Instantly regretting my takeout decision tonight.",
+          "relativeMinutesAgo": 88226,
+          "likeCount": 7,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_21_00",
+          "profileID": "seed_profile_07",
+          "text": "Can I use canned instead of fresh? Pressed for time this week.",
+          "relativeMinutesAgo": 87983,
+          "likeCount": 6,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_21_04",
+          "profileID": "seed_profile_33",
+          "text": "This looks incredible. Adding to my save list right now.",
+          "relativeMinutesAgo": 87438,
+          "likeCount": 12,
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "seed_post_07",
+      "profileID": "seed_profile_34",
+      "recipeID": "e5f6a7b8-c9d0-1234-efab-345678900015",
+      "recipeName": "Lamb Vindaloo",
+      "cuisine": "Indian",
+      "caption": "Tried the Indian cuisine filter and Lamb Vindaloo jumped out. So glad I made it.",
+      "fireCount": 8,
+      "heartCount": 1,
+      "chefCount": 2,
+      "shareCount": 1,
+      "repostCount": 0,
+      "relativeMinutesAgo": 95683,
+      "comments": [
+        {
+          "id": "seed_comment_07_03",
+          "profileID": "seed_profile_09",
+          "text": "Mouth is watering. Seriously.",
+          "relativeMinutesAgo": 95653,
+          "likeCount": 5,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_07_01",
+          "profileID": "seed_profile_06",
+          "text": "Mouth is watering. Seriously.",
+          "relativeMinutesAgo": 94015,
+          "likeCount": 10,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_07_00",
+          "profileID": "seed_profile_07",
+          "text": "Beautiful. What side did you serve it with?",
+          "relativeMinutesAgo": 93451,
+          "likeCount": 4,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_07_02",
+          "profileID": "seed_profile_36",
+          "text": "Made this last week too — did you use fresh or dried herbs?",
+          "relativeMinutesAgo": 91542,
           "likeCount": 7,
           "replies": [
             {
-              "id": "seed_reply_03_03_01",
-              "profileID": "seed_profile_16",
-              "text": "Agreed, the recipe is forgiving like that.",
-              "relativeMinutesAgo": 49,
-              "likeCount": 5
-            },
-            {
-              "id": "seed_reply_03_03_00",
-              "profileID": "seed_profile_20",
-              "text": "Yes exactly this!",
-              "relativeMinutesAgo": 39,
-              "likeCount": 4
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_03_02",
-          "profileID": "seed_profile_27",
-          "text": "This is my new goal. Mine never looks this good.",
-          "relativeMinutesAgo": 25,
-          "likeCount": 2,
-          "replies": [
-            {
-              "id": "seed_reply_03_02_00",
-              "profileID": "seed_profile_35",
-              "text": "Lower heat is the key for sure.",
-              "relativeMinutesAgo": 8,
-              "likeCount": 0
+              "id": "seed_reply_07_02_00",
+              "profileID": "seed_profile_05",
+              "text": "Reporting back — made it tonight, great tip.",
+              "relativeMinutesAgo": 86345,
+              "likeCount": 2
             }
           ]
         }
@@ -480,983 +1945,130 @@
     },
     {
       "id": "seed_post_18",
-      "profileID": "seed_profile_26",
+      "profileID": "seed_profile_36",
       "recipeID": "a1b2c3d4-e5f6-7890-abcd-ef1234567831",
       "recipeName": "Bistecca alla Fiorentina",
       "cuisine": "Italian",
-      "caption": "First recipe I've ever cooked without constantly checking the instructions. Progress!",
-      "fireCount": 18,
+      "caption": "Tried Bistecca alla Fiorentina with a few substitutions and it still came out amazing.",
+      "fireCount": 15,
       "heartCount": 4,
       "chefCount": 3,
-      "shareCount": 3,
-      "repostCount": 1,
-      "relativeHoursAgo": 3,
+      "shareCount": 1,
+      "repostCount": 0,
+      "relativeMinutesAgo": 126665,
       "comments": [
         {
-          "id": "seed_comment_18_01",
-          "profileID": "seed_profile_18",
-          "text": "Looks like it belongs in a restaurant. Well done.",
-          "relativeMinutesAgo": 360,
-          "likeCount": 9,
+          "id": "seed_comment_18_00",
+          "profileID": "seed_profile_07",
+          "text": "Instantly regretting my takeout decision tonight.",
+          "relativeMinutesAgo": 126225,
+          "likeCount": 2,
           "replies": [
             {
-              "id": "seed_reply_18_01_02",
-              "profileID": "seed_profile_28",
-              "text": "Totally — that was my experience too.",
-              "relativeMinutesAgo": 340,
-              "likeCount": 2
+              "id": "seed_reply_18_00_00",
+              "profileID": "seed_profile_20",
+              "text": "Fresh basil at the end is the move.",
+              "relativeMinutesAgo": 125254,
+              "likeCount": 3
             },
             {
+              "id": "seed_reply_18_00_02",
+              "profileID": "seed_profile_16",
+              "text": "Lower heat is the key for sure.",
+              "relativeMinutesAgo": 124376,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_18_00_01",
+              "profileID": "seed_profile_05",
+              "text": "Thanks! Took me a few tries to get there.",
+              "relativeMinutesAgo": 121258,
+              "likeCount": 4
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_18_02",
+          "profileID": "seed_profile_25",
+          "text": "This is my new goal. Mine never looks this good.",
+          "relativeMinutesAgo": 125378,
+          "likeCount": 3,
+          "replies": [
+            {
+              "id": "seed_reply_18_02_00",
+              "profileID": "seed_profile_10",
+              "text": "Reporting back — made it tonight, great tip.",
+              "relativeMinutesAgo": 125356,
+              "likeCount": 3
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_18_04",
+          "profileID": "seed_profile_37",
+          "text": "Tried this recipe with boneless thighs instead and it worked great.",
+          "relativeMinutesAgo": 125044,
+          "likeCount": 6,
+          "replies": [
+            {
+              "id": "seed_reply_18_04_00",
+              "profileID": "seed_profile_09",
+              "text": "I add chili flakes, game changer.",
+              "relativeMinutesAgo": 122867,
+              "likeCount": 1
+            }
+          ]
+        },
+        {
+          "id": "seed_comment_18_01",
+          "profileID": "seed_profile_04",
+          "text": "Can confirm, this recipe is a banger.",
+          "relativeMinutesAgo": 122974,
+          "likeCount": 7,
+          "replies": [
+            {
               "id": "seed_reply_18_01_00",
-              "profileID": "seed_profile_34",
-              "text": "Use whatever you have — it's flexible.",
-              "relativeMinutesAgo": 324,
+              "profileID": "seed_profile_28",
+              "text": "Yes exactly this!",
+              "relativeMinutesAgo": 117886,
+              "likeCount": 4
+            },
+            {
+              "id": "seed_reply_18_01_02",
+              "profileID": "seed_profile_37",
+              "text": "Oh interesting, I didn't try that.",
+              "relativeMinutesAgo": 117849,
               "likeCount": 2
             },
             {
               "id": "seed_reply_18_01_01",
-              "profileID": "seed_profile_23",
-              "text": "Good question, I'd love to know.",
-              "relativeMinutesAgo": 315,
-              "likeCount": 3
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_18_00",
-          "profileID": "seed_profile_05",
-          "text": "Can you recommend a substitute for the main protein? Trying to do vegetarian.",
-          "relativeMinutesAgo": 25,
-          "likeCount": 6,
-          "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_09",
-      "profileID": "seed_profile_07",
-      "recipeID": "d4e5f6a7-b8c9-0123-defa-234567890009",
-      "recipeName": "Dim Sum Har Gow",
-      "cuisine": "Chinese",
-      "caption": "Rainy Tuesday, needed comfort. Dim Sum Har Gow delivered.",
-      "fireCount": 35,
-      "heartCount": 5,
-      "chefCount": 4,
-      "shareCount": 2,
-      "repostCount": 1,
-      "relativeHoursAgo": 8,
-      "comments": [
-        {
-          "id": "seed_comment_09_01",
-          "profileID": "seed_profile_17",
-          "text": "How did you get the sauce that thick? Mine came out runny.",
-          "relativeMinutesAgo": 180,
-          "likeCount": 11,
-          "replies": [
-            {
-              "id": "seed_reply_09_01_00",
-              "profileID": "seed_profile_07",
-              "text": "Agreed, the recipe is forgiving like that.",
-              "relativeMinutesAgo": 123,
-              "likeCount": 5
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_09_02",
-          "profileID": "seed_profile_33",
-          "text": "Any tips for a first-timer? Looks intimidating but I want to try.",
-          "relativeMinutesAgo": 180,
-          "likeCount": 0,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_09_03",
-          "profileID": "seed_profile_32",
-          "text": "Okay okay I'm making this tomorrow.",
-          "relativeMinutesAgo": 180,
-          "likeCount": 2,
-          "replies": [
-            {
-              "id": "seed_reply_09_03_00",
-              "profileID": "seed_profile_19",
-              "text": "Good question, I'd love to know.",
-              "relativeMinutesAgo": 122,
-              "likeCount": 0
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_09_00",
-          "profileID": "seed_profile_14",
-          "text": "This looks restaurant quality. Not kidding.",
-          "relativeMinutesAgo": 40,
-          "likeCount": 0,
-          "replies": [
-            {
-              "id": "seed_reply_09_00_01",
-              "profileID": "seed_profile_02",
-              "text": "You'll love it. Low effort big reward.",
-              "relativeMinutesAgo": 23,
-              "likeCount": 1
-            },
-            {
-              "id": "seed_reply_09_00_00",
-              "profileID": "seed_profile_18",
-              "text": "Yes exactly this!",
-              "relativeMinutesAgo": 18,
-              "likeCount": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "seed_post_15",
-      "profileID": "seed_profile_25",
-      "recipeID": "recipe_e72ec0ad6036",
-      "recipeName": "Sauerbraten Beef",
-      "cuisine": "German",
-      "caption": "Sauerbraten Beef in under an hour. Weekday win.",
-      "fireCount": 5,
-      "heartCount": 2,
-      "chefCount": 0,
-      "shareCount": 0,
-      "repostCount": 1,
-      "relativeHoursAgo": 8,
-      "comments": [
-        {
-          "id": "seed_comment_15_04",
-          "profileID": "seed_profile_08",
-          "text": "Trying this tonight — wish me luck 🙏",
-          "relativeMinutesAgo": 1080,
-          "likeCount": 0,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_15_03",
-          "profileID": "seed_profile_28",
-          "text": "Unreal. What cookware did you use?",
-          "relativeMinutesAgo": 720,
-          "likeCount": 0,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_15_01",
-          "profileID": "seed_profile_01",
-          "text": "The color on this is perfect. How long did it take you?",
-          "relativeMinutesAgo": 120,
-          "likeCount": 0,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_15_02",
-          "profileID": "seed_profile_05",
-          "text": "Made this last week too — did you use fresh or dried herbs?",
-          "relativeMinutesAgo": 55,
-          "likeCount": 3,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_15_00",
-          "profileID": "seed_profile_37",
-          "text": "Can confirm, this recipe is a banger.",
-          "relativeMinutesAgo": 18,
-          "likeCount": 0,
-          "replies": [
-            {
-              "id": "seed_reply_15_00_00",
-              "profileID": "seed_profile_13",
-              "text": "Good question, I'd love to know.",
-              "relativeMinutesAgo": 7,
-              "likeCount": 3
-            },
-            {
-              "id": "seed_reply_15_00_01",
-              "profileID": "seed_profile_29",
-              "text": "Totally — that was my experience too.",
-              "relativeMinutesAgo": 4,
-              "likeCount": 2
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_15_05",
-          "profileID": "seed_profile_30",
-          "text": "Tried this last month — so underrated of a recipe.",
-          "relativeMinutesAgo": 18,
-          "likeCount": 7,
-          "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_17",
-      "profileID": "seed_profile_34",
-      "recipeID": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
-      "recipeName": "Oyakodon",
-      "cuisine": "Japanese",
-      "caption": "Best thing I've made all month: Oyakodon.",
-      "fireCount": 15,
-      "heartCount": 4,
-      "chefCount": 3,
-      "shareCount": 2,
-      "repostCount": 1,
-      "relativeHoursAgo": 8,
-      "comments": [
-        {
-          "id": "seed_comment_17_01",
-          "profileID": "seed_profile_05",
-          "text": "Love seeing real home cooks post their wins. Keep it up.",
-          "relativeMinutesAgo": 360,
-          "likeCount": 6,
-          "replies": [
-            {
-              "id": "seed_reply_17_01_00",
-              "profileID": "seed_profile_21",
-              "text": "Haha same, the first time I burnt mine 😅",
-              "relativeMinutesAgo": 346,
-              "likeCount": 2
-            },
-            {
-              "id": "seed_reply_17_01_01",
-              "profileID": "seed_profile_12",
-              "text": "Lower heat is the key for sure.",
-              "relativeMinutesAgo": 343,
-              "likeCount": 2
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_17_02",
-          "profileID": "seed_profile_17",
-          "text": "The kind of dinner that makes the whole week feel better.",
-          "relativeMinutesAgo": 240,
-          "likeCount": 11,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_17_00",
-          "profileID": "seed_profile_15",
-          "text": "Weeknight or weekend cook? Trying to figure out when to plan it.",
-          "relativeMinutesAgo": 25,
-          "likeCount": 12,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_17_03",
-          "profileID": "seed_profile_28",
-          "text": "Can confirm, this recipe is a banger.",
-          "relativeMinutesAgo": 5,
-          "likeCount": 8,
-          "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_20",
-      "profileID": "seed_profile_31",
-      "recipeID": "a7b8c9d0-e1f2-3456-abcd-567890000032",
-      "recipeName": "Khanom Buang",
-      "cuisine": "Thai",
-      "caption": "Rainy Tuesday, needed comfort. Khanom Buang delivered.",
-      "fireCount": 55,
-      "heartCount": 1,
-      "chefCount": 9,
-      "shareCount": 4,
-      "repostCount": 3,
-      "relativeHoursAgo": 8,
-      "comments": [
-        {
-          "id": "seed_comment_20_00",
-          "profileID": "seed_profile_28",
-          "text": "The color on this is perfect. How long did it take you?",
-          "relativeMinutesAgo": 1080,
-          "likeCount": 7,
-          "replies": [
-            {
-              "id": "seed_reply_20_00_00",
-              "profileID": "seed_profile_25",
-              "text": "Haha same, the first time I burnt mine 😅",
-              "relativeMinutesAgo": 1075,
-              "likeCount": 4
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_20_04",
-          "profileID": "seed_profile_16",
-          "text": "Saving this for Sunday.",
-          "relativeMinutesAgo": 240,
-          "likeCount": 11,
-          "replies": [
-            {
-              "id": "seed_reply_20_04_00",
-              "profileID": "seed_profile_13",
-              "text": "Totally — that was my experience too.",
-              "relativeMinutesAgo": 197,
-              "likeCount": 0
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_20_03",
-          "profileID": "seed_profile_03",
-          "text": "The color on this is perfect. How long did it take you?",
-          "relativeMinutesAgo": 90,
-          "likeCount": 4,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_20_01",
-          "profileID": "seed_profile_21",
-          "text": "Can you recommend a substitute for the main protein? Trying to do vegetarian.",
-          "relativeMinutesAgo": 18,
-          "likeCount": 2,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_20_02",
-          "profileID": "seed_profile_11",
-          "text": "Any tips for a first-timer? Looks intimidating but I want to try.",
-          "relativeMinutesAgo": 10,
-          "likeCount": 3,
-          "replies": [
-            {
-              "id": "seed_reply_20_02_01",
-              "profileID": "seed_profile_15",
-              "text": "Haha same, the first time I burnt mine 😅",
-              "relativeMinutesAgo": 2,
-              "likeCount": 2
-            },
-            {
-              "id": "seed_reply_20_02_00",
-              "profileID": "seed_profile_39",
-              "text": "Lower heat is the key for sure.",
-              "relativeMinutesAgo": 1,
-              "likeCount": 3
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "seed_post_22",
-      "profileID": "seed_profile_11",
-      "recipeID": "recipe_26f00bcf8d9a",
-      "recipeName": "Cocinado a la Vasca",
-      "cuisine": "Spanish",
-      "caption": "First recipe I've ever cooked without constantly checking the instructions. Progress!",
-      "fireCount": 18,
-      "heartCount": 8,
-      "chefCount": 2,
-      "shareCount": 1,
-      "repostCount": 1,
-      "relativeHoursAgo": 8,
-      "comments": [
-        {
-          "id": "seed_comment_22_01",
-          "profileID": "seed_profile_31",
-          "text": "The kind of dinner that makes the whole week feel better.",
-          "relativeMinutesAgo": 360,
-          "likeCount": 6,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_22_03",
-          "profileID": "seed_profile_27",
-          "text": "Heart eyes emoji on the plating.",
-          "relativeMinutesAgo": 120,
-          "likeCount": 6,
-          "replies": [
-            {
-              "id": "seed_reply_22_03_00",
-              "profileID": "seed_profile_23",
-              "text": "Lower heat is the key for sure.",
-              "relativeMinutesAgo": 116,
-              "likeCount": 1
-            },
-            {
-              "id": "seed_reply_22_03_02",
-              "profileID": "seed_profile_29",
-              "text": "Double the sauce, trust me.",
-              "relativeMinutesAgo": 101,
-              "likeCount": 3
-            },
-            {
-              "id": "seed_reply_22_03_01",
-              "profileID": "seed_profile_32",
-              "text": "Totally — that was my experience too.",
-              "relativeMinutesAgo": 84,
-              "likeCount": 1
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_22_00",
-          "profileID": "seed_profile_05",
-          "text": "This is making me regret what I'm eating right now.",
-          "relativeMinutesAgo": 55,
-          "likeCount": 10,
-          "replies": [
-            {
-              "id": "seed_reply_22_00_00",
-              "profileID": "seed_profile_22",
-              "text": "Reporting back — made it tonight, great tip.",
-              "relativeMinutesAgo": 10,
-              "likeCount": 3
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_22_04",
-          "profileID": "seed_profile_22",
-          "text": "This is my new goal. Mine never looks this good.",
-          "relativeMinutesAgo": 10,
-          "likeCount": 0,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_22_02",
-          "profileID": "seed_profile_23",
-          "text": "Added to my cookbook. Making this weekend.",
-          "relativeMinutesAgo": 5,
-          "likeCount": 7,
-          "replies": [
-            {
-              "id": "seed_reply_22_02_01",
-              "profileID": "seed_profile_07",
-              "text": "I add chili flakes, game changer.",
-              "relativeMinutesAgo": 4,
-              "likeCount": 5
-            },
-            {
-              "id": "seed_reply_22_02_00",
               "profileID": "seed_profile_20",
-              "text": "Lower heat is the key for sure.",
-              "relativeMinutesAgo": 1,
-              "likeCount": 4
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "seed_post_02",
-      "profileID": "seed_profile_10",
-      "recipeID": "a1b2c3d4-e5f6-7890-abcd-ef1234567826",
-      "recipeName": "Brodetto di Pesce",
-      "cuisine": "Italian",
-      "caption": "Bit ambitious for a Tuesday but Brodetto di Pesce happened.",
-      "fireCount": 35,
-      "heartCount": 8,
-      "chefCount": 2,
-      "shareCount": 3,
-      "repostCount": 3,
-      "relativeHoursAgo": 14,
-      "comments": [
-        {
-          "id": "seed_comment_02_03",
-          "profileID": "seed_profile_03",
-          "text": "What temperature did you cook it at?",
-          "relativeMinutesAgo": 720,
-          "likeCount": 10,
-          "replies": [
-            {
-              "id": "seed_reply_02_03_00",
-              "profileID": "seed_profile_25",
-              "text": "Reporting back — made it tonight, great tip.",
-              "relativeMinutesAgo": 681,
-              "likeCount": 3
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_02_02",
-          "profileID": "seed_profile_21",
-          "text": "Saving this for Sunday.",
-          "relativeMinutesAgo": 480,
-          "likeCount": 9,
-          "replies": [
-            {
-              "id": "seed_reply_02_02_02",
-              "profileID": "seed_profile_14",
-              "text": "I add chili flakes, game changer.",
-              "relativeMinutesAgo": 472,
-              "likeCount": 1
-            },
-            {
-              "id": "seed_reply_02_02_00",
-              "profileID": "seed_profile_26",
-              "text": "Same! I was surprised how fast it came together.",
-              "relativeMinutesAgo": 447,
-              "likeCount": 3
-            },
-            {
-              "id": "seed_reply_02_02_01",
-              "profileID": "seed_profile_24",
               "text": "Agreed, the recipe is forgiving like that.",
-              "relativeMinutesAgo": 431,
-              "likeCount": 0
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_02_01",
-          "profileID": "seed_profile_15",
-          "text": "Mouth is watering. Seriously.",
-          "relativeMinutesAgo": 40,
-          "likeCount": 1,
-          "replies": [
-            {
-              "id": "seed_reply_02_01_01",
-              "profileID": "seed_profile_13",
-              "text": "Totally — that was my experience too.",
-              "relativeMinutesAgo": 31,
-              "likeCount": 1
-            },
-            {
-              "id": "seed_reply_02_01_00",
-              "profileID": "seed_profile_21",
-              "text": "Reporting back — made it tonight, great tip.",
-              "relativeMinutesAgo": 10,
-              "likeCount": 1
-            },
-            {
-              "id": "seed_reply_02_01_02",
-              "profileID": "seed_profile_32",
-              "text": "Use whatever you have — it's flexible.",
-              "relativeMinutesAgo": 4,
-              "likeCount": 4
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_02_00",
-          "profileID": "seed_profile_36",
-          "text": "Had this at a restaurant once and never knew you could make it at home. Game changer.",
-          "relativeMinutesAgo": 25,
-          "likeCount": 0,
-          "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_06",
-      "profileID": "seed_profile_25",
-      "recipeID": "b8c9d0e1-f2a3-4567-bcde-678900000005",
-      "recipeName": "Spanakopita",
-      "cuisine": "Mediterranean",
-      "caption": "Spanakopita in under an hour. Weekday win.",
-      "fireCount": 10,
-      "heartCount": 1,
-      "chefCount": 0,
-      "shareCount": 0,
-      "repostCount": 0,
-      "relativeHoursAgo": 14,
-      "comments": [
-        {
-          "id": "seed_comment_06_03",
-          "profileID": "seed_profile_11",
-          "text": "Do you prep the ingredients the night before or same day?",
-          "relativeMinutesAgo": 720,
-          "likeCount": 12,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_06_04",
-          "profileID": "seed_profile_17",
-          "text": "The kind of dinner that makes the whole week feel better.",
-          "relativeMinutesAgo": 480,
-          "likeCount": 11,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_06_05",
-          "profileID": "seed_profile_30",
-          "text": "Unreal. What cookware did you use?",
-          "relativeMinutesAgo": 360,
-          "likeCount": 11,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_06_02",
-          "profileID": "seed_profile_28",
-          "text": "Mouth is watering. Seriously.",
-          "relativeMinutesAgo": 90,
-          "likeCount": 0,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_06_00",
-          "profileID": "seed_profile_29",
-          "text": "Can I use canned instead of fresh? Pressed for time this week.",
-          "relativeMinutesAgo": 25,
-          "likeCount": 1,
-          "replies": [
-            {
-              "id": "seed_reply_06_00_00",
-              "profileID": "seed_profile_06",
-              "text": "I add chili flakes, game changer.",
-              "relativeMinutesAgo": 24,
-              "likeCount": 0
-            },
-            {
-              "id": "seed_reply_06_00_02",
-              "profileID": "seed_profile_35",
-              "text": "Same! I was surprised how fast it came together.",
-              "relativeMinutesAgo": 11,
-              "likeCount": 3
-            },
-            {
-              "id": "seed_reply_06_00_01",
-              "profileID": "seed_profile_03",
-              "text": "Double the sauce, trust me.",
-              "relativeMinutesAgo": 1,
+              "relativeMinutesAgo": 116911,
               "likeCount": 1
             }
           ]
         },
         {
-          "id": "seed_comment_06_01",
-          "profileID": "seed_profile_08",
-          "text": "Saving this for Sunday.",
-          "relativeMinutesAgo": 25,
-          "likeCount": 6,
-          "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_08",
-      "profileID": "seed_profile_16",
-      "recipeID": "recipe_b6ec7d021307",
-      "recipeName": "Bastani Ice Cream",
-      "cuisine": "Middle Eastern",
-      "caption": "Bastani Ice Cream for Sunday dinner. House smells incredible.",
-      "fireCount": 28,
-      "heartCount": 12,
-      "chefCount": 5,
-      "shareCount": 1,
-      "repostCount": 1,
-      "relativeHoursAgo": 14,
-      "comments": [
-        {
-          "id": "seed_comment_08_04",
-          "profileID": "seed_profile_04",
-          "text": "That plating is chef-level honestly.",
-          "relativeMinutesAgo": 360,
-          "likeCount": 1,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_08_02",
-          "profileID": "seed_profile_30",
-          "text": "Tried this recipe with boneless thighs instead and it worked great.",
-          "relativeMinutesAgo": 40,
-          "likeCount": 2,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_08_03",
-          "profileID": "seed_profile_21",
-          "text": "Can you recommend a substitute for the main protein? Trying to do vegetarian.",
-          "relativeMinutesAgo": 25,
-          "likeCount": 5,
-          "replies": [
-            {
-              "id": "seed_reply_08_03_00",
-              "profileID": "seed_profile_35",
-              "text": "Thanks! Took me a few tries to get there.",
-              "relativeMinutesAgo": 4,
-              "likeCount": 4
-            },
-            {
-              "id": "seed_reply_08_03_01",
-              "profileID": "seed_profile_19",
-              "text": "Yes exactly this!",
-              "relativeMinutesAgo": 3,
-              "likeCount": 4
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_08_01",
-          "profileID": "seed_profile_20",
-          "text": "I never comment on these but I had to — this looks amazing.",
-          "relativeMinutesAgo": 10,
-          "likeCount": 1,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_08_00",
-          "profileID": "seed_profile_08",
-          "text": "Tried this last month — so underrated of a recipe.",
-          "relativeMinutesAgo": 5,
-          "likeCount": 7,
-          "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_11",
-      "profileID": "seed_profile_02",
-      "recipeID": "recipe_9b5ae298fa9b",
-      "recipeName": "Lahmacun Turkish Pizza",
-      "cuisine": "Middle Eastern",
-      "caption": "First recipe I've ever cooked without constantly checking the instructions. Progress!",
-      "fireCount": 7,
-      "heartCount": 1,
-      "chefCount": 1,
-      "shareCount": 1,
-      "repostCount": 1,
-      "relativeHoursAgo": 14,
-      "comments": [
-        {
-          "id": "seed_comment_11_01",
-          "profileID": "seed_profile_01",
-          "text": "Any tips for a first-timer? Looks intimidating but I want to try.",
-          "relativeMinutesAgo": 360,
-          "likeCount": 8,
-          "replies": [
-            {
-              "id": "seed_reply_11_01_00",
-              "profileID": "seed_profile_08",
-              "text": "Double the sauce, trust me.",
-              "relativeMinutesAgo": 343,
-              "likeCount": 1
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_11_00",
-          "profileID": "seed_profile_15",
-          "text": "Had this at a restaurant once and never knew you could make it at home. Game changer.",
-          "relativeMinutesAgo": 90,
-          "likeCount": 5,
-          "replies": [
-            {
-              "id": "seed_reply_11_00_00",
-              "profileID": "seed_profile_18",
-              "text": "Good question, I'd love to know.",
-              "relativeMinutesAgo": 48,
-              "likeCount": 4
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_11_02",
-          "profileID": "seed_profile_13",
-          "text": "Unreal. What cookware did you use?",
-          "relativeMinutesAgo": 40,
-          "likeCount": 0,
-          "replies": [
-            {
-              "id": "seed_reply_11_02_01",
-              "profileID": "seed_profile_21",
-              "text": "Agreed, the recipe is forgiving like that.",
-              "relativeMinutesAgo": 15,
-              "likeCount": 4
-            },
-            {
-              "id": "seed_reply_11_02_00",
-              "profileID": "seed_profile_23",
-              "text": "Reporting back — made it tonight, great tip.",
-              "relativeMinutesAgo": 1,
-              "likeCount": 4
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "seed_post_07",
-      "profileID": "seed_profile_13",
-      "recipeID": "e5f6a7b8-c9d0-1234-efab-345678900015",
-      "recipeName": "Lamb Vindaloo",
-      "cuisine": "Indian",
-      "caption": "Second attempt at Lamb Vindaloo and I'm finally happy with it. The trick was lower heat and more patience.",
-      "fireCount": 22,
-      "heartCount": 9,
-      "chefCount": 0,
-      "shareCount": 2,
-      "repostCount": 0,
-      "relativeHoursAgo": 22,
-      "comments": [
-        {
-          "id": "seed_comment_07_01",
+          "id": "seed_comment_18_03",
           "profileID": "seed_profile_31",
-          "text": "What temperature did you cook it at?",
-          "relativeMinutesAgo": 240,
-          "likeCount": 9,
+          "text": "Any tips for a first-timer? Looks intimidating but I want to try.",
+          "relativeMinutesAgo": 122815,
+          "likeCount": 4,
           "replies": [
             {
-              "id": "seed_reply_07_01_00",
-              "profileID": "seed_profile_26",
+              "id": "seed_reply_18_03_00",
+              "profileID": "seed_profile_18",
               "text": "You'll love it. Low effort big reward.",
-              "relativeMinutesAgo": 202,
-              "likeCount": 4
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_07_00",
-          "profileID": "seed_profile_38",
-          "text": "Trying this tonight — wish me luck 🙏",
-          "relativeMinutesAgo": 180,
-          "likeCount": 8,
-          "replies": [
-            {
-              "id": "seed_reply_07_00_00",
-              "profileID": "seed_profile_05",
-              "text": "Thanks! Took me a few tries to get there.",
-              "relativeMinutesAgo": 175,
-              "likeCount": 5
-            },
-            {
-              "id": "seed_reply_07_00_01",
-              "profileID": "seed_profile_11",
-              "text": "I add chili flakes, game changer.",
-              "relativeMinutesAgo": 164,
-              "likeCount": 3
-            },
-            {
-              "id": "seed_reply_07_00_02",
-              "profileID": "seed_profile_04",
-              "text": "Agreed, the recipe is forgiving like that.",
-              "relativeMinutesAgo": 123,
-              "likeCount": 4
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "seed_post_14",
-      "profileID": "seed_profile_03",
-      "recipeID": "c3d4e5f6-a7b8-9012-cdef-123456789026",
-      "recipeName": "Quesabirria Tacos",
-      "cuisine": "Mexican",
-      "caption": "Bit ambitious for a Tuesday but Quesabirria Tacos happened.",
-      "fireCount": 7,
-      "heartCount": 1,
-      "chefCount": 1,
-      "shareCount": 0,
-      "repostCount": 1,
-      "relativeHoursAgo": 22,
-      "comments": [
-        {
-          "id": "seed_comment_14_02",
-          "profileID": "seed_profile_29",
-          "text": "Did this take much prep time?",
-          "relativeMinutesAgo": 55,
-          "likeCount": 8,
-          "replies": [
-            {
-              "id": "seed_reply_14_02_00",
-              "profileID": "seed_profile_14",
-              "text": "Reporting back — made it tonight, great tip.",
-              "relativeMinutesAgo": 10,
+              "relativeMinutesAgo": 122231,
               "likeCount": 1
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_14_01",
-          "profileID": "seed_profile_21",
-          "text": "Beautiful. What side did you serve it with?",
-          "relativeMinutesAgo": 40,
-          "likeCount": 12,
-          "replies": [
-            {
-              "id": "seed_reply_14_01_01",
-              "profileID": "seed_profile_34",
-              "text": "Haha same, the first time I burnt mine 😅",
-              "relativeMinutesAgo": 35,
-              "likeCount": 5
             },
             {
-              "id": "seed_reply_14_01_00",
-              "profileID": "seed_profile_17",
-              "text": "You'll love it. Low effort big reward.",
-              "relativeMinutesAgo": 24,
-              "likeCount": 2
-            },
-            {
-              "id": "seed_reply_14_01_02",
-              "profileID": "seed_profile_32",
-              "text": "Totally — that was my experience too.",
-              "relativeMinutesAgo": 24,
-              "likeCount": 2
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_14_05",
-          "profileID": "seed_profile_37",
-          "text": "Instantly regretting my takeout decision tonight.",
-          "relativeMinutesAgo": 40,
-          "likeCount": 6,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_14_00",
-          "profileID": "seed_profile_36",
-          "text": "This looks restaurant quality. Not kidding.",
-          "relativeMinutesAgo": 18,
-          "likeCount": 11,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_14_03",
-          "profileID": "seed_profile_33",
-          "text": "Can I use canned instead of fresh? Pressed for time this week.",
-          "relativeMinutesAgo": 10,
-          "likeCount": 6,
-          "replies": [
-            {
-              "id": "seed_reply_14_03_00",
+              "id": "seed_reply_18_03_01",
               "profileID": "seed_profile_29",
-              "text": "Oh interesting, I didn't try that.",
-              "relativeMinutesAgo": 3,
-              "likeCount": 3
-            },
-            {
-              "id": "seed_reply_14_03_01",
-              "profileID": "seed_profile_26",
-              "text": "Double the sauce, trust me.",
-              "relativeMinutesAgo": 1,
+              "text": "Lower heat is the key for sure.",
+              "relativeMinutesAgo": 120647,
               "likeCount": 5
-            },
-            {
-              "id": "seed_reply_14_03_02",
-              "profileID": "seed_profile_03",
-              "text": "Yes exactly this!",
-              "relativeMinutesAgo": 1,
-              "likeCount": 3
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_14_04",
-          "profileID": "seed_profile_28",
-          "text": "Looks like it belongs in a restaurant. Well done.",
-          "relativeMinutesAgo": 5,
-          "likeCount": 5,
-          "replies": [
-            {
-              "id": "seed_reply_14_04_01",
-              "profileID": "seed_profile_35",
-              "text": "Double the sauce, trust me.",
-              "relativeMinutesAgo": 3,
-              "likeCount": 3
-            },
-            {
-              "id": "seed_reply_14_04_00",
-              "profileID": "seed_profile_26",
-              "text": "Use whatever you have — it's flexible.",
-              "relativeMinutesAgo": 1,
-              "likeCount": 4
             }
           ]
         }
@@ -1464,631 +2076,71 @@
     },
     {
       "id": "seed_post_24",
-      "profileID": "seed_profile_17",
+      "profileID": "seed_profile_29",
       "recipeID": "a1b2c3d4-e5f6-7890-abcd-ef1234567828",
       "recipeName": "Cannelloni al Forno",
       "cuisine": "Italian",
-      "caption": "Made Cannelloni al Forno for the first time tonight. Took me way longer than I expected but WORTH IT.",
-      "fireCount": 8,
-      "heartCount": 3,
+      "caption": "Tried Cannelloni al Forno with a few substitutions and it still came out amazing.",
+      "fireCount": 28,
+      "heartCount": 9,
       "chefCount": 2,
-      "shareCount": 1,
-      "repostCount": 0,
-      "relativeHoursAgo": 22,
+      "shareCount": 0,
+      "repostCount": 1,
+      "relativeMinutesAgo": 214508,
       "comments": [
         {
           "id": "seed_comment_24_00",
-          "profileID": "seed_profile_35",
-          "text": "Made this last week too — did you use fresh or dried herbs?",
-          "relativeMinutesAgo": 720,
-          "likeCount": 8,
-          "replies": [
-            {
-              "id": "seed_reply_24_00_00",
-              "profileID": "seed_profile_12",
-              "text": "Thanks! Took me a few tries to get there.",
-              "relativeMinutesAgo": 695,
-              "likeCount": 1
-            },
-            {
-              "id": "seed_reply_24_00_01",
-              "profileID": "seed_profile_15",
-              "text": "I add chili flakes, game changer.",
-              "relativeMinutesAgo": 670,
-              "likeCount": 3
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_24_03",
-          "profileID": "seed_profile_22",
-          "text": "How did you get the sauce that thick? Mine came out runny.",
-          "relativeMinutesAgo": 120,
-          "likeCount": 0,
-          "replies": [
-            {
-              "id": "seed_reply_24_03_00",
-              "profileID": "seed_profile_21",
-              "text": "Agreed, the recipe is forgiving like that.",
-              "relativeMinutesAgo": 86,
-              "likeCount": 3
-            },
-            {
-              "id": "seed_reply_24_03_01",
-              "profileID": "seed_profile_06",
-              "text": "Yes exactly this!",
-              "relativeMinutesAgo": 73,
-              "likeCount": 1
-            },
-            {
-              "id": "seed_reply_24_03_02",
-              "profileID": "seed_profile_29",
-              "text": "Reporting back — made it tonight, great tip.",
-              "relativeMinutesAgo": 64,
-              "likeCount": 5
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_24_02",
-          "profileID": "seed_profile_23",
-          "text": "How did you get the sauce that thick? Mine came out runny.",
-          "relativeMinutesAgo": 90,
-          "likeCount": 10,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_24_01",
-          "profileID": "seed_profile_31",
-          "text": "Instantly regretting my takeout decision tonight.",
-          "relativeMinutesAgo": 55,
-          "likeCount": 11,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_24_04",
-          "profileID": "seed_profile_36",
-          "text": "Mouth is watering. Seriously.",
-          "relativeMinutesAgo": 10,
-          "likeCount": 7,
-          "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_10",
-      "profileID": "seed_profile_15",
-      "recipeID": "recipe_43bb104e5c3b",
-      "recipeName": "Bangers and Mash",
-      "cuisine": "British",
-      "caption": "Meal plan said Bangers and Mash. Meal plan was right.",
-      "fireCount": 4,
-      "heartCount": 2,
-      "chefCount": 2,
-      "shareCount": 1,
-      "repostCount": 0,
-      "relativeHoursAgo": 30,
-      "comments": [
-        {
-          "id": "seed_comment_10_01",
-          "profileID": "seed_profile_11",
-          "text": "Trying this tonight — wish me luck 🙏",
-          "relativeMinutesAgo": 720,
+          "profileID": "seed_profile_27",
+          "text": "Did you follow the recipe exactly or change anything?",
+          "relativeMinutesAgo": 212876,
           "likeCount": 6,
           "replies": []
         },
         {
-          "id": "seed_comment_10_02",
-          "profileID": "seed_profile_27",
-          "text": "Did you follow the recipe exactly or change anything?",
-          "relativeMinutesAgo": 40,
-          "likeCount": 2,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_10_00",
-          "profileID": "seed_profile_10",
-          "text": "Beautiful. What side did you serve it with?",
-          "relativeMinutesAgo": 5,
-          "likeCount": 2,
-          "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_12",
-      "profileID": "seed_profile_02",
-      "recipeID": "b79a649d-c71d-4ddf-b361-2e821563b02e",
-      "recipeName": "Lamb Tagine",
-      "cuisine": "Moroccan",
-      "caption": "Tried the Moroccan cuisine filter and Lamb Tagine jumped out. So glad I made it.",
-      "fireCount": 12,
-      "heartCount": 1,
-      "chefCount": 1,
-      "shareCount": 1,
-      "repostCount": 1,
-      "relativeHoursAgo": 30,
-      "comments": [
-        {
-          "id": "seed_comment_12_00",
-          "profileID": "seed_profile_22",
-          "text": "Can you recommend a substitute for the main protein? Trying to do vegetarian.",
-          "relativeMinutesAgo": 360,
-          "likeCount": 1,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_12_01",
-          "profileID": "seed_profile_21",
-          "text": "I made this once and burnt it. You clearly didn't. Props.",
-          "relativeMinutesAgo": 180,
-          "likeCount": 4,
-          "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_13",
-      "profileID": "seed_profile_18",
-      "recipeID": "recipe_2c9920c0791a",
-      "recipeName": "Ambrosia Custard",
-      "cuisine": "Brazilian",
-      "caption": "Bit ambitious for a Tuesday but Ambrosia Custard happened.",
-      "fireCount": 5,
-      "heartCount": 1,
-      "chefCount": 1,
-      "shareCount": 1,
-      "repostCount": 0,
-      "relativeHoursAgo": 46,
-      "comments": [
-        {
-          "id": "seed_comment_13_03",
-          "profileID": "seed_profile_36",
-          "text": "Can I use canned instead of fresh? Pressed for time this week.",
-          "relativeMinutesAgo": 360,
-          "likeCount": 4,
-          "replies": [
-            {
-              "id": "seed_reply_13_03_00",
-              "profileID": "seed_profile_09",
-              "text": "Yes exactly this!",
-              "relativeMinutesAgo": 357,
-              "likeCount": 1
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_13_05",
-          "profileID": "seed_profile_38",
-          "text": "What temperature did you cook it at?",
-          "relativeMinutesAgo": 360,
-          "likeCount": 11,
-          "replies": [
-            {
-              "id": "seed_reply_13_05_00",
-              "profileID": "seed_profile_27",
-              "text": "Oh interesting, I didn't try that.",
-              "relativeMinutesAgo": 348,
-              "likeCount": 5
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_13_04",
-          "profileID": "seed_profile_00",
-          "text": "How did you get the sauce that thick? Mine came out runny.",
-          "relativeMinutesAgo": 240,
-          "likeCount": 12,
-          "replies": [
-            {
-              "id": "seed_reply_13_04_01",
-              "profileID": "seed_profile_13",
-              "text": "Haha same, the first time I burnt mine 😅",
-              "relativeMinutesAgo": 214,
-              "likeCount": 1
-            },
-            {
-              "id": "seed_reply_13_04_00",
-              "profileID": "seed_profile_37",
-              "text": "Use whatever you have — it's flexible.",
-              "relativeMinutesAgo": 195,
-              "likeCount": 3
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_13_02",
-          "profileID": "seed_profile_26",
-          "text": "Trying this tonight — wish me luck 🙏",
-          "relativeMinutesAgo": 55,
-          "likeCount": 1,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_13_00",
-          "profileID": "seed_profile_37",
-          "text": "Can confirm, this recipe is a banger.",
-          "relativeMinutesAgo": 40,
-          "likeCount": 3,
-          "replies": [
-            {
-              "id": "seed_reply_13_00_02",
-              "profileID": "seed_profile_29",
-              "text": "Lower heat is the key for sure.",
-              "relativeMinutesAgo": 29,
-              "likeCount": 5
-            },
-            {
-              "id": "seed_reply_13_00_00",
-              "profileID": "seed_profile_39",
-              "text": "Haha same, the first time I burnt mine 😅",
-              "relativeMinutesAgo": 11,
-              "likeCount": 5
-            },
-            {
-              "id": "seed_reply_13_00_01",
-              "profileID": "seed_profile_20",
-              "text": "Oh interesting, I didn't try that.",
-              "relativeMinutesAgo": 7,
-              "likeCount": 3
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_13_01",
-          "profileID": "seed_profile_20",
-          "text": "Weeknight or weekend cook? Trying to figure out when to plan it.",
-          "relativeMinutesAgo": 40,
-          "likeCount": 8,
-          "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_23",
-      "profileID": "seed_profile_10",
-      "recipeID": "recipe_e882bbd8c599",
-      "recipeName": "Maultaschen Pasta",
-      "cuisine": "German",
-      "caption": "Tried Maultaschen Pasta with a few substitutions and it still came out amazing.",
-      "fireCount": 18,
-      "heartCount": 1,
-      "chefCount": 4,
-      "shareCount": 3,
-      "repostCount": 0,
-      "relativeHoursAgo": 72,
-      "comments": [
-        {
-          "id": "seed_comment_23_02",
-          "profileID": "seed_profile_09",
-          "text": "Beautiful. What side did you serve it with?",
-          "relativeMinutesAgo": 720,
-          "likeCount": 12,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_23_01",
-          "profileID": "seed_profile_30",
-          "text": "Love seeing real home cooks post their wins. Keep it up.",
-          "relativeMinutesAgo": 480,
-          "likeCount": 2,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_23_00",
-          "profileID": "seed_profile_07",
-          "text": "I never comment on these but I had to — this looks amazing.",
-          "relativeMinutesAgo": 120,
-          "likeCount": 11,
-          "replies": [
-            {
-              "id": "seed_reply_23_00_01",
-              "profileID": "seed_profile_27",
-              "text": "Fresh basil at the end is the move.",
-              "relativeMinutesAgo": 110,
-              "likeCount": 3
-            },
-            {
-              "id": "seed_reply_23_00_00",
-              "profileID": "seed_profile_18",
-              "text": "Haha same, the first time I burnt mine 😅",
-              "relativeMinutesAgo": 104,
-              "likeCount": 3
-            },
-            {
-              "id": "seed_reply_23_00_02",
-              "profileID": "seed_profile_31",
-              "text": "Oh interesting, I didn't try that.",
-              "relativeMinutesAgo": 61,
-              "likeCount": 4
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "seed_post_01",
-      "profileID": "seed_profile_24",
-      "recipeID": "d4e5f6a7-b8c9-0123-defa-234567890019",
-      "recipeName": "Malatang",
-      "cuisine": "Chinese",
-      "caption": "My partner said this was the best thing I've ever cooked. Going into the regular rotation immediately.",
-      "fireCount": 18,
-      "heartCount": 5,
-      "chefCount": 4,
-      "shareCount": 2,
-      "repostCount": 0,
-      "relativeHoursAgo": 96,
-      "comments": [
-        {
-          "id": "seed_comment_01_01",
-          "profileID": "seed_profile_14",
-          "text": "Tried this recipe with boneless thighs instead and it worked great.",
-          "relativeMinutesAgo": 1080,
-          "likeCount": 1,
-          "replies": [
-            {
-              "id": "seed_reply_01_01_01",
-              "profileID": "seed_profile_10",
-              "text": "You'll love it. Low effort big reward.",
-              "relativeMinutesAgo": 1062,
-              "likeCount": 5
-            },
-            {
-              "id": "seed_reply_01_01_00",
-              "profileID": "seed_profile_24",
-              "text": "Good question, I'd love to know.",
-              "relativeMinutesAgo": 1057,
-              "likeCount": 1
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_01_00",
-          "profileID": "seed_profile_02",
-          "text": "Looks like it belongs in a restaurant. Well done.",
-          "relativeMinutesAgo": 720,
-          "likeCount": 4,
-          "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_04",
-      "profileID": "seed_profile_34",
-      "recipeID": "c9d0e1f2-a3b4-5678-cdef-789000000026",
-      "recipeName": "Jeon Haemul",
-      "cuisine": "Korean",
-      "caption": "Best thing I've made all month: Jeon Haemul.",
-      "fireCount": 5,
-      "heartCount": 1,
-      "chefCount": 2,
-      "shareCount": 1,
-      "repostCount": 0,
-      "relativeHoursAgo": 96,
-      "comments": [
-        {
-          "id": "seed_comment_04_01",
-          "profileID": "seed_profile_39",
-          "text": "Looks like it belongs in a restaurant. Well done.",
-          "relativeMinutesAgo": 480,
-          "likeCount": 4,
-          "replies": [
-            {
-              "id": "seed_reply_04_01_01",
-              "profileID": "seed_profile_28",
-              "text": "Oh interesting, I didn't try that.",
-              "relativeMinutesAgo": 475,
-              "likeCount": 2
-            },
-            {
-              "id": "seed_reply_04_01_00",
-              "profileID": "seed_profile_23",
-              "text": "Haha same, the first time I burnt mine 😅",
-              "relativeMinutesAgo": 472,
-              "likeCount": 1
-            },
-            {
-              "id": "seed_reply_04_01_02",
-              "profileID": "seed_profile_33",
-              "text": "Yes exactly this!",
-              "relativeMinutesAgo": 442,
-              "likeCount": 4
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_04_02",
-          "profileID": "seed_profile_27",
-          "text": "Did this take much prep time?",
-          "relativeMinutesAgo": 240,
-          "likeCount": 3,
-          "replies": [
-            {
-              "id": "seed_reply_04_02_00",
-              "profileID": "seed_profile_03",
-              "text": "Double the sauce, trust me.",
-              "relativeMinutesAgo": 237,
-              "likeCount": 2
-            },
-            {
-              "id": "seed_reply_04_02_01",
-              "profileID": "seed_profile_14",
-              "text": "Agreed, the recipe is forgiving like that.",
-              "relativeMinutesAgo": 207,
-              "likeCount": 1
-            },
-            {
-              "id": "seed_reply_04_02_02",
-              "profileID": "seed_profile_04",
-              "text": "Totally — that was my experience too.",
-              "relativeMinutesAgo": 197,
-              "likeCount": 3
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_04_00",
-          "profileID": "seed_profile_33",
-          "text": "Unreal. What cookware did you use?",
-          "relativeMinutesAgo": 180,
-          "likeCount": 12,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_04_03",
-          "profileID": "seed_profile_13",
-          "text": "Tried this last month — so underrated of a recipe.",
-          "relativeMinutesAgo": 180,
-          "likeCount": 2,
-          "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_16",
-      "profileID": "seed_profile_29",
-      "recipeID": "recipe_de2806030107",
-      "recipeName": "Dinich Potato Stew",
-      "cuisine": "Peruvian",
-      "caption": "Tried the Peruvian cuisine filter and Dinich Potato Stew jumped out. So glad I made it.",
-      "fireCount": 8,
-      "heartCount": 3,
-      "chefCount": 0,
-      "shareCount": 0,
-      "repostCount": 0,
-      "relativeHoursAgo": 96,
-      "comments": [
-        {
-          "id": "seed_comment_16_00",
-          "profileID": "seed_profile_06",
-          "text": "Instantly regretting my takeout decision tonight.",
-          "relativeMinutesAgo": 240,
-          "likeCount": 10,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_16_01",
-          "profileID": "seed_profile_38",
-          "text": "Added to my cookbook. Making this weekend.",
-          "relativeMinutesAgo": 90,
-          "likeCount": 11,
-          "replies": [
-            {
-              "id": "seed_reply_16_01_02",
-              "profileID": "seed_profile_19",
-              "text": "Lower heat is the key for sure.",
-              "relativeMinutesAgo": 87,
-              "likeCount": 2
-            },
-            {
-              "id": "seed_reply_16_01_01",
-              "profileID": "seed_profile_06",
-              "text": "Lower heat is the key for sure.",
-              "relativeMinutesAgo": 82,
-              "likeCount": 4
-            },
-            {
-              "id": "seed_reply_16_01_00",
-              "profileID": "seed_profile_15",
-              "text": "I add chili flakes, game changer.",
-              "relativeMinutesAgo": 46,
-              "likeCount": 4
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_16_02",
-          "profileID": "seed_profile_01",
-          "text": "How did you get the sauce that thick? Mine came out runny.",
-          "relativeMinutesAgo": 90,
-          "likeCount": 10,
-          "replies": [
-            {
-              "id": "seed_reply_16_02_01",
-              "profileID": "seed_profile_00",
-              "text": "Reporting back — made it tonight, great tip.",
-              "relativeMinutesAgo": 66,
-              "likeCount": 5
-            },
-            {
-              "id": "seed_reply_16_02_00",
-              "profileID": "seed_profile_22",
-              "text": "I add chili flakes, game changer.",
-              "relativeMinutesAgo": 58,
-              "likeCount": 0
-            },
-            {
-              "id": "seed_reply_16_02_02",
-              "profileID": "seed_profile_27",
-              "text": "Double the sauce, trust me.",
-              "relativeMinutesAgo": 36,
-              "likeCount": 3
-            }
-          ]
-        },
-        {
-          "id": "seed_comment_16_03",
+          "id": "seed_comment_24_03",
           "profileID": "seed_profile_19",
-          "text": "Love seeing real home cooks post their wins. Keep it up.",
-          "relativeMinutesAgo": 90,
-          "likeCount": 2,
+          "text": "Looks like it belongs in a restaurant. Well done.",
+          "relativeMinutesAgo": 212622,
+          "likeCount": 9,
           "replies": []
-        }
-      ]
-    },
-    {
-      "id": "seed_post_19",
-      "profileID": "seed_profile_12",
-      "recipeID": "c3d4e5f6-a7b8-9012-cdef-123456789032",
-      "recipeName": "Atole de Guayaba",
-      "cuisine": "Mexican",
-      "caption": "Proof I can make Mexican food without burning the kitchen down. Atole de Guayaba.",
-      "fireCount": 4,
-      "heartCount": 3,
-      "chefCount": 2,
-      "shareCount": 0,
-      "repostCount": 0,
-      "relativeHoursAgo": 120,
-      "comments": [
+        },
         {
-          "id": "seed_comment_19_01",
-          "profileID": "seed_profile_18",
-          "text": "The color on this is perfect. How long did it take you?",
-          "relativeMinutesAgo": 1080,
-          "likeCount": 3,
+          "id": "seed_comment_24_01",
+          "profileID": "seed_profile_16",
+          "text": "Tried this last month — so underrated of a recipe.",
+          "relativeMinutesAgo": 212564,
+          "likeCount": 6,
+          "replies": []
+        },
+        {
+          "id": "seed_comment_24_02",
+          "profileID": "seed_profile_30",
+          "text": "This is making me regret what I'm eating right now.",
+          "relativeMinutesAgo": 212084,
+          "likeCount": 11,
           "replies": [
             {
-              "id": "seed_reply_19_01_01",
-              "profileID": "seed_profile_20",
-              "text": "Same! I was surprised how fast it came together.",
-              "relativeMinutesAgo": 1062,
-              "likeCount": 0
+              "id": "seed_reply_24_02_00",
+              "profileID": "seed_profile_25",
+              "text": "I add chili flakes, game changer.",
+              "relativeMinutesAgo": 207447,
+              "likeCount": 5
             },
             {
-              "id": "seed_reply_19_01_00",
-              "profileID": "seed_profile_11",
-              "text": "Yes exactly this!",
-              "relativeMinutesAgo": 1034,
-              "likeCount": 4
+              "id": "seed_reply_24_02_02",
+              "profileID": "seed_profile_00",
+              "text": "Use whatever you have — it's flexible.",
+              "relativeMinutesAgo": 207116,
+              "likeCount": 3
+            },
+            {
+              "id": "seed_reply_24_02_01",
+              "profileID": "seed_profile_17",
+              "text": "Use whatever you have — it's flexible.",
+              "relativeMinutesAgo": 205708,
+              "likeCount": 0
             }
           ]
-        },
-        {
-          "id": "seed_comment_19_00",
-          "profileID": "seed_profile_31",
-          "text": "Did you follow the recipe exactly or change anything?",
-          "relativeMinutesAgo": 720,
-          "likeCount": 8,
-          "replies": []
-        },
-        {
-          "id": "seed_comment_19_02",
-          "profileID": "seed_profile_38",
-          "text": "That plating is chef-level honestly.",
-          "relativeMinutesAgo": 180,
-          "likeCount": 4,
-          "replies": []
         }
       ]
     }

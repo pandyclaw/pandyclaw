@@ -191,7 +191,29 @@ for i, recipe in enumerate(sample):
     share_count = random.randint(0, max(1, fire_count // 6))
     repost_count = random.randint(0, max(1, fire_count // 10))
 
-    # Generate 2-6 top-level comments from random other profiles
+    # Pick a post age from a weighted distribution spanning minutes to
+    # months. A real community feed mixes posts from every timescale,
+    # so we bucket them: minutes / hours today / days this week /
+    # weeks / months ago. Percentages sum to 100.
+    bucket = random.choices(
+        population=["minutes", "hours", "days", "weeks", "months"],
+        weights=[15, 25, 30, 20, 10],
+        k=1,
+    )[0]
+    if bucket == "minutes":
+        post_minutes = random.randint(2, 55)
+    elif bucket == "hours":
+        post_minutes = random.randint(60, 1320)            # 1h–22h
+    elif bucket == "days":
+        post_minutes = random.randint(1440, 10080)         # 1d–7d
+    elif bucket == "weeks":
+        post_minutes = random.randint(10080, 60480)        # 1w–6w
+    else:  # months
+        post_minutes = random.randint(60480, 262080)       # 6w–6mo
+
+    # Generate 2-6 top-level comments from random other profiles.
+    # Comments are posted between 1 minute and min(post_minutes-1, ~3 days)
+    # after the post itself so they always look like they happened after.
     num_comments = random.randint(2, 6)
     commenters = random.sample(
         [p for p in profiles if p["id"] != author["id"]],
@@ -199,22 +221,29 @@ for i, recipe in enumerate(sample):
     )
     comments = []
     for j, commenter in enumerate(commenters):
-        comment_minutes = random.choice([5, 10, 18, 25, 40, 55, 90, 120, 180, 240, 360, 480, 720, 1080])
+        # How long after the post was this comment posted? Clamp so we
+        # don't end up with a negative "minutes ago".
+        max_delay = max(1, min(post_minutes - 1, 4320))     # up to ~3 days
+        comment_delay = random.randint(1, max_delay)
+        comment_minutes = post_minutes - comment_delay
         comment_like_count = random.randint(0, 12)
 
-        # 45% chance of having 1-3 replies
+        # 45% chance of having 1-3 replies. Replies can land anywhere
+        # from 1 minute up to 5 days after the parent comment (clamped
+        # so we don't pass "now").
         replies = []
         if random.random() < 0.45:
             num_replies = random.randint(1, 3)
-            # Replies can come from the post author or any other profile
             reply_pool = [p for p in profiles if p["id"] != commenter["id"]]
             repliers = random.sample(reply_pool, k=min(num_replies, len(reply_pool)))
             for k, replier in enumerate(repliers):
+                reply_delay_max = max(1, min(comment_minutes - 1, 7200))  # up to 5 days
+                reply_delay = random.randint(1, reply_delay_max)
                 replies.append({
                     "id": f"seed_reply_{i:02d}_{j:02d}_{k:02d}",
                     "profileID": replier["id"],
                     "text": random.choice(REPLY_POOL),
-                    "relativeMinutesAgo": max(1, comment_minutes - random.randint(1, min(60, comment_minutes))),
+                    "relativeMinutesAgo": max(1, comment_minutes - reply_delay),
                     "likeCount": random.randint(0, 5),
                 })
             # Sort replies oldest-first
@@ -243,12 +272,12 @@ for i, recipe in enumerate(sample):
         "chefCount": chef_count,
         "shareCount": share_count,
         "repostCount": repost_count,
-        "relativeHoursAgo": random.choice([1, 3, 5, 8, 14, 22, 30, 46, 72, 96, 120, 168]),
+        "relativeMinutesAgo": post_minutes,
         "comments": comments,
     })
 
-# Sort posts by most-recent-first so newest seed posts appear at the top
-posts.sort(key=lambda p: p["relativeHoursAgo"])
+# Sort posts newest-first (smallest relativeMinutesAgo at top)
+posts.sort(key=lambda p: p["relativeMinutesAgo"])
 
 # ---------------------------------------------------------------------
 # Write

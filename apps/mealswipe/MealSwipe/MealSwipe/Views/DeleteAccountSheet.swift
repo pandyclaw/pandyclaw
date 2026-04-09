@@ -293,6 +293,9 @@ struct DeleteAccountSheet: View {
             "savedRecipes", "mealPlan", "groceryList", "cookHistory", "swipeCount",
             // Preference engine
             "preferenceEngineState",
+            // Local interactions on bundled seed community content
+            // (reactions, comment likes, reposts, shares, replies)
+            "seedInteractions",
         ]
         for key in keysToClear {
             defaults.removeObject(forKey: key)
