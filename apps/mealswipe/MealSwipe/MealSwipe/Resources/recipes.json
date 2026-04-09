@@ -87,7 +87,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567802",
@@ -179,7 +180,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567803",
@@ -268,7 +270,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567804",
@@ -361,7 +364,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567805",
@@ -452,7 +456,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567806",
@@ -541,7 +546,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567807",
@@ -633,7 +639,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567808",
@@ -725,7 +732,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567809",
@@ -814,7 +822,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567810",
@@ -903,7 +912,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567811",
@@ -996,7 +1006,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567812",
@@ -1086,7 +1097,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567813",
@@ -1176,7 +1188,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567814",
@@ -1266,7 +1279,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567815",
@@ -1356,7 +1370,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567816",
@@ -1445,7 +1460,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567817",
@@ -1536,7 +1552,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567818",
@@ -1625,7 +1642,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567819",
@@ -1716,7 +1734,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567820",
@@ -1807,7 +1826,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567821",
@@ -1895,7 +1915,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567822",
@@ -1985,7 +2006,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567823",
@@ -2076,7 +2098,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567824",
@@ -2164,7 +2187,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567825",
@@ -2252,7 +2276,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567826",
@@ -2348,7 +2373,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567827",
@@ -2437,7 +2463,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567828",
@@ -2526,7 +2553,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567829",
@@ -2619,7 +2647,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567830",
@@ -2708,7 +2737,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567831",
@@ -2798,7 +2828,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567832",
@@ -2886,7 +2917,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
@@ -2977,7 +3009,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678902",
@@ -3067,7 +3100,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678903",
@@ -3160,7 +3194,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678904",
@@ -3252,7 +3287,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678905",
@@ -3344,7 +3380,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678906",
@@ -3436,7 +3473,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678907",
@@ -3528,7 +3566,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678908",
@@ -3621,7 +3660,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678909",
@@ -3714,7 +3754,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678910",
@@ -3804,7 +3845,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678911",
@@ -3896,7 +3938,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678912",
@@ -3987,7 +4030,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678913",
@@ -4080,7 +4124,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678914",
@@ -4172,7 +4217,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678915",
@@ -4260,7 +4306,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678916",
@@ -4351,7 +4398,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678917",
@@ -4439,7 +4487,8 @@
       "unresolved": [
         "tonkatsu pork cutlet"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678918",
@@ -4529,7 +4578,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678919",
@@ -4622,7 +4672,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678920",
@@ -4712,7 +4763,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678921",
@@ -4801,7 +4853,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "snack"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678922",
@@ -4895,7 +4948,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678923",
@@ -4986,7 +5040,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678924",
@@ -5077,7 +5132,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678925",
@@ -5166,7 +5222,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678926",
@@ -5258,7 +5315,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678927",
@@ -5349,7 +5407,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678928",
@@ -5437,7 +5496,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678929",
@@ -5529,7 +5589,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678930",
@@ -5624,7 +5685,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678931",
@@ -5714,7 +5776,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "b2c3d4e5-f6a7-8901-bcde-f12345678932",
@@ -5806,7 +5869,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789001",
@@ -5898,7 +5962,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789002",
@@ -5987,7 +6052,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789003",
@@ -6077,7 +6143,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789004",
@@ -6166,7 +6233,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789005",
@@ -6255,7 +6323,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789006",
@@ -6344,7 +6413,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789007",
@@ -6433,7 +6503,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789008",
@@ -6521,7 +6592,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789009",
@@ -6609,7 +6681,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789010",
@@ -6696,7 +6769,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789011",
@@ -6783,7 +6857,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
@@ -6872,7 +6947,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789013",
@@ -6959,7 +7035,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789014",
@@ -7048,7 +7125,8 @@
       "unresolved": [
         "juiced"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789015",
@@ -7140,7 +7218,8 @@
       "unresolved": [
         "halved"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789016",
@@ -7226,7 +7305,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789017",
@@ -7316,7 +7396,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789018",
@@ -7409,7 +7490,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789019",
@@ -7502,7 +7584,8 @@
       "unresolved": [
         "strips"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789020",
@@ -7593,7 +7676,8 @@
       "unresolved": [
         "juiced"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789021",
@@ -7681,7 +7765,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789022",
@@ -7770,7 +7855,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789023",
@@ -7859,7 +7945,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789024",
@@ -7951,7 +8038,8 @@
       "unresolved": [
         "juiced"
       ]
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789025",
@@ -8040,7 +8128,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789026",
@@ -8129,7 +8218,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789027",
@@ -8217,7 +8307,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789028",
@@ -8312,7 +8403,8 @@
       "unresolved": [
         "juiced"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789029",
@@ -8401,7 +8493,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "side"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789030",
@@ -8489,7 +8582,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789031",
@@ -8577,7 +8671,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c3d4e5f6-a7b8-9012-cdef-123456789032",
@@ -8669,7 +8764,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890001",
@@ -8759,7 +8855,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890002",
@@ -8850,7 +8947,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890003",
@@ -8942,7 +9040,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890004",
@@ -9034,7 +9133,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890005",
@@ -9124,7 +9224,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890006",
@@ -9218,7 +9319,8 @@
       "unresolved": [
         "julienned"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890007",
@@ -9308,7 +9410,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890008",
@@ -9401,7 +9504,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890009",
@@ -9494,7 +9598,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890010",
@@ -9581,7 +9686,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890011",
@@ -9674,7 +9780,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890012",
@@ -9764,7 +9871,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890013",
@@ -9854,7 +9962,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890014",
@@ -9947,7 +10056,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890015",
@@ -10040,7 +10150,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890016",
@@ -10133,7 +10244,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890017",
@@ -10224,7 +10336,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890018",
@@ -10317,7 +10430,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890019",
@@ -10408,7 +10522,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890020",
@@ -10500,7 +10615,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890021",
@@ -10592,7 +10708,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890022",
@@ -10682,7 +10799,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890023",
@@ -10770,7 +10888,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890024",
@@ -10861,7 +10980,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890025",
@@ -10953,7 +11073,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890026",
@@ -11043,7 +11164,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890027",
@@ -11135,7 +11257,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890028",
@@ -11224,7 +11347,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890029",
@@ -11315,7 +11439,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890030",
@@ -11402,7 +11527,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890031",
@@ -11491,7 +11617,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4e5f6a7-b8c9-0123-defa-234567890032",
@@ -11581,7 +11708,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900001",
@@ -11670,7 +11798,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900002",
@@ -11761,7 +11890,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900003",
@@ -11850,7 +11980,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900004",
@@ -11940,7 +12071,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900005",
@@ -12028,7 +12160,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900006",
@@ -12117,7 +12250,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900007",
@@ -12207,7 +12341,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900008",
@@ -12294,7 +12429,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900009",
@@ -12384,7 +12520,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900010",
@@ -12473,7 +12610,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900011",
@@ -12564,7 +12702,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "snack"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900012",
@@ -12652,7 +12791,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900013",
@@ -12741,7 +12881,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900014",
@@ -12829,7 +12970,8 @@
       "unresolved": [
         "sambar powder"
       ]
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900015",
@@ -12921,7 +13063,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900016",
@@ -13008,7 +13151,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900017",
@@ -13102,7 +13246,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900018",
@@ -13192,7 +13337,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "side"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900019",
@@ -13277,7 +13423,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900020",
@@ -13363,7 +13510,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900021",
@@ -13455,7 +13603,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900022",
@@ -13545,7 +13694,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900023",
@@ -13635,7 +13785,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900024",
@@ -13725,7 +13876,8 @@
       "unresolved": [
         "rasam powder"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900025",
@@ -13814,7 +13966,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900026",
@@ -13902,7 +14055,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900027",
@@ -13991,7 +14145,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900028",
@@ -14084,7 +14239,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900029",
@@ -14174,7 +14330,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900030",
@@ -14264,7 +14421,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900031",
@@ -14351,7 +14509,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "e5f6a7b8-c9d0-1234-efab-345678900032",
@@ -14440,7 +14599,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000001",
@@ -14531,7 +14691,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000002",
@@ -14621,7 +14782,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000003",
@@ -14710,7 +14872,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000004",
@@ -14803,7 +14966,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000005",
@@ -14893,7 +15057,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000006",
@@ -14987,7 +15152,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000007",
@@ -15080,7 +15246,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000008",
@@ -15168,7 +15335,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000009",
@@ -15258,7 +15426,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000010",
@@ -15349,7 +15518,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000011",
@@ -15439,7 +15609,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000012",
@@ -15529,7 +15700,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000013",
@@ -15619,7 +15791,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000014",
@@ -15707,7 +15880,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000015",
@@ -15797,7 +15971,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000016",
@@ -15885,7 +16060,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000017",
@@ -15974,7 +16150,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000018",
@@ -16064,7 +16241,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000019",
@@ -16153,7 +16331,8 @@
         "250g each",
         "split lengthwise"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000020",
@@ -16243,7 +16422,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000021",
@@ -16332,7 +16512,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000022",
@@ -16422,7 +16603,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000023",
@@ -16512,7 +16694,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000024",
@@ -16601,7 +16784,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000025",
@@ -16691,7 +16875,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000026",
@@ -16783,7 +16968,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000027",
@@ -16872,7 +17058,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000028",
@@ -16965,7 +17152,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000029",
@@ -17054,7 +17242,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000030",
@@ -17144,7 +17333,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000031",
@@ -17236,7 +17426,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f6a7b8c9-d0e1-2345-fabc-456789000032",
@@ -17326,7 +17517,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000001",
@@ -17417,7 +17609,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000002",
@@ -17508,7 +17701,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000003",
@@ -17599,7 +17793,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000004",
@@ -17689,7 +17884,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000005",
@@ -17781,7 +17977,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000006",
@@ -17871,7 +18068,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000007",
@@ -17962,7 +18160,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000008",
@@ -18057,7 +18256,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000009",
@@ -18145,7 +18345,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000010",
@@ -18236,7 +18437,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000011",
@@ -18329,7 +18531,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000012",
@@ -18421,7 +18624,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000013",
@@ -18514,7 +18718,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000014",
@@ -18606,7 +18811,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000015",
@@ -18700,7 +18906,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000016",
@@ -18788,7 +18995,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000017",
@@ -18878,7 +19086,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000018",
@@ -18970,7 +19179,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000019",
@@ -19058,7 +19268,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000020",
@@ -19150,7 +19361,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000021",
@@ -19239,7 +19451,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000022",
@@ -19333,7 +19546,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000023",
@@ -19423,7 +19637,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000024",
@@ -19515,7 +19730,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000025",
@@ -19607,7 +19823,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000026",
@@ -19701,7 +19918,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000027",
@@ -19797,7 +20015,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000028",
@@ -19887,7 +20106,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000029",
@@ -19983,7 +20203,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000030",
@@ -20072,7 +20293,8 @@
       "unresolved": [
         "sliced"
       ]
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000031",
@@ -20166,7 +20388,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a7b8c9d0-e1f2-3456-abcd-567890000032",
@@ -20252,7 +20475,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000001",
@@ -20340,7 +20564,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000002",
@@ -20427,7 +20652,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000003",
@@ -20517,7 +20743,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000004",
@@ -20604,7 +20831,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000005",
@@ -20695,7 +20923,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000006",
@@ -20784,7 +21013,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000007",
@@ -20873,7 +21103,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000008",
@@ -20959,7 +21190,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000009",
@@ -21051,7 +21283,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000010",
@@ -21142,7 +21375,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000011",
@@ -21235,7 +21469,8 @@
       "unresolved": [
         "halved"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000012",
@@ -21325,7 +21560,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000013",
@@ -21416,7 +21652,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000014",
@@ -21505,7 +21742,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000015",
@@ -21596,7 +21834,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000016",
@@ -21686,7 +21925,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000017",
@@ -21775,7 +22015,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000018",
@@ -21865,7 +22106,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000019",
@@ -21953,7 +22195,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000020",
@@ -22043,7 +22286,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000021",
@@ -22133,7 +22377,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000022",
@@ -22222,7 +22467,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000023",
@@ -22312,7 +22558,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000024",
@@ -22407,7 +22654,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000025",
@@ -22497,7 +22745,8 @@
       "unresolved": [
         "warmed"
       ]
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000026",
@@ -22587,7 +22836,8 @@
       "unresolved": [
         "split open"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000027",
@@ -22677,7 +22927,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000028",
@@ -22767,7 +23018,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000029",
@@ -22856,7 +23108,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000030",
@@ -22947,7 +23200,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000031",
@@ -23036,7 +23290,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b8c9d0e1-f2a3-4567-bcde-678900000032",
@@ -23128,7 +23383,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000001",
@@ -23221,7 +23477,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000002",
@@ -23315,7 +23572,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000003",
@@ -23408,7 +23666,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000004",
@@ -23498,7 +23757,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000005",
@@ -23594,7 +23854,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000006",
@@ -23685,7 +23946,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000007",
@@ -23777,7 +24039,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000008",
@@ -23865,7 +24128,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000009",
@@ -23955,7 +24219,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000010",
@@ -24050,7 +24315,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000011",
@@ -24143,7 +24409,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000012",
@@ -24235,7 +24502,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000013",
@@ -24325,7 +24593,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000014",
@@ -24417,7 +24686,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000015",
@@ -24507,7 +24777,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000016",
@@ -24600,7 +24871,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000017",
@@ -24690,7 +24962,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000018",
@@ -24783,7 +25056,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000019",
@@ -24874,7 +25148,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000020",
@@ -24967,7 +25242,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000021",
@@ -25058,7 +25334,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000022",
@@ -25150,7 +25427,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000023",
@@ -25242,7 +25520,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000024",
@@ -25330,7 +25609,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000025",
@@ -25426,7 +25706,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000026",
@@ -25519,7 +25800,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000027",
@@ -25610,7 +25892,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000028",
@@ -25701,7 +25984,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000029",
@@ -25796,7 +26080,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000030",
@@ -25889,7 +26174,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000031",
@@ -25979,7 +26265,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c9d0e1f2-a3b4-5678-cdef-789000000032",
@@ -26069,7 +26356,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567890",
@@ -26167,7 +26455,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567891",
@@ -26266,7 +26555,8 @@
       "unresolved": [
         "bulb sliced"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567892",
@@ -26360,7 +26650,8 @@
         "diced",
         "sliced"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567893",
@@ -26456,7 +26747,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567894",
@@ -26553,7 +26845,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567895",
@@ -26651,7 +26944,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567896",
@@ -26750,7 +27044,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567897",
@@ -26848,7 +27143,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "brunch"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567898",
@@ -26945,7 +27241,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567899",
@@ -27040,7 +27337,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567900",
@@ -27135,7 +27433,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567901",
@@ -27231,7 +27530,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567902",
@@ -27328,7 +27628,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567903",
@@ -27424,7 +27725,8 @@
       "unresolved": [
         "pod"
       ]
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567904",
@@ -27521,7 +27823,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567905",
@@ -27618,7 +27921,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567906",
@@ -27713,7 +28017,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567907",
@@ -27810,7 +28115,8 @@
       "unresolved": [
         "halved"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567908",
@@ -27905,7 +28211,8 @@
         "steaks",
         "minced"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567909",
@@ -28004,7 +28311,8 @@
       "unresolved": [
         "finely chopped"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567910",
@@ -28103,7 +28411,8 @@
       "unresolved": [
         "thinly sliced"
       ]
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567911",
@@ -28200,7 +28509,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567912",
@@ -28297,7 +28607,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567913",
@@ -28393,7 +28704,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567914",
@@ -28492,7 +28804,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567915",
@@ -28590,7 +28903,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567916",
@@ -28687,7 +29001,8 @@
       "unresolved": [
         "legs"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567917",
@@ -28783,7 +29098,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567918",
@@ -28879,7 +29195,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567919",
@@ -28976,7 +29293,8 @@
       "unresolved": [
         "separated"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567920",
@@ -29074,7 +29392,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567921",
@@ -29171,7 +29490,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "j0k1l2m3-n4o5-6789-jklm-n01234567922",
@@ -29266,7 +29586,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_8112b7dc012f",
@@ -29382,7 +29703,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_2d598cea0fcc",
@@ -29499,7 +29821,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_2b5a2f1ab156",
@@ -29616,7 +29939,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_02a34bcc5516",
@@ -29734,7 +30058,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_3f320363bfad",
@@ -29850,7 +30175,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_13ec02130ce4",
@@ -29969,7 +30295,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_de3ff6fada27",
@@ -30087,7 +30414,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_b53fe929a20e",
@@ -30202,7 +30530,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_dc1e58fdea11",
@@ -30318,7 +30647,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_9849f09f45c1",
@@ -30434,7 +30764,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_c64e31735d4c",
@@ -30552,7 +30883,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_b8c89c0fa8ec",
@@ -30667,7 +30999,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_86f6c5a2001a",
@@ -30785,7 +31118,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d0e03b4b363f",
@@ -30903,7 +31237,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_3a78e3688366",
@@ -31021,7 +31356,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_c08f9b6ba4fe",
@@ -31137,7 +31473,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_6e6d41269686",
@@ -31254,7 +31591,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_9fe64f65fddc",
@@ -31371,7 +31709,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_a3ac18bc157f",
@@ -31489,7 +31828,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_c6e41178eaf0",
@@ -31608,7 +31948,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_968107140496",
@@ -31728,7 +32069,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_188c3d8dc95a",
@@ -31845,7 +32187,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_46642d550f66",
@@ -31963,7 +32306,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_02667df0b359",
@@ -32079,7 +32423,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_795c2759176e",
@@ -32194,7 +32539,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_fd7b56f31069",
@@ -32312,7 +32658,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_9ed702ce7b75",
@@ -32418,7 +32765,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_ac063a54bd03",
@@ -32535,7 +32883,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_ec2604841df8",
@@ -32654,7 +33003,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_2b7c9b526ffe",
@@ -32770,7 +33120,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_afe303c8bcf0",
@@ -32889,7 +33240,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_6b602ca56501",
@@ -33008,7 +33360,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_6022c340ef02",
@@ -33125,7 +33478,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_cebbfc180a1a",
@@ -33230,7 +33584,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_334cfe61c9f8",
@@ -33345,7 +33700,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_50109a793c2e",
@@ -33467,7 +33823,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_b72039273ecd",
@@ -33584,7 +33941,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_1a237d81ebe6",
@@ -33700,7 +34058,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_8257cfb19179",
@@ -33800,7 +34159,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_ca29e149c175",
@@ -33918,7 +34278,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d5d501a6cf08",
@@ -34038,7 +34399,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_596adc6f0982",
@@ -34154,7 +34516,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_ecd29d437cfb",
@@ -34270,7 +34633,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_cddbb3cd15bd",
@@ -34379,7 +34743,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_232c366387f5",
@@ -34495,7 +34860,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_33d7f888681d",
@@ -34603,7 +34969,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_9b3b23b86fbf",
@@ -34714,7 +35081,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_195b426075cd",
@@ -34833,7 +35201,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_470e028f1ad3",
@@ -34950,7 +35319,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_7e90b96043d3",
@@ -35067,7 +35437,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_cfac25d3b0eb",
@@ -35176,7 +35547,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_93d17c1dd50c",
@@ -35284,7 +35656,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_e30059f23601",
@@ -35400,7 +35773,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_db80ab794c8d",
@@ -35511,7 +35885,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_2c956079f972",
@@ -35621,7 +35996,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_3b47ca311bbb",
@@ -35736,7 +36112,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_b6bf404e87d7",
@@ -35853,7 +36230,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_708355a4f318",
@@ -35963,7 +36341,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_6e724bd1364d",
@@ -36078,7 +36457,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_1d087c5aa129",
@@ -36187,7 +36567,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_15aed998f41f",
@@ -36298,7 +36679,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_159147e75340",
@@ -36399,7 +36781,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_aaca9846fc2d",
@@ -36516,7 +36899,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_c0cd3a196602",
@@ -36633,7 +37017,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_0120cbc5707c",
@@ -36745,7 +37130,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_4476f5dec70f",
@@ -36856,7 +37242,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_dd20f93587b9",
@@ -36969,7 +37356,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_f0e475d2c1ef",
@@ -37071,7 +37459,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_c7c1486d3d18",
@@ -37184,7 +37573,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_97c61a4d0fef",
@@ -37299,7 +37689,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_b92ccf4392a5",
@@ -37404,7 +37795,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_8ebd3f8d5bf2",
@@ -37523,7 +37915,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_edfbbc749a26",
@@ -37632,7 +38025,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d3a7234947e1",
@@ -37749,7 +38143,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_a58753619581",
@@ -37868,7 +38263,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_9345e5438253",
@@ -37983,7 +38379,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_cb270b60a6bd",
@@ -38101,7 +38498,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_24bbc127290e",
@@ -38217,7 +38615,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_23a8dbc89904",
@@ -38327,7 +38726,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_156553a3241c",
@@ -38449,7 +38849,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_5a11a8519582",
@@ -38567,7 +38968,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f22368250722",
@@ -38677,7 +39079,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_5dfbe6459fbe",
@@ -38795,7 +39198,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_4a6c1df29e9f",
@@ -38904,7 +39308,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_fca2db22f15f",
@@ -39025,7 +39430,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_22300b0af98c",
@@ -39145,7 +39551,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e89d4cd3d976",
@@ -39250,7 +39657,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d494ab2df8d2",
@@ -39367,7 +39775,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_96006c714fb3",
@@ -39483,7 +39892,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_73d8dcbd4b06",
@@ -39597,7 +40007,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_a1c120899e27",
@@ -39716,7 +40127,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e715a81c8cf3",
@@ -39830,7 +40242,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_917ed5d44c90",
@@ -39948,7 +40361,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_9633512ac78e",
@@ -40066,7 +40480,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_bdb3b5ce78ac",
@@ -40176,7 +40591,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_482ae0310870",
@@ -40288,7 +40704,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d87ee368f237",
@@ -40407,7 +40824,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_a9455db2c803",
@@ -40524,7 +40942,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d840e90bee2e",
@@ -40638,7 +41057,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_4a03974bc79a",
@@ -40746,7 +41166,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_6be35b977171",
@@ -40864,7 +41285,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_b0a7bb62dddb",
@@ -40973,7 +41395,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e8c55142d1ac",
@@ -41089,7 +41512,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f6e719d84b1e",
@@ -41204,7 +41628,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_420be5212ce5",
@@ -41322,7 +41747,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_88c2bbc2c886",
@@ -41431,7 +41857,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_ef081f57ce46",
@@ -41550,7 +41977,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_3f6efa72d65d",
@@ -41658,7 +42086,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_38036860b440",
@@ -41772,7 +42201,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_3878c763d041",
@@ -41887,7 +42317,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_48fca414e322",
@@ -41995,7 +42426,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_de2806030107",
@@ -42107,7 +42539,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_bf32ba9403c0",
@@ -42214,7 +42647,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_d7d002becc39",
@@ -42330,7 +42764,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_ba601d999528",
@@ -42432,7 +42867,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_956458f278c5",
@@ -42548,7 +42984,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_5d82a32027a6",
@@ -42663,7 +43100,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_88f5601bd8c9",
@@ -42779,7 +43217,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_3b5da43fe6c5",
@@ -42885,7 +43324,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f9f4548b6707",
@@ -42994,7 +43434,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_0363f7ac740e",
@@ -43106,7 +43547,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "recipe_71a1d164442e",
@@ -43221,7 +43663,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_5a234584457a",
@@ -43328,7 +43771,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_2e3b7aa33271",
@@ -43442,7 +43886,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_923aeb0f923e",
@@ -43548,7 +43993,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_188a88b17c7e",
@@ -43649,7 +44095,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_ce4b71755f24",
@@ -43746,7 +44193,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_8f0c7d1ac240",
@@ -43860,7 +44308,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_7cbdda6a51e3",
@@ -43970,7 +44419,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "recipe_b7b04c403af4",
@@ -44085,7 +44535,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_9a63b737d624",
@@ -44201,7 +44652,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_e2d618225d8a",
@@ -44316,7 +44768,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_14c483758b52",
@@ -44429,7 +44882,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_72eb00c15028",
@@ -44523,7 +44977,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_b953339aa542",
@@ -44634,7 +45089,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_c284f6b49063",
@@ -44750,7 +45206,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_5f868165b91e",
@@ -44867,7 +45324,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_c1bcb4beb381",
@@ -44975,7 +45433,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_7ff0e62d1f02",
@@ -45090,7 +45549,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_cb3098f0bbb5",
@@ -45205,7 +45665,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_0cb086ae7e35",
@@ -45320,7 +45781,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d1bb2d909f35",
@@ -45421,7 +45883,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_a0a411b95458",
@@ -45536,7 +45999,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_63ecb2fcb014",
@@ -45653,7 +46117,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_89ce7f2c6627",
@@ -45763,7 +46228,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "recipe_30c29533ed6c",
@@ -45864,7 +46330,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_c3c5284dab3d",
@@ -45957,7 +46424,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e24575d69e28",
@@ -46063,7 +46531,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_744ab2d70b10",
@@ -46179,7 +46648,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_87de75a69d69",
@@ -46288,7 +46758,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_1431e2047aed",
@@ -46396,7 +46867,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_7719e65569ad",
@@ -46500,7 +46972,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_798592128dd0",
@@ -46601,7 +47074,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_70b14ae568c3",
@@ -46705,7 +47179,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_809a14be287a",
@@ -46815,7 +47290,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_70cf43155c43",
@@ -46923,7 +47399,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_82d0d927a9c1",
@@ -47043,7 +47520,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e4c107097dd9",
@@ -47159,7 +47637,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_a8fdec7ed232",
@@ -47255,7 +47734,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_913bb8088d15",
@@ -47371,7 +47851,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_ffa937d11024",
@@ -47487,7 +47968,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e16771a33ca2",
@@ -47581,7 +48063,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_17c73bf7d398",
@@ -47698,7 +48181,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_c801affcd94c",
@@ -47777,7 +48261,8 @@
       "total": 3,
       "resolved": 3,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_92fb2fdf7990",
@@ -47895,7 +48380,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_34f48d197e41",
@@ -48002,7 +48488,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_de36453da749",
@@ -48118,7 +48605,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_3f363b2a2a0d",
@@ -48235,7 +48723,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_71a9e9412e18",
@@ -48339,7 +48828,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_6d284c137e60",
@@ -48431,7 +48921,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d6a1c8e33ecd",
@@ -48540,7 +49031,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_30b0ab2e8dee",
@@ -48649,7 +49141,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d5ef768f1590",
@@ -48749,7 +49242,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_611a0143fd2a",
@@ -48860,7 +49354,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_50e21e640dde",
@@ -48967,7 +49462,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_799515a0d7af",
@@ -49075,7 +49571,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_735cce463a27",
@@ -49190,7 +49687,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_56122baa05ca",
@@ -49307,7 +49805,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_eb8172bc3c47",
@@ -49405,7 +49904,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f248f7a43921",
@@ -49515,7 +50015,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_08839aff7154",
@@ -49626,7 +50127,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_cf0196f0c400",
@@ -49743,7 +50245,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_d76f90144d98",
@@ -49855,7 +50358,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_7a357b58c156",
@@ -49965,7 +50469,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_683877f940df",
@@ -50082,7 +50587,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d2942fb6da17",
@@ -50193,7 +50699,8 @@
       "unresolved": [
         "green pepper, sliced into rings"
       ]
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_7593c3264af4",
@@ -50295,7 +50802,8 @@
       "unresolved": [
         "leaves"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_5714398aed45",
@@ -50412,7 +50920,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_880d53997e40",
@@ -50535,7 +51044,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_7004eaea2b18",
@@ -50649,7 +51159,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_73b24cbc56ed",
@@ -50742,7 +51253,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_71ff74a187ed",
@@ -50862,7 +51374,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_6b91348b7792",
@@ -50966,7 +51479,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_80aa0ff6243d",
@@ -51075,7 +51589,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_29f5815fc74f",
@@ -51168,7 +51683,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_57d23f07a0ba",
@@ -51268,7 +51784,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_26f00bcf8d9a",
@@ -51386,7 +51903,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_213116f49c16",
@@ -51503,7 +52021,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_7790131272a9",
@@ -51622,7 +52141,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_2678a9750232",
@@ -51725,7 +52245,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_bd5186cc510f",
@@ -51843,7 +52364,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e6321a6ed4b6",
@@ -51958,7 +52480,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_92a9380b4aca",
@@ -52067,7 +52590,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_013f5d9dbcff",
@@ -52165,7 +52689,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_164245e4f18c",
@@ -52284,7 +52809,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d77cb89e718c",
@@ -52393,7 +52919,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_b290a1d0885c",
@@ -52488,7 +53015,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e9ede0e34888",
@@ -52603,7 +53131,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_de5753e3bdd7",
@@ -52719,7 +53248,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_04a9bef38b23",
@@ -52829,7 +53359,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_48a48f33032b",
@@ -52946,7 +53477,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_51d121316f03",
@@ -53060,7 +53592,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f24cddefe527",
@@ -53168,7 +53701,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_52224e9ef004",
@@ -53281,7 +53815,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_0795647ceecb",
@@ -53399,7 +53934,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_63e96e1f10b9",
@@ -53493,7 +54029,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_c9d57a98da18",
@@ -53606,7 +54143,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d9f60697681c",
@@ -53725,7 +54263,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e0ff5aad92d9",
@@ -53843,7 +54382,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_8e3b183a1261",
@@ -53961,7 +54501,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_7ccaa8fb2dc7",
@@ -54064,7 +54605,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f535c7897cd8",
@@ -54181,7 +54723,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_6432c2b406af",
@@ -54298,7 +54841,8 @@
       "unresolved": [
         "smoked pork ribs"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_cc77171b4206",
@@ -54417,7 +54961,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_438e0e72a2f0",
@@ -54522,7 +55067,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_ddef9f6240bf",
@@ -54632,7 +55178,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_85e403780363",
@@ -54744,7 +55291,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_7af72bf9e586",
@@ -54862,7 +55410,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f7cc82a9c848",
@@ -54980,7 +55529,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_29d789836b34",
@@ -55075,7 +55625,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_b1e4691c900f",
@@ -55171,7 +55722,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_80dae708b766",
@@ -55286,7 +55838,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_efefe557a9c5",
@@ -55378,7 +55931,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_935997b2725d",
@@ -55485,7 +56039,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_5501ce7186bb",
@@ -55602,7 +56157,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_1731752fdb94",
@@ -55699,7 +56255,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_89f1e003c7fc",
@@ -55796,7 +56353,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_2c9920c0791a",
@@ -55900,7 +56458,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_960bd77f3dd8",
@@ -56014,7 +56573,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_c0848ef23b0a",
@@ -56130,7 +56690,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d2c66fa52a1b",
@@ -56237,7 +56798,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_226dc942f0b3",
@@ -56357,7 +56919,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_0f8ee2f571ad",
@@ -56474,7 +57037,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f8d9422fbae4",
@@ -56591,7 +57155,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_04dcce71575b",
@@ -56707,7 +57272,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f0fd31a129d0",
@@ -56817,7 +57383,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_965e835eddf7",
@@ -56935,7 +57502,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_cba7ddaae693",
@@ -57051,7 +57619,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_150d16dd31ce",
@@ -57170,7 +57739,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_592eeb3b5621",
@@ -57280,7 +57850,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_44ae5eb68169",
@@ -57401,7 +57972,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_5fe8a6e25439",
@@ -57519,7 +58091,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_4f3fd4a971f0",
@@ -57636,7 +58209,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_c2f81a3cbc6e",
@@ -57751,7 +58325,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_25aa3669de5c",
@@ -57868,7 +58443,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_61d5a05ffe95",
@@ -57983,7 +58559,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d2b2818ff3ad",
@@ -58092,7 +58669,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_dadd33c70089",
@@ -58185,7 +58763,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_204f12b363f1",
@@ -58301,7 +58880,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_e2d4d48df3d2",
@@ -58418,7 +58998,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_7214bc9a261c",
@@ -58536,7 +59117,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_4ed5618e327e",
@@ -58654,7 +59236,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_6a4c16f63119",
@@ -58770,7 +59353,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_29c084e94afa",
@@ -58875,7 +59459,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_4120268b497c",
@@ -58955,7 +59540,8 @@
       "total": 3,
       "resolved": 3,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_7fb23c16da8b",
@@ -59071,7 +59657,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_7f24c6aecb5d",
@@ -59190,7 +59777,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_dcf73f523b18",
@@ -59307,7 +59895,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_98e7cfce0422",
@@ -59424,7 +60013,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f38197e60c67",
@@ -59539,7 +60129,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_bc94079a168e",
@@ -59640,7 +60231,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_6323c1d324c5",
@@ -59757,7 +60349,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_f76d3c39d5b9",
@@ -59866,7 +60459,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_759c7d265d1c",
@@ -59973,7 +60567,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_a146053c188a",
@@ -60059,7 +60654,8 @@
       "total": 4,
       "resolved": 4,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_a7fb23c9eea7",
@@ -60174,7 +60770,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_fce56b86edb7",
@@ -60290,7 +60887,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_1fcd84c24a40",
@@ -60378,7 +60976,8 @@
       "total": 4,
       "resolved": 4,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_5997174eef2d",
@@ -60497,7 +61096,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_ab70c01a3e89",
@@ -60594,7 +61194,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d8065a0db434",
@@ -60710,7 +61311,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_381ed679441c",
@@ -60827,7 +61429,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_00429971ae57",
@@ -60943,7 +61546,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e72ec0ad6036",
@@ -61061,7 +61665,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_00f4f57a982d",
@@ -61168,7 +61773,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_08b1f62b96f8",
@@ -61277,7 +61883,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_bd59a859b6b7",
@@ -61386,7 +61993,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_8ed3ba1a89bf",
@@ -61504,7 +62112,8 @@
       "unresolved": [
         "German mustard"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_742804114bed",
@@ -61621,7 +62230,8 @@
       "unresolved": [
         "German mustard"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e6da08a93c4c",
@@ -61723,7 +62333,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_3eb4891f7dcd",
@@ -61838,7 +62449,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_cf7750724f9a",
@@ -61955,7 +62567,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_cf582e2554d1",
@@ -62072,7 +62685,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_37232806d6d1",
@@ -62189,7 +62803,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_1449bdcd033f",
@@ -62305,7 +62920,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_e882bbd8c599",
@@ -62420,7 +63036,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_565905a0f83b",
@@ -62530,7 +63147,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d479246176fe",
@@ -62630,7 +63248,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_0bb0aaab85fc",
@@ -62746,7 +63365,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_dd59b76e387b",
@@ -62861,7 +63481,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_19c26ca1e0c6",
@@ -62976,7 +63597,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_02126fdc34ad",
@@ -63091,7 +63713,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_3840b0880b36",
@@ -63208,7 +63831,8 @@
       "unresolved": [
         "thin beef round slices (about 150g each)"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_88973956e4ce",
@@ -63325,7 +63949,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_1abe282c6374",
@@ -63434,7 +64059,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d96c254796e5",
@@ -63545,7 +64171,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_89accd0af138",
@@ -63657,7 +64284,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_bf093b03496d",
@@ -63775,7 +64403,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e097bf5d6740",
@@ -63894,7 +64523,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_171a2926c1cd",
@@ -64013,7 +64643,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_77d6992e61a7",
@@ -64121,7 +64752,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f1920cdd3e5a",
@@ -64238,7 +64870,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_4f51add9d4ac",
@@ -64357,7 +64990,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_092adc6ea11e",
@@ -64466,7 +65100,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_a039f1c90daf",
@@ -64583,7 +65218,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f4c3c92df31d",
@@ -64691,7 +65327,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_414de5c732ec",
@@ -64810,7 +65447,8 @@
       "unresolved": [
         "smoked sausage (Pinkel or Kochwurst)"
       ]
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_ca23c37180fb",
@@ -64927,7 +65565,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_4c652f7c1745",
@@ -65044,7 +65683,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_a0b9e8087086",
@@ -65160,7 +65800,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_43e42a9cbf9b",
@@ -65259,7 +65900,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_2c089b9b93ef",
@@ -65373,7 +66015,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_1f9c552f4fe2",
@@ -65482,7 +66125,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_80b93b9de387",
@@ -65597,7 +66241,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_14fa6a1184ea",
@@ -65712,7 +66357,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e3b3d45a4873",
@@ -65814,7 +66460,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_3e721f2a635a",
@@ -65932,7 +66579,8 @@
       "unresolved": [
         "tubular pasta (pastitsio no. 2)"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_11d552af2906",
@@ -66048,7 +66696,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_b46a2dee65fa",
@@ -66168,7 +66817,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_16355e6894ff",
@@ -66279,7 +66929,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_3086b344f3c9",
@@ -66386,7 +67037,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_8a1f4a428512",
@@ -66499,7 +67151,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_3746db58a95c",
@@ -66611,7 +67264,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f9c0953b4195",
@@ -66717,7 +67371,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_977354a09186",
@@ -66832,7 +67487,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_6fe5f967499d",
@@ -66941,7 +67597,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_95e5524be595",
@@ -67037,7 +67694,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_06eb1db5451d",
@@ -67140,7 +67798,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_f56f081d4922",
@@ -67245,7 +67904,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_d4d2fa361b81",
@@ -67351,7 +68011,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_ad523fb05ac3",
@@ -67459,7 +68120,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_3afce32fba13",
@@ -67575,7 +68237,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_70d68e61c64d",
@@ -67691,7 +68354,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_f77dc78b9367",
@@ -67808,7 +68472,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_4168701aafcd",
@@ -67916,7 +68581,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d14aaff578c3",
@@ -68026,7 +68692,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_a3eab8eead29",
@@ -68127,7 +68794,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_5581e851a63a",
@@ -68237,7 +68905,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_add48dfd48f4",
@@ -68351,7 +69020,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_9d42cc0b34ba",
@@ -68460,7 +69130,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_b6c33a05fd31",
@@ -68561,7 +69232,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_7dc912e0de41",
@@ -68677,7 +69349,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_c7d8030b06d1",
@@ -68786,7 +69459,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_583ac495d613",
@@ -68891,7 +69565,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_50d0658bee4b",
@@ -68993,7 +69668,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_747acbf2dd2d",
@@ -69097,7 +69773,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e4f89f369645",
@@ -69207,7 +69884,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_c373ab9db1a2",
@@ -69324,7 +70002,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_c64df6d40666",
@@ -69430,7 +70109,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_017611dd0fda",
@@ -69546,7 +70226,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_2c6af2a1951f",
@@ -69664,7 +70345,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_95ba2411b40d",
@@ -69779,7 +70461,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_85de19e4e307",
@@ -69896,7 +70579,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_fa7bd734e1bc",
@@ -70016,7 +70700,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e637ee70ae66",
@@ -70134,7 +70819,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_0965351bd53b",
@@ -70251,7 +70937,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_bdcbd90e1446",
@@ -70368,7 +71055,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_3c0a7a5dad83",
@@ -70488,7 +71176,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_fb48d4de9171",
@@ -70604,7 +71293,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_545cb99304aa",
@@ -70721,7 +71411,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_225c8c3e8e7b",
@@ -70823,7 +71514,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_43bb104e5c3b",
@@ -70941,7 +71633,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_fc28e1c9f61d",
@@ -71058,7 +71751,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_1a933160fd07",
@@ -71160,7 +71854,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_d6133823f6c4",
@@ -71279,7 +71974,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_73a0a36ed146",
@@ -71398,7 +72094,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_f74111ea52ed",
@@ -71515,7 +72212,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_23f16fe1251d",
@@ -71617,7 +72315,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_15c5404f7a2d",
@@ -71730,7 +72429,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_ac2be629872d",
@@ -71847,7 +72547,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "snack"
   },
   {
     "id": "recipe_491d560e612d",
@@ -71964,7 +72665,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "brunch"
   },
   {
     "id": "recipe_aa5c51eed40b",
@@ -72066,7 +72768,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_55a07c75294a",
@@ -72188,7 +72891,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_20052548799c",
@@ -72299,7 +73003,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_aa392dca7915",
@@ -72403,7 +73108,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_41fbcb26490d",
@@ -72521,7 +73227,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_35c03f616fd0",
@@ -72637,7 +73344,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_a76ac759c225",
@@ -72732,7 +73440,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_55df2f6bbbcb",
@@ -72850,7 +73559,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_318997aeb94d",
@@ -72969,7 +73679,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "recipe_d7e016b1072a",
@@ -73086,7 +73797,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_9adf1513062a",
@@ -73204,7 +73916,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_3b28d48431c7",
@@ -73320,7 +74033,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_1a90b6b9facd",
@@ -73437,7 +74151,8 @@
       "unresolved": [
         "natural sausage casing"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_4c48f09b2afb",
@@ -73554,7 +74269,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_ef4af7d740bf",
@@ -73675,7 +74391,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_57b41ae12d62",
@@ -73794,7 +74511,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_9d11aa9a0518",
@@ -73912,7 +74630,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_88d3ae5d3b93",
@@ -74028,7 +74747,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_6b0e3ba09679",
@@ -74147,7 +74867,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_2a8500cb7d8c",
@@ -74263,7 +74984,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_79d4238e38be",
@@ -74379,7 +75101,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_11eba9cc4416",
@@ -74482,7 +75205,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_97fe0e601fd1",
@@ -74597,7 +75321,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_90d12196b8ab",
@@ -74716,7 +75441,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_efe0e2ac8b21",
@@ -74833,7 +75559,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_812201a4f56f",
@@ -74949,7 +75676,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_874dc2fb31d1",
@@ -75064,7 +75792,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_7471bac92e55",
@@ -75175,7 +75904,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_957ac8631f68",
@@ -75293,7 +76023,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_a8bb10d55e21",
@@ -75405,7 +76136,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_1f1e541e912d",
@@ -75524,7 +76256,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_c74da6b19107",
@@ -75643,7 +76376,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_3ad4a20aaab0",
@@ -75760,7 +76494,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_2653c5a23f0b",
@@ -75880,7 +76615,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_e32b75262484",
@@ -75988,7 +76724,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d7f0f50c2bdf",
@@ -76107,7 +76844,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_84819dbf152e",
@@ -76223,7 +76961,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_e559312dc9e5",
@@ -76340,7 +77079,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "recipe_e263a5a39e12",
@@ -76451,7 +77191,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_8c9eccd94fe7",
@@ -76571,7 +77312,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_b52fbec779e8",
@@ -76689,7 +77431,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_043a253b69c8",
@@ -76795,7 +77538,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "side"
   },
   {
     "id": "recipe_c0d22615ac7a",
@@ -76915,7 +77659,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_8d5097bc88ad",
@@ -77034,7 +77779,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_e07f86f46788",
@@ -77154,7 +77900,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_7e83cc6e556c",
@@ -77266,7 +78013,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_2070da126707",
@@ -77385,7 +78133,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_4759e6603d78",
@@ -77504,7 +78253,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_4ec9f2c47e7b",
@@ -77626,7 +78376,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_2104e67f1968",
@@ -77738,7 +78489,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_2b8dbb933fe4",
@@ -77841,7 +78593,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_de828a8791be",
@@ -77952,7 +78705,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_b6ec7d021307",
@@ -78062,7 +78816,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_16605869a721",
@@ -78184,7 +78939,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_8ed6a7adc071",
@@ -78303,7 +79059,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_93f2591f092e",
@@ -78415,7 +79172,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "recipe_9b5ae298fa9b",
@@ -78534,7 +79292,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_0c30e138b328",
@@ -78655,7 +79414,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_de39412d6fb7",
@@ -78766,7 +79526,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_608dcf990596",
@@ -78885,7 +79646,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_21242bbc2cae",
@@ -78999,7 +79761,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_30bc5d6c4cab",
@@ -79118,7 +79881,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_240f4fcdf73d",
@@ -79230,7 +79994,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "recipe_aa705c9ddbc4",
@@ -79348,7 +80113,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "recipe_91caaf4d765e",
@@ -79467,7 +80233,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "recipe_cc8683270b2f",
@@ -79584,7 +80351,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "de5a7e6d-a4ca-4c6e-a5fb-4db7c296f39e",
@@ -79691,7 +80459,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "9558dd0e-9bcb-4968-ac90-c8b980ec43b4",
@@ -79801,7 +80570,8 @@
       "unresolved": [
         "peeled and diced"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f749d240-5c86-4985-a701-b616486cca2a",
@@ -79907,7 +80677,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e9672b8b-7776-45d0-85ac-3fbb5b54fdf3",
@@ -80015,7 +80786,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "acaba2b7-b7f4-484f-b91c-cfad85c9899c",
@@ -80123,7 +80895,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f764fa61-d8e6-4783-aefa-5c3027d95a78",
@@ -80229,7 +81002,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "0ad35296-f55e-4a99-b0db-cfe19d738845",
@@ -80337,7 +81111,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f49234fb-9db2-485e-9374-d0e0c60c9505",
@@ -80445,7 +81220,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f3a9a5c1-1bb7-45e1-a6c0-2414acf8bb2b",
@@ -80551,7 +81327,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "49e545a3-a81c-40d5-b756-cf688242db5a",
@@ -80659,7 +81436,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "9b111a19-ad63-4912-ad2d-26edb045a100",
@@ -80768,7 +81546,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "89e5549c-bea1-4a63-82ef-c99fbe141b84",
@@ -80880,7 +81659,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "7ba45327-b285-474f-bed1-4b33c90cace4",
@@ -80991,7 +81771,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "fcbf41b5-fcad-40aa-b7c2-16d3ee167fab",
@@ -81099,7 +81880,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "be63a0de-3b44-4b99-bf74-5a287286632b",
@@ -81208,7 +81990,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b47c6e81-17eb-46d2-a0f9-f149051e2b12",
@@ -81316,7 +82099,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "9cc9b8b1-3c5a-4637-84b1-dc088195175d",
@@ -81425,7 +82209,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "4995ab78-083a-4a27-b775-177fea2f23d3",
@@ -81535,7 +82320,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "6030b3c2-ba79-44ae-9502-e56f93a0b895",
@@ -81645,7 +82431,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a2a5a7b5-fe20-4475-95fb-9ac99a9008ce",
@@ -81754,7 +82541,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "36b99702-dc94-41fd-8358-2077315672af",
@@ -81860,7 +82648,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b5acef42-2d37-4fcb-a9c6-589814d6cfb5",
@@ -81968,7 +82757,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f9b3fb46-8854-4813-ade4-830168c61243",
@@ -82075,7 +82865,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "abeb3943-1639-4d14-96f0-c9dd94cab860",
@@ -82179,7 +82970,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "0c88f6a9-efd7-4d97-aaeb-07f71baae422",
@@ -82285,7 +83077,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "125f863a-dfd1-4ce2-92ac-4e6b4aed94ea",
@@ -82394,7 +83187,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "96398ded-2834-4022-91c2-1069727fa832",
@@ -82502,7 +83296,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "85d4b8b7-050e-4fca-b083-9b91bcb86efd",
@@ -82608,7 +83403,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "18c16b00-183a-4dfb-a049-5c2871617df9",
@@ -82715,7 +83511,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "51395829-0579-449b-a48c-7b114ebed11f",
@@ -82821,7 +83618,8 @@
       "unresolved": [
         "chile powder"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "08260f65-d85e-4ede-b35c-578e33924fe8",
@@ -82932,7 +83730,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "f0dd0541-b45d-4c9d-b681-4cb777b5ab90",
@@ -83043,7 +83842,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "52106503-623a-409a-9da4-362b0c30731b",
@@ -83150,7 +83950,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "ba76e6b0-020d-43bf-98bd-868393298a79",
@@ -83258,7 +84059,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "711ac1c6-3280-4736-9e15-747ea0fe0183",
@@ -83368,7 +84170,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e9467b83-8660-427c-9282-92a2c8b3edae",
@@ -83478,7 +84281,8 @@
       "unresolved": [
         "ya cai preserved mustard"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "645a2745-a472-4964-9f39-c2d021f13ee8",
@@ -83587,7 +84391,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "5181e257-2a43-4144-a8b7-b17724f5b3d2",
@@ -83692,7 +84497,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "fe50af1c-0ded-4579-9d10-170f3fb36694",
@@ -83800,7 +84606,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c11e9c59-45d9-4e2b-8808-61a03024bf97",
@@ -83909,7 +84716,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "5b42da21-0821-4bd6-ba69-c7cdf98d893c",
@@ -84016,7 +84824,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "6e645b29-0e55-495c-aab5-2175fa61e367",
@@ -84124,7 +84933,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d392985f-9177-4f10-9c6d-ba6b51d8acac",
@@ -84231,7 +85041,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e7d49eb4-58a3-43de-850f-d04e1fddaeba",
@@ -84338,7 +85149,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "eb003e28-8f00-4bf8-9331-0f1fb2259e1d",
@@ -84445,7 +85257,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "644c9153-e103-4a92-98ba-d9b184bf15b0",
@@ -84552,7 +85365,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f629f297-5075-42ee-a430-3c5fa0335e8c",
@@ -84657,7 +85471,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a4124254-4754-4a04-9f54-b9aa94e380e9",
@@ -84767,7 +85582,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "009baecc-8167-460d-a48e-bb046610ac47",
@@ -84875,7 +85691,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a27e9137-1ad0-4922-8295-fef00840ac30",
@@ -84981,7 +85798,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "b7ae82c2-d475-4601-9f61-bb220c513ef1",
@@ -85089,7 +85907,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "57a0a9ab-87ba-40a3-af83-bb4b604aa303",
@@ -85198,7 +86017,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c16a266a-2aa5-422a-9486-a55949965fc7",
@@ -85309,7 +86129,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f7ae755a-3d82-4849-b20f-2255a621c023",
@@ -85419,7 +86240,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "50538f01-6b4c-4d09-8a3e-f3e57f474da9",
@@ -85527,7 +86349,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "77738cc1-2244-4576-881a-d0ce7b9a137c",
@@ -85638,7 +86461,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "111fb512-b035-4d94-b346-14e797c3a179",
@@ -85746,7 +86570,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "1fb5480e-9a4e-430c-9b7a-49c993109c8c",
@@ -85854,7 +86679,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "039634cc-7954-4b86-b63e-77ab40a050cd",
@@ -85960,7 +86786,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "3d602283-44b8-41f5-a937-36f5876a4890",
@@ -86069,7 +86896,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "3c922be1-0aa6-4186-8851-4ff0f21f1fad",
@@ -86176,7 +87004,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "f2295044-6044-4e66-8c54-bba8b9bef3e9",
@@ -86283,7 +87112,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "40caecc9-457f-4192-9439-ab8108fea5c8",
@@ -86391,7 +87221,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "1c6afbe7-0933-49c3-996f-f2db5ec51ef3",
@@ -86501,7 +87332,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "18c4d0b3-fc76-4083-ac9c-5d92d5782ed1",
@@ -86609,7 +87441,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "eb7f32e8-256c-479e-a159-5e671de505db",
@@ -86716,7 +87549,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "35528f00-09a8-4d26-9cf3-74e2870154f0",
@@ -86824,7 +87658,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "1b2827c6-90c3-46d2-b917-98e5e30022c0",
@@ -86933,7 +87768,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "68cef04d-e618-4dbb-9469-7ab20985e10d",
@@ -87038,7 +87874,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "2cd328f1-36ab-4255-b733-4c5fe061dbaa",
@@ -87145,7 +87982,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "7c189321-e737-429e-8e98-08a1a181fd15",
@@ -87255,7 +88093,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "94e9c154-9840-4c62-bfca-489e6b23f9b3",
@@ -87358,7 +88197,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "fffdc514-4ea2-442a-89cc-50f1d33d24d8",
@@ -87467,7 +88307,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "20d5ba56-0087-43d8-845d-7c1bb73cc6f0",
@@ -87576,7 +88417,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "0df544de-b6d4-402f-bb0b-ab4bcd82a4a1",
@@ -87684,7 +88526,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "28018807-5051-4405-b155-44ce7cd59aab",
@@ -87791,7 +88634,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "335cfe56-f6d6-4ad6-bf36-ef7d51359ff8",
@@ -87899,7 +88743,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "3115acd3-93e3-4b9e-8f63-5e870c88de03",
@@ -88006,7 +88851,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "6ab2f4b7-f477-49b5-a0e9-cb1c6f8e1bde",
@@ -88116,7 +88962,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "cd33ea02-1dd2-4784-b3b0-03e2c226ccf5",
@@ -88224,7 +89071,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "4d69f41d-5b53-4660-b106-fd8354838a43",
@@ -88333,7 +89181,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "5184b4c7-6368-4264-a5e1-6a602f4a61f9",
@@ -88442,7 +89291,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f339ec74-aa6a-4041-8b53-18406b91293f",
@@ -88552,7 +89402,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a9e1edab-922e-4c0e-9ec6-61a07d2771c4",
@@ -88662,7 +89513,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "ac84f96d-d9aa-4642-b761-12271140ed79",
@@ -88771,7 +89623,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f3356f08-21fa-4739-bb0d-233771162a16",
@@ -88879,7 +89732,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "ad65aede-9985-4796-9dff-1d5224b25d0b",
@@ -88989,7 +89843,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "196d7a25-8533-4af4-bd78-dafd46fa93b3",
@@ -89097,7 +89952,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "079294db-c359-4622-ab3c-1384460d16d4",
@@ -89207,7 +90063,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e670709c-f94f-4844-8b5c-a4d38825e7c1",
@@ -89315,7 +90172,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "20f151e5-52db-4bd6-9e55-beff609bc032",
@@ -89424,7 +90282,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "bc07f294-858a-46a2-a698-701f21b4a26a",
@@ -89531,7 +90390,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "efebab18-539f-41ed-b258-96d056134430",
@@ -89638,7 +90498,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e6ccec5a-c2b2-4e50-b528-4091b8efb784",
@@ -89745,7 +90606,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "a05f883c-fdec-4cc9-bf5f-fd3b3d3d419b",
@@ -89853,7 +90715,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d4bee866-018b-4cc9-96c4-64789f212aaf",
@@ -89962,7 +90825,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "db2e7bae-b0bb-4ced-b9ac-a34410ecdc7a",
@@ -90070,7 +90934,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "85b4315a-c587-4e05-bb7c-abcd2a780675",
@@ -90178,7 +91043,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "075ca3d8-0d39-49ef-9626-91094f4d24d5",
@@ -90285,7 +91151,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a15c70b4-511c-41df-8986-bab5a16e6ea8",
@@ -90390,7 +91257,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a2c05e23-292f-4d4a-bd18-531157b78d5e",
@@ -90498,7 +91366,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "4a4153be-a101-4930-a57e-696871428376",
@@ -90608,7 +91477,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "6c1c67b9-edb5-4921-b65f-4f64dfa50f6b",
@@ -90717,7 +91587,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e292c505-b2a8-4916-be07-604ef424b1f7",
@@ -90826,7 +91697,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a3ded0e1-1a34-4e67-a7f7-e4ebc0a10612",
@@ -90936,7 +91808,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "5f3ae167-e403-47f2-b2ec-8687f5e48bff",
@@ -91045,7 +91918,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "65157b12-ca5e-4552-8de5-f853d28abbdc",
@@ -91156,7 +92030,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "40df0d3a-8f61-4ca5-9d56-9444d6ffef65",
@@ -91267,7 +92142,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "aa8186fe-6f83-418b-b76c-e423a6867a8a",
@@ -91376,7 +92252,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "6e05ac77-34eb-4b1b-a936-3f374198374c",
@@ -91488,7 +92365,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "5a384518-552a-4bd5-aaab-71bd710c399a",
@@ -91600,7 +92478,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b127ae81-d8eb-4ecb-ab93-79158ba21058",
@@ -91707,7 +92586,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "c0319b38-5dc7-4004-9ae2-de0e745b09ec",
@@ -91816,7 +92696,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "02006462-485e-4395-9d7e-aea4acad086c",
@@ -91927,7 +92808,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "2a645704-7236-406d-a962-79df246cb818",
@@ -92037,7 +92919,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "71db8f32-0650-44d0-9229-f9d6a9f4ffe5",
@@ -92142,7 +93025,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d79f4149-befe-498d-ac19-b646a8784b3b",
@@ -92248,7 +93132,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "d4d3330e-950f-48ea-88cd-3a35d31a882a",
@@ -92357,7 +93242,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "bbf293be-77b2-4cb7-9faf-fd199a4ef786",
@@ -92462,7 +93348,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "94221bbf-c1f2-434e-bf60-2ae64efd8cec",
@@ -92565,7 +93452,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "9bb070b7-8efc-4338-834b-e59935999cd3",
@@ -92673,7 +93561,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "84d3c059-57ec-43f7-a5c0-f4138eb09a91",
@@ -92782,7 +93671,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "58abec74-8002-43b3-ba8c-392ef1899fc2",
@@ -92887,7 +93777,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "6322e08d-2e1a-4b97-89db-3f9fcaba86c4",
@@ -92993,7 +93884,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "4fa9d80a-577f-4fc7-bfb1-71ae73729877",
@@ -93097,7 +93989,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "9b5d26d3-1236-4841-b1af-1d5f51a39035",
@@ -93203,7 +94096,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "6836b76c-332f-4d75-ad8f-30e2a792fbd6",
@@ -93311,7 +94205,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "abdba142-1f1f-409f-904f-c816ddf0f133",
@@ -93417,7 +94312,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "2f6a7933-1b3c-453e-8862-dbe484f7f050",
@@ -93526,7 +94422,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "db698250-399a-4d9e-84fd-daa5bf086051",
@@ -93632,7 +94529,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "57f33e00-d953-4310-87ae-098498725f3e",
@@ -93741,7 +94639,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "7dabe661-0fb2-4639-99c2-af33576a7935",
@@ -93840,7 +94739,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "59ad1d2a-5ab5-4693-b51b-0824c545cf71",
@@ -93948,7 +94848,8 @@
       "unresolved": [
         "leaf"
       ]
-    }
+    },
+    "mealType": "side"
   },
   {
     "id": "50ce4400-8441-438a-a9f8-7b1a4aa5bbf7",
@@ -94050,7 +94951,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "439629ee-e6d0-4a7f-8bb4-f8d7bd2242ad",
@@ -94155,7 +95057,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "78ecd60b-f686-4404-ae95-a7284c7e162a",
@@ -94260,7 +95163,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "3b795b8b-7822-44f5-9b96-6f39f8aecce8",
@@ -94363,7 +95267,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "5a6b1588-9a53-4944-809e-761d7e272c07",
@@ -94471,7 +95376,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "8f3cc88b-841d-4d96-bd22-c145b40b706d",
@@ -94579,7 +95485,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "036ef51c-bbdd-4461-ada8-c90e93a338c8",
@@ -94691,7 +95598,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f5e975c4-213f-4eb0-bdbc-4f8ebd037a92",
@@ -94800,7 +95708,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f4921101-d570-4dd8-bcc9-3244b2b37e46",
@@ -94906,7 +95815,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "251baa77-1734-4dda-8e61-021fc45442a8",
@@ -95016,7 +95926,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "87352299-2763-42c8-924f-76d44f5fe5e0",
@@ -95127,7 +96038,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "4b6c751e-7038-415d-a82f-df8582c4d65d",
@@ -95236,7 +96148,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "b79a649d-c71d-4ddf-b361-2e821563b02e",
@@ -95346,7 +96259,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "7715f9c4-b606-4c95-ad9c-aa517445c7d8",
@@ -95456,7 +96370,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "7997c9de-1482-4ec5-83a4-58ea385947ad",
@@ -95565,7 +96480,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "3f1275d5-28e9-4e16-98c8-a2ec15f86226",
@@ -95674,7 +96590,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "545aad24-81e6-42d9-9624-1aff6c0692dc",
@@ -95781,7 +96698,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "b3d263e9-9003-4a5e-8303-d9550fe08725",
@@ -95885,7 +96803,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "47dc07ba-e248-4001-92d1-ccd1fbb336bc",
@@ -95998,7 +96917,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "3602366d-668b-4b96-861b-8fe0a443516b",
@@ -96109,7 +97029,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "27a0f030-4070-4141-839c-fcf7fb028df6",
@@ -96211,7 +97132,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "52c27889-7af8-479e-a634-93c1d79a7a7f",
@@ -96313,7 +97235,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "aca410c1-12b7-43ae-b5a9-8bf9d5fd671a",
@@ -96416,7 +97339,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "5d43b264-49ed-4eb5-8896-f7a47738e883",
@@ -96521,7 +97445,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "75d0c151-4870-4a08-b2b5-f12b2fcd1107",
@@ -96628,7 +97553,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "55e3c7c3-27b1-4777-a52b-46f61038fbe5",
@@ -96738,7 +97664,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "50933803-b41e-4842-8e3d-cd7062570f7f",
@@ -96844,7 +97771,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "aec47d7d-7658-4272-8e6e-07c863e0e914",
@@ -96954,7 +97882,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c1d302f4-afbd-4c74-9394-99db135d31db",
@@ -97056,7 +97985,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "4da81f8e-0456-4914-9676-4b3bc9effab4",
@@ -97167,7 +98097,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e0c23af8-f241-4158-91e1-75e3b0f67c3b",
@@ -97273,7 +98204,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "427cda7b-7eca-49d9-bd25-6c66050200ec",
@@ -97379,7 +98311,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "89cac6f6-bde2-42fa-873f-d88cc480256b",
@@ -97484,7 +98417,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "769ad96f-e5f4-4db5-9afa-3b13eb182d65",
@@ -97593,7 +98527,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "b0c9ea6b-2b46-439a-8d86-001531e50745",
@@ -97701,7 +98636,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "28dc8d06-86f4-40ed-ad4a-901d55bca567",
@@ -97810,7 +98746,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "5d0e3cae-fcfa-497f-bbe4-5b65435a356b",
@@ -97919,7 +98856,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "5bb50e45-dce9-42df-b9a0-f4e4f538712a",
@@ -98028,7 +98966,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "2c4501df-1914-494d-8abb-b9b69c1e421b",
@@ -98137,7 +99076,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "f4f8ba2b-12c6-48fe-b6a2-9c7c38f4d0a9",
@@ -98218,7 +99158,8 @@
       "total": 4,
       "resolved": 4,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "b5f18d92-a23b-4ec9-8e7c-ce9d679f2f9e",
@@ -98306,7 +99247,8 @@
       "total": 5,
       "resolved": 5,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "dd921542-dd94-4689-8eb0-6b6f1b47452f",
@@ -98386,7 +99328,8 @@
       "total": 4,
       "resolved": 4,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "997a8802-0025-4caa-9c71-234e1b6ae44b",
@@ -98466,7 +99409,8 @@
       "total": 4,
       "resolved": 4,
       "unresolved": []
-    }
+    },
+    "mealType": "appetizer"
   },
   {
     "id": "7bf5d057-501e-4b07-bd30-55cff579157e",
@@ -98569,7 +99513,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "9cfaca5e-4c3e-4528-8dfc-1da61a181e87",
@@ -98673,7 +99618,8 @@
       "unresolved": [
         "chili"
       ]
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "57485d9b-1414-4ed1-b7f0-610c6148f101",
@@ -98776,7 +99722,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "862994ec-c279-4798-ad3e-09254069a644",
@@ -98879,7 +99826,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "71675fc2-051e-4761-b066-87a7139c7fa7",
@@ -98982,7 +99930,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "side"
   },
   {
     "id": "74dca12a-9851-4361-bbe9-1ffc4e980d16",
@@ -99085,7 +100034,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "003c7692-4eab-415a-bc77-7bcf9ee568ab",
@@ -99197,7 +100147,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "b79b91d9-25c4-43ca-acfb-c1ff414599ba",
@@ -99303,7 +100254,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "872fb027-c142-4b07-9f5f-35b76f598e17",
@@ -99415,7 +100367,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "0d5c9074-221f-41f3-a03c-1dc0994db756",
@@ -99520,7 +100473,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f0ba2cd3-bd27-4216-9a35-1b0c577b53ef",
@@ -99626,7 +100580,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "9445da2a-c6ce-41b5-930d-5c397b2e1b51",
@@ -99737,7 +100692,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "4ec9ac94-4a53-4203-a476-63eda178c1c9",
@@ -99849,7 +100805,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "556ba112-25a5-422b-93e9-68522091fb84",
@@ -99954,7 +100911,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "959903ea-711b-41e0-8a98-a49b03ab7a60",
@@ -100061,7 +101019,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c6285d27-547d-4094-bd70-dadf296b6140",
@@ -100167,7 +101126,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a82f9a32-1d4c-49f6-87f1-b5c66214d626",
@@ -100281,7 +101241,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "3ae34eab-03f9-432c-847e-809cf868a98e",
@@ -100391,7 +101352,8 @@
       "unresolved": [
         "chili"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "d8df9d87-24c7-4e4c-88aa-dbe59eb1be3a",
@@ -100495,7 +101457,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e595596b-3b14-47e6-8903-56a1d9613e37",
@@ -100606,7 +101569,8 @@
       "unresolved": [
         "chili paste"
       ]
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e5f546af-9106-4ec8-8816-b6a24c824207",
@@ -100711,7 +101675,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "ddf7c116-ec90-4312-833e-2a2399d093c3",
@@ -100816,7 +101781,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "2e0bf9ec-f549-4e56-b719-ca595d7e59ee",
@@ -100922,7 +101888,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "1a53b087-a7c9-4127-a82c-eff1d7419785",
@@ -101028,7 +101995,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "06b70ff3-4a15-418d-8c09-855c0baeb1fc",
@@ -101134,7 +102102,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "38e803ff-6f93-42a5-9ab6-3c38cb546253",
@@ -101239,7 +102208,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "eebed087-d988-4b43-9556-f2dd7583d919",
@@ -101347,7 +102317,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "49f10316-e8c3-45ad-bf85-f57f41d260e6",
@@ -101458,7 +102429,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "da637dc0-b9f4-460b-a82e-ee2ae8aaf309",
@@ -101569,7 +102541,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "f4e42d84-dc89-4a12-b1ae-896200555c03",
@@ -101673,7 +102646,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "breakfast"
   },
   {
     "id": "199ba5e2-5a49-40b1-8f79-6cfea171b7bb",
@@ -101779,7 +102753,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "31cf37d2-d8b5-44f0-8242-44f8babe363e",
@@ -101886,7 +102861,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "6e650b49-eeb5-4a10-a778-24dc8ff953a6",
@@ -101991,7 +102967,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "18978053-fabe-405c-8ee9-3fb27ac3f404",
@@ -102102,7 +103079,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "761062a4-60f3-451f-8796-263f95f350a4",
@@ -102207,7 +103185,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "78f411f9-a4ca-4e59-9e4a-49931e86261c",
@@ -102306,7 +103285,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "06777c93-7509-4343-8d64-c02ea87e8624",
@@ -102405,7 +103385,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "bca004fa-3a7a-45fe-801b-a57eb427c14e",
@@ -102511,7 +103492,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "2279a858-da79-42df-8e79-12c8d68b2f6c",
@@ -102609,7 +103591,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "ac2c230f-0496-4bc6-b07c-68f24e789d29",
@@ -102701,7 +103684,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "b910fe4d-d762-4c58-8ad7-662b9c094ada",
@@ -102810,7 +103794,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "b4dd60a1-6b54-4bf1-82c2-494a672896f1",
@@ -102915,7 +103900,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "579b668a-f28f-48a8-887b-1d2e19aa94c2",
@@ -103019,7 +104005,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "a347c4b8-bb5a-47ce-8ff1-6f7c2ca5c10f",
@@ -103130,7 +104117,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "lunch"
   },
   {
     "id": "857aacb2-3756-4c15-968e-1c7727eacb04",
@@ -103236,7 +104224,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "4508a938-becb-492a-b0aa-1acad7fd7ddc",
@@ -103342,7 +104331,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "f25221ac-9efc-47f9-9215-0e5ed9a04157",
@@ -103448,7 +104438,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "e0d63b0a-6bdf-4e0e-a2fc-b70915ac260d",
@@ -103554,7 +104545,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "85f3fafe-f338-4bd6-86c1-9e7bda845735",
@@ -103665,7 +104657,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "bc34575a-d181-4ec1-85c8-0966d26b3933",
@@ -103775,7 +104768,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dessert"
   },
   {
     "id": "169f3611-f0b5-4516-ba15-8cb02eafad1a",
@@ -103867,7 +104861,8 @@
       "total": 6,
       "resolved": 6,
       "unresolved": []
-    }
+    },
+    "mealType": "drink"
   },
   {
     "id": "5eb49f2c-82ad-4a69-ae19-0076bd37de09",
@@ -103973,7 +104968,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "c2b4f6f5-c9a1-42e6-93b3-226e30ea2418",
@@ -104073,7 +105069,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_a89299fbcc18",
@@ -104191,7 +105188,8 @@
       "total": 8,
       "resolved": 8,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_d3fee4f325f8",
@@ -104299,7 +105297,8 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   },
   {
     "id": "recipe_74150713ba98",
@@ -104408,6 +105407,7 @@
       "total": 7,
       "resolved": 7,
       "unresolved": []
-    }
+    },
+    "mealType": "dinner"
   }
 ]

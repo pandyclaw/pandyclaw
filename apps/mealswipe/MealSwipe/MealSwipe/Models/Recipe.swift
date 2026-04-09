@@ -55,6 +55,87 @@ enum MoodCategory: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+/// Orthogonal to MoodCategory. Mood describes the vibe (quick,
+/// healthy, comforting, adventurous); MealType describes the time of
+/// day or occasion the recipe belongs to. A "quick breakfast" is a
+/// valid combination of the two axes.
+///
+/// Added as part of the category expansion — pre-existing recipes get
+/// inferred mealType via a classifier script; new recipes always set
+/// it explicitly. Decoded as optional so older recipes without the
+/// field still load.
+enum MealType: String, Codable, CaseIterable, Identifiable, Hashable {
+    case breakfast
+    case brunch
+    case lunch
+    case dinner
+    case dessert
+    case snack
+    case appetizer
+    case drink
+    case side
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .breakfast: return "Breakfast"
+        case .brunch: return "Brunch"
+        case .lunch: return "Lunch"
+        case .dinner: return "Dinner"
+        case .dessert: return "Dessert"
+        case .snack: return "Snack"
+        case .appetizer: return "Appetizer"
+        case .drink: return "Drink"
+        case .side: return "Side"
+        }
+    }
+
+    var emoji: String {
+        switch self {
+        case .breakfast: return "🍳"
+        case .brunch: return "🥐"
+        case .lunch: return "🥗"
+        case .dinner: return "🍽️"
+        case .dessert: return "🍰"
+        case .snack: return "🥨"
+        case .appetizer: return "🥟"
+        case .drink: return "🍹"
+        case .side: return "🥦"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .breakfast: return "sun.and.horizon"
+        case .brunch: return "sun.max"
+        case .lunch: return "takeoutbag.and.cup.and.straw"
+        case .dinner: return "fork.knife"
+        case .dessert: return "birthday.cake"
+        case .snack: return "popcorn"
+        case .appetizer: return "party.popper"
+        case .drink: return "wineglass"
+        case .side: return "leaf"
+        }
+    }
+
+    /// Display order for the filter bar — meal progression through
+    /// a typical day, ending with desserts and sides.
+    var displayOrder: Int {
+        switch self {
+        case .breakfast: return 0
+        case .brunch: return 1
+        case .lunch: return 2
+        case .snack: return 3
+        case .appetizer: return 4
+        case .dinner: return 5
+        case .side: return 6
+        case .dessert: return 7
+        case .drink: return 8
+        }
+    }
+}
+
 enum GroceryCategory: String, CaseIterable, Identifiable {
     case proteins = "Proteins"
     case produce = "Produce"
@@ -108,6 +189,11 @@ struct Recipe: Codable, Identifiable {
     let name: String
     let cuisine: String
     let moodCategory: MoodCategory
+    /// Time-of-day / occasion axis. Orthogonal to moodCategory — a
+    /// recipe has both a vibe (mood) and a when (mealType). Optional
+    /// for backwards compat with recipes predating the field; callers
+    /// should use `effectiveMealType` which falls back to `.dinner`.
+    let mealType: MealType?
     let prepTime: Int
     let cookTime: Int
     let difficulty: Int
@@ -158,7 +244,7 @@ struct Recipe: Codable, Identifiable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, cuisine, moodCategory, prepTime, cookTime, difficulty, calories, servings,
+        case id, name, cuisine, moodCategory, mealType, prepTime, cookTime, difficulty, calories, servings,
              ingredients, steps, tags, imageName, unsplashQuery, resolvedImageURL, nutrition, trending, isNew,
              description, rating, ratingCount, dietaryTags,
              photographerName, photographerURL, unsplashDownloadLocation,
@@ -171,6 +257,7 @@ struct Recipe: Codable, Identifiable {
         name = try c.decode(String.self, forKey: .name)
         cuisine = try c.decode(String.self, forKey: .cuisine)
         moodCategory = try c.decode(MoodCategory.self, forKey: .moodCategory)
+        mealType = try? c.decodeIfPresent(MealType.self, forKey: .mealType)
         prepTime = try c.decode(Int.self, forKey: .prepTime)
         cookTime = try c.decode(Int.self, forKey: .cookTime)
         difficulty = try c.decode(Int.self, forKey: .difficulty)
@@ -195,6 +282,14 @@ struct Recipe: Codable, Identifiable {
         computedAllergens = (try? c.decode([String].self, forKey: .computedAllergens)) ?? []
         computedCanonicalIDs = (try? c.decode([String].self, forKey: .computedCanonicalIDs)) ?? []
         allergenCoverage = try? c.decode(AllergenCoverage.self, forKey: .allergenCoverage)
+    }
+
+    /// Non-optional mealType — falls back to `.dinner` for legacy
+    /// recipes that predate the field. Most UI code should use this
+    /// rather than the raw optional so filter logic doesn't have to
+    /// handle nils everywhere.
+    var effectiveMealType: MealType {
+        mealType ?? .dinner
     }
 
     // MARK: - Allergen convenience
