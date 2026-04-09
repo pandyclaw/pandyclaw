@@ -296,8 +296,14 @@ final class RecipeStore {
             pool.first { !usedIDs.contains($0.id) }
         }
 
+        // Skip dates that have already passed — if the user taps
+        // "Generate plan" on Thursday of the current week we should
+        // fill Thu–Sun, not overwrite Mon–Wed with meals for days
+        // that are already over. Past weeks become a no-op for the
+        // same reason.
+        let today = Calendar(identifier: .gregorian).startOfDay(for: Date())
         let dates = Self.datesInWeek(containing: weekStart)
-        for (dayIndex, date) in dates.enumerated() {
+        for (dayIndex, date) in dates.enumerated() where date >= today {
             let key = Self.dayKey(for: date)
             // Start from the existing plan so we only overwrite the
             // requested slots — preserves anything the user already
