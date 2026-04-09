@@ -1,0 +1,38 @@
+Unresolved recipe ingredient strings (35 unique)
+================================================================================
+
+  250g each
+  German mustard
+  bulb sliced
+  chile powder
+  chili
+  chili paste
+  diced
+  finely chopped
+  green pepper, sliced into rings
+  halved
+  juiced
+  julienned
+  leaf
+  leaves
+  legs
+  minced
+  natural sausage casing
+  peeled and diced
+  pod
+  rasam powder
+  sambar powder
+  separated
+  sliced
+  smoked pork ribs
+  smoked sausage (Pinkel or Kochwurst)
+  split lengthwise
+  split open
+  steaks
+  strips
+  thin beef round slices (about 150g each)
+  thinly sliced
+  tonkatsu pork cutlet
+  tubular pasta (pastitsio no. 2)
+  warmed
+  ya cai preserved mustard

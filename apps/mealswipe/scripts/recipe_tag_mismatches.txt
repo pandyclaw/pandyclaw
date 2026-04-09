@@ -1,0 +1,361 @@
+Recipe tag vs computed-allergen mismatches (118 total)
+================================================================================
+
+Recipes where the manually-set tag contradicts the computed allergens.
+These are potential safety bugs — the recipe claims to be safe but the
+ingredients actually contain the allergen the tag claims it lacks.
+
+  a1b2c3d4-e5f6-7890-abcd-ef1234567809  |  Risotto ai Funghi
+    tag: vegetarian  ->  but has allergen: meat
+
+  c3d4e5f6-a7b8-9012-cdef-123456789012  |  Tamales de Rajas
+    tag: vegetarian  ->  but has allergen: meat
+
+  d4e5f6a7-b8c9-0123-defa-234567890020  |  Longevity Noodles
+    tag: vegetarian  ->  but has allergen: meat
+
+  d4e5f6a7-b8c9-0123-defa-234567890025  |  Buddha's Delight
+    tag: vegetarian  ->  but has allergen: meat
+
+  a7b8c9d0-e1f2-3456-abcd-567890000027  |  Phat Phak Ruam Mit
+    tag: vegetarian  ->  but has allergen: meat
+
+  a7b8c9d0-e1f2-3456-abcd-567890000029  |  Gaeng Kiaw Wan Tofu
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_02a34bcc5516  |  Fresh Spring Rolls
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_c64e31735d4c  |  Bo Luc Lac Shaking Beef
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_188c3d8dc95a  |  Pho Chay Vegetarian Pho
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_9ed702ce7b75  |  Rau Muong Stir Fried Spinach
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_9ed702ce7b75  |  Rau Muong Stir Fried Spinach
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_ec2604841df8  |  Nem Cuon Fresh Rolls Shrimp
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_1a237d81ebe6  |  Chao Ga Vietnamese Congee
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_8257cfb19179  |  Tau Hu Non Silken Tofu
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_195b426075cd  |  Bo Luc Lac
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_93d17c1dd50c  |  Chao Ga Congee
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_b6bf404e87d7  |  Vegetarian Pho
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_aaca9846fc2d  |  Nem Cuon Fresh Rolls
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_f0e475d2c1ef  |  Tau Hu Non Tofu Dessert
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_b92ccf4392a5  |  Rau Muong Stir Fry
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_b92ccf4392a5  |  Rau Muong Stir Fry
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_d3a7234947e1  |  Ceviche Clasico
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_cb270b60a6bd  |  Pollo a la Brasa
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_24bbc127290e  |  Causa Limena
+    tag: vegetarian  ->  but has allergen: meat
+
+  recipe_5dfbe6459fbe  |  Picarones
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_22300b0af98c  |  Mazamorra Morada
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_917ed5d44c90  |  Secos de Cordero
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_d840e90bee2e  |  Arroz con Pato
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_6be35b977171  |  Caldo de Gallina
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_b0a7bb62dddb  |  Chicha Morada
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_3878c763d041  |  Inchicapi Peanut Soup
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_de2806030107  |  Dinich Potato Stew
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_de2806030107  |  Dinich Potato Stew
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_bf32ba9403c0  |  Sango Corn Porridge
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_ba601d999528  |  Chirimoya Dessert
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_3b5da43fe6c5  |  Shiro Wat
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_0363f7ac740e  |  Beyaynetu Platter
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_71a1d164442e  |  Atkilt Vegetable Stew
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_923aeb0f923e  |  Gomen Collard Greens
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_9a63b737d624  |  Bozena Shiro Stew
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_72eb00c15028  |  Kinche Porridge
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_c1bcb4beb381  |  Fosolia Beans Carrots
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_0cb086ae7e35  |  Misir Key Wat Lentils
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_d1bb2d909f35  |  Tegabino Chickpea
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_744ab2d70b10  |  Kikil Lamb Trotters
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_1431e2047aed  |  Ye Abesha Gomen
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_70cf43155c43  |  Caldo de Gallina Eth
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_70cf43155c43  |  Caldo de Gallina Eth
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_e4c107097dd9  |  Patatas Bravas
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_913bb8088d15  |  Gazpacho Andaluz
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_913bb8088d15  |  Gazpacho Andaluz
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_34f48d197e41  |  Fabada Asturiana
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_de36453da749  |  Salmorejo
+    tag: vegetarian  ->  but has allergen: meat
+
+  recipe_3f363b2a2a0d  |  Arroz Negro
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_735cce463a27  |  Lentejas Guisadas
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_f248f7a43921  |  Almejas a la Marinera
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_cf0196f0c400  |  Marmitako Tuna Stew
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_73b24cbc56ed  |  Berenjenas con Miel
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_29f5815fc74f  |  Huevos Rotos
+    tag: vegetarian  ->  but has allergen: meat
+
+  recipe_92a9380b4aca  |  Acai Bowl Brazilian
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_164245e4f18c  |  Bobó de Camarão
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_d77cb89e718c  |  Caldinho de Feijão
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_d77cb89e718c  |  Caldinho de Feijão
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_04a9bef38b23  |  Caruru Okra Dish
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_f24cddefe527  |  Tutu de Feijão
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_0795647ceecb  |  Caipirinha Style Shrimp
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_438e0e72a2f0  |  Acarajé Fritters
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_ddef9f6240bf  |  Quibebe Butternut Stew
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_29d789836b34  |  Pamonha Corn Tamale
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_b1e4691c900f  |  Cocada Coconut Sweet
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_1731752fdb94  |  Torresmo Crackling
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_c0848ef23b0a  |  Jerk Chicken
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_c0848ef23b0a  |  Jerk Chicken
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_04dcce71575b  |  Curry Goat
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_150d16dd31ce  |  Escovitch Fish
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_25aa3669de5c  |  Callaloo Soup
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_dadd33c70089  |  Breadfruit Roasted
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_6a4c16f63119  |  Sancocho Dominican
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_29c084e94afa  |  Mangu Plantain Mash
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_29c084e94afa  |  Mangu Plantain Mash
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_7f24c6aecb5d  |  Ceviche Caribbean
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_98e7cfce0422  |  Pineapple Jerk Tofu
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_98e7cfce0422  |  Pineapple Jerk Tofu
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_bc94079a168e  |  Sorrel Drink
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_a7fb23c9eea7  |  Curried Chickpeas
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_a7fb23c9eea7  |  Curried Chickpeas
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_fce56b86edb7  |  Peas Soup Caribbean
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_fce56b86edb7  |  Peas Soup Caribbean
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_1fcd84c24a40  |  Bammy Cassava Flatbread
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_5997174eef2d  |  Sweet Potato Pudding
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_ab70c01a3e89  |  Coconut Drops
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_d8065a0db434  |  Pumpkin Rice
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_00429971ae57  |  Bratwurst Sausage
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_00f4f57a982d  |  Bretzel Pretzel
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_bd59a859b6b7  |  Schweinshaxe Pork Knuckle
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_8ed3ba1a89bf  |  Kartoffelsalat Potato
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_cf7750724f9a  |  Rotkohl Red Cabbage
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_cf582e2554d1  |  Lebkuchen Gingerbread
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_0bb0aaab85fc  |  Erbsensuppe Pea Soup
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_0bb0aaab85fc  |  Erbsensuppe Pea Soup
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_a0b9e8087086  |  Steckrübensuppe Turnip
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_80b93b9de387  |  Souvlaki Grilled
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_e3b3d45a4873  |  Avgolemono Soup
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_11d552af2906  |  Keftedes Meatballs
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_977354a09186  |  Lamb Kleftiko
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_95e5524be595  |  Saganaki Fried Cheese
+    tag: gluten-free  ->  but has allergen: gluten
+
+  recipe_3afce32fba13  |  Loukoumades Donuts
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_70d68e61c64d  |  Baklava Pastry
+    tag: vegan  ->  but has allergen: animal_product
+
+  recipe_d14aaff578c3  |  Psarosoupa Fish Soup
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_50d0658bee4b  |  Tsipoura Sea Bream
+    tag: dairy-free  ->  but has allergen: dairy
+
+  recipe_c64df6d40666  |  Spanakorizo Spinach Rice
+    tag: gluten-free  ->  but has allergen: gluten
+
+  fcbf41b5-fcad-40aa-b7c2-16d3ee167fab  |  Tororo Gohan
+    tag: vegetarian  ->  but has allergen: meat
+
+  b47c6e81-17eb-46d2-a0f9-f149051e2b12  |  Hatcho Miso Soup
+    tag: vegetarian  ->  but has allergen: meat
+
+  0c88f6a9-efd7-4d97-aaeb-07f71baae422  |  Memelas de Frijol
+    tag: vegetarian  ->  but has allergen: meat
+
+  2cd328f1-36ab-4255-b733-4c5fe061dbaa  |  Tod Mun Khao Phod
+    tag: vegetarian  ->  but has allergen: meat
+
+  a05f883c-fdec-4cc9-bf5f-fd3b3d3d419b  |  Crème Vichyssoise
+    tag: vegetarian  ->  but has allergen: meat
+
+  dd921542-dd94-4689-8eb0-6b6f1b47452f  |  Amlou Almond Paste
+    tag: vegan  ->  but has allergen: animal_product
+
+  997a8802-0025-4caa-9c71-234e1b6ae44b  |  Argan Oil Dip
+    tag: vegan  ->  but has allergen: animal_product
+
