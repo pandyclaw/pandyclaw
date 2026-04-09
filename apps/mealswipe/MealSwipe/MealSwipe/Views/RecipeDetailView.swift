@@ -97,6 +97,14 @@ struct RecipeDetailView: View {
                         // 7. Divider
                         Divider().overlay(Color(hex: 0x333333))
 
+                        // 7a. Allergen disclosure — computed from the
+                        // canonical dictionary, not the manually-set
+                        // dietaryTags field. Shows "Contains: X, Y, Z"
+                        // for known allergens, or a warning if the
+                        // allergen computation wasn't complete for
+                        // this recipe.
+                        allergenDisclosure
+
                         // 8. Ingredients section
                         Text("Ingredients")
                             .font(.title3)
@@ -304,6 +312,97 @@ struct RecipeDetailView: View {
         }
         .sheet(isPresented: $showCommunityPost) {
             PostCookView(prefilledRecipe: recipe) { _ in }
+        }
+    }
+
+    // MARK: - Allergen disclosure
+
+    @ViewBuilder
+    private var allergenDisclosure: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if let coverage = recipe.allergenCoverage, !coverage.isComplete {
+                // Fail-safe warning — couldn't fully resolve ingredients
+                HStack(alignment: .top, spacing: 6) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(Color(hex: 0xFFB347))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Allergen info incomplete")
+                            .font(.caption).bold()
+                            .foregroundStyle(Color(hex: 0xFFB347))
+                        Text("We couldn't identify \(coverage.unresolved.count) ingredient\(coverage.unresolved.count == 1 ? "" : "s"). Review the recipe manually if you have allergies.")
+                            .font(.caption2)
+                            .foregroundStyle(.white.opacity(0.7))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: 10).fill(Color(hex: 0x2A1F10)))
+            }
+
+            if recipe.computedAllergens.isEmpty {
+                if let coverage = recipe.allergenCoverage, coverage.isComplete {
+                    HStack(spacing: 6) {
+                        Image(systemName: "checkmark.seal.fill")
+                            .foregroundStyle(Color(hex: 0x4ADE80))
+                        Text("No common allergens")
+                            .font(.caption).bold()
+                            .foregroundStyle(Color(hex: 0x4ADE80))
+                    }
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Contains")
+                        .font(.caption).bold()
+                        .foregroundStyle(.white.opacity(0.6))
+                    allergenChips
+                }
+            }
+        }
+    }
+
+    private var allergenChips: some View {
+        let display = recipe.computedAllergens.filter { $0 != "animal_product" }
+        return ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                ForEach(display, id: \.self) { tag in
+                    HStack(spacing: 4) {
+                        Image(systemName: iconFor(allergen: tag))
+                            .font(.system(size: 10, weight: .bold))
+                        Text(friendlyName(for: tag))
+                            .font(.system(size: 11, weight: .semibold))
+                    }
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 5)
+                    .background(Capsule().fill(Color(hex: 0x3A1A1A)))
+                    .foregroundStyle(Color(hex: 0xFFB4A0))
+                }
+            }
+        }
+    }
+
+    private func iconFor(allergen: String) -> String {
+        switch allergen {
+        case "gluten", "wheat": return "allergens"
+        case "dairy": return "drop.circle.fill"
+        case "egg": return "oval.fill"
+        case "peanut", "tree_nut": return "leaf.arrow.circlepath"
+        case "shellfish", "fish": return "fish.fill"
+        case "soy": return "leaf"
+        case "sesame": return "circle.dotted"
+        case "meat": return "flame"
+        case "pork", "beef": return "circle.slash"
+        case "alcohol": return "wineglass"
+        case "sulfite": return "sparkle"
+        default: return "circle.fill"
+        }
+    }
+
+    private func friendlyName(for allergen: String) -> String {
+        switch allergen {
+        case "tree_nut": return "tree nuts"
+        case "animal_product": return "animal products"
+        default: return allergen
         }
     }
 

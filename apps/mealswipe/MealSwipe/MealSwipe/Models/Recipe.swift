@@ -130,11 +130,39 @@ struct Recipe: Codable, Identifiable {
     let photographerURL: String?
     let unsplashDownloadLocation: String?
 
+    /// Canonical allergens computed by `bake_recipe_allergens.py` from
+    /// the canonical ingredient dictionary. This is ground truth —
+    /// callers should prefer this over `dietaryTags` for any
+    /// safety-critical display or filtering. Empty array means "no
+    /// known allergens" AFTER resolution; check `allergenCoverage`
+    /// to know whether resolution was complete.
+    let computedAllergens: [String]
+
+    /// Resolved canonical ingredient IDs for every ingredient in the
+    /// recipe. Duplicates across ingredients are de-duped. Used by
+    /// pantry matching and canonical-based search.
+    let computedCanonicalIDs: [String]
+
+    /// Quality indicator for the baked allergen data. If `unresolved`
+    /// is non-empty the app should NOT claim this recipe is safe for
+    /// any allergen the user asked about — some ingredient didn't
+    /// resolve and could secretly contain it.
+    let allergenCoverage: AllergenCoverage?
+
+    struct AllergenCoverage: Codable, Hashable {
+        let total: Int
+        let resolved: Int
+        let unresolved: [String]
+
+        var isComplete: Bool { unresolved.isEmpty }
+    }
+
     private enum CodingKeys: String, CodingKey {
         case id, name, cuisine, moodCategory, prepTime, cookTime, difficulty, calories, servings,
              ingredients, steps, tags, imageName, unsplashQuery, resolvedImageURL, nutrition, trending, isNew,
              description, rating, ratingCount, dietaryTags,
-             photographerName, photographerURL, unsplashDownloadLocation
+             photographerName, photographerURL, unsplashDownloadLocation,
+             computedAllergens, computedCanonicalIDs, allergenCoverage
     }
 
     init(from decoder: Decoder) throws {
@@ -164,6 +192,31 @@ struct Recipe: Codable, Identifiable {
         photographerName = try c.decodeIfPresent(String.self, forKey: .photographerName)
         photographerURL = try c.decodeIfPresent(String.self, forKey: .photographerURL)
         unsplashDownloadLocation = try c.decodeIfPresent(String.self, forKey: .unsplashDownloadLocation)
+        computedAllergens = (try? c.decode([String].self, forKey: .computedAllergens)) ?? []
+        computedCanonicalIDs = (try? c.decode([String].self, forKey: .computedCanonicalIDs)) ?? []
+        allergenCoverage = try? c.decode(AllergenCoverage.self, forKey: .allergenCoverage)
+    }
+
+    // MARK: - Allergen convenience
+
+    /// True if the recipe definitively contains the given allergen tag.
+    func contains(allergen: String) -> Bool {
+        computedAllergens.contains(allergen)
+    }
+
+    /// True if the recipe is safe to eat for someone avoiding the given
+    /// allergen. **Fails safe** — if the allergen resolution wasn't
+    /// complete for this recipe (some ingredients didn't resolve),
+    /// returns false because we can't make a safety claim.
+    func isSafe(avoiding allergen: String) -> Bool {
+        guard let coverage = allergenCoverage, coverage.isComplete else { return false }
+        return !computedAllergens.contains(allergen)
+    }
+
+    /// True if safe for all of the given allergens. Fail-safe.
+    func isSafe(avoiding allergens: Set<String>) -> Bool {
+        guard let coverage = allergenCoverage, coverage.isComplete else { return false }
+        return computedAllergens.allSatisfy { !allergens.contains($0) }
     }
 
     var totalTime: Int { prepTime + cookTime }

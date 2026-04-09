@@ -5,19 +5,43 @@ struct SearchView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var searchText = ""
     @State private var selectedRecipe: Recipe?
-    @State private var selectedDietaryTag: String? = nil
     @State private var byIngredient: Bool = false
+    @State private var excludedAllergens: Set<String> = []
     @FocusState private var isSearchFocused: Bool
 
-    private let dietaryTags = ["vegan","vegetarian","gluten-free","dairy-free","nut-free","egg-free","halal","low-carb"]
+    /// Dietary filters the user can tap to exclude. Each entry maps a
+    /// user-facing label to one or more canonical allergen tag strings
+    /// baked into each recipe. Filtering uses `Recipe.isSafe(avoiding:)`
+    /// which fails safe — recipes with incomplete allergen resolution
+    /// don't get shown under a "safe" filter.
+    private let dietaryFilters: [(label: String, icon: String, tags: Set<String>)] = [
+        ("Gluten-Free", "allergens",       ["gluten", "wheat"]),
+        ("Dairy-Free",  "drop.circle",     ["dairy"]),
+        ("Vegetarian",  "leaf.fill",       ["meat"]),
+        ("Vegan",       "leaf.circle.fill",["animal_product"]),
+        ("Nut-Free",    "nosign",          ["peanut", "tree_nut"]),
+        ("Egg-Free",    "oval",            ["egg"]),
+        ("Shellfish-Free","fish",          ["shellfish"]),
+        ("Fish-Free",   "fish.circle",     ["fish"]),
+        ("Soy-Free",    "leaf",            ["soy"]),
+        ("Pork-Free",   "xmark.circle",    ["pork"]),
+        ("Beef-Free",   "xmark.circle",    ["beef"]),
+        ("Sesame-Free", "circle.dotted",   ["sesame"]),
+        ("Alcohol-Free","wineglass",       ["alcohol"]),
+    ]
 
     private var filteredRecipes: [Recipe] {
         var pool = store.allRecipes
-        if let tag = selectedDietaryTag {
-            pool = pool.filter { $0.dietaryTags.contains(tag) }
+
+        // 1. Allergen exclusion — fail-safe. Recipe must have complete
+        //    allergen resolution AND must not contain any excluded tag.
+        if !excludedAllergens.isEmpty {
+            pool = pool.filter { $0.isSafe(avoiding: excludedAllergens) }
         }
+
+        // 2. Text search
         if searchText.isEmpty {
-            return selectedDietaryTag == nil ? [] : pool
+            return excludedAllergens.isEmpty ? [] : pool
         }
         let query = searchText.lowercased()
         if byIngredient {
@@ -56,23 +80,37 @@ struct SearchView: View {
         .padding(.top, 4)
     }
 
+    /// Horizontal chip bar for dietary exclusions. Each chip is a
+    /// toggle — tapping adds or removes the allergen tags from the
+    /// excluded set. Multi-select (user can combine e.g. Gluten-Free
+    /// + Dairy-Free). Each chip is backed by `computedAllergens`,
+    /// which is the ground-truth ingredient analysis, not the
+    /// hand-labeled `dietaryTags` field (which has known lies).
     private var dietaryFilterBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                ForEach(dietaryTags, id: \.self) { tag in
-                    let isSelected = selectedDietaryTag == tag
+                ForEach(dietaryFilters, id: \.label) { filter in
+                    let isSelected = !excludedAllergens.isDisjoint(with: filter.tags)
                     Button {
                         Haptics.light()
                         withAnimation(.spring(response: 0.3)) {
-                            selectedDietaryTag = isSelected ? nil : tag
+                            if isSelected {
+                                excludedAllergens.subtract(filter.tags)
+                            } else {
+                                excludedAllergens.formUnion(filter.tags)
+                            }
                         }
                     } label: {
-                        Text(tag)
-                            .font(.system(size: 12, weight: .semibold))
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(Capsule().fill(isSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A)))
-                            .foregroundStyle(isSelected ? .white : Color(hex: 0xAAAAAA))
+                        HStack(spacing: 4) {
+                            Image(systemName: filter.icon)
+                                .font(.system(size: 10, weight: .bold))
+                            Text(filter.label)
+                                .font(.system(size: 12, weight: .semibold))
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Capsule().fill(isSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A)))
+                        .foregroundStyle(isSelected ? .white : Color(hex: 0xAAAAAA))
                     }
                 }
             }
@@ -89,7 +127,7 @@ struct SearchView: View {
                 VStack(spacing: 0) {
                     dietaryFilterBar
                     ingredientToggleBar
-                if searchText.isEmpty && selectedDietaryTag == nil {
+                if searchText.isEmpty && excludedAllergens.isEmpty {
                     VStack(spacing: 16) {
                         Image(systemName: "magnifyingglass")
                             .font(.system(size: 48))
@@ -143,15 +181,15 @@ struct SearchView: View {
                                             .background(Capsule().fill(Color(hex: 0xFF6B35).opacity(0.2)))
                                             .foregroundStyle(Color(hex: 0xFF6B35))
                                     }
-                                    if !recipe.tags.isEmpty {
+                                    if !recipe.computedAllergens.isEmpty {
                                         HStack(spacing: 4) {
-                                            ForEach(recipe.tags.prefix(3), id: \.self) { tag in
-                                                Text(tag)
-                                                    .font(.system(size: 10, weight: .medium))
-                                                    .padding(.horizontal, 6)
+                                            ForEach(recipe.computedAllergens.prefix(4), id: \.self) { allergen in
+                                                Text(allergen)
+                                                    .font(.system(size: 9, weight: .bold))
+                                                    .padding(.horizontal, 5)
                                                     .padding(.vertical, 2)
-                                                    .background(Color(hex: 0x2A2A2A))
-                                                    .foregroundStyle(Color(hex: 0xAAAAAA))
+                                                    .background(Color(hex: 0x3A1A1A))
+                                                    .foregroundStyle(Color(hex: 0xFFB4A0))
                                                     .clipShape(Capsule())
                                             }
                                         }
