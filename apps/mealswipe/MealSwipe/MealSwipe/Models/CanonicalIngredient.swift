@@ -14,6 +14,33 @@ struct CanonicalIngredient: Codable, Identifiable, Hashable {
     let aliases: [String]           // lowercased match strings, catalog-grounded
     let parent: String?             // optional parent canonical id (roma -> tomato)
     let substitutes: [String]       // optional list of canonical ids that can stand in
+    let allergens: [String]         // allergen tag strings: gluten, dairy, egg, etc.
+
+    // The JSON uses `name` not `displayName`, and lacks some fields.
+    // Map them here so the in-memory model has stable names while we
+    // stay compatible with the catalog-generated file.
+    enum CodingKeys: String, CodingKey {
+        case id
+        case displayName = "name"
+        case category
+        case emoji
+        case aliases
+        case parent
+        case substitutes
+        case allergens
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        displayName = try c.decode(String.self, forKey: .displayName)
+        category = try c.decode(IngredientCategory.self, forKey: .category)
+        emoji = try c.decodeIfPresent(String.self, forKey: .emoji)
+        aliases = try c.decodeIfPresent([String].self, forKey: .aliases) ?? []
+        parent = try c.decodeIfPresent(String.self, forKey: .parent)
+        substitutes = try c.decodeIfPresent([String].self, forKey: .substitutes) ?? []
+        allergens = try c.decodeIfPresent([String].self, forKey: .allergens) ?? []
+    }
 }
 
 enum IngredientCategory: String, Codable, CaseIterable, Hashable {

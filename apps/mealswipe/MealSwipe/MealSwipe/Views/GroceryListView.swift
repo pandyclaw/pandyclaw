@@ -97,7 +97,7 @@ struct GroceryListView: View {
                                     Button {
                                         // Move to pantry + remove from list
                                         withAnimation {
-                                            store.addToPantry(item.name)
+                                            store.addToPantry(rawName: item.name)
                                             groceryItems.removeAll { $0.id == item.id }
                                         }
                                     } label: {

@@ -379,71 +379,206 @@ final class RecipeStore {
 
     // MARK: - Pantry inventory ("what I already have at home")
     //
-    // User-managed set of ingredients they already have. Two features
-    // ride on this:
-    //   1. Grocery list filter — skip anything in the pantry, on top of
-    //      the static pantryStaples filter.
-    //   2. "Cook with what you have" — rank recipes by how many of
-    //      their ingredients are already in the pantry.
+    // Two separate stores:
+    //   1. `pantryCanonicals` — Set<String> of canonical ingredient IDs
+    //      (e.g. "tomato", "chicken_breast"). This is the primary form.
+    //   2. `pantryCustoms` — Set<String> of lowercased freeform strings
+    //      the user entered that didn't resolve to any canonical. These
+    //      are the "escape hatch" entries — never participate in
+    //      parent/substitute matching, only direct substring lookups.
     //
-    // Stored as a Set<String> of lowercased, whitespace-trimmed names.
-    // Persisted to UserDefaults as a plain [String] array.
+    // Matching a recipe ingredient:
+    //   - Resolve the recipe string to canonical ID(s) via the resolver
+    //   - If any resolved ID is in pantryCanonicals → exact match
+    //   - If the resolved ID's parent chain overlaps pantryCanonicals →
+    //     parent match (user has generic, recipe wants specific)
+    //   - If any substitute of the resolved ID is in pantryCanonicals →
+    //     substitute match
+    //   - Otherwise check static staples and custom string overlap
+    //
+    // On load, any legacy freeform entries from the old pantryInventory
+    // key are migrated: resolved entries go to canonicals, unresolved
+    // go to customs.
 
-    var pantryInventory: Set<String> = []
-    private let pantryKey = "pantryInventory"
+    var pantryCanonicals: Set<String> = []
+    var pantryCustoms: Set<String> = []
 
-    /// Normalize an ingredient name into the canonical pantry key form:
-    /// lowercased, trimmed, and without leading quantity words the user
-    /// might paste in ("2 cups flour" becomes "flour").
-    static func pantryKey(for name: String) -> String {
-        var s = name.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
-        // Strip leading numeric amount if present ("2 cups flour" -> "cups flour")
-        if let rangeOfFirstLetter = s.firstIndex(where: { $0.isLetter }) {
-            let prefix = s[s.startIndex..<rangeOfFirstLetter]
-            // Only strip if prefix is mostly digits/fractions/spaces
-            if prefix.allSatisfy({ $0.isNumber || $0.isWhitespace || "/.".contains($0) }) {
-                s = String(s[rangeOfFirstLetter...])
+    private let pantryCanonicalsKey = "pantryCanonicals"
+    private let pantryCustomsKey = "pantryCustoms"
+    private let legacyPantryKey = "pantryInventory"
+
+    enum PantryMatchQuality: Int {
+        case none = 0          // not in pantry
+        case staple = 1        // hardcoded staple (salt, oil, water)
+        case custom = 2        // user-entered freeform string, substring hit
+        case substitute = 3    // recipe wants X, user has a canonical substitute
+        case parent = 4        // recipe wants roma tomato, user has generic tomato
+        case exact = 5         // recipe resolves to a canonical the user has
+    }
+
+    /// True if the user has the ingredient in any form (canonical,
+    /// custom, or staple). Convenience wrapper around `matchQuality`.
+    func hasOnHand(_ ingredientName: String) -> Bool {
+        matchQuality(for: ingredientName) != .none
+    }
+
+    /// Returns the best match quality for a given raw recipe ingredient
+    /// string. Callers that only need a bool should use `hasOnHand`.
+    func matchQuality(for ingredientName: String) -> PantryMatchQuality {
+        // 1. Static staples win early — salt, pepper, water, etc.
+        if Self.isPantryStaple(ingredientName) { return .staple }
+
+        // 2. Resolve via the canonical dictionary. For a compound
+        //    string ("halloumi, feta, or mozzarella"), any resolved
+        //    canonical in the pantry counts as a match since the recipe
+        //    accepts alternatives.
+        let resolvedIDs = IngredientResolver.shared.resolveAll(ingredientName)
+        if !resolvedIDs.isEmpty {
+            // 2a. Exact canonical match
+            for id in resolvedIDs where pantryCanonicals.contains(id) {
+                return .exact
+            }
+            // 2b. Parent match — user has a generic, recipe wants specific
+            for id in resolvedIDs {
+                for ancestor in IngredientResolver.shared.ancestors(of: id) {
+                    if pantryCanonicals.contains(ancestor) {
+                        return .parent
+                    }
+                }
+            }
+            // 2c. Substitute match
+            for id in resolvedIDs {
+                for sub in IngredientResolver.shared.substitutes(of: id) {
+                    if pantryCanonicals.contains(sub) {
+                        return .substitute
+                    }
+                }
             }
         }
-        return s.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        // 3. Custom freeform substring fallback — only used for entries
+        //    that didn't resolve to any canonical.
+        let lowered = ingredientName.lowercased()
+        for custom in pantryCustoms {
+            if lowered.contains(custom) || custom.contains(lowered) {
+                return .custom
+            }
+        }
+
+        return .none
     }
 
-    func addToPantry(_ name: String) {
-        let key = Self.pantryKey(for: name)
-        guard !key.isEmpty else { return }
-        pantryInventory.insert(key)
+    /// Adds an item to the pantry. Tries to resolve to a canonical ID
+    /// first; falls back to storing as a custom freeform entry.
+    /// Returns the canonical ID if one was found, otherwise nil.
+    @discardableResult
+    func addToPantry(rawName: String) -> String? {
+        let trimmed = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        if let canonical = IngredientResolver.shared.resolve(trimmed) {
+            pantryCanonicals.insert(canonical)
+            persistPantry()
+            return canonical
+        }
+        pantryCustoms.insert(trimmed.lowercased())
+        persistPantry()
+        return nil
+    }
+
+    /// Adds a canonical ingredient directly by its ID. Use this from
+    /// the picker where the user has selected a specific canonical.
+    func addCanonical(_ id: String) {
+        pantryCanonicals.insert(id)
         persistPantry()
     }
 
-    func removeFromPantry(_ name: String) {
-        let key = Self.pantryKey(for: name)
-        pantryInventory.remove(key)
+    /// Removes a canonical ingredient by ID.
+    func removeCanonical(_ id: String) {
+        pantryCanonicals.remove(id)
         persistPantry()
     }
 
-    func isInPantry(_ name: String) -> Bool {
-        pantryInventory.contains(Self.pantryKey(for: name))
+    /// Removes a custom freeform entry.
+    func removeCustom(_ custom: String) {
+        pantryCustoms.remove(custom.lowercased())
+        persistPantry()
     }
 
-    /// True if the user has the ingredient OR it's a static pantry
-    /// staple (salt, pepper, oil, etc.). Used by the grocery list and
-    /// by the "cook with what I have" matcher.
-    func hasOnHand(_ name: String) -> Bool {
-        isInPantry(name) || Self.isPantryStaple(name)
+    /// Convenience for the old API — tries to remove whatever the
+    /// string resolves to, either canonical or custom.
+    func removeFromPantry(_ rawName: String) {
+        if let canonical = IngredientResolver.shared.resolve(rawName),
+           pantryCanonicals.contains(canonical) {
+            pantryCanonicals.remove(canonical)
+        } else {
+            pantryCustoms.remove(rawName.lowercased())
+        }
+        persistPantry()
     }
 
     func clearPantry() {
-        pantryInventory.removeAll()
+        pantryCanonicals.removeAll()
+        pantryCustoms.removeAll()
         persistPantry()
     }
 
+    var pantryItemCount: Int {
+        pantryCanonicals.count + pantryCustoms.count
+    }
+
+    var pantryIsEmpty: Bool {
+        pantryCanonicals.isEmpty && pantryCustoms.isEmpty
+    }
+
+    /// Returns the user's pantry grouped by canonical category for the
+    /// categorized pantry view. Custom freeform entries are returned in
+    /// a separate bucket so the UI can show them under a "Custom"
+    /// section.
+    func pantryGroupedByCategory() -> [(IngredientCategory, [CanonicalIngredient])] {
+        var grouped: [IngredientCategory: [CanonicalIngredient]] = [:]
+        for id in pantryCanonicals {
+            guard let canonical = IngredientResolver.shared.canonical(for: id) else { continue }
+            grouped[canonical.category, default: []].append(canonical)
+        }
+        return grouped
+            .map { ($0.key, $0.value.sorted { $0.displayName < $1.displayName }) }
+            .sorted { $0.0.displayOrder < $1.0.displayOrder }
+    }
+
+    var pantryCustomsSorted: [String] {
+        pantryCustoms.sorted()
+    }
+
     private func persistPantry() {
-        UserDefaults.standard.set(Array(pantryInventory), forKey: pantryKey)
+        UserDefaults.standard.set(Array(pantryCanonicals), forKey: pantryCanonicalsKey)
+        UserDefaults.standard.set(Array(pantryCustoms), forKey: pantryCustomsKey)
     }
 
     private func loadPantryInventory() {
-        if let arr = UserDefaults.standard.stringArray(forKey: pantryKey) {
-            pantryInventory = Set(arr)
+        if let arr = UserDefaults.standard.stringArray(forKey: pantryCanonicalsKey) {
+            pantryCanonicals = Set(arr)
+        }
+        if let arr = UserDefaults.standard.stringArray(forKey: pantryCustomsKey) {
+            pantryCustoms = Set(arr)
+        }
+
+        // Legacy migration: if the old freeform pantry key still has
+        // data and the new keys are empty, run each entry through the
+        // resolver. Resolved entries become canonicals; unresolved go
+        // to customs. Then clear the legacy key so we don't migrate
+        // twice. First-launch of this version does this silently.
+        if pantryCanonicals.isEmpty && pantryCustoms.isEmpty,
+           let legacy = UserDefaults.standard.stringArray(forKey: legacyPantryKey),
+           !legacy.isEmpty {
+            for raw in legacy {
+                if let canonical = IngredientResolver.shared.resolve(raw) {
+                    pantryCanonicals.insert(canonical)
+                } else {
+                    pantryCustoms.insert(raw.lowercased())
+                }
+            }
+            persistPantry()
+            UserDefaults.standard.removeObject(forKey: legacyPantryKey)
         }
     }
 
@@ -461,11 +596,10 @@ final class RecipeStore {
     }
 
     /// Returns recipes ranked by how much of each recipe's ingredient
-    /// list the user already has. Sorted by coverage desc, then by
-    /// total ingredients desc so richer recipes win ties. By default
-    /// skips recipes where coverage is below 40% — at that point the
-    /// user is basically shopping for the whole recipe anyway, which
-    /// defeats the purpose.
+    /// list the user already has. Uses the canonical resolver so a
+    /// user with "tomato" in their pantry matches recipes asking for
+    /// "roma tomatoes, diced". Parent and substitute matches count as
+    /// a have; exact matches win ties.
     func recipesByPantryCoverage(minCoverage: Double = 0.4, limit: Int = 50) -> [PantryMatch] {
         var results: [PantryMatch] = []
         for recipe in allRecipes {

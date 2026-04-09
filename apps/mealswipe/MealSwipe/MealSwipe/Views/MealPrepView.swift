@@ -482,8 +482,8 @@ struct MealPrepView: View {
                     Image(systemName: "basket")
                     Text("My Pantry")
                         .fontWeight(.semibold)
-                    if !store.pantryInventory.isEmpty {
-                        Text("\(store.pantryInventory.count)")
+                    if !store.pantryIsEmpty {
+                        Text("\(store.pantryItemCount)")
                             .font(.system(size: 11, weight: .bold))
                             .padding(.horizontal, 7)
                             .padding(.vertical, 2)

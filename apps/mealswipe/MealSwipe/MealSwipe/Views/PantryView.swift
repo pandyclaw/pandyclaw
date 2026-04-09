@@ -1,42 +1,48 @@
 import SwiftUI
 
-/// User-managed pantry inventory. Two purposes:
+/// User-managed pantry inventory. Backed by the canonical ingredient
+/// dictionary — the user adds ingredients via a searchable preset
+/// picker, and matching against recipes uses resolver.match quality
+/// (exact / parent / substitute) rather than brittle string compare.
 ///
-/// 1. **Grocery list filter** — any ingredient listed here is skipped
-///    when the meal-prep Generate Grocery List runs, on top of the
-///    static pantry-staples filter. So if the user already has chicken
-///    stock and tomato paste, they won't show up on the shopping list
-///    even though they're not "salt or pepper" basics.
+/// Three data buckets shown in three sections:
+///   1. **Canonical items grouped by category** — Produce, Proteins,
+///      Dairy & Eggs, etc. Sorted supermarket-aisle order.
+///   2. **Custom (freeform) items** — anything the user typed that
+///      didn't resolve to a canonical. Stored as raw lowercased
+///      strings. Shown under a "Custom" section with a warning
+///      that these only participate in basic substring matching.
+///   3. **Empty state** — when both buckets are empty.
 ///
-/// 2. **"Cook with what you have"** — the PantryRecipesSheet presented
-///    from the button at the bottom of this view ranks catalog recipes
-///    by how much of each recipe the user already has on hand.
+/// Delete affordances:
+///   - Per-row trash button (explicit, always visible)
+///   - Swipe-to-delete (discoverable power-user action)
 ///
-/// Data lives in `store.pantryInventory` as a Set<String> of
-/// normalized lowercased names, persisted to UserDefaults.
+/// Add affordances:
+///   - "+ Add ingredient" button opens `IngredientPickerSheet`
 struct PantryView: View {
     @Environment(RecipeStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @State private var newItemText: String = ""
+    @State private var showPicker = false
     @State private var showCookSheet = false
     @State private var showClearAlert = false
-    @FocusState private var addFieldFocused: Bool
-
-    private var sortedItems: [String] {
-        Array(store.pantryInventory).sorted()
-    }
 
     var body: some View {
         NavigationStack {
             ZStack {
                 Color(hex: 0x0A0A0A).ignoresSafeArea()
 
-                VStack(spacing: 0) {
-                    addBar
-                    if store.pantryInventory.isEmpty {
-                        emptyState
-                    } else {
-                        itemList
+                if store.pantryIsEmpty {
+                    emptyState
+                } else {
+                    contentList
+                }
+
+                // Floating CTA at the bottom for "cook with what you have"
+                if !store.pantryIsEmpty {
+                    VStack {
+                        Spacer()
+                        cookCTA
                     }
                 }
             }
@@ -50,14 +56,27 @@ struct PantryView: View {
                     }
                     .foregroundStyle(Color(hex: 0xFF6B35))
                 }
-                if !store.pantryInventory.isEmpty {
-                    ToolbarItem(placement: .primaryAction) {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        Haptics.light()
+                        showPicker = true
+                    } label: {
+                        Image(systemName: "plus.circle.fill")
+                    }
+                    .foregroundStyle(Color(hex: 0xFF6B35))
+                }
+                if !store.pantryIsEmpty {
+                    ToolbarItem(placement: .bottomBar) {
                         Button(role: .destructive) {
                             showClearAlert = true
                         } label: {
-                            Image(systemName: "trash")
+                            HStack(spacing: 4) {
+                                Image(systemName: "trash")
+                                Text("Clear pantry")
+                            }
+                            .font(.caption)
                         }
-                        .foregroundStyle(Color(hex: 0xFFB347))
+                        .foregroundStyle(.white.opacity(0.5))
                     }
                 }
             }
@@ -65,6 +84,9 @@ struct PantryView: View {
             .toolbarColorScheme(.dark, for: .navigationBar)
         }
         .preferredColorScheme(.dark)
+        .sheet(isPresented: $showPicker) {
+            IngredientPickerSheet()
+        }
         .sheet(isPresented: $showCookSheet) {
             PantryRecipesSheet()
         }
@@ -78,133 +100,238 @@ struct PantryView: View {
         }
     }
 
-    // MARK: - Add bar
-
-    private var addBar: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 10) {
-                Image(systemName: "plus.circle")
-                    .foregroundStyle(Color(hex: 0xFF6B35))
-                TextField("", text: $newItemText, prompt: Text("Add an ingredient (e.g. chicken)").foregroundStyle(Color(hex: 0x555555)))
-                    .foregroundStyle(.white)
-                    .autocorrectionDisabled(true)
-                    .textInputAutocapitalization(.never)
-                    .focused($addFieldFocused)
-                    .onSubmit { addCurrent() }
-                if !newItemText.isEmpty {
-                    Button {
-                        Haptics.light()
-                        addCurrent()
-                    } label: {
-                        Image(systemName: "return")
-                            .foregroundStyle(Color(hex: 0xFF6B35))
-                    }
-                }
-            }
-            .padding(12)
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color(hex: 0x141414))
-            )
-
-            Text("Anything you already have at home. These are skipped in your grocery list and used to find recipes you can cook right now.")
-                .font(.caption2)
-                .foregroundStyle(Color(hex: 0x666666))
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(.horizontal, 16)
-        .padding(.top, 12)
-        .padding(.bottom, 8)
-    }
-
     // MARK: - Empty state
 
     private var emptyState: some View {
-        VStack(spacing: 14) {
-            Spacer().frame(height: 28)
+        VStack(spacing: 16) {
+            Spacer()
             Image(systemName: "basket")
-                .font(.system(size: 56))
+                .font(.system(size: 64))
                 .foregroundStyle(Color(hex: 0xFF6B35).opacity(0.7))
             Text("Your pantry is empty")
-                .font(.system(size: 18, weight: .semibold))
+                .font(.system(size: 20, weight: .semibold))
                 .foregroundStyle(.white)
-            Text("Add ingredients you already have at home. They'll get skipped in your grocery lists, and we can suggest recipes you can make right now.")
+            Text("Add the ingredients you already have at home. We'll skip them in your grocery lists and find recipes you can cook right now.")
                 .font(.system(size: 14))
                 .foregroundStyle(Color(hex: 0x888888))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 32)
+            Button {
+                Haptics.light()
+                showPicker = true
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "plus.circle.fill")
+                    Text("Add ingredient")
+                        .fontWeight(.semibold)
+                }
+                .foregroundStyle(.white)
+                .padding(.horizontal, 24)
+                .padding(.vertical, 14)
+                .background(
+                    Capsule().fill(Color(hex: 0xFF6B35))
+                )
+            }
+            .padding(.top, 12)
+            Spacer()
             Spacer()
         }
     }
 
-    // MARK: - Item list
+    // MARK: - Content list
 
-    private var itemList: some View {
-        VStack(spacing: 0) {
-            List {
-                Section {
-                    ForEach(sortedItems, id: \.self) { name in
-                        HStack(spacing: 12) {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(Color(hex: 0xFF6B35))
-                            Text(name.capitalized)
-                                .foregroundStyle(.white)
-                            Spacer()
-                        }
-                        .listRowBackground(Color(hex: 0x141414))
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                            Button(role: .destructive) {
-                                withAnimation { store.removeFromPantry(name) }
-                            } label: {
-                                Label("Remove", systemImage: "trash")
-                            }
-                        }
-                    }
-                } header: {
-                    Text("^[\(store.pantryInventory.count) item](inflect: true) on hand")
-                        .font(.caption)
-                        .foregroundStyle(Color(hex: 0x888888))
-                        .textCase(nil)
+    private var contentList: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 20) {
+                headerSummary
+                ForEach(store.pantryGroupedByCategory(), id: \.0) { category, items in
+                    categorySection(category: category, items: items)
                 }
+                if !store.pantryCustomsSorted.isEmpty {
+                    customSection
+                }
+                Color.clear.frame(height: 120) // breathing room for bottom CTA
             }
-            .listStyle(.insetGrouped)
-            .scrollContentBackground(.hidden)
+            .padding(.top, 8)
+        }
+        .scrollIndicators(.hidden)
+    }
 
-            // Cook-with-what-you-have CTA
-            Button {
-                Haptics.medium()
-                showCookSheet = true
-            } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "sparkles")
-                    Text("Find recipes I can make")
-                        .fontWeight(.semibold)
-                }
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
-                .background(
-                    RoundedRectangle(cornerRadius: 14)
-                        .fill(Color(hex: 0xFF6B35))
-                )
+    private var headerSummary: some View {
+        HStack {
+            Text("^[\(store.pantryItemCount) item](inflect: true) on hand")
+                .font(.caption)
+                .foregroundStyle(Color(hex: 0x888888))
+            Spacer()
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private func categorySection(category: IngredientCategory, items: [CanonicalIngredient]) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 6) {
+                Image(systemName: category.icon)
+                    .font(.system(size: 12))
+                Text(category.displayName)
+                    .font(.system(size: 13, weight: .semibold))
+                Text("(\(items.count))")
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.4))
+                Spacer()
             }
+            .foregroundStyle(Color(hex: 0xFF6B35))
             .padding(.horizontal, 16)
-            .padding(.bottom, 20)
+
+            VStack(spacing: 0) {
+                ForEach(Array(items.enumerated()), id: \.element.id) { idx, item in
+                    pantryRow(item: item)
+                    if idx < items.count - 1 {
+                        Divider()
+                            .overlay(Color(hex: 0x1F1F1F))
+                            .padding(.leading, 44)
+                    }
+                }
+            }
+            .background(
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(Color(hex: 0x141414))
+            )
+            .padding(.horizontal, 16)
         }
     }
 
-    // MARK: - Actions
-
-    private func addCurrent() {
-        let trimmed = newItemText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-        withAnimation {
-            store.addToPantry(trimmed)
+    private func pantryRow(item: CanonicalIngredient) -> some View {
+        HStack(spacing: 12) {
+            Text(item.emoji ?? "•")
+                .font(.system(size: 16))
+                .frame(width: 28, alignment: .center)
+                .foregroundStyle(Color(hex: 0xFF6B35))
+            Text(item.displayName)
+                .font(.system(size: 15))
+                .foregroundStyle(.white)
+            Spacer()
+            Button {
+                Haptics.light()
+                withAnimation {
+                    store.removeCanonical(item.id)
+                }
+            } label: {
+                Image(systemName: "trash")
+                    .font(.system(size: 13))
+                    .foregroundStyle(.white.opacity(0.4))
+                    .padding(8)
+                    .contentShape(Rectangle())
+            }
         }
-        newItemText = ""
-        addFieldFocused = true
+        .padding(.vertical, 10)
+        .padding(.horizontal, 14)
+        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+            Button(role: .destructive) {
+                withAnimation { store.removeCanonical(item.id) }
+            } label: {
+                Label("Remove", systemImage: "trash")
+            }
+        }
+    }
+
+    // MARK: - Custom (freeform) section
+
+    private var customSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 6) {
+                Image(systemName: "pencil.and.list.clipboard")
+                    .font(.system(size: 12))
+                Text("Custom")
+                    .font(.system(size: 13, weight: .semibold))
+                Text("(\(store.pantryCustomsSorted.count))")
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.4))
+                Spacer()
+            }
+            .foregroundStyle(.white.opacity(0.7))
+            .padding(.horizontal, 16)
+
+            VStack(spacing: 0) {
+                ForEach(Array(store.pantryCustomsSorted.enumerated()), id: \.element) { idx, custom in
+                    customRow(name: custom)
+                    if idx < store.pantryCustomsSorted.count - 1 {
+                        Divider()
+                            .overlay(Color(hex: 0x1F1F1F))
+                            .padding(.leading, 44)
+                    }
+                }
+            }
+            .background(
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(Color(hex: 0x141414))
+            )
+            .padding(.horizontal, 16)
+
+            Text("Custom items only match recipes by simple word search. Use the picker whenever possible for better matching.")
+                .font(.caption2)
+                .foregroundStyle(Color(hex: 0x666666))
+                .padding(.horizontal, 18)
+        }
+    }
+
+    private func customRow(name: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: "questionmark.circle")
+                .font(.system(size: 14))
+                .frame(width: 28, alignment: .center)
+                .foregroundStyle(.white.opacity(0.35))
+            Text(name.capitalized)
+                .font(.system(size: 15))
+                .foregroundStyle(.white.opacity(0.85))
+            Spacer()
+            Button {
+                Haptics.light()
+                withAnimation {
+                    store.removeCustom(name)
+                }
+            } label: {
+                Image(systemName: "trash")
+                    .font(.system(size: 13))
+                    .foregroundStyle(.white.opacity(0.4))
+                    .padding(8)
+                    .contentShape(Rectangle())
+            }
+        }
+        .padding(.vertical, 10)
+        .padding(.horizontal, 14)
+        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+            Button(role: .destructive) {
+                withAnimation { store.removeCustom(name) }
+            } label: {
+                Label("Remove", systemImage: "trash")
+            }
+        }
+    }
+
+    // MARK: - Cook CTA
+
+    private var cookCTA: some View {
+        Button {
+            Haptics.medium()
+            showCookSheet = true
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "sparkles")
+                Text("Find recipes I can make")
+                    .fontWeight(.semibold)
+            }
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 16)
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(Color(hex: 0xFF6B35))
+                    .shadow(color: Color(hex: 0xFF6B35).opacity(0.3), radius: 12, y: 4)
+            )
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 24)
     }
 }
 
