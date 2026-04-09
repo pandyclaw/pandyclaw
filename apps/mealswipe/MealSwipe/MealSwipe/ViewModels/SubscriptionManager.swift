@@ -2,6 +2,7 @@ import StoreKit
 import SwiftUI
 
 @Observable
+@MainActor
 final class SubscriptionManager {
     enum SubscriptionTier: Comparable {
         case free
@@ -79,6 +80,45 @@ final class SubscriptionManager {
         } else {
             currentTier = .free
         }
+
+        // DEBUG-only: promote test usernames to Pro after StoreKit
+        // resolution, so the override wins over the real entitlement state.
+        applyDevOverrideIfNeeded()
+    }
+
+    // MARK: - DEBUG-only subscription override
+
+    #if DEBUG
+    /// Lowercase usernames that get automatic Pro tier access in Debug
+    /// builds. The entire block is wrapped in `#if DEBUG` so it is
+    /// compiled out of Release builds — there is no code path in
+    /// production that can promote a user to Pro without a real
+    /// StoreKit transaction. To add a new dev tester, add their
+    /// lowercased username to this set.
+    private static let debugProUsernames: Set<String> = [
+        "cookmaster",
+    ]
+    #endif
+
+    /// Applies a Debug-only subscription override if the current Supabase
+    /// username matches a test account in `debugProUsernames`. No-op in
+    /// Release builds because the `#if DEBUG` block is empty.
+    ///
+    /// Call this:
+    ///   - at the end of `updatePurchasedProducts()` (already wired)
+    ///   - after the user sets or changes their username (UsernameEditSheet)
+    ///   - after Supabase bootstrap completes (MealSwipeApp)
+    func applyDevOverrideIfNeeded() {
+        #if DEBUG
+        guard let uname = SupabaseManager.shared.currentUser?.username.lowercased(),
+              !uname.isEmpty else { return }
+        if Self.debugProUsernames.contains(uname) {
+            if currentTier != .pro {
+                print("⚙️ [DEBUG] Promoting '\(uname)' to Pro tier (dev override)")
+            }
+            currentTier = .pro
+        }
+        #endif
     }
 
     func listenForTransactions() async {

@@ -356,6 +356,7 @@ private struct ExportShareItem: Identifiable {
 
 struct UsernameEditSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(SubscriptionManager.self) private var subscriptions
     @State private var name: String
     @State private var saving = false
     @State private var errorMessage: String?
@@ -462,6 +463,9 @@ struct UsernameEditSheet: View {
         do {
             try await SupabaseManager.shared.setUsername(trimmed)
             hasSetUsername = true
+            // DEBUG-only: re-apply subscription dev override in case the
+            // new username is a test account that should get Pro tier.
+            subscriptions.applyDevOverrideIfNeeded()
             saving = false
             dismiss()
         } catch let usernameError as SupabaseManager.UsernameError {

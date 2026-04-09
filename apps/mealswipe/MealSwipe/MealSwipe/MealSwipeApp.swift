@@ -51,6 +51,9 @@ struct MealSwipeApp: App {
                             if !hasSetUsername {
                                 showUsernamePrompt = true
                             }
+                            // DEBUG-only: apply dev subscription override
+                            // if the restored username matches a test account.
+                            subscriptions.applyDevOverrideIfNeeded()
                         }
                         .sheet(isPresented: $showUsernamePrompt) {
                             UsernameEditSheet(initial: SupabaseManager.shared.currentUser?.username ?? "")
