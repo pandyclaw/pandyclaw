@@ -90,6 +90,7 @@ final class RecipeStore {
         loadRecipes()
         loadSavedIDs()
         loadMealPlan()
+        loadPantryInventory()
         loadFeedRecipes()
     }
 
@@ -370,6 +371,123 @@ final class RecipeStore {
         persistMealPlan()
     }
 
+    // MARK: - Pantry inventory ("what I already have at home")
+    //
+    // User-managed set of ingredients they already have. Two features
+    // ride on this:
+    //   1. Grocery list filter — skip anything in the pantry, on top of
+    //      the static pantryStaples filter.
+    //   2. "Cook with what you have" — rank recipes by how many of
+    //      their ingredients are already in the pantry.
+    //
+    // Stored as a Set<String> of lowercased, whitespace-trimmed names.
+    // Persisted to UserDefaults as a plain [String] array.
+
+    var pantryInventory: Set<String> = []
+    private let pantryKey = "pantryInventory"
+
+    /// Normalize an ingredient name into the canonical pantry key form:
+    /// lowercased, trimmed, and without leading quantity words the user
+    /// might paste in ("2 cups flour" becomes "flour").
+    static func pantryKey(for name: String) -> String {
+        var s = name.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+        // Strip leading numeric amount if present ("2 cups flour" -> "cups flour")
+        if let rangeOfFirstLetter = s.firstIndex(where: { $0.isLetter }) {
+            let prefix = s[s.startIndex..<rangeOfFirstLetter]
+            // Only strip if prefix is mostly digits/fractions/spaces
+            if prefix.allSatisfy({ $0.isNumber || $0.isWhitespace || "/.".contains($0) }) {
+                s = String(s[rangeOfFirstLetter...])
+            }
+        }
+        return s.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    func addToPantry(_ name: String) {
+        let key = Self.pantryKey(for: name)
+        guard !key.isEmpty else { return }
+        pantryInventory.insert(key)
+        persistPantry()
+    }
+
+    func removeFromPantry(_ name: String) {
+        let key = Self.pantryKey(for: name)
+        pantryInventory.remove(key)
+        persistPantry()
+    }
+
+    func isInPantry(_ name: String) -> Bool {
+        pantryInventory.contains(Self.pantryKey(for: name))
+    }
+
+    /// True if the user has the ingredient OR it's a static pantry
+    /// staple (salt, pepper, oil, etc.). Used by the grocery list and
+    /// by the "cook with what I have" matcher.
+    func hasOnHand(_ name: String) -> Bool {
+        isInPantry(name) || Self.isPantryStaple(name)
+    }
+
+    func clearPantry() {
+        pantryInventory.removeAll()
+        persistPantry()
+    }
+
+    private func persistPantry() {
+        UserDefaults.standard.set(Array(pantryInventory), forKey: pantryKey)
+    }
+
+    private func loadPantryInventory() {
+        if let arr = UserDefaults.standard.stringArray(forKey: pantryKey) {
+            pantryInventory = Set(arr)
+        }
+    }
+
+    /// Result row for "cook with what I have". Coverage is the
+    /// fraction of the recipe's ingredients the user has on hand,
+    /// 0.0 (nothing) to 1.0 (everything). `missing` lists the
+    /// ingredients the user would need to buy.
+    struct PantryMatch: Identifiable {
+        let recipe: Recipe
+        let have: Int
+        let total: Int
+        let missing: [String]
+        var id: String { recipe.id }
+        var coverage: Double { total > 0 ? Double(have) / Double(total) : 0 }
+    }
+
+    /// Returns recipes ranked by how much of each recipe's ingredient
+    /// list the user already has. Sorted by coverage desc, then by
+    /// total ingredients desc so richer recipes win ties. By default
+    /// skips recipes where coverage is below 40% — at that point the
+    /// user is basically shopping for the whole recipe anyway, which
+    /// defeats the purpose.
+    func recipesByPantryCoverage(minCoverage: Double = 0.4, limit: Int = 50) -> [PantryMatch] {
+        var results: [PantryMatch] = []
+        for recipe in allRecipes {
+            let total = recipe.ingredients.count
+            guard total > 0 else { continue }
+            var have = 0
+            var missing: [String] = []
+            for ing in recipe.ingredients {
+                if hasOnHand(ing.name) {
+                    have += 1
+                } else {
+                    missing.append(ing.name)
+                }
+            }
+            let coverage = Double(have) / Double(total)
+            if coverage >= minCoverage {
+                results.append(PantryMatch(recipe: recipe, have: have, total: total, missing: missing))
+            }
+        }
+        return results
+            .sorted { lhs, rhs in
+                if lhs.coverage != rhs.coverage { return lhs.coverage > rhs.coverage }
+                return lhs.total > rhs.total
+            }
+            .prefix(limit)
+            .map { $0 }
+    }
+
     /// Ingredient names (lowercased, whitespace-trimmed, simple
     /// substring match) that are filtered out of generated grocery
     /// lists by default. These are assumed to be pantry staples every
@@ -421,8 +539,10 @@ final class RecipeStore {
             for recipeID in plan.allRecipeIDs {
                 guard let recipe = allRecipes.first(where: { $0.id == recipeID }) else { continue }
                 for ingredient in recipe.ingredients {
-                    // Skip pantry staples — assumed to be on hand.
-                    if Self.isPantryStaple(ingredient.name) { continue }
+                    // Skip static pantry staples (salt, pepper, oil...)
+                    // AND anything the user explicitly marked as
+                    // already in their pantry.
+                    if hasOnHand(ingredient.name) { continue }
                     let key = ingredient.name.lowercased()
                     if combined[key] == nil {
                         combined[key] = (ingredient.amount, ingredient.unit, ingredient.groceryCategory)

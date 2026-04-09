@@ -18,6 +18,7 @@ struct MealPrepView: View {
     /// Confirmation alerts for destructive actions.
     @State private var showClearWeekAlert = false
     @State private var showClearAllAlert = false
+    @State private var showPantrySheet = false
 
     /// Monday of the week containing selectedDate.
     private var visibleWeekStart: Date {
@@ -77,6 +78,9 @@ struct MealPrepView: View {
         }
         .sheet(isPresented: $showGroceryList) {
             GroceryListView(weekStart: visibleWeekStart)
+        }
+        .sheet(isPresented: $showPantrySheet) {
+            PantryView()
         }
         .fullScreenCover(item: $selectedRecipeDetail) { recipe in
             RecipeDetailView(recipe: recipe)
@@ -463,10 +467,46 @@ struct MealPrepView: View {
         .padding(.horizontal, 16)
     }
 
-    // MARK: - Clear buttons (this week / all)
+    // MARK: - Clear buttons (this week / all) + Pantry entry point
 
     private var clearButtons: some View {
         VStack(spacing: 10) {
+            // My Pantry button — always visible. Persistent inventory
+            // of ingredients the user already has, used to shrink
+            // the grocery list and power "cook with what you have".
+            Button {
+                Haptics.light()
+                showPantrySheet = true
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "basket")
+                    Text("My Pantry")
+                        .fontWeight(.semibold)
+                    if !store.pantryInventory.isEmpty {
+                        Text("\(store.pantryInventory.count)")
+                            .font(.system(size: 11, weight: .bold))
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 2)
+                            .background(Capsule().fill(Color(hex: 0xFF6B35).opacity(0.25)))
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.caption)
+                        .foregroundStyle(Color(hex: 0x555555))
+                }
+                .foregroundStyle(Color(hex: 0xFF6B35))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .background(
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(Color(hex: 0x141414))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .strokeBorder(Color(hex: 0xFF6B35).opacity(0.3), lineWidth: 1)
+                        )
+                )
+            }
+
             HStack(spacing: 10) {
                 if !Calendar.current.isDate(selectedDate, inSameDayAs: Date()) {
                     Button {

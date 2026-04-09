@@ -93,6 +93,18 @@ struct GroceryListView: View {
                         ForEach(items) { item in
                             groceryRow(item: item)
                                 .listRowBackground(Color(hex: 0x1A1A1A))
+                                .swipeActions(edge: .leading, allowsFullSwipe: true) {
+                                    Button {
+                                        // Move to pantry + remove from list
+                                        withAnimation {
+                                            store.addToPantry(item.name)
+                                            groceryItems.removeAll { $0.id == item.id }
+                                        }
+                                    } label: {
+                                        Label("Have it", systemImage: "basket")
+                                    }
+                                    .tint(Color(hex: 0xFF6B35))
+                                }
                         }
                     } header: {
                         Text("\(category.emoji) \(category.rawValue)")
@@ -104,7 +116,7 @@ struct GroceryListView: View {
 
             // Explains why the list doesn't include things like salt
             // and olive oil — tells the user the filter exists so they
-            // aren't surprised.
+            // aren't surprised. Also hints at the swipe-to-pantry action.
             Section {
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: "info.circle")
@@ -112,11 +124,11 @@ struct GroceryListView: View {
                         .font(.caption)
                         .padding(.top, 2)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Pantry staples not listed")
+                        Text("What's not here")
                             .font(.caption)
                             .fontWeight(.semibold)
                             .foregroundStyle(.white)
-                        Text("We leave out salt, pepper, water, cooking oils, and baking basics since most kitchens already have them. Double-check before you cook if you're not sure.")
+                        Text("We skip salt, pepper, water, cooking oils, and baking basics since most kitchens already have them. Anything in your Pantry is also skipped. Swipe any row to the right and tap \"Have it\" to add it to your Pantry.")
                             .font(.caption2)
                             .foregroundStyle(Color(hex: 0x888888))
                             .fixedSize(horizontal: false, vertical: true)

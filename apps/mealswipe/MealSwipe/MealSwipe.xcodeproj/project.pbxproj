@@ -50,6 +50,7 @@
 		A10055 /* UserRecipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20055 /* UserRecipe.swift */; };
 		A10056 /* RecipePolish.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20056 /* RecipePolish.swift */; };
 		A10057 /* PhotoSanitizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20057 /* PhotoSanitizer.swift */; };
+		A10058 /* PantryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20058 /* PantryView.swift */; };
 		A10099 /* UnsplashCompliance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20099 /* UnsplashCompliance.swift */; };
 /* End PBXBuildFile section */
 
@@ -96,6 +97,7 @@
 		A20055 /* UserRecipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRecipe.swift; sourceTree = "<group>"; };
 		A20056 /* RecipePolish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePolish.swift; sourceTree = "<group>"; };
 		A20057 /* PhotoSanitizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSanitizer.swift; sourceTree = "<group>"; };
+		A20058 /* PantryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PantryView.swift; sourceTree = "<group>"; };
 		A20099 /* UnsplashCompliance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsplashCompliance.swift; sourceTree = "<group>"; };
 		A30001 /* MealSwipe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MealSwipe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -197,6 +199,7 @@
 				A20051 /* DeleteAccountSheet.swift */,
 				A20052 /* ReportPostSheet.swift */,
 				A20054 /* ImagePicker.swift */,
+				A20058 /* PantryView.swift */,
 				A20045 /* RecipePickerSheetSimple.swift */,
 			);
 			path = Views;
@@ -324,6 +327,7 @@
 				A10055 /* UserRecipe.swift in Sources */,
 				A10056 /* RecipePolish.swift in Sources */,
 				A10057 /* PhotoSanitizer.swift in Sources */,
+				A10058 /* PantryView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
