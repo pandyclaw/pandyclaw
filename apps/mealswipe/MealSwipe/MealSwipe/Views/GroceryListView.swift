@@ -101,6 +101,30 @@ struct GroceryListView: View {
                     }
                 }
             }
+
+            // Explains why the list doesn't include things like salt
+            // and olive oil — tells the user the filter exists so they
+            // aren't surprised.
+            Section {
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "info.circle")
+                        .foregroundStyle(Color(hex: 0x888888))
+                        .font(.caption)
+                        .padding(.top, 2)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Pantry staples not listed")
+                            .font(.caption)
+                            .fontWeight(.semibold)
+                            .foregroundStyle(.white)
+                        Text("We leave out salt, pepper, water, cooking oils, and baking basics since most kitchens already have them. Double-check before you cook if you're not sure.")
+                            .font(.caption2)
+                            .foregroundStyle(Color(hex: 0x888888))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(.vertical, 6)
+                .listRowBackground(Color(hex: 0x141414))
+            }
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)

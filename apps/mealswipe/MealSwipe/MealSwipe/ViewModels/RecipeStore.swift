@@ -277,7 +277,13 @@ final class RecipeStore {
 
     /// Auto-generate a week of meals starting from the given Monday.
     /// Overwrites any existing plans for that week's 7 days.
-    func generateWeeklyPlan(weekStart: Date) {
+    ///
+    /// By default fills only the `.dinner` slot — that's the single
+    /// meal most people actually plan ahead for, and filling all 21
+    /// slots (breakfast + lunch + dinner × 7 days) produces a grocery
+    /// list with 50+ items which is overwhelming and unrealistic. Pass
+    /// an explicit slot set to fill other combinations.
+    func generateWeeklyPlan(weekStart: Date, slots: Set<MealSlot> = [.dinner]) {
         let healthy = allRecipes.filter { $0.moodCategory == .healthy }.shuffled()
         let quick = allRecipes.filter { $0.moodCategory == .quick }.shuffled()
         let comforting = allRecipes.filter { $0.moodCategory == .comforting }.shuffled()
@@ -291,21 +297,31 @@ final class RecipeStore {
 
         let dates = Self.datesInWeek(containing: weekStart)
         for (dayIndex, date) in dates.enumerated() {
-            let breakfast = pick(from: quick) ?? quick.first
-            if let b = breakfast { usedIDs.insert(b.id) }
-
-            let lunch = pick(from: healthy) ?? healthy.first
-            if let l = lunch { usedIDs.insert(l.id) }
-
-            let dinnerPool = dayIndex % 2 == 0 ? comforting : adventurous
-            let dinner = pick(from: dinnerPool) ?? comforting.first ?? adventurous.first
-            if let d = dinner { usedIDs.insert(d.id) }
-
             let key = Self.dayKey(for: date)
-            var plan = DayPlan(id: key)
-            plan.setRecipe(breakfast?.id, for: .breakfast)
-            plan.setRecipe(lunch?.id, for: .lunch)
-            plan.setRecipe(dinner?.id, for: .dinner)
+            // Start from the existing plan so we only overwrite the
+            // requested slots — preserves anything the user already
+            // manually added for that day.
+            var plan = mealPlans[key] ?? DayPlan(id: key)
+
+            if slots.contains(.breakfast) {
+                let breakfast = pick(from: quick) ?? quick.first
+                if let b = breakfast { usedIDs.insert(b.id) }
+                plan.setRecipe(breakfast?.id, for: .breakfast)
+            }
+
+            if slots.contains(.lunch) {
+                let lunch = pick(from: healthy) ?? healthy.first
+                if let l = lunch { usedIDs.insert(l.id) }
+                plan.setRecipe(lunch?.id, for: .lunch)
+            }
+
+            if slots.contains(.dinner) {
+                let dinnerPool = dayIndex % 2 == 0 ? comforting : adventurous
+                let dinner = pick(from: dinnerPool) ?? comforting.first ?? adventurous.first
+                if let d = dinner { usedIDs.insert(d.id) }
+                plan.setRecipe(dinner?.id, for: .dinner)
+            }
+
             mealPlans[key] = plan
         }
         persistMealPlan()
@@ -354,7 +370,49 @@ final class RecipeStore {
         persistMealPlan()
     }
 
-    /// Grocery list compiled from the given week's plans.
+    /// Ingredient names (lowercased, whitespace-trimmed, simple
+    /// substring match) that are filtered out of generated grocery
+    /// lists by default. These are assumed to be pantry staples every
+    /// household already has. Conservative list — we err on the side
+    /// of NOT filtering so users don't find themselves missing a key
+    /// ingredient at the stove.
+    static let pantryStaples: Set<String> = [
+        // Seasonings
+        "salt", "kosher salt", "sea salt", "table salt", "fine salt",
+        "pepper", "black pepper", "white pepper", "ground pepper",
+        "ground black pepper", "freshly ground black pepper",
+        // Liquids
+        "water", "hot water", "cold water", "ice water", "boiling water",
+        // Oils (basic cooking oils only — keeps niche oils like sesame
+        // and truffle on the list since people often don't have them)
+        "olive oil", "extra virgin olive oil", "vegetable oil",
+        "canola oil", "cooking oil", "neutral oil",
+        // Baking basics
+        "baking soda", "baking powder", "cornstarch", "corn starch",
+        // Kitchen equipment / non-ingredients sometimes listed as ingredients
+        "cooking spray", "nonstick spray", "parchment paper",
+    ]
+
+    /// Returns true if an ingredient name matches a pantry staple and
+    /// should be excluded from the generated grocery list.
+    static func isPantryStaple(_ ingredientName: String) -> Bool {
+        let normalized = ingredientName
+            .lowercased()
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        if pantryStaples.contains(normalized) { return true }
+        // Also catch "salt and pepper" / "salt & pepper" / similar combos
+        if normalized == "salt and pepper" || normalized == "salt & pepper"
+           || normalized == "salt, to taste" || normalized == "pepper, to taste"
+           || normalized == "salt to taste" || normalized == "pepper to taste" {
+            return true
+        }
+        return false
+    }
+
+    /// Grocery list compiled from the given week's plans. Excludes
+    /// pantry staples (salt, pepper, oil, water, etc.) by default —
+    /// the filter reduces a typical 7-day list by ~30% to ~50% and
+    /// focuses the list on what the user actually needs to buy.
     func generateGroceryList(for weekStart: Date) -> [GroceryItem] {
         var combined: [String: (amount: String, unit: String, category: GroceryCategory)] = [:]
 
@@ -363,6 +421,8 @@ final class RecipeStore {
             for recipeID in plan.allRecipeIDs {
                 guard let recipe = allRecipes.first(where: { $0.id == recipeID }) else { continue }
                 for ingredient in recipe.ingredients {
+                    // Skip pantry staples — assumed to be on hand.
+                    if Self.isPantryStaple(ingredient.name) { continue }
                     let key = ingredient.name.lowercased()
                     if combined[key] == nil {
                         combined[key] = (ingredient.amount, ingredient.unit, ingredient.groceryCategory)

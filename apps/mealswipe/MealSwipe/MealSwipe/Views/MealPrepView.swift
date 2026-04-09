@@ -372,13 +372,40 @@ struct MealPrepView: View {
 
     private var generateButtons: some View {
         VStack(spacing: 12) {
-            Button {
-                if subscriptions.canAccessMealPrep {
-                    withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
-                        store.generateWeeklyPlan(weekStart: visibleWeekStart)
-                    }
-                } else {
-                    showPaywall = true
+            // Generate menu — lets users pick which meal slots to
+            // auto-fill instead of always blasting all 21. Default tap
+            // fills just dinner, which is what most people actually
+            // plan for. Long-press reveals the full menu.
+            Menu {
+                Button {
+                    if subscriptions.canAccessMealPrep {
+                        Haptics.medium()
+                        withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
+                            store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: [.dinner])
+                        }
+                    } else { showPaywall = true }
+                } label: {
+                    Label("Dinners only (7 meals)", systemImage: "moon.stars")
+                }
+                Button {
+                    if subscriptions.canAccessMealPrep {
+                        Haptics.medium()
+                        withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
+                            store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: [.lunch, .dinner])
+                        }
+                    } else { showPaywall = true }
+                } label: {
+                    Label("Lunch + dinner (14 meals)", systemImage: "sun.and.horizon")
+                }
+                Button {
+                    if subscriptions.canAccessMealPrep {
+                        Haptics.medium()
+                        withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
+                            store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: [.breakfast, .lunch, .dinner])
+                        }
+                    } else { showPaywall = true }
+                } label: {
+                    Label("Every meal (21 meals)", systemImage: "fork.knife")
                 }
             } label: {
                 HStack {
