@@ -2,7 +2,7 @@ import { welcome } from './emails.js';
 
 // Simple in-memory rate limiter (resets on cold start — fine for basic protection)
 const ipMap = new Map();
-const RATE_LIMIT = 3;
+const RATE_LIMIT = 20;
 const RATE_WINDOW = 60 * 60 * 1000; // 1 hour
 
 function isRateLimited(ip) {
@@ -29,7 +29,8 @@ export default async function handler(req, res) {
   }
 
   const rawEmail = (req.body?.email || '').trim().toLowerCase();
-  if (!rawEmail || !rawEmail.includes('@') || !rawEmail.includes('.')) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (!rawEmail || !emailRegex.test(rawEmail)) {
     return res.status(400).json({ error: 'Valid email required' });
   }
 

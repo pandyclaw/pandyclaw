@@ -426,6 +426,12 @@ struct SeedPostDetailSheet: View {
     private func submitReply(for commentID: String) {
         let text = replyDraft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
+        // H-4: cap replies per comment to prevent UserDefaults bloat
+        let existing = interactionState.userReplies[commentID] ?? []
+        guard existing.count < 10 else {
+            replyError = "Maximum 10 replies per comment"
+            return
+        }
         if let reason = ContentFilter.check(text) {
             replyError = reason.userMessage
             return

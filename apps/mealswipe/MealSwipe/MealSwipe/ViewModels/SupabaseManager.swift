@@ -567,7 +567,11 @@ final class SupabaseManager {
 
     // MARK: - Create post (catalog recipe)
 
+    private var lastPostTime: Date?
+    private let postCooldown: TimeInterval = 30
+
     func createPost(recipeID: String, recipeName: String, caption: String, photoData: Data?) async -> CommunityPost? {
+        if let last = lastPostTime, Date().timeIntervalSince(last) < postCooldown { return nil }
         guard let uid = try? await client.auth.session.user.id else { return nil }
 
         // Apple Guideline 1.2 — defense-in-depth content filter. The
@@ -623,12 +627,15 @@ final class SupabaseManager {
 
     // MARK: - Create user recipe (custom)
 
+    // Post cooldown applies to user recipe posts too
+
     /// Creates a user-submitted recipe in the user_recipes table and
     /// attaches it to a new community post. Returns the resulting
     /// CommunityPost on success, or nil on any failure (photo upload,
     /// recipe insert, content filter, post insert). Caller should
     /// surface a generic "couldn't share" error.
     func createUserRecipePost(_ recipe: UserRecipe, caption: String, photoData: Data?) async -> CommunityPost? {
+        if let last = lastPostTime, Date().timeIntervalSince(last) < postCooldown { return nil }
         guard let uid = try? await client.auth.session.user.id else { return nil }
 
         // Apply the content filter to both the caption AND every

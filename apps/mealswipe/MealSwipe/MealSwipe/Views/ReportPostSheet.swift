@@ -291,6 +291,7 @@ struct ReportPostSheet: View {
     // MARK: - Submission
 
     private func submit(category: ReportCategory) async {
+        guard !isSubmitting else { return }
         isSubmitting = true
         errorMessage = nil
         Haptics.medium()

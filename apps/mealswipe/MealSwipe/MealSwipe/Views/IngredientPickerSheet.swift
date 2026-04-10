@@ -272,7 +272,7 @@ struct IngredientPickerSheet: View {
 
             Button {
                 Haptics.light()
-                let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+                let trimmed = String(searchText.trimmingCharacters(in: .whitespacesAndNewlines).prefix(50))
                 guard !trimmed.isEmpty else { return }
                 _ = store.addToPantry(rawName: trimmed)
                 withAnimation { lastAdded = trimmed }

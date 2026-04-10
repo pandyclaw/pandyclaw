@@ -580,10 +580,12 @@ function submitWaitlist(form, e) {
   .then(r => r.json())
   .then(data => {
     if (data.success || data.message) {
+      const isExisting = !!data.message;
       msg.textContent = data.message || "You're on the list! We'll notify you when MealSwipe launches.";
       msg.className = 'waitlist-msg success';
       form.email.value = '';
-      btn.textContent = 'Joined!';
+      btn.textContent = isExisting ? 'Already joined' : 'Joined!';
+      if (!isExisting) btn.style.background = '#4ADE80';
     } else {
       throw new Error('failed');
     }
