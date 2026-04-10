@@ -22,7 +22,10 @@
   --radius-sm: 14px;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
@@ -658,8 +661,13 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 @media (max-width: 768px) {
-  .globe-layout { grid-template-columns: 1fr; }
-  .globe-container { max-width: 320px; height: 360px; }
+  .globe-layout { grid-template-columns: 1fr; gap: 20px; }
+  .globe-container { max-width: 100%; height: 300px; border-radius: 14px; }
+  .globe-container #map { height: 300px !important; min-height: 300px !important; }
+  .cuisine-chips { justify-content: center; }
+  .globe-dish { padding: 14px; }
+  .globe-dish .dish-name { font-size: 18px; }
+  .globe-info { gap: 12px; }
 }
 
 /* ============================================================
@@ -804,5 +812,21 @@ img { max-width: 100%; height: auto; display: block; }
   .final-cta h2 { font-size: 32px; }
   .footer-inner { grid-template-columns: 1fr; gap: 32px; }
   .nav-links a:not(.nav-cta) { display: none; }
+  .nav-cta { font-size: 12px !important; padding: 7px 16px; }
   .showcase-card { flex: 0 0 220px; }
+  .hero-cta-group { flex-direction: column; align-items: center; gap: 12px; }
+  .btn-primary { width: 100%; justify-content: center; }
+  .stats { gap: 12px; padding: 24px 16px; }
+  .stat { padding: 18px 10px; }
+  .stat-number { font-size: 28px; }
+  .section-title { font-size: 26px; }
+  .feature-card { padding: 24px; }
+  .feature-card.wide { grid-template-columns: 1fr; }
+  .final-cta { padding: 60px 20px; }
+  .final-cta h2 { font-size: 28px; }
+  .dietary-grid { gap: 10px; }
+  .dietary-chip { padding: 16px 12px; }
+  .dietary-chip .chip-emoji { font-size: 24px; }
+  .photo-overlay .photo-label h3 { font-size: 15px; }
+  .photo-overlay .photo-label p { font-size: 11px; }
 }
