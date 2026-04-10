@@ -58,7 +58,7 @@ export const welcome = {
         <br><span style="color:#888;font-size:13px;margin-left:36px;">Plan your week + auto grocery lists</span>
       </td></tr>
     </table>
-    <p style="color:#888;font-size:14px;line-height:1.6;">We're putting the finishing touches on the app. Stay tuned.</p>
+    <p style="color:#888;font-size:14px;line-height:1.6;">We're putting the finishing touches on the app. <a href="https://mealswiped.com/status" style="color:${BRAND};">Check your waitlist status and referral progress →</a></p>
     <div style="background:#0A0A0A;border-radius:12px;padding:20px;margin:20px 0;border:1px solid ${BRAND}33;">
       <h3 style="color:${BRAND};font-size:16px;margin:0 0 10px;">Move up the waitlist</h3>
       <p style="color:#aaa;font-size:14px;line-height:1.6;margin:0 0 12px;">Share your personal link and unlock rewards:</p>

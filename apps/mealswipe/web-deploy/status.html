@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MealSwipe — Your Waitlist Status</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<style>
+  .status-page { max-width: 520px; margin: 0 auto; padding: 40px 24px; }
+  .lookup-form { display: flex; gap: 10px; margin-bottom: 24px; }
+  .lookup-form input { flex: 1; padding: 14px 18px; border-radius: 100px; border: 1px solid var(--card-border); background: var(--card); color: var(--text); font-size: 15px; outline: none; }
+  .lookup-form input:focus { border-color: var(--accent); }
+  .lookup-form button { padding: 14px 24px; border-radius: 100px; border: none; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .dashboard { display: none; }
+  .tier-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 20px; padding: 28px; margin-bottom: 20px; text-align: center; }
+  .tier-emoji { font-size: 48px; margin-bottom: 12px; }
+  .tier-name { font-size: 22px; font-weight: 800; color: var(--accent); }
+  .tier-reward { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+  .stat-row { display: flex; gap: 12px; margin-bottom: 20px; }
+  .stat-box { flex: 1; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; text-align: center; }
+  .stat-box .num { font-size: 28px; font-weight: 800; color: var(--accent); }
+  .stat-box .label { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .progress-section { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+  .progress-bar-bg { height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; margin: 12px 0 8px; }
+  .progress-bar-fill { height: 8px; background: var(--accent); border-radius: 4px; transition: width 0.5s ease; }
+  .progress-text { font-size: 13px; color: var(--text-secondary); }
+  .share-section { background: var(--card); border: 1px solid var(--accent); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+  .share-link { background: #1F1F1F; border-radius: 10px; padding: 14px; font-size: 14px; color: var(--accent); font-weight: 700; word-break: break-all; margin: 12px 0; text-align: center; }
+  .share-buttons { display: flex; gap: 8px; }
+  .share-buttons button { flex: 1; padding: 12px; border-radius: 10px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .btn-copy { background: var(--accent); color: #fff; }
+  .btn-sms { background: #4ADE80; color: #000; }
+  .btn-email { background: #3B82F6; color: #fff; }
+  .btn-twitter { background: #1DA1F2; color: #fff; }
+  .tiers-list { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; }
+  .tier-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 14px; }
+  .tier-row:last-child { border-bottom: none; }
+  .tier-row.achieved { color: var(--accent); }
+  .tier-row.current { color: #fff; font-weight: 700; }
+  .tier-row.locked { color: var(--text-muted); }
+  .checkmark { color: #4ADE80; }
+</style>
+</head>
+<body>
+<div class="status-page">
+  <div style="text-align:center;margin-bottom:32px;">
+    <a href="/" style="text-decoration:none;"><span class="nav-brand" style="font-size:24px;">MealSwipe</span></a>
+  </div>
+
+  <!-- Lookup form -->
+  <div id="lookup">
+    <h1 style="font-size:24px;font-weight:800;margin-bottom:8px;">Check your waitlist status</h1>
+    <p style="color:var(--text-secondary);font-size:14px;margin-bottom:20px;">Enter the email you signed up with.</p>
+    <div class="lookup-form">
+      <input type="email" id="email-input" placeholder="your@email.com">
+      <button onclick="lookupStatus()">Check</button>
+    </div>
+    <div id="lookup-msg" style="font-size:13px;min-height:20px;"></div>
+  </div>
+
+  <!-- Dashboard (shown after lookup) -->
+  <div id="dashboard" class="dashboard">
+    <!-- Current tier -->
+    <div class="tier-card">
+      <div class="tier-emoji" id="d-emoji">🥄</div>
+      <div class="tier-name" id="d-tier">Taste Tester</div>
+      <div class="tier-reward" id="d-reward">Early access</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="num" id="d-referrals">0</div>
+        <div class="label">Referrals</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="d-position">#—</div>
+        <div class="label">Position</div>
+      </div>
+    </div>
+
+    <!-- Progress to next tier -->
+    <div class="progress-section">
+      <div style="font-size:15px;font-weight:700;color:#fff;">Next tier: <span id="d-next-name" style="color:var(--accent);">Home Cook</span></div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="d-progress" style="width:0%"></div></div>
+      <div class="progress-text"><span id="d-needed">3</span> more referrals to unlock <span id="d-next-reward">2 weeks Plus</span></div>
+    </div>
+
+    <!-- Share section -->
+    <div class="share-section">
+      <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:4px;">Share your link</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Referrals count when they download and use the app.</div>
+      <div class="share-link" id="d-link">mealswiped.com/r/...</div>
+      <div class="share-buttons">
+        <button class="btn-sms" onclick="shareNative()" id="share-native-btn" style="flex:2;">Share with friends</button>
+        <button class="btn-copy" onclick="copyLink()">Copy</button>
+      </div>
+      <div class="share-buttons" style="margin-top:8px;">
+        <button class="btn-email" onclick="shareEmail()">Email</button>
+        <button class="btn-twitter" onclick="shareTwitter()">𝕏 Post</button>
+        <button style="flex:1;background:#25D366;color:#fff;" onclick="shareWhatsApp()">WhatsApp</button>
+      </div>
+      <div id="copy-msg" style="font-size:12px;color:#4ADE80;margin-top:8px;min-height:16px;text-align:center;"></div>
+    </div>
+
+    <!-- All tiers -->
+    <div class="tiers-list">
+      <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:12px;">All tiers</div>
+      <div class="tier-row" data-tier="0"><span>🥄 1 — Taste Tester</span><span>Early access</span></div>
+      <div class="tier-row" data-tier="1"><span>🍳 3 — Home Cook</span><span>2 weeks Plus</span></div>
+      <div class="tier-row" data-tier="2"><span>🔪 5 — Sous Chef</span><span>1 month Pro</span></div>
+      <div class="tier-row" data-tier="3"><span>👨‍🍳 10 — Head Chef</span><span>2 months Pro</span></div>
+      <div class="tier-row" data-tier="4"><span>⭐ 25 — Executive Chef</span><span>6 months Pro</span></div>
+      <div class="tier-row" data-tier="5"><span>🏆 50 — Certified Chef</span><span>1 year Pro</span></div>
+      <div class="tier-row" data-tier="6"><span>⭐ 100 — Michelin Star</span><span>Lifetime Pro</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TIERS = [
+  { min: 1, emoji: '🥄', name: 'Taste Tester', reward: 'Early access' },
+  { min: 3, emoji: '🍳', name: 'Home Cook', reward: '2 weeks Plus' },
+  { min: 5, emoji: '🔪', name: 'Sous Chef', reward: '1 month Pro' },
+  { min: 10, emoji: '👨‍🍳', name: 'Head Chef', reward: '2 months Pro' },
+  { min: 25, emoji: '⭐', name: 'Executive Chef', reward: '6 months Pro' },
+  { min: 50, emoji: '🏆', name: 'Certified Chef', reward: '1 year Pro' },
+  { min: 100, emoji: '⭐', name: 'Michelin Star', reward: 'Lifetime Pro' },
+];
+
+let currentCode = '';
+
+function lookupStatus() {
+  const email = document.getElementById('email-input').value.trim();
+  const msg = document.getElementById('lookup-msg');
+  if (!email) return;
+
+  msg.textContent = 'Looking up...';
+  msg.style.color = 'var(--text-muted)';
+
+  // Call the waitlist API with GET-like behavior via POST
+  fetch('/api/waitlist', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, website: '' })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.referralCode) {
+      currentCode = data.referralCode;
+      showDashboard(data.referralCode, data.message);
+      msg.textContent = '';
+    } else if (data.message) {
+      // Existing user but no code returned — they signed up before referral system
+      msg.textContent = data.message;
+      msg.style.color = '#4ADE80';
+    } else {
+      msg.textContent = 'Email not found on the waitlist.';
+      msg.style.color = '#EF4444';
+    }
+  })
+  .catch(() => {
+    msg.textContent = 'Something went wrong. Try again.';
+    msg.style.color = '#EF4444';
+  });
+}
+
+function showDashboard(code) {
+  document.getElementById('lookup').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+
+  const link = 'https://mealswiped.com/r/' + code;
+  document.getElementById('d-link').textContent = link;
+
+  // For now, show 0 referrals (actual count needs Supabase query)
+  // This is the pre-Supabase version using Resend data only
+  updateTierDisplay(0);
+}
+
+function updateTierDisplay(count) {
+  let currentTier = null;
+  let nextTier = TIERS[0];
+
+  for (let i = TIERS.length - 1; i >= 0; i--) {
+    if (count >= TIERS[i].min) {
+      currentTier = TIERS[i];
+      nextTier = TIERS[i + 1] || null;
+      break;
+    }
+  }
+
+  if (currentTier) {
+    document.getElementById('d-emoji').textContent = currentTier.emoji;
+    document.getElementById('d-tier').textContent = currentTier.name;
+    document.getElementById('d-reward').textContent = currentTier.reward;
+  } else {
+    document.getElementById('d-emoji').textContent = '👋';
+    document.getElementById('d-tier').textContent = 'Newcomer';
+    document.getElementById('d-reward').textContent = 'Share to start earning!';
+  }
+
+  document.getElementById('d-referrals').textContent = count;
+
+  if (nextTier) {
+    document.getElementById('d-next-name').textContent = nextTier.name;
+    document.getElementById('d-next-reward').textContent = nextTier.reward;
+    const needed = nextTier.min - count;
+    document.getElementById('d-needed').textContent = needed;
+    const prevMin = currentTier ? currentTier.min : 0;
+    const pct = Math.min(100, ((count - prevMin) / (nextTier.min - prevMin)) * 100);
+    document.getElementById('d-progress').style.width = pct + '%';
+  } else {
+    document.getElementById('d-next-name').textContent = 'Max tier!';
+    document.getElementById('d-next-reward').textContent = '';
+    document.getElementById('d-needed').textContent = '0';
+    document.getElementById('d-progress').style.width = '100%';
+  }
+
+  // Highlight tier rows
+  document.querySelectorAll('.tier-row').forEach((row, i) => {
+    const tierMin = TIERS[i].min;
+    if (count >= tierMin) {
+      row.className = 'tier-row achieved';
+      row.querySelector('span:last-child').textContent = '✓ ' + TIERS[i].reward;
+    } else if (nextTier && TIERS[i].min === nextTier.min) {
+      row.className = 'tier-row current';
+    } else {
+      row.className = 'tier-row locked';
+    }
+  });
+}
+
+function copyLink() {
+  const link = document.getElementById('d-link').textContent;
+  navigator.clipboard.writeText(link).then(() => {
+    document.getElementById('copy-msg').textContent = 'Copied!';
+    setTimeout(() => document.getElementById('copy-msg').textContent = '', 2000);
+  });
+}
+
+// Native share sheet — opens iOS/Android contact picker, Messages, WhatsApp, etc.
+function shareNative() {
+  const link = document.getElementById('d-link').textContent;
+  if (navigator.share) {
+    navigator.share({
+      title: 'Join me on MealSwipe',
+      text: "I'm on the MealSwipe waitlist — 1,500 recipes, smart allergen filters, meal prep made easy. Join me!",
+      url: link,
+    }).catch(() => {});
+  } else {
+    // Fallback for desktop: open SMS
+    const text = encodeURIComponent("I'm on the MealSwipe waitlist — 1,500 recipes, meal prep made easy. Join me: " + link);
+    window.open('sms:?&body=' + text, '_blank');
+  }
+}
+
+function shareWhatsApp() {
+  const link = document.getElementById('d-link').textContent;
+  const text = encodeURIComponent("I just joined the MealSwipe waitlist — 1,500 recipes, 23 cuisines, and allergen filters that actually work. Join me: " + link);
+  window.open('https://wa.me/?text=' + text, '_blank');
+}
+
+function shareEmail() {
+  const link = document.getElementById('d-link').textContent;
+  const subject = encodeURIComponent("Join me on MealSwipe");
+  const body = encodeURIComponent("I just joined the MealSwipe waitlist — it's a recipe app with 1,500 recipes, 23 cuisines, and allergen filters that actually work.\n\nJoin the waitlist: " + link);
+  window.open('mailto:?subject=' + subject + '&body=' + body, '_blank');
+}
+
+function shareTwitter() {
+  const link = document.getElementById('d-link').textContent;
+  const text = encodeURIComponent("Just joined the @MealSwipe waitlist — 1,500 recipes, 23 cuisines, smart allergen filters. Join me:");
+  window.open('https://twitter.com/intent/tweet?text=' + text + '&url=' + encodeURIComponent(link), '_blank');
+}
+
+// Auto-lookup if email in URL params
+const params = new URLSearchParams(window.location.search);
+if (params.get('email')) {
+  document.getElementById('email-input').value = params.get('email');
+  lookupStatus();
+}
+</script>
+</body>
+</html>
