@@ -60,6 +60,7 @@
 		A10065 /* IngredientResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20065 /* IngredientResolver.swift */; };
 		A10066 /* canonical-ingredients.json in Resources */ = {isa = PBXBuildFile; fileRef = A20066 /* canonical-ingredients.json */; };
 		A10067 /* IngredientPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20067 /* IngredientPickerSheet.swift */; };
+		A10068 /* CollapsibleSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20068 /* CollapsibleSection.swift */; };
 		A10099 /* UnsplashCompliance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20099 /* UnsplashCompliance.swift */; };
 /* End PBXBuildFile section */
 
@@ -116,6 +117,7 @@
 		A20065 /* IngredientResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientResolver.swift; sourceTree = "<group>"; };
 		A20066 /* canonical-ingredients.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "canonical-ingredients.json"; sourceTree = "<group>"; };
 		A20067 /* IngredientPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientPickerSheet.swift; sourceTree = "<group>"; };
+		A20068 /* CollapsibleSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsibleSection.swift; sourceTree = "<group>"; };
 		A20099 /* UnsplashCompliance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsplashCompliance.swift; sourceTree = "<group>"; };
 		A30001 /* MealSwipe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MealSwipe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -225,6 +227,7 @@
 				A20061 /* SeedPostCard.swift */,
 				A20062 /* SeedPostDetailSheet.swift */,
 				A20067 /* IngredientPickerSheet.swift */,
+				A20068 /* CollapsibleSection.swift */,
 				A20045 /* RecipePickerSheetSimple.swift */,
 			);
 			path = Views;
@@ -362,6 +365,7 @@
 				A10064 /* CanonicalIngredient.swift in Sources */,
 				A10065 /* IngredientResolver.swift in Sources */,
 				A10067 /* IngredientPickerSheet.swift in Sources */,
+				A10068 /* CollapsibleSection.swift in Sources */,
 				A10061 /* SeedPostCard.swift in Sources */,
 				A10062 /* SeedPostDetailSheet.swift in Sources */,
 			);

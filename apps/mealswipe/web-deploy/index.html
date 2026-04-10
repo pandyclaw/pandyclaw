@@ -579,8 +579,8 @@ function submitWaitlist(form, e) {
   })
   .then(r => r.json())
   .then(data => {
-    if (data.success) {
-      msg.textContent = "You're on the list! We'll notify you when MealSwipe launches.";
+    if (data.success || data.message) {
+      msg.textContent = data.message || "You're on the list! We'll notify you when MealSwipe launches.";
       msg.className = 'waitlist-msg success';
       form.email.value = '';
       btn.textContent = 'Joined!';

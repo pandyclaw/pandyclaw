@@ -24,7 +24,7 @@ struct RecipeDetailView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    // 1. Hero image
+                    // 1. Hero image + wrong photo flag
                     ZStack(alignment: .bottom) {
                         RecipeImageView(recipe: recipe, height: 280)
 
@@ -34,6 +34,26 @@ struct RecipeDetailView: View {
                             endPoint: .bottom
                         )
                         .frame(height: 100)
+
+                        HStack {
+                            Spacer()
+                            Button {
+                                Haptics.light()
+                                reportWrongPhoto()
+                            } label: {
+                                HStack(spacing: 4) {
+                                    Image(systemName: "flag")
+                                    Text("Wrong photo?")
+                                }
+                                .font(.caption2)
+                                .foregroundStyle(.white.opacity(0.4))
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(Capsule().fill(Color.black.opacity(0.5)))
+                            }
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.bottom, 8)
                     }
 
                     VStack(alignment: .leading, spacing: 20) {
@@ -94,83 +114,108 @@ struct RecipeDetailView: View {
                             DetailStatCell(icon: "chart.bar.fill", value: recipe.difficultyText, label: "Difficulty")
                         }
 
-                        // 7. Divider
+                        // Contextual warnings
+                        if recipe.isLongCook {
+                            warningBanner(
+                                icon: "clock.badge.exclamationmark",
+                                text: "This recipe takes \(recipe.formattedTotalTime) — plan ahead",
+                                tint: Color(hex: 0xFFB347)
+                            )
+                        }
+                        if recipe.isLargeBatch {
+                            warningBanner(
+                                icon: "person.3.fill",
+                                text: "Makes \(recipe.servings) servings — great for meal prep or sharing",
+                                tint: Color(hex: 0x4ADE80)
+                            )
+                        }
+
                         Divider().overlay(Color(hex: 0x333333))
 
-                        // 7a. Allergen disclosure — computed from the
-                        // canonical dictionary, not the manually-set
-                        // dietaryTags field. Shows "Contains: X, Y, Z"
-                        // for known allergens, or a warning if the
-                        // allergen computation wasn't complete for
-                        // this recipe.
-                        allergenDisclosure
+                        // Collapsible sections
+                        CollapsibleSection(
+                            title: "Allergen Info",
+                            icon: "exclamationmark.triangle.fill",
+                            badge: recipe.computedAllergens.isEmpty ? "None detected" : "\(recipe.computedAllergens.count) allergens",
+                            defaultExpanded: true
+                        ) {
+                            allergenDisclosure
+                        }
 
-                        // 8. Ingredients section
-                        Text("Ingredients")
-                            .font(.title3)
-                            .bold()
-                            .foregroundStyle(.white)
+                        Divider().overlay(Color(hex: 0x1F1F1F))
 
-                        VStack(alignment: .leading, spacing: 8) {
-                            ForEach(recipe.ingredients) { ingredient in
-                                HStack(alignment: .top, spacing: 8) {
-                                    Text("•")
-                                        .foregroundStyle(recipe.moodCategory.color)
-                                    Text(displayIngredient(ingredient))
-                                        .font(.subheadline)
-                                        .foregroundStyle(.white.opacity(0.85))
-                                        .fixedSize(horizontal: false, vertical: true)
+                        CollapsibleSection(
+                            title: "Nutrition",
+                            icon: "chart.bar.fill",
+                            badge: "\(recipe.calories) cal",
+                            defaultExpanded: false
+                        ) {
+                            nutritionBreakdown
+                        }
+
+                        Divider().overlay(Color(hex: 0x1F1F1F))
+
+                        CollapsibleSection(
+                            title: "Ingredients",
+                            icon: "basket.fill",
+                            badge: "\(recipe.ingredients.count) items",
+                            defaultExpanded: false
+                        ) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                ForEach(recipe.ingredients) { ingredient in
+                                    HStack(alignment: .top, spacing: 8) {
+                                        Text("•")
+                                            .foregroundStyle(recipe.moodCategory.color)
+                                        Text(displayIngredient(ingredient))
+                                            .font(.subheadline)
+                                            .foregroundStyle(.white.opacity(0.85))
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
                                 }
                             }
                         }
 
-                        // 9. Divider
-                        Divider().overlay(Color(hex: 0x333333))
+                        Divider().overlay(Color(hex: 0x1F1F1F))
 
-                        // 10. Instructions section
-                        Text("Instructions")
-                            .font(.title3)
-                            .bold()
-                            .foregroundStyle(.white)
-
-                        VStack(alignment: .leading, spacing: 12) {
-                            ForEach(Array(recipe.steps.enumerated()), id: \.offset) { index, step in
-                                HStack(alignment: .top, spacing: 12) {
-                                    Text("\(index + 1)")
-                                        .font(.caption)
-                                        .fontWeight(.bold)
-                                        .foregroundStyle(.white)
-                                        .frame(width: 26, height: 26)
-                                        .background(Circle().fill(recipe.moodCategory.color))
-
-                                    Text(step)
-                                        .font(.subheadline)
-                                        .foregroundStyle(.white.opacity(0.85))
-                                        .fixedSize(horizontal: false, vertical: true)
-                                        .lineSpacing(3)
+                        CollapsibleSection(
+                            title: "Instructions",
+                            icon: "list.number",
+                            badge: "\(recipe.steps.count) steps",
+                            defaultExpanded: false
+                        ) {
+                            VStack(alignment: .leading, spacing: 12) {
+                                ForEach(Array(recipe.steps.enumerated()), id: \.offset) { index, step in
+                                    HStack(alignment: .top, spacing: 12) {
+                                        Text("\(index + 1)")
+                                            .font(.caption)
+                                            .fontWeight(.bold)
+                                            .foregroundStyle(.white)
+                                            .frame(width: 26, height: 26)
+                                            .background(Circle().fill(recipe.moodCategory.color))
+                                        Text(step)
+                                            .font(.subheadline)
+                                            .foregroundStyle(.white.opacity(0.85))
+                                            .fixedSize(horizontal: false, vertical: true)
+                                            .lineSpacing(3)
+                                    }
+                                    .padding(12)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .background(RoundedRectangle(cornerRadius: 12).fill(Color(hex: 0x1A1A1A)))
                                 }
-                                .padding(12)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 12)
-                                        .fill(Color(hex: 0x1A1A1A))
-                                )
                             }
                         }
 
-
-                        // Dietary tags
                         if !recipe.dietaryTags.isEmpty {
-                            Divider().overlay(Color(hex: 0x333333))
+                            Divider().overlay(Color(hex: 0x1F1F1F))
 
-                            Text("Dietary Info")
-                                .font(.title3)
-                                .bold()
-                                .foregroundStyle(.white)
-
-                            // Wrap tags - uses simple wrapping HStack instead of custom Layout
-                            // to avoid width measurement issues in ScrollView
-                            TagWrapView(tags: recipe.dietaryTags)
+                            CollapsibleSection(
+                                title: "Dietary Info",
+                                icon: "leaf.fill",
+                                badge: "\(recipe.dietaryTags.count) tags",
+                                defaultExpanded: true
+                            ) {
+                                TagWrapView(tags: recipe.dietaryTags)
+                            }
                         }
 
                         // Allergy disclaimer
@@ -315,6 +360,72 @@ struct RecipeDetailView: View {
         }
     }
 
+    // MARK: - Nutrition breakdown
+
+    private var nutritionBreakdown: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Per serving (serves \(recipe.servings))")
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.5))
+
+            nutritionBar(label: "Protein", grams: recipe.nutrition.protein, dvPct: recipe.nutritionDV.proteinPct, color: Color(hex: 0x3B82F6))
+            nutritionBar(label: "Carbs", grams: recipe.nutrition.carbs, dvPct: recipe.nutritionDV.carbsPct, color: Color(hex: 0xF59E0B))
+            nutritionBar(label: "Fat", grams: recipe.nutrition.fat, dvPct: recipe.nutritionDV.fatPct, color: Color(hex: 0xEAB308))
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color(hex: 0x1A1A1A)))
+    }
+
+    private func nutritionBar(label: String, grams: Int, dvPct: Int, color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(label)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white)
+                Spacer()
+                Text("\(grams)g")
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(.white)
+                Text("(\(dvPct)% DV)")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.white.opacity(0.4))
+            }
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    RoundedRectangle(cornerRadius: 4)
+                        .fill(color.opacity(0.15))
+                        .frame(height: 6)
+                    RoundedRectangle(cornerRadius: 4)
+                        .fill(color)
+                        .frame(width: geo.size.width * CGFloat(min(dvPct, 100)) / 100.0, height: 6)
+                }
+            }
+            .frame(height: 6)
+        }
+    }
+
+    // MARK: - Warning banner
+
+    private func warningBanner(icon: String, text: String, tint: Color) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: icon)
+                .font(.system(size: 14))
+                .foregroundStyle(tint)
+                .padding(.top, 1)
+            Text(text)
+                .font(.system(size: 13))
+                .foregroundStyle(.white.opacity(0.8))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 10)
+                .fill(tint.opacity(0.08))
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(tint.opacity(0.2), lineWidth: 1))
+        )
+    }
+
     // MARK: - Allergen disclosure
 
     @ViewBuilder
@@ -404,6 +515,12 @@ struct RecipeDetailView: View {
         case "animal_product": return "animal products"
         default: return allergen
         }
+    }
+
+    private func reportWrongPhoto() {
+        var reported = Set(UserDefaults.standard.stringArray(forKey: "reportedWrongPhotos") ?? [])
+        reported.insert(recipe.id)
+        UserDefaults.standard.set(Array(reported), forKey: "reportedWrongPhotos")
     }
 
     private func displayIngredient(_ ing: Ingredient) -> String {

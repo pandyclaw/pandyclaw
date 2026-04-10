@@ -346,12 +346,42 @@ struct HomeRailCard: View {
     var body: some View {
         Button(action: onTap) {
             VStack(alignment: .leading, spacing: 8) {
-                RecipeImageView(recipe: recipe, height: imageHeight)
-                    .frame(width: cardWidth, height: imageHeight)
-                    .clipped()
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                ZStack(alignment: .topTrailing) {
+                    RecipeImageView(recipe: recipe, height: imageHeight)
+                        .frame(width: cardWidth, height: imageHeight)
+                        .clipped()
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+
+                    if recipe.hasIncompleteAllergenCoverage {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .font(.system(size: 10))
+                            .foregroundStyle(Color(hex: 0xFFB347))
+                            .padding(6)
+                    }
+                }
 
                 VStack(alignment: .leading, spacing: 3) {
+                    // Meal type + dietary tag badges
+                    HStack(spacing: 4) {
+                        Text("\(recipe.effectiveMealType.emoji) \(recipe.effectiveMealType.displayName)")
+                            .font(.system(size: 9, weight: .semibold))
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 2)
+                            .background(Capsule().fill(Color(hex: 0xFF6B35).opacity(0.2)))
+                            .foregroundStyle(Color(hex: 0xFF6B35))
+                            .layoutPriority(1)
+
+                        if let tag = recipe.dietaryTags.first {
+                            Text(tag)
+                                .font(.system(size: 9, weight: .medium))
+                                .lineLimit(1)
+                                .padding(.horizontal, 5)
+                                .padding(.vertical, 2)
+                                .background(Capsule().fill(Color.green.opacity(0.15)))
+                                .foregroundStyle(Color.green.opacity(0.9))
+                        }
+                    }
+
                     Text(recipe.name)
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(.white)

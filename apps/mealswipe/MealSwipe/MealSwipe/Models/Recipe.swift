@@ -334,6 +334,32 @@ struct Recipe: Codable, Identifiable {
         allergenCoverage = try? c.decode(AllergenCoverage.self, forKey: .allergenCoverage)
     }
 
+    // MARK: - Display convenience
+
+    var isLongCook: Bool { totalTime > 120 }
+    var isLargeBatch: Bool { servings > 6 }
+
+    var formattedTotalTime: String {
+        guard totalTime >= 60 else { return "\(totalTime) min" }
+        let hours = totalTime / 60
+        let mins = totalTime % 60
+        return mins > 0 ? "\(hours)h \(mins)m" : "\(hours)h"
+    }
+
+    var hasIncompleteAllergenCoverage: Bool {
+        guard let coverage = allergenCoverage else { return false }
+        return !coverage.isComplete
+    }
+
+    /// Daily value percentages for nutrition bars (based on 2000 cal diet).
+    var nutritionDV: (proteinPct: Int, carbsPct: Int, fatPct: Int) {
+        (
+            proteinPct: min(Int(Double(nutrition.protein) / 50.0 * 100), 999),
+            carbsPct: min(Int(Double(nutrition.carbs) / 275.0 * 100), 999),
+            fatPct: min(Int(Double(nutrition.fat) / 78.0 * 100), 999)
+        )
+    }
+
     /// Non-optional mealType — falls back to `.dinner` for legacy
     /// recipes that predate the field. Most UI code should use this
     /// rather than the raw optional so filter logic doesn't have to

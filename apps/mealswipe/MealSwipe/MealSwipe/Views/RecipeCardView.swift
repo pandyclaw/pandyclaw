@@ -87,16 +87,34 @@ struct RecipeCardView: View {
                     .lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                if let tag = recipe.tags.first {
-                    Text(tag)
+                HStack(spacing: 6) {
+                    Text("\(recipe.effectiveMealType.emoji) \(recipe.effectiveMealType.displayName)")
                         .font(.caption2)
-                        .fontWeight(.medium)
-                        .lineLimit(1)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(Capsule().fill(.white.opacity(0.18)))
-                        .foregroundStyle(.white.opacity(0.95))
+                        .fontWeight(.semibold)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Capsule().fill(Color(hex: 0xFF6B35).opacity(0.3)))
+                        .foregroundStyle(.white)
+
+                    if let dietTag = recipe.dietaryTags.first {
+                        Text(dietTag)
+                            .font(.caption2)
+                            .fontWeight(.medium)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Capsule().fill(Color.green.opacity(0.2)))
+                            .foregroundStyle(Color.green.opacity(0.95))
+                    } else if let tag = recipe.tags.first {
+                        Text(tag)
+                            .font(.caption2)
+                            .fontWeight(.medium)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Capsule().fill(.white.opacity(0.18)))
+                            .foregroundStyle(.white.opacity(0.95))
+                    }
                 }
+                .lineLimit(1)
             }
             .padding(20)
             .frame(maxWidth: .infinity, alignment: .leading)
