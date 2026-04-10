@@ -19,6 +19,23 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 24) {
                 header
                 cuisineStrip
+
+                // Loading state while recipes decode on background thread
+                if store.allRecipes.isEmpty {
+                    VStack(spacing: 20) {
+                        ForEach(0..<3, id: \.self) { _ in
+                            RoundedRectangle(cornerRadius: 16)
+                                .fill(Color(hex: 0x1A1A1A))
+                                .frame(height: 200)
+                                .overlay(
+                                    ProgressView()
+                                        .tint(Color(hex: 0xFF6B35))
+                                )
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                }
+
                 if let featured {
                     FeaturedHeroCard(recipe: featured) {
                         selectedRecipe = featured
