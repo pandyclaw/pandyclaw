@@ -172,6 +172,7 @@
       <div class="hero-cta-group">
         <form class="waitlist-form" onsubmit="return submitWaitlist(this, event)">
           <input type="email" name="email" placeholder="Enter your email" required>
+          <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
           <button type="submit">Join waitlist</button>
         </form>
         <div class="waitlist-msg"></div>
@@ -575,7 +576,7 @@ function submitWaitlist(form, e) {
   fetch('/api/waitlist', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: email })
+    body: JSON.stringify({ email: email, website: form.website ? form.website.value : '' })
   })
   .then(r => r.json())
   .then(data => {
@@ -586,6 +587,7 @@ function submitWaitlist(form, e) {
       form.email.value = '';
       btn.textContent = isExisting ? 'Already joined' : 'Joined!';
       if (!isExisting) btn.style.background = '#4ADE80';
+      setTimeout(() => { btn.disabled = false; btn.textContent = 'Join waitlist'; btn.style.background = ''; }, 5000);
     } else {
       throw new Error('failed');
     }

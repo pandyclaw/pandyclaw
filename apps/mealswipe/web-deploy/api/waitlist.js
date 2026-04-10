@@ -28,6 +28,11 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'Too many signups. Try again later.' });
   }
 
+  // Honeypot — bots fill hidden fields, humans don't
+  if (req.body?.website) {
+    return res.status(400).json({ error: 'Invalid submission' });
+  }
+
   const rawEmail = (req.body?.email || '').trim().toLowerCase();
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   if (!rawEmail || !emailRegex.test(rawEmail)) {

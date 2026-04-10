@@ -643,7 +643,8 @@ final class SupabaseManager {
         // recipe is publicly visible alongside the post.
         if ContentFilter.check(caption) != nil ||
            ContentFilter.check(recipe.name) != nil ||
-           recipe.steps.contains(where: { ContentFilter.check($0) != nil }) {
+           recipe.steps.contains(where: { ContentFilter.check($0) != nil }) ||
+           recipe.ingredients.contains(where: { ContentFilter.check($0.name) != nil }) {
             log.notice("createUserRecipePost blocked by content filter")
             return nil
         }

@@ -296,6 +296,12 @@ struct DeleteAccountSheet: View {
             // Local interactions on bundled seed community content
             // (reactions, comment likes, reposts, shares, replies)
             "seedInteractions",
+            // Report/block state
+            "locallyHiddenPostIDs",
+            // Pantry (canonical + custom)
+            "pantryCanonicals", "pantryCustoms",
+            // Wrong photo reports
+            "reportedWrongPhotos",
         ]
         for key in keysToClear {
             defaults.removeObject(forKey: key)
