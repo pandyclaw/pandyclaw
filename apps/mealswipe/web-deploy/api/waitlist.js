@@ -118,16 +118,19 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           from: 'MealSwipe <hello@mealswiped.com>',
           to: referrerEmail,
-          subject: 'Someone joined MealSwipe from your link!',
+          subject: 'Someone joined MealSwipe from your link! 🎉',
           html: `<div style="font-family:-apple-system,sans-serif;max-width:520px;margin:0 auto;padding:40px 24px;background:#0A0A0A;">
             <h1 style="color:#FF6B35;font-size:24px;">Nice! You got a referral 🎉</h1>
-            <p style="color:#ccc;font-size:15px;line-height:1.7;">Someone just joined the MealSwipe waitlist using your link. Keep sharing to unlock rewards!</p>
+            <p style="color:#ccc;font-size:15px;line-height:1.7;">Someone just joined MealSwipe using your link. Keep sharing to unlock rewards!</p>
+            <p style="color:#888;font-size:13px;margin-top:8px;">Note: referrals count when the person downloads the app and creates their first recipe or meal plan.</p>
             <div style="background:#141414;border-radius:12px;padding:20px;margin:20px 0;border:1px solid #1F1F1F;">
-              <p style="color:#888;font-size:13px;margin:0;">🎯 1 referral = Early access</p>
-              <p style="color:#888;font-size:13px;margin:4px 0;">🎯 3 referrals = 3 months Plus free</p>
-              <p style="color:#888;font-size:13px;margin:4px 0;">🎯 5 referrals = 6 months Pro free</p>
-              <p style="color:#888;font-size:13px;margin:4px 0;">🎯 10 referrals = 1 year Pro + Founding Chef badge</p>
-              <p style="color:#FF6B35;font-size:13px;margin:4px 0;font-weight:700;">🏆 25 referrals = Lifetime Pro</p>
+              <p style="color:#888;font-size:13px;margin:0;">🥄 <b style="color:#fff">1 referral</b> — <i>Taste Tester</i> → Early access</p>
+              <p style="color:#888;font-size:13px;margin:6px 0;">🍳 <b style="color:#fff">3 referrals</b> — <i>Home Cook</i> → 2 weeks Plus free</p>
+              <p style="color:#888;font-size:13px;margin:6px 0;">🔪 <b style="color:#fff">5 referrals</b> — <i>Sous Chef</i> → 1 month Pro free</p>
+              <p style="color:#888;font-size:13px;margin:6px 0;">👨‍🍳 <b style="color:#fff">10 referrals</b> — <i>Head Chef</i> → 2 months Pro free</p>
+              <p style="color:#888;font-size:13px;margin:6px 0;">⭐ <b style="color:#fff">25 referrals</b> — <i>Executive Chef</i> → 6 months Pro</p>
+              <p style="color:#888;font-size:13px;margin:6px 0;">🌟 <b style="color:#fff">50 referrals</b> — <i>Michelin Star</i> → 1 year Pro</p>
+              <p style="color:#FF6B35;font-size:13px;margin:6px 0;font-weight:700;">🏆 <b>100 referrals</b> — <i>Certified Chef</i> → Lifetime Pro</p>
             </div>
             <p style="color:#888;font-size:14px;">— The MealSwipe Team</p>
           </div>`,

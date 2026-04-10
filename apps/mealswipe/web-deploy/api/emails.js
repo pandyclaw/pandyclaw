@@ -65,12 +65,15 @@ export const welcome = {
       <div style="background:#1F1F1F;border-radius:8px;padding:12px;margin-bottom:12px;text-align:center;">
         <a href="{{{REFERRAL_LINK}}}" style="color:${BRAND};font-size:15px;font-weight:700;text-decoration:none;">{{{REFERRAL_LINK}}}</a>
       </div>
+      <p style="color:#666;font-size:11px;margin-bottom:10px;">Referrals count when the person downloads the app and actually uses it.</p>
       <table style="width:100%;font-size:13px;color:#888;">
-        <tr><td style="padding:4px 0;">🎯 1 referral</td><td style="text-align:right;color:#fff;">Early access</td></tr>
-        <tr><td style="padding:4px 0;">🎯 3 referrals</td><td style="text-align:right;color:#fff;">3 months Plus free</td></tr>
-        <tr><td style="padding:4px 0;">🎯 5 referrals</td><td style="text-align:right;color:#fff;">6 months Pro free</td></tr>
-        <tr><td style="padding:4px 0;">🎯 10 referrals</td><td style="text-align:right;color:#fff;">1 year Pro + badge</td></tr>
-        <tr><td style="padding:4px 0;color:${BRAND};font-weight:700;">🏆 25 referrals</td><td style="text-align:right;color:${BRAND};font-weight:700;">Lifetime Pro</td></tr>
+        <tr><td style="padding:4px 0;">🥄 1 — <i>Taste Tester</i></td><td style="text-align:right;color:#fff;">Early access</td></tr>
+        <tr><td style="padding:4px 0;">🍳 3 — <i>Home Cook</i></td><td style="text-align:right;color:#fff;">2 weeks Plus</td></tr>
+        <tr><td style="padding:4px 0;">🔪 5 — <i>Sous Chef</i></td><td style="text-align:right;color:#fff;">1 month Pro</td></tr>
+        <tr><td style="padding:4px 0;">👨‍🍳 10 — <i>Head Chef</i></td><td style="text-align:right;color:#fff;">2 months Pro</td></tr>
+        <tr><td style="padding:4px 0;">⭐ 25 — <i>Executive Chef</i></td><td style="text-align:right;color:#fff;">6 months Pro</td></tr>
+        <tr><td style="padding:4px 0;">🌟 50 — <i>Michelin Star</i></td><td style="text-align:right;color:#fff;">1 year Pro</td></tr>
+        <tr><td style="padding:4px 0;color:${BRAND};font-weight:700;">🏆 100 — <i>Certified Chef</i></td><td style="text-align:right;color:${BRAND};font-weight:700;">Lifetime Pro</td></tr>
       </table>
     </div>
   `),

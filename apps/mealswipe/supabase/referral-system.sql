@@ -105,15 +105,39 @@ BEGIN
         'position', w.position,
         'total_waitlist', (SELECT COUNT(*) FROM waitlist),
         'tier', CASE
-            WHEN w.referral_count >= 25 THEN 'lifetime_pro'
-            WHEN w.referral_count >= 10 THEN 'year_pro'
-            WHEN w.referral_count >= 5 THEN '6mo_pro'
-            WHEN w.referral_count >= 3 THEN '3mo_plus'
-            WHEN w.referral_count >= 1 THEN 'early_access'
+            WHEN w.referral_count >= 100 THEN 'certified_chef'
+            WHEN w.referral_count >= 50 THEN 'michelin_star'
+            WHEN w.referral_count >= 25 THEN 'executive_chef'
+            WHEN w.referral_count >= 10 THEN 'head_chef'
+            WHEN w.referral_count >= 5 THEN 'sous_chef'
+            WHEN w.referral_count >= 3 THEN 'home_cook'
+            WHEN w.referral_count >= 1 THEN 'taste_tester'
             ELSE 'none'
         END,
+        'tier_name', CASE
+            WHEN w.referral_count >= 100 THEN 'Certified Chef'
+            WHEN w.referral_count >= 50 THEN 'Michelin Star'
+            WHEN w.referral_count >= 25 THEN 'Executive Chef'
+            WHEN w.referral_count >= 10 THEN 'Head Chef'
+            WHEN w.referral_count >= 5 THEN 'Sous Chef'
+            WHEN w.referral_count >= 3 THEN 'Home Cook'
+            WHEN w.referral_count >= 1 THEN 'Taste Tester'
+            ELSE 'Newcomer'
+        END,
+        'reward', CASE
+            WHEN w.referral_count >= 100 THEN 'Lifetime Pro'
+            WHEN w.referral_count >= 50 THEN '1 year Pro'
+            WHEN w.referral_count >= 25 THEN '6 months Pro'
+            WHEN w.referral_count >= 10 THEN '2 months Pro'
+            WHEN w.referral_count >= 5 THEN '1 month Pro'
+            WHEN w.referral_count >= 3 THEN '2 weeks Plus'
+            WHEN w.referral_count >= 1 THEN 'Early access'
+            ELSE 'None yet'
+        END,
         'next_tier_at', CASE
-            WHEN w.referral_count >= 25 THEN NULL
+            WHEN w.referral_count >= 100 THEN NULL
+            WHEN w.referral_count >= 50 THEN 100
+            WHEN w.referral_count >= 25 THEN 50
             WHEN w.referral_count >= 10 THEN 25
             WHEN w.referral_count >= 5 THEN 10
             WHEN w.referral_count >= 3 THEN 5
@@ -135,3 +159,74 @@ CREATE POLICY "Service role only" ON waitlist
     FOR ALL USING (false);
 
 -- The SECURITY DEFINER functions bypass RLS
+
+-- Step 7: Verified referrals — only count when referee actually uses the app
+-- A referral is "verified" when the referred user:
+--   1. Downloads the app (creates a profile via anon auth)
+--   2. Performs a qualifying action (saves a recipe, creates a meal plan, or posts)
+-- Call this from the iOS app after the qualifying action:
+
+ALTER TABLE waitlist
+ADD COLUMN IF NOT EXISTS verified BOOLEAN NOT NULL DEFAULT FALSE;
+
+CREATE OR REPLACE FUNCTION verify_referral(referee_email TEXT)
+RETURNS VOID AS $$
+DECLARE
+    ref_code TEXT;
+BEGIN
+    -- Mark this waitlist entry as verified
+    UPDATE waitlist
+    SET verified = TRUE
+    WHERE email = lower(referee_email) AND verified = FALSE
+    RETURNING referred_by INTO ref_code;
+
+    -- If they were referred, NOW credit the referrer
+    IF ref_code IS NOT NULL THEN
+        UPDATE waitlist
+        SET referral_count = referral_count + 1
+        WHERE referral_code = ref_code;
+    END IF;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Note: referral_count in waitlist_signup() should NOT increment immediately.
+-- Instead, it only increments when verify_referral() is called.
+-- Update waitlist_signup to remove the immediate increment:
+
+CREATE OR REPLACE FUNCTION waitlist_signup(
+    signup_email TEXT,
+    referrer_code TEXT DEFAULT NULL,
+    signup_ip TEXT DEFAULT NULL
+)
+RETURNS JSON AS $$
+DECLARE
+    new_code TEXT;
+    new_id UUID;
+    new_position INTEGER;
+BEGIN
+    IF EXISTS (SELECT 1 FROM waitlist WHERE email = lower(signup_email)) THEN
+        RETURN json_build_object('success', true, 'existing', true,
+            'message', 'You''re already on the list!');
+    END IF;
+
+    LOOP
+        new_code := generate_referral_code();
+        EXIT WHEN NOT EXISTS (SELECT 1 FROM waitlist WHERE referral_code = new_code);
+    END LOOP;
+
+    SELECT COALESCE(MAX(position), 0) + 1 INTO new_position FROM waitlist;
+
+    INSERT INTO waitlist (email, referral_code, referred_by, position, ip_address)
+    VALUES (lower(signup_email), new_code, referrer_code, new_position, signup_ip);
+
+    -- Do NOT increment referrer count here. Wait for verify_referral()
+    -- when the referee actually uses the app.
+
+    RETURN json_build_object(
+        'success', true,
+        'existing', false,
+        'referral_code', new_code,
+        'position', new_position
+    );
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
