@@ -606,6 +606,7 @@ final class SupabaseManager {
                 .single()
                 .execute()
                 .value
+            lastPostTime = Date()
             return CommunityPost(
                 id: row.id.uuidString,
                 userID: uid.uuidString,
@@ -738,6 +739,7 @@ final class SupabaseManager {
                 .single()
                 .execute()
                 .value
+            lastPostTime = Date()
             return CommunityPost(
                 id: postRow.id.uuidString,
                 userID: uid.uuidString,
