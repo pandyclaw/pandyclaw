@@ -367,6 +367,10 @@ struct RecipeDetailView: View {
             Text("Per serving (serves \(recipe.servings))")
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.5))
+            Text("Nutrition values are estimates for guidance only. Actual values vary by portion size, ingredients, and preparation method.")
+                .font(.system(size: 10))
+                .foregroundStyle(.white.opacity(0.3))
+                .fixedSize(horizontal: false, vertical: true)
 
             nutritionBar(label: "Protein", grams: recipe.nutrition.protein, dvPct: recipe.nutritionDV.proteinPct, color: Color(hex: 0x3B82F6))
             nutritionBar(label: "Carbs", grams: recipe.nutrition.carbs, dvPct: recipe.nutritionDV.carbsPct, color: Color(hex: 0xF59E0B))

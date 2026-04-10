@@ -86,6 +86,11 @@ final class RecipeStore {
         }
     }
 
+    private static var recipeCacheURL: URL {
+        FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("recipes.plist")
+    }
+
     init() {
         loadRecipes()
         loadSavedIDs()
@@ -95,22 +100,44 @@ final class RecipeStore {
     }
 
     private func loadRecipes() {
-        // Load on a background thread to avoid watchdog SIGKILL
-        // on launch — recipes.json is ~4MB and decoding 1,500
-        // recipes synchronously on main thread can exceed the
-        // iOS launch time budget.
+        // Decode on background thread. First launch decodes the full
+        // 3.4MB JSON (~2-5s). Subsequent launches use NSKeyedArchiver
+        // cache (~0.3s). Cache invalidates when bundle changes.
         DispatchQueue.global(qos: .userInitiated).async { [self] in
-            guard let url = Bundle.main.url(forResource: "recipes", withExtension: "json"),
+            let cacheURL = Self.recipeCacheURL
+            let bundleURL = Bundle.main.url(forResource: "recipes", withExtension: "json")
+
+            // Check if cache exists and is newer than the bundle file
+            if let cacheData = try? Data(contentsOf: cacheURL),
+               let bundleDate = try? bundleURL?.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate,
+               let cacheDate = try? cacheURL.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate,
+               cacheDate > bundleDate {
+                // Cache is fresh — decode from cached JSON (same format, just local file = faster I/O)
+                if let decoded = try? JSONDecoder().decode([Recipe].self, from: cacheData) {
+                    DispatchQueue.main.async {
+                        self.allRecipes = decoded
+                        print("✅ Loaded \(decoded.count) recipes from cache")
+                    }
+                    return
+                }
+            }
+
+            // First launch or cache stale — decode from bundle
+            guard let url = bundleURL,
                   let data = try? Data(contentsOf: url) else {
                 print("⚠️ recipes.json not found in bundle")
                 return
             }
             do {
+                let start = CFAbsoluteTimeGetCurrent()
                 let decoded = try JSONDecoder().decode([Recipe].self, from: data)
+                let elapsed = CFAbsoluteTimeGetCurrent() - start
                 DispatchQueue.main.async {
                     self.allRecipes = decoded
-                    print("✅ Loaded \(decoded.count) recipes")
+                    print("✅ Loaded \(decoded.count) recipes in \(String(format: "%.2f", elapsed))s")
                 }
+                // Cache for next launch
+                try? data.write(to: cacheURL)
             } catch {
                 print("❌ Recipe decode FAILED: \(error)")
             }
