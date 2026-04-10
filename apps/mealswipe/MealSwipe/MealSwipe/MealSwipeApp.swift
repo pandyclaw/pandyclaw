@@ -34,6 +34,8 @@ struct MealSwipeApp: App {
     var body: some Scene {
         WindowGroup {
             ZStack {
+                // Prevent white flash before views render
+                Color(hex: 0x0A0A0A).ignoresSafeArea()
                 if hasCompletedOnboarding {
                     ContentView()
                         .environment(store)
@@ -84,10 +86,22 @@ struct MealSwipeApp: App {
                         .zIndex(1)
                 }
             }
-            .onAppear {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+            .onChange(of: store.allRecipes.isEmpty) { _, isEmpty in
+                // Hide splash once recipes finish loading
+                if !isEmpty && showSplash {
                     withAnimation(.easeOut(duration: 0.35)) {
                         showSplash = false
+                    }
+                }
+            }
+            .onAppear {
+                // Fallback: hide splash after 3 seconds even if recipes
+                // haven't loaded yet (prevents infinite splash on error)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+                    if showSplash {
+                        withAnimation(.easeOut(duration: 0.35)) {
+                            showSplash = false
+                        }
                     }
                 }
             }
