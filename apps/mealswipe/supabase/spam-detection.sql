@@ -157,3 +157,137 @@ BEGIN
     WHERE user_id = target_user_id;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Step 10: Auto-unrestrict after time period
+-- Restriction duration scales with spam_score:
+--   Score 1 (first offense): 24 hours
+--   Score 2-3: 7 days
+--   Score 4+: 30 days
+--   Score 999 (manual ban): never auto-unrestricts
+
+ALTER TABLE profiles
+ADD COLUMN IF NOT EXISTS restricted_at TIMESTAMPTZ;
+
+-- Update auto_flag_spam to set restricted_at
+CREATE OR REPLACE FUNCTION auto_flag_spam()
+RETURNS TRIGGER AS $$
+DECLARE
+    recent_count INTEGER;
+    hourly_limit INTEGER := 10;
+    daily_limit INTEGER := 30;
+BEGIN
+    SELECT COUNT(*) INTO recent_count
+    FROM community_posts
+    WHERE user_id = NEW.user_id
+      AND created_at > NOW() - INTERVAL '1 hour';
+
+    IF recent_count > hourly_limit THEN
+        NEW.status := 'flagged';
+        UPDATE profiles
+        SET spam_score = spam_score + 1,
+            is_restricted = TRUE,
+            restricted_at = NOW()
+        WHERE id = NEW.user_id;
+
+        UPDATE community_posts
+        SET status = 'flagged'
+        WHERE user_id = NEW.user_id
+          AND created_at > NOW() - INTERVAL '1 hour'
+          AND status = 'published';
+    END IF;
+
+    SELECT COUNT(*) INTO recent_count
+    FROM community_posts
+    WHERE user_id = NEW.user_id
+      AND created_at > NOW() - INTERVAL '24 hours';
+
+    IF recent_count > daily_limit THEN
+        NEW.status := 'flagged';
+        UPDATE profiles
+        SET spam_score = spam_score + 2,
+            is_restricted = TRUE,
+            restricted_at = NOW()
+        WHERE id = NEW.user_id;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Update check_user_restricted to auto-unrestrict based on time
+CREATE OR REPLACE FUNCTION check_user_restricted()
+RETURNS TRIGGER AS $$
+DECLARE
+    user_restricted BOOLEAN;
+    user_spam_score INTEGER;
+    user_restricted_at TIMESTAMPTZ;
+    restriction_duration INTERVAL;
+BEGIN
+    SELECT is_restricted, spam_score, restricted_at
+    INTO user_restricted, user_spam_score, user_restricted_at
+    FROM profiles
+    WHERE id = NEW.user_id;
+
+    IF user_restricted = TRUE THEN
+        -- Calculate restriction duration based on spam score
+        IF user_spam_score >= 999 THEN
+            -- Manual ban — never auto-unrestricts
+            RAISE EXCEPTION 'Your account has been permanently restricted. Contact support.';
+        ELSIF user_spam_score >= 4 THEN
+            restriction_duration := INTERVAL '30 days';
+        ELSIF user_spam_score >= 2 THEN
+            restriction_duration := INTERVAL '7 days';
+        ELSE
+            restriction_duration := INTERVAL '24 hours';
+        END IF;
+
+        -- Check if restriction period has passed
+        IF user_restricted_at IS NOT NULL AND NOW() > user_restricted_at + restriction_duration THEN
+            -- Auto-unrestrict
+            UPDATE profiles
+            SET is_restricted = FALSE
+            WHERE id = NEW.user_id;
+            -- Allow the post through
+            RETURN NEW;
+        ELSE
+            RAISE EXCEPTION 'Your account is temporarily restricted. Try again later.';
+        END IF;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Step 11: Cron-style cleanup — publish flagged posts from auto-unrestricted users
+-- Run this periodically (e.g., daily via Supabase Edge Function or pg_cron)
+CREATE OR REPLACE FUNCTION cleanup_expired_restrictions()
+RETURNS VOID AS $$
+BEGIN
+    -- Find users whose restriction has expired
+    UPDATE community_posts cp
+    SET status = 'published'
+    FROM profiles p
+    WHERE cp.user_id = p.id
+      AND cp.status = 'flagged'
+      AND p.is_restricted = TRUE
+      AND p.spam_score < 999
+      AND p.restricted_at IS NOT NULL
+      AND (
+          (p.spam_score < 2 AND p.restricted_at + INTERVAL '24 hours' < NOW()) OR
+          (p.spam_score >= 2 AND p.spam_score < 4 AND p.restricted_at + INTERVAL '7 days' < NOW()) OR
+          (p.spam_score >= 4 AND p.spam_score < 999 AND p.restricted_at + INTERVAL '30 days' < NOW())
+      );
+
+    -- Unrestrict those users
+    UPDATE profiles
+    SET is_restricted = FALSE
+    WHERE is_restricted = TRUE
+      AND spam_score < 999
+      AND restricted_at IS NOT NULL
+      AND (
+          (spam_score < 2 AND restricted_at + INTERVAL '24 hours' < NOW()) OR
+          (spam_score >= 2 AND spam_score < 4 AND restricted_at + INTERVAL '7 days' < NOW()) OR
+          (spam_score >= 4 AND spam_score < 999 AND restricted_at + INTERVAL '30 days' < NOW())
+      );
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;

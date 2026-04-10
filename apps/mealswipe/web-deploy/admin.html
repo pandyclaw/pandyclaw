@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MealSwipe Admin — Content Review</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, sans-serif; background: #0A0A0A; color: #fff; padding: 24px; }
+  h1 { color: #FF6B35; margin-bottom: 8px; }
+  .subtitle { color: #888; font-size: 14px; margin-bottom: 24px; }
+  .login-form { max-width: 400px; margin: 100px auto; }
+  .login-form input { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #333; background: #141414; color: #fff; font-size: 15px; margin-bottom: 12px; }
+  .login-form button { width: 100%; padding: 14px; border-radius: 10px; border: none; background: #FF6B35; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .hidden { display: none; }
+  .stats { display: flex; gap: 16px; margin-bottom: 24px; }
+  .stat-card { background: #141414; border: 1px solid #1F1F1F; border-radius: 12px; padding: 16px 20px; flex: 1; }
+  .stat-num { font-size: 28px; font-weight: 800; color: #FF6B35; }
+  .stat-label { font-size: 12px; color: #888; margin-top: 4px; }
+  .post-card { background: #141414; border: 1px solid #1F1F1F; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .post-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .post-user { font-weight: 700; color: #FF6B35; }
+  .post-time { font-size: 12px; color: #666; }
+  .post-caption { font-size: 15px; color: #ccc; line-height: 1.6; margin-bottom: 12px; }
+  .post-meta { font-size: 12px; color: #666; margin-bottom: 12px; }
+  .post-actions { display: flex; gap: 8px; }
+  .post-actions button { padding: 8px 16px; border-radius: 8px; border: none; font-weight: 600; font-size: 13px; cursor: pointer; }
+  .btn-approve { background: #4ADE80; color: #000; }
+  .btn-delete { background: #EF4444; color: #fff; }
+  .btn-ban { background: #7C3AED; color: #fff; }
+  .empty { text-align: center; color: #666; padding: 60px 20px; font-size: 16px; }
+  .refresh { padding: 10px 20px; border-radius: 8px; border: 1px solid #333; background: transparent; color: #FF6B35; cursor: pointer; font-weight: 600; margin-bottom: 24px; }
+</style>
+</head>
+<body>
+
+<div id="login-section" class="login-form">
+  <h1>MealSwipe Admin</h1>
+  <p class="subtitle">Content review dashboard</p>
+  <input type="password" id="admin-pass" placeholder="Admin password">
+  <button onclick="login()">Sign in</button>
+</div>
+
+<div id="dashboard" class="hidden">
+  <h1>Content Review</h1>
+  <p class="subtitle">Flagged posts pending review</p>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num" id="flagged-count">0</div>
+      <div class="stat-label">Flagged posts</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="restricted-count">0</div>
+      <div class="stat-label">Restricted users</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="total-count">0</div>
+      <div class="stat-label">Total posts (24h)</div>
+    </div>
+  </div>
+
+  <button class="refresh" onclick="loadPosts()">Refresh</button>
+  <div id="posts-list"></div>
+</div>
+
+<script>
+// Simple admin auth — password checked client-side against env var
+// This is NOT production-grade auth. It's a quick admin tool.
+// For real security, use Supabase auth with admin role.
+const ADMIN_PASS = 'mealswipe-admin-2026'; // Change this
+
+let supabaseUrl, supabaseKey;
+
+function login() {
+  const pass = document.getElementById('admin-pass').value;
+  if (pass !== ADMIN_PASS) {
+    alert('Wrong password');
+    return;
+  }
+  document.getElementById('login-section').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+
+  // Use the publishable key for read access (RLS should allow admin reads)
+  supabaseUrl = 'https://rjuwegzotiwwlufetivk.supabase.co';
+  supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.placeholder';
+  // NOTE: Replace with actual service_role key for admin operations
+  // or use Supabase Dashboard directly for now
+
+  loadPosts();
+}
+
+async function loadPosts() {
+  document.getElementById('posts-list').textContent = 'Loading...';
+
+  // For now, this is a placeholder — real implementation needs
+  // the Supabase service_role key (not the anon key) to bypass RLS
+  // and see flagged posts. Use Supabase Dashboard in the meantime.
+
+  document.getElementById('posts-list').textContent = '';
+
+  const placeholder = document.createElement('div');
+  placeholder.className = 'empty';
+  placeholder.textContent = 'Connect your Supabase service_role key to load flagged posts here. For now, use Supabase Dashboard → Table Editor → community_posts → filter status = flagged.';
+  document.getElementById('posts-list').appendChild(placeholder);
+}
+
+function approvePost(postId) {
+  // Would call: UPDATE community_posts SET status = 'published' WHERE id = postId
+  alert('Approve: ' + postId + ' — use Supabase Dashboard for now');
+}
+
+function deletePost(postId) {
+  // Would call: DELETE FROM community_posts WHERE id = postId
+  alert('Delete: ' + postId + ' — use Supabase Dashboard for now');
+}
+
+function banUser(userId) {
+  // Would call: SELECT ban_user(userId)
+  alert('Ban: ' + userId + ' — use Supabase Dashboard SQL: SELECT ban_user(\'' + userId + '\')');
+}
+</script>
+</body>
+</html>
