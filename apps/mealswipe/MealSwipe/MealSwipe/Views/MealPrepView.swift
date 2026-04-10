@@ -19,6 +19,7 @@ struct MealPrepView: View {
     @State private var showClearWeekAlert = false
     @State private var showClearAllAlert = false
     @State private var showPantrySheet = false
+    @State private var selectedPrepMode: MealPrepMode = .balanced
 
     /// Monday of the week containing selectedDate.
     private var visibleWeekStart: Date {
@@ -376,16 +377,47 @@ struct MealPrepView: View {
 
     private var generateButtons: some View {
         VStack(spacing: 12) {
-            // Generate menu — lets users pick which meal slots to
-            // auto-fill instead of always blasting all 21. Default tap
-            // fills just dinner, which is what most people actually
-            // plan for. Long-press reveals the full menu.
+            // Prep mode picker — horizontal scroll of mode chips
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(MealPrepMode.allCases) { mode in
+                        Button {
+                            Haptics.light()
+                            withAnimation(.spring(response: 0.3)) {
+                                selectedPrepMode = mode
+                            }
+                        } label: {
+                            HStack(spacing: 5) {
+                                Text(mode.emoji).font(.system(size: 13))
+                                Text(mode.displayName)
+                                    .font(.system(size: 12, weight: .semibold))
+                            }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(
+                                Capsule().fill(selectedPrepMode == mode ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A))
+                            )
+                            .foregroundStyle(selectedPrepMode == mode ? .white : Color(hex: 0xAAAAAA))
+                        }
+                    }
+                }
+                .padding(.horizontal, 16)
+            }
+
+            // Mode description
+            Text(selectedPrepMode.description)
+                .font(.caption)
+                .foregroundStyle(Color(hex: 0x888888))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
+
+            // Generate menu — pick which meal slots to fill
             Menu {
                 Button {
                     if subscriptions.canAccessMealPrep {
                         Haptics.medium()
                         withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
-                            store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: [.dinner])
+                            store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: [.dinner], mode: selectedPrepMode)
                         }
                     } else { showPaywall = true }
                 } label: {
@@ -395,7 +427,7 @@ struct MealPrepView: View {
                     if subscriptions.canAccessMealPrep {
                         Haptics.medium()
                         withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
-                            store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: [.lunch, .dinner])
+                            store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: [.lunch, .dinner], mode: selectedPrepMode)
                         }
                     } else { showPaywall = true }
                 } label: {
@@ -405,7 +437,7 @@ struct MealPrepView: View {
                     if subscriptions.canAccessMealPrep {
                         Haptics.medium()
                         withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
-                            store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: [.breakfast, .lunch, .dinner])
+                            store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: [.breakfast, .lunch, .dinner], mode: selectedPrepMode)
                         }
                     } else { showPaywall = true }
                 } label: {

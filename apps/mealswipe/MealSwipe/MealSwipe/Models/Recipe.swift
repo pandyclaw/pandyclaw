@@ -136,6 +136,56 @@ enum MealType: String, Codable, CaseIterable, Identifiable, Hashable {
     }
 }
 
+/// Meal prep mode — determines how the weekly plan generator picks
+/// recipes. Each mode changes the constraints and optimization
+/// target: batch cooking minimizes unique recipes, healthy targets
+/// macros, budget minimizes unique ingredients, etc.
+enum MealPrepMode: String, CaseIterable, Identifiable, Hashable {
+    case balanced = "Balanced"
+    case batchCook = "Batch Cook"
+    case healthy = "Healthy"
+    case budget = "Budget"
+    case quickWeeknight = "Quick Weeknight"
+    case variety = "Max Variety"
+
+    var id: String { rawValue }
+
+    var displayName: String { rawValue }
+
+    var description: String {
+        switch self {
+        case .balanced: return "A mix of cuisines and moods across the week"
+        case .batchCook: return "Cook 2-3 big recipes, portion for the whole week"
+        case .healthy: return "Under 500 cal per meal, high protein, lots of veg"
+        case .budget: return "Minimize unique ingredients — fewer items to buy"
+        case .quickWeeknight: return "Every dinner under 30 min on weekdays"
+        case .variety: return "No repeated cuisines, maximum diversity"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .balanced: return "scale.3d"
+        case .batchCook: return "square.stack.3d.up"
+        case .healthy: return "heart.circle"
+        case .budget: return "dollarsign.circle"
+        case .quickWeeknight: return "bolt.circle"
+        case .variety: return "globe"
+        }
+    }
+
+    var emoji: String {
+        switch self {
+        case .balanced: return "⚖️"
+        case .batchCook: return "🍱"
+        case .healthy: return "💪"
+        case .budget: return "💰"
+        case .quickWeeknight: return "⚡"
+        case .variety: return "🌍"
+        }
+    }
+}
+
 enum GroceryCategory: String, CaseIterable, Identifiable {
     case proteins = "Proteins"
     case produce = "Produce"

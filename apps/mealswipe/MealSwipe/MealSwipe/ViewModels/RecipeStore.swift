@@ -284,49 +284,97 @@ final class RecipeStore {
     /// slots (breakfast + lunch + dinner × 7 days) produces a grocery
     /// list with 50+ items which is overwhelming and unrealistic. Pass
     /// an explicit slot set to fill other combinations.
-    func generateWeeklyPlan(weekStart: Date, slots: Set<MealSlot> = [.dinner]) {
-        let healthy = allRecipes.filter { $0.moodCategory == .healthy }.shuffled()
-        let quick = allRecipes.filter { $0.moodCategory == .quick }.shuffled()
-        let comforting = allRecipes.filter { $0.moodCategory == .comforting }.shuffled()
-        let adventurous = allRecipes.filter { $0.moodCategory == .adventurous }.shuffled()
+    func generateWeeklyPlan(weekStart: Date, slots: Set<MealSlot> = [.dinner], mode: MealPrepMode = .balanced) {
+        let today = Calendar(identifier: .gregorian).startOfDay(for: Date())
+        let dates = Self.datesInWeek(containing: weekStart).filter { $0 >= today }
+        guard !dates.isEmpty else { return }
 
         var usedIDs = Set<String>()
+        var usedCuisines = Set<String>()
 
         func pick(from pool: [Recipe]) -> Recipe? {
             pool.first { !usedIDs.contains($0.id) }
         }
 
-        // Skip dates that have already passed — if the user taps
-        // "Generate plan" on Thursday of the current week we should
-        // fill Thu–Sun, not overwrite Mon–Wed with meals for days
-        // that are already over. Past weeks become a no-op for the
-        // same reason.
-        let today = Calendar(identifier: .gregorian).startOfDay(for: Date())
-        let dates = Self.datesInWeek(containing: weekStart)
-        for (dayIndex, date) in dates.enumerated() where date >= today {
+        // Build mode-specific recipe pools
+        let pool: [Recipe]
+        switch mode {
+        case .balanced:
+            pool = allRecipes.shuffled()
+        case .batchCook:
+            // Favor recipes with high servings (4+) so one cook
+            // feeds multiple days. Pick fewer unique recipes.
+            pool = allRecipes
+                .filter { $0.servings >= 4 }
+                .sorted { $0.servings > $1.servings }
+        case .healthy:
+            pool = allRecipes
+                .filter { $0.calories <= 500 }
+                .sorted { $0.calories < $1.calories }
+                .shuffled()
+        case .budget:
+            // Fewer unique ingredients = fewer things to buy.
+            // Sort by fewest ingredients first.
+            pool = allRecipes
+                .sorted { $0.ingredients.count < $1.ingredients.count }
+        case .quickWeeknight:
+            pool = allRecipes
+                .filter { $0.totalTime <= 30 }
+                .shuffled()
+        case .variety:
+            // Will be filtered per-day to avoid repeating cuisines
+            pool = allRecipes.shuffled()
+        }
+
+        // Batch cook: pick 2-3 recipes, repeat them across the week
+        if mode == .batchCook {
+            let batchRecipes = Array(pool.prefix(3))
+            var batchIdx = 0
+            for date in dates {
+                let key = Self.dayKey(for: date)
+                var plan = mealPlans[key] ?? DayPlan(id: key)
+                for slot in slots {
+                    let recipe = batchRecipes[batchIdx % batchRecipes.count]
+                    plan.setRecipe(recipe.id, for: slot)
+                    batchIdx += 1
+                }
+                mealPlans[key] = plan
+            }
+            persistMealPlan()
+            return
+        }
+
+        // All other modes: pick unique recipes per slot per day
+        for (dayIndex, date) in dates.enumerated() {
             let key = Self.dayKey(for: date)
-            // Start from the existing plan so we only overwrite the
-            // requested slots — preserves anything the user already
-            // manually added for that day.
             var plan = mealPlans[key] ?? DayPlan(id: key)
 
-            if slots.contains(.breakfast) {
-                let breakfast = pick(from: quick) ?? quick.first
-                if let b = breakfast { usedIDs.insert(b.id) }
-                plan.setRecipe(breakfast?.id, for: .breakfast)
-            }
+            for slot in slots.sorted(by: { $0.rawValue < $1.rawValue }) {
+                let candidate: Recipe?
 
-            if slots.contains(.lunch) {
-                let lunch = pick(from: healthy) ?? healthy.first
-                if let l = lunch { usedIDs.insert(l.id) }
-                plan.setRecipe(lunch?.id, for: .lunch)
-            }
+                switch mode {
+                case .variety:
+                    // No repeated cuisines
+                    candidate = pool.first { !usedIDs.contains($0.id) && !usedCuisines.contains($0.cuisine) }
+                        ?? pick(from: pool)
+                case .quickWeeknight:
+                    // Weekdays (Mon-Fri, dayIndex 0-4) must be quick;
+                    // weekends can be anything
+                    let isWeekday = dayIndex < 5
+                    if isWeekday {
+                        candidate = pick(from: pool)
+                    } else {
+                        candidate = pick(from: allRecipes.shuffled())
+                    }
+                default:
+                    candidate = pick(from: pool)
+                }
 
-            if slots.contains(.dinner) {
-                let dinnerPool = dayIndex % 2 == 0 ? comforting : adventurous
-                let dinner = pick(from: dinnerPool) ?? comforting.first ?? adventurous.first
-                if let d = dinner { usedIDs.insert(d.id) }
-                plan.setRecipe(dinner?.id, for: .dinner)
+                if let recipe = candidate {
+                    usedIDs.insert(recipe.id)
+                    usedCuisines.insert(recipe.cuisine)
+                    plan.setRecipe(recipe.id, for: slot)
+                }
             }
 
             mealPlans[key] = plan
