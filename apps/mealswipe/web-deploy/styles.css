@@ -183,20 +183,25 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* Phone mockup */
 .hero-phone { display: flex; justify-content: center; position: relative; }
-/* iPhone-style frame: thick bezel, rounded corners, dynamic island */
+/* iPhone 15 Pro — titanium frame with 3D edge lighting */
 .phone-frame {
-  width: 290px;
+  width: 280px;
   height: 600px;
-  background: #1C1C1E;
-  border-radius: 52px;
-  border: 10px solid #2C2C2E;
+  background: #000;
+  border-radius: 44px;
+  border: 6px solid #2A2A2C;
   overflow: hidden;
-  box-shadow:
-    0 40px 80px rgba(0,0,0,0.6),
-    0 0 0 1px rgba(255,255,255,0.06),
-    inset 0 0 0 2px rgba(0,0,0,0.8),
-    inset 0 1px 0 rgba(255,255,255,0.04);
   position: relative;
+  /* 3D depth: top-left highlight + bottom-right shadow = lit from above */
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.08),
+    0 0 0 1px rgba(0,0,0,0.9),
+    0 0 0 3px #1a1a1c,
+    0 0 0 4px rgba(255,255,255,0.05),
+    -4px -4px 12px rgba(255,255,255,0.03),
+    6px 8px 16px rgba(0,0,0,0.4),
+    0 20px 40px rgba(0,0,0,0.35),
+    0 40px 80px rgba(0,0,0,0.2);
 }
 /* Dynamic Island */
 .phone-frame::before {
@@ -205,22 +210,23 @@ img { max-width: 100%; height: auto; display: block; }
   top: 10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 90px;
-  height: 24px;
+  width: 80px;
+  height: 22px;
   background: #000;
-  border-radius: 20px;
-  z-index: 2;
+  border-radius: 22px;
+  z-index: 3;
 }
 /* Side button (power) */
 .phone-frame::after {
   content: '';
   position: absolute;
   top: 100px;
-  right: -13px;
-  width: 4px;
-  height: 50px;
-  background: #3A3A3C;
+  right: -8px;
+  width: 3px;
+  height: 40px;
+  background: linear-gradient(to right, #3A3A3C, #2A2A2C);
   border-radius: 0 2px 2px 0;
+  box-shadow: 1px 0 2px rgba(0,0,0,0.3);
 }
 .phone-screen {
   width: 100%;
@@ -229,7 +235,9 @@ img { max-width: 100%; height: auto; display: block; }
   display: flex;
   flex-direction: column;
   background: #000;
-  border-radius: 42px;
+  border-radius: 28px;
+  /* Inset shadow creates recessed screen depth */
+  box-shadow: inset 0 0 4px 2px rgba(0,0,0,0.6);
 }
 
 /* Mini recipe cards inside the phone */
@@ -500,6 +508,161 @@ img { max-width: 100%; height: auto; display: block; }
 .sc-tag-blue { background: rgba(96,165,250,0.12); color: #60A5FA; }
 
 /* ============================================================
+   GLOBE — 3D rotating earth with cuisine markers
+   ============================================================ */
+.globe-section {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+.globe-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.globe-container {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  max-width: 520px;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+}
+.globe-container canvas,
+.globe-container .maplibregl-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: var(--radius);
+}
+/* Hide MapLibre default controls */
+.maplibregl-ctrl-bottom-left,
+.maplibregl-ctrl-bottom-right { display: none !important; }
+.maplibregl-ctrl-attrib { display: none !important; }
+/* Photo overlay — fills the map container when at a country */
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.photo-overlay.active { opacity: 1; }
+.photo-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.photo-overlay img.visible { opacity: 1; }
+.photo-overlay .photo-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 20px 16px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+  z-index: 3;
+}
+.photo-overlay .photo-label h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+.photo-overlay .photo-label p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 2px;
+}
+/* Custom marker pulse */
+.cuisine-marker {
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 12px var(--accent-glow-strong), 0 2px 6px rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.3s;
+}
+.cuisine-marker:hover { transform: scale(1.4); }
+.cuisine-marker.active {
+  transform: scale(1.6);
+  box-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent-glow-strong);
+}
+.globe-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.globe-dish {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s cubic-bezier(.16,1,.3,1);
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+}
+.globe-dish.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.globe-dish .dish-country {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.globe-dish .dish-name {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.globe-dish .dish-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.cuisine-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.cuisine-chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cuisine-chip:hover, .cuisine-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .globe-layout { grid-template-columns: 1fr; }
+  .globe-container { max-width: 320px; height: 360px; }
+}
+
+/* ============================================================
    DIETARY — interactive chip grid
    ============================================================ */
 .dietary {
@@ -630,7 +793,7 @@ img { max-width: 100%; height: auto; display: block; }
   .hero-text p { margin: 0 auto 28px; }
   .hero-cta-group { justify-content: center; }
   .hero-phone { order: -1; }
-  .phone-frame { width: 240px; height: 500px; border-width: 8px; border-radius: 44px; }
+  .phone-frame { width: 230px; height: 495px; border-width: 5px; border-radius: 38px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat-number { font-size: 32px; }
   .features-grid { grid-template-columns: 1fr !important; }

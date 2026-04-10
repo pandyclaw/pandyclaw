@@ -40,6 +40,7 @@
 <link rel="preconnect" href="https://images.pexels.com">
 <link rel="dns-prefetch" href="https://images.pexels.com">
 
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="styles.css">
 
 <!-- JSON-LD: SoftwareApplication (for Google, AI search, App Store SEO) -->
@@ -338,6 +339,27 @@
   </div>
 </section>
 
+<!-- GLOBE — Explore cuisines around the world -->
+<section class="globe-section" id="globe">
+  <div class="section-label reveal">23 cuisines</div>
+  <h2 class="section-title reveal">Recipes from around the world</h2>
+  <div class="globe-layout">
+    <div class="globe-container reveal">
+      <div id="map" style="width:100%;height:480px;min-height:360px;"></div>
+      <div class="photo-overlay" id="photo-overlay">
+        <div class="photo-label" id="photo-label"><h3></h3><p></p></div>
+      </div>
+    </div>
+    <div class="globe-info reveal reveal-delay-1">
+      <div class="globe-dish active" id="globe-dish">
+        <div class="dish-country" id="dish-country">Italy</div>
+        <div id="dish-items"></div>
+      </div>
+      <div class="cuisine-chips" id="cuisine-chips"></div>
+    </div>
+  </div>
+</section>
+
 <!-- RECIPE SHOWCASE -->
 <section class="showcase" id="recipes">
   <div class="showcase-inner">
@@ -583,6 +605,429 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+<!-- Interactive Map — MapLibre GL (free, no API key) -->
+<script type="module">
+import maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/+esm';
+
+const P = 'https://images.pexels.com/photos/';
+const S = '?auto=compress&cs=tinysrgb&h=130';
+const cuisines = [
+  { name:"Italy", lat:41.9,lng:12.5, dishes:[
+    {n:"Cacio e Pepe",d:"Just pasta, pecorino, and black pepper. Extraordinary flavor.",i:P+'5336537/pexels-photo-5336537.jpeg'+S},
+    {n:"Tiramisu",d:"Espresso-soaked ladyfingers with mascarpone cream.",i:P+'29683251/pexels-photo-29683251.jpeg'+S}]},
+  { name:"Mexico", lat:19.4,lng:-99.1, dishes:[
+    {n:"Mole Poblano",d:"Chilies, chocolate, and spices. Centuries of tradition.",i:P+'34831906/pexels-photo-34831906.jpeg'+S},
+    {n:"Churros",d:"Crispy fried dough with cinnamon sugar and hot chocolate.",i:P+'36361401/pexels-photo-36361401.jpeg'+S}]},
+  { name:"Thailand", lat:13.8,lng:100.5, dishes:[
+    {n:"Pad Thai",d:"Rice noodles with tamarind, peanuts, and lime.",i:P+'10756648/pexels-photo-10756648.jpeg'+S},
+    {n:"Tom Yum Goong",d:"Hot and sour shrimp soup with lemongrass and galangal.",i:P+'10398942/pexels-photo-10398942.jpeg'+S}]},
+  { name:"Japan", lat:35.7,lng:139.7, dishes:[
+    {n:"Tonkotsu Ramen",d:"Rich pork broth, silky noodles, soft-boiled egg.",i:P+'29531048/pexels-photo-29531048.jpeg'+S},
+    {n:"Mochi",d:"Chewy rice flour shell around cold ice cream.",i:P+'6645975/pexels-photo-6645975.jpeg'+S}]},
+  { name:"India", lat:28.6,lng:77.2, dishes:[
+    {n:"Butter Chicken",d:"Velvety tomato-cream sauce with warm spices.",i:P+'10615283/pexels-photo-10615283.jpeg'+S},
+    {n:"Gulab Jamun",d:"Milk dumplings soaked in rose-cardamom syrup.",i:P+'14610769/pexels-photo-14610769.jpeg'+S}]},
+  { name:"Korea", lat:37.6,lng:127.0, dishes:[
+    {n:"Kimchi Jjigae",d:"Fermented kimchi stew with pork belly and tofu.",i:P+'8956780/pexels-photo-8956780.jpeg'+S},
+    {n:"Bibimbap",d:"Rice with vegetables, meat, egg, and gochujang.",i:P+'5773958/pexels-photo-5773958.jpeg'+S}]},
+  { name:"France", lat:48.9,lng:2.3, dishes:[
+    {n:"Coq au Vin",d:"Chicken braised in Burgundy wine with mushrooms.",i:P+'36605449/pexels-photo-36605449.jpeg'+S},
+    {n:"Croissants",d:"27 layers of buttery dough, baked golden and flaky.",i:P+'7440414/pexels-photo-7440414.jpeg'+S}]},
+  { name:"China", lat:39.9,lng:116.4, dishes:[
+    {n:"Mapo Tofu",d:"Sichuan peppercorn and doubanjiang. Numbing, spicy.",i:P+'20943933/pexels-photo-20943933.jpeg'+S},
+    {n:"Peking Duck",d:"Crispy skin, thin pancakes, hoisin sauce.",i:P+'5848594/pexels-photo-5848594.jpeg'+S}]},
+  { name:"Ethiopia", lat:9.0,lng:38.7, dishes:[
+    {n:"Doro Wat",d:"Spiced chicken stew with berbere on injera.",i:P+'24375991/pexels-photo-24375991.jpeg'+S},
+    {n:"Kitfo",d:"Beef tartare with mitmita and niter kibbeh.",i:P+'36005228/pexels-photo-36005228.jpeg'+S}]},
+  { name:"Peru", lat:-12.0,lng:-77.0, dishes:[
+    {n:"Ceviche",d:"Fish cured in lime with onion, cilantro, and aji.",i:P+'28490842/pexels-photo-28490842.jpeg'+S},
+    {n:"Lomo Saltado",d:"Stir-fried beef with fries. Chinese-Peruvian fusion.",i:P+'28503597/pexels-photo-28503597.jpeg'+S}]},
+  { name:"Spain", lat:40.4,lng:-3.7, dishes:[
+    {n:"Paella",d:"Saffron rice with chicken and green beans from Valencia.",i:P+'33041124/pexels-photo-33041124.jpeg'+S},
+    {n:"Patatas Bravas",d:"Crispy potatoes with smoky tomato sauce and aioli.",i:P+'28490824/pexels-photo-28490824.jpeg'+S}]},
+  { name:"Brazil", lat:-23.6,lng:-46.6, dishes:[
+    {n:"Feijoada",d:"Black bean stew with pork, rice, and farofa.",i:P+'34442361/pexels-photo-34442361.jpeg'+S},
+    {n:"Brigadeiro",d:"Chocolate truffles in sprinkles. National sweet.",i:P+'28613103/pexels-photo-28613103.jpeg'+S}]},
+  { name:"Greece", lat:37.9,lng:23.7, dishes:[
+    {n:"Moussaka",d:"Eggplant, spiced lamb, and bechamel, baked golden.",i:P+'19177208/pexels-photo-19177208.jpeg'+S},
+    {n:"Spanakopita",d:"Phyllo pastry with spinach, feta, and herbs.",i:P+'18884737/pexels-photo-18884737.jpeg'+S}]},
+  { name:"Vietnam", lat:21.0,lng:105.9, dishes:[
+    {n:"Pho Bo",d:"Beef broth with rice noodles, herbs, and lime.",i:P+'29305882/pexels-photo-29305882.jpeg'+S},
+    {n:"Banh Mi",d:"Crusty baguette with pork, slaw, and chili.",i:P+'35409563/pexels-photo-35409563.jpeg'+S}]},
+  { name:"Germany", lat:52.5,lng:13.4, dishes:[
+    {n:"Sauerbraten",d:"Beef marinated in vinegar and spices, slow-braised.",i:P+'33859574/pexels-photo-33859574.jpeg'+S},
+    {n:"Schnitzel",d:"Thin breaded cutlet fried golden. Served with lemon.",i:P+'33865568/pexels-photo-33865568.jpeg'+S}]},
+  { name:"Caribbean", lat:18.5,lng:-72.3, dishes:[
+    {n:"Jerk Chicken",d:"Scotch bonnet and allspice, grilled over pimento wood.",i:P+'27556985/pexels-photo-27556985.jpeg'+S},
+    {n:"Rice and Peas",d:"Coconut rice with kidney beans and thyme.",i:P+'35552983/pexels-photo-35552983.jpeg'+S}]},
+  { name:"American", lat:40.7,lng:-74.0, dishes:[
+    {n:"Smash Burger",d:"Thin patties, screaming hot griddle, crispy edges.",i:P+'31131430/pexels-photo-31131430.jpeg'+S},
+    {n:"NY Cheesecake",d:"Dense, creamy, tangy. Graham cracker crust.",i:P+'7710242/pexels-photo-7710242.jpeg'+S}]},
+  { name:"Mediterranean", lat:36.8,lng:10.2, dishes:[
+    {n:"Shakshuka",d:"Eggs poached in spiced tomato sauce.",i:P+'6275164/pexels-photo-6275164.jpeg'+S},
+    {n:"Falafel",d:"Crispy chickpea fritters with tahini in pita.",i:P+'6275189/pexels-photo-6275189.jpeg'+S}]},
+  { name:"British", lat:51.5,lng:-0.1, dishes:[
+    {n:"Fish and Chips",d:"Beer-battered cod with thick chips and malt vinegar.",i:P+'29176169/pexels-photo-29176169.jpeg'+S},
+    {n:"Shepherd's Pie",d:"Lamb mince under golden mashed potato crust.",i:P+'25313528/pexels-photo-25313528.jpeg'+S}]},
+  { name:"Middle Eastern", lat:33.9,lng:35.5, dishes:[
+    {n:"Mansaf",d:"Lamb in dried yogurt over rice. Jordan's national dish.",i:P+'31577062/pexels-photo-31577062.jpeg'+S},
+    {n:"Hummus",d:"Chickpeas, tahini, lemon, garlic, olive oil.",i:P+'6089614/pexels-photo-6089614.jpeg'+S}]},
+  { name:"Turkish", lat:41.0,lng:29.0, dishes:[
+    {n:"Iskender Kebab",d:"Doner over pide with tomato sauce and butter.",i:P+'30991499/pexels-photo-30991499.jpeg'+S},
+    {n:"Baklava",d:"Phyllo layers, pistachios, and honey syrup.",i:P+'25810607/pexels-photo-25810607.jpeg'+S}]},
+  { name:"Moroccan", lat:33.9,lng:-6.9, dishes:[
+    {n:"Tagine",d:"Preserved lemons and olives in a conical clay pot.",i:P+'2291603/pexels-photo-2291603.jpeg'+S},
+    {n:"Couscous Royale",d:"Semolina with seven vegetables and merguez.",i:P+'36916123/pexels-photo-36916123.jpeg'+S}]},
+  { name:"Indonesian", lat:-6.2,lng:106.8, dishes:[
+    {n:"Nasi Goreng",d:"Fried rice with sweet soy and a fried egg.",i:P+'8570300/pexels-photo-8570300.jpeg'+S},
+    {n:"Rendang",d:"Beef in coconut milk and spices, slow-cooked dry.",i:P+'7449119/pexels-photo-7449119.jpeg'+S}]},
+];
+
+// Country photos — iconic scenes that take over the map when zoomed in
+// Using Pexels landscape photos of famous locations
+const PX = 'https://images.pexels.com/photos/';
+const PXS = '?auto=compress&cs=tinysrgb&w=940';
+const countryPhotos = {
+  Italy: [
+    {img:PX+'36581134/pexels-photo-36581134.jpeg'+PXS,t:"The Colosseum",s:"Rome — Gladiator Arena, 2,000 years old"},
+    {img:PX+'13333315/pexels-photo-13333315.jpeg'+PXS,t:"Grand Canal",s:"Venice — Gondolas and Gothic palaces"},
+    {img:PX+'29172648/pexels-photo-29172648.jpeg'+PXS,t:"Amalfi Coast",s:"Cliffside villages above the Tyrrhenian Sea"},
+  ],
+  Mexico: [
+    {img:PX+'11150876/pexels-photo-11150876.jpeg'+PXS,t:"Chichen Itza",s:"Yucatan — Pyramid of Kukulkan"},
+    {img:PX+'28594596/pexels-photo-28594596.jpeg'+PXS,t:"Guanajuato",s:"Colorful colonial streets and alleys"},
+    {img:PX+'2166553/pexels-photo-2166553.jpeg'+PXS,t:"Tulum",s:"Mayan ruins on the Caribbean cliffs"},
+  ],
+  Thailand: [
+    {img:PX+'20889589/pexels-photo-20889589.jpeg'+PXS,t:"Grand Palace",s:"Bangkok — Gold spires and emerald Buddha"},
+    {img:PX+'1659438/pexels-photo-1659438.jpeg'+PXS,t:"Railay Beach",s:"Krabi — Limestone cliffs and turquoise water"},
+    {img:PX+'2108832/pexels-photo-2108832.jpeg'+PXS,t:"Wat Arun",s:"Bangkok — Temple of Dawn on the Chao Phraya"},
+  ],
+  Japan: [
+    {img:PX+'2187605/pexels-photo-2187605.jpeg'+PXS,t:"Shibuya Crossing",s:"Tokyo — The world's busiest intersection"},
+    {img:PX+'1440476/pexels-photo-1440476.jpeg'+PXS,t:"Fushimi Inari",s:"Kyoto — 10,000 vermillion torii gates"},
+    {img:PX+'3408354/pexels-photo-3408354.jpeg'+PXS,t:"Mount Fuji",s:"Japan's sacred peak at sunrise"},
+  ],
+  India: [
+    {img:PX+'1603650/pexels-photo-1603650.jpeg'+PXS,t:"Taj Mahal",s:"Agra — Mughal masterpiece in white marble"},
+    {img:PX+'2387871/pexels-photo-2387871.jpeg'+PXS,t:"Hawa Mahal",s:"Jaipur — Palace of Winds, the Pink City"},
+    {img:PX+'2524368/pexels-photo-2524368.jpeg'+PXS,t:"Varanasi Ghats",s:"Sacred bathing steps on the Ganges"},
+  ],
+  Korea: [
+    {img:PX+'2740956/pexels-photo-2740956.jpeg'+PXS,t:"Bukchon Village",s:"Seoul — 600-year-old traditional hanok houses"},
+    {img:PX+'2845013/pexels-photo-2845013.jpeg'+PXS,t:"Bulguksa Temple",s:"Gyeongju — UNESCO World Heritage Buddhist temple"},
+    {img:PX+'2740956/pexels-photo-2740956.jpeg'+PXS,t:"Gamcheon Village",s:"Busan — Colorful hillside art village"},
+  ],
+  France: [
+    {img:PX+'338515/pexels-photo-338515.jpeg'+PXS,t:"Eiffel Tower",s:"Paris — Iron lattice icon, built 1889"},
+    {img:PX+'2082103/pexels-photo-2082103.jpeg'+PXS,t:"Lavender Fields",s:"Provence — Purple rows stretching to the horizon"},
+    {img:PX+'2738173/pexels-photo-2738173.jpeg'+PXS,t:"Nice Promenade",s:"French Riviera — Mediterranean glamour"},
+  ],
+  China: [
+    {img:PX+'2412603/pexels-photo-2412603.jpeg'+PXS,t:"Great Wall",s:"Mutianyu — 2,300 years of fortification"},
+    {img:PX+'683419/pexels-photo-683419.jpeg'+PXS,t:"The Bund",s:"Shanghai — Art Deco skyline meets Pudong towers"},
+    {img:PX+'2846034/pexels-photo-2846034.jpeg'+PXS,t:"Li River",s:"Guilin — Karst peaks reflected in jade water"},
+  ],
+  Ethiopia: [
+    {img:PX+'3889843/pexels-photo-3889843.jpeg'+PXS,t:"Addis Ababa",s:"Africa's diplomatic capital at 2,400m elevation"},
+    {img:PX+'2893685/pexels-photo-2893685.jpeg'+PXS,t:"Simien Mountains",s:"UNESCO site — Gelada baboons and 4,500m peaks"},
+    {img:PX+'3889843/pexels-photo-3889843.jpeg'+PXS,t:"Lalibela Churches",s:"11 medieval churches carved from solid rock"},
+  ],
+  Peru: [
+    {img:PX+'2356045/pexels-photo-2356045.jpeg'+PXS,t:"Machu Picchu",s:"Cusco — Lost Inca citadel at 2,430m"},
+    {img:PX+'3408353/pexels-photo-3408353.jpeg'+PXS,t:"Sacred Valley",s:"Ancient Inca terraces in the Andes"},
+    {img:PX+'2929411/pexels-photo-2929411.jpeg'+PXS,t:"Lima Malecon",s:"Clifftop boardwalk above the Pacific"},
+  ],
+  Spain: [
+    {img:PX+'29663406/pexels-photo-29663406.jpeg'+PXS,t:"Park Guell",s:"Barcelona — Gaudi's mosaic wonderland"},
+    {img:PX+'3757144/pexels-photo-3757144.jpeg'+PXS,t:"Plaza Mayor",s:"Madrid — Grand square since 1619"},
+    {img:PX+'3290070/pexels-photo-3290070.jpeg'+PXS,t:"Alcazar",s:"Seville — Mudejar palace and gardens"},
+  ],
+  Brazil: [
+    {img:PX+'2868242/pexels-photo-2868242.jpeg'+PXS,t:"Copacabana",s:"Rio — Golden beach beneath Sugarloaf Mountain"},
+    {img:PX+'2104882/pexels-photo-2104882.jpeg'+PXS,t:"Christ the Redeemer",s:"Rio — Arms open above the city, 710m up"},
+    {img:PX+'2868242/pexels-photo-2868242.jpeg'+PXS,t:"Iguazu Falls",s:"275 cascades on the Argentina-Brazil border"},
+  ],
+  Greece: [
+    {img:PX+'1285625/pexels-photo-1285625.jpeg'+PXS,t:"Santorini",s:"Blue domes and white walls above the caldera"},
+    {img:PX+'772689/pexels-photo-772689.jpeg'+PXS,t:"Acropolis",s:"Athens — Parthenon crowning the ancient citadel"},
+    {img:PX+'1285625/pexels-photo-1285625.jpeg'+PXS,t:"Meteora",s:"Monasteries perched on sandstone pillars"},
+  ],
+  Vietnam: [
+    {img:PX+'2166559/pexels-photo-2166559.jpeg'+PXS,t:"Ha Long Bay",s:"3,000 limestone islands in emerald water"},
+    {img:PX+'2835436/pexels-photo-2835436.jpeg'+PXS,t:"Hoi An Lanterns",s:"Ancient town lit by silk lanterns at night"},
+    {img:PX+'2166559/pexels-photo-2166559.jpeg'+PXS,t:"Hanoi Old Quarter",s:"1,000-year-old streets of the 36 guilds"},
+  ],
+  Germany: [
+    {img:PX+'109630/pexels-photo-109630.jpeg'+PXS,t:"Brandenburg Gate",s:"Berlin — Symbol of reunification since 1989"},
+    {img:PX+'2082994/pexels-photo-2082994.jpeg'+PXS,t:"Neuschwanstein",s:"Bavaria — Disney's inspiration, perched in the Alps"},
+    {img:PX+'109630/pexels-photo-109630.jpeg'+PXS,t:"Marienplatz",s:"Munich — Glockenspiel and beer hall culture"},
+  ],
+  Caribbean: [
+    {img:PX+'1174732/pexels-photo-1174732.jpeg'+PXS,t:"Seven Mile Beach",s:"Grand Cayman — White sand, crystal water"},
+    {img:PX+'1174732/pexels-photo-1174732.jpeg'+PXS,t:"Old Havana",s:"Cuba — Vintage cars and colonial architecture"},
+    {img:PX+'1174732/pexels-photo-1174732.jpeg'+PXS,t:"Blue Mountains",s:"Jamaica — Coffee country above Kingston"},
+  ],
+  American: [
+    {img:PX+'290386/pexels-photo-290386.jpeg'+PXS,t:"Times Square",s:"New York — The crossroads of the world"},
+    {img:PX+'1461974/pexels-photo-1461974.jpeg'+PXS,t:"Golden Gate Bridge",s:"San Francisco — Art Deco suspension, 1937"},
+    {img:PX+'1769370/pexels-photo-1769370.jpeg'+PXS,t:"French Quarter",s:"New Orleans — Jazz, beignets, and wrought iron"},
+  ],
+  Mediterranean: [
+    {img:PX+'3225531/pexels-photo-3225531.jpeg'+PXS,t:"Amalfi Coast",s:"Terraced villages cascading to the sea"},
+    {img:PX+'3225531/pexels-photo-3225531.jpeg'+PXS,t:"Dubrovnik",s:"Croatia — King's Landing, walled city"},
+    {img:PX+'3225531/pexels-photo-3225531.jpeg'+PXS,t:"Cinque Terre",s:"Five candy-colored fishing villages"},
+  ],
+  British: [
+    {img:PX+'460672/pexels-photo-460672.jpeg'+PXS,t:"Big Ben",s:"London — Westminster's iconic clock tower"},
+    {img:PX+'460672/pexels-photo-460672.jpeg'+PXS,t:"Edinburgh Castle",s:"Scotland — Volcanic fortress above the Royal Mile"},
+    {img:PX+'460672/pexels-photo-460672.jpeg'+PXS,t:"Stonehenge",s:"Wiltshire — 5,000-year-old stone circle"},
+  ],
+  "Middle Eastern": [
+    {img:PX+'2044434/pexels-photo-2044434.jpeg'+PXS,t:"Burj Khalifa",s:"Dubai — World's tallest building, 828m"},
+    {img:PX+'2044434/pexels-photo-2044434.jpeg'+PXS,t:"Petra Treasury",s:"Jordan — Rose-red city carved in sandstone"},
+    {img:PX+'2044434/pexels-photo-2044434.jpeg'+PXS,t:"Baalbek",s:"Lebanon — Roman temples in the Bekaa Valley"},
+  ],
+  Turkish: [
+    {img:PX+'3889855/pexels-photo-3889855.jpeg'+PXS,t:"Blue Mosque",s:"Istanbul — Six minarets, 20,000 blue tiles"},
+    {img:PX+'2563681/pexels-photo-2563681.jpeg'+PXS,t:"Cappadocia",s:"Sunrise hot air balloons over fairy chimneys"},
+    {img:PX+'3889855/pexels-photo-3889855.jpeg'+PXS,t:"Hagia Sophia",s:"Istanbul — 1,500 years of cathedral and mosque"},
+  ],
+  Moroccan: [
+    {img:PX+'3581916/pexels-photo-3581916.jpeg'+PXS,t:"Jemaa el-Fna",s:"Marrakech — Night market of snake charmers"},
+    {img:PX+'3581916/pexels-photo-3581916.jpeg'+PXS,t:"Chefchaouen",s:"The Blue Pearl of the Rif Mountains"},
+    {img:PX+'3581916/pexels-photo-3581916.jpeg'+PXS,t:"Sahara Dunes",s:"Erg Chebbi — Camel treks at golden hour"},
+  ],
+  Indonesian: [
+    {img:PX+'2474689/pexels-photo-2474689.jpeg'+PXS,t:"Uluwatu Temple",s:"Bali — Cliffside temple 70m above the sea"},
+    {img:PX+'2474689/pexels-photo-2474689.jpeg'+PXS,t:"Borobudur",s:"Java — World's largest Buddhist temple, 9th century"},
+    {img:PX+'2474689/pexels-photo-2474689.jpeg'+PXS,t:"Raja Ampat",s:"Papua — Most biodiverse marine habitat on Earth"},
+  ],
+};
+
+// Sub-locations for map fly targets
+const tours = {
+  Italy: [{n:"Rome",lat:41.9,lng:12.5},{n:"Naples",lat:40.85,lng:14.27},{n:"Bologna",lat:44.49,lng:11.34},{n:"Florence",lat:43.77,lng:11.25}],
+  Mexico: [{n:"Mexico City",lat:19.43,lng:-99.13},{n:"Oaxaca",lat:17.07,lng:-96.72},{n:"Puebla",lat:19.04,lng:-98.2},{n:"Guadalajara",lat:20.67,lng:-103.35}],
+  Thailand: [{n:"Bangkok",lat:13.76,lng:100.5},{n:"Chiang Mai",lat:18.79,lng:98.98},{n:"Phuket",lat:7.88,lng:98.39}],
+  Japan: [{n:"Tokyo",lat:35.68,lng:139.69},{n:"Osaka",lat:34.69,lng:135.5},{n:"Kyoto",lat:35.01,lng:135.77},{n:"Sapporo",lat:43.06,lng:141.35}],
+  India: [{n:"New Delhi",lat:28.61,lng:77.21},{n:"Mumbai",lat:19.08,lng:72.88},{n:"Jaipur",lat:26.92,lng:75.79},{n:"Kolkata",lat:22.57,lng:88.36}],
+  Korea: [{n:"Seoul",lat:37.57,lng:126.98},{n:"Busan",lat:35.18,lng:129.08},{n:"Jeonju",lat:35.82,lng:127.15}],
+  France: [{n:"Paris",lat:48.86,lng:2.35},{n:"Lyon",lat:45.76,lng:4.84},{n:"Marseille",lat:43.3,lng:5.37},{n:"Bordeaux",lat:44.84,lng:-0.58}],
+  China: [{n:"Beijing",lat:39.9,lng:116.4},{n:"Shanghai",lat:31.23,lng:121.47},{n:"Chengdu",lat:30.57,lng:104.07},{n:"Guangzhou",lat:23.13,lng:113.26}],
+  Ethiopia: [{n:"Addis Ababa",lat:9.02,lng:38.75},{n:"Lalibela",lat:12.03,lng:39.05},{n:"Gondar",lat:12.6,lng:37.47}],
+  Peru: [{n:"Lima",lat:-12.05,lng:-77.04},{n:"Cusco",lat:-13.52,lng:-71.97},{n:"Arequipa",lat:-16.41,lng:-71.54}],
+  Spain: [{n:"Madrid",lat:40.42,lng:-3.7},{n:"Barcelona",lat:41.39,lng:2.17},{n:"Valencia",lat:39.47,lng:-0.38},{n:"Seville",lat:37.39,lng:-5.98}],
+  Brazil: [{n:"Sao Paulo",lat:-23.55,lng:-46.63},{n:"Rio de Janeiro",lat:-22.91,lng:-43.17},{n:"Salvador",lat:-12.97,lng:-38.51}],
+  Greece: [{n:"Athens",lat:37.98,lng:23.73},{n:"Thessaloniki",lat:40.64,lng:22.94},{n:"Santorini",lat:36.39,lng:25.46}],
+  Vietnam: [{n:"Hanoi",lat:21.03,lng:105.85},{n:"Ho Chi Minh City",lat:10.82,lng:106.63},{n:"Da Nang",lat:16.05,lng:108.22},{n:"Hoi An",lat:15.88,lng:108.33}],
+  Germany: [{n:"Berlin",lat:52.52,lng:13.41},{n:"Munich",lat:48.14,lng:11.58},{n:"Hamburg",lat:53.55,lng:9.99}],
+  Caribbean: [{n:"Kingston",lat:18.0,lng:-76.8},{n:"Havana",lat:23.11,lng:-82.37},{n:"Port of Spain",lat:10.65,lng:-61.51}],
+  American: [{n:"New York",lat:40.71,lng:-74.01},{n:"Los Angeles",lat:34.05,lng:-118.24},{n:"New Orleans",lat:29.95,lng:-90.07},{n:"Chicago",lat:41.88,lng:-87.63}],
+  Mediterranean: [{n:"Tunis",lat:36.81,lng:10.18},{n:"Tel Aviv",lat:32.07,lng:34.78},{n:"Beirut",lat:33.89,lng:35.5}],
+  British: [{n:"London",lat:51.51,lng:-0.13},{n:"Edinburgh",lat:55.95,lng:-3.19},{n:"Manchester",lat:53.48,lng:-2.24}],
+  "Middle Eastern": [{n:"Amman",lat:31.95,lng:35.93},{n:"Beirut",lat:33.89,lng:35.5},{n:"Dubai",lat:25.2,lng:55.27}],
+  Turkish: [{n:"Istanbul",lat:41.01,lng:28.98},{n:"Ankara",lat:39.93,lng:32.86},{n:"Izmir",lat:38.42,lng:27.13}],
+  Moroccan: [{n:"Marrakech",lat:31.63,lng:-8.0},{n:"Fez",lat:34.03,lng:-5.0},{n:"Casablanca",lat:33.57,lng:-7.59}],
+  Indonesian: [{n:"Jakarta",lat:-6.21,lng:106.85},{n:"Bali",lat:-8.34,lng:115.09},{n:"Yogyakarta",lat:-7.8,lng:110.36}],
+};
+
+// Initialize map — satellite tiles
+const map = new maplibregl.Map({
+  container: 'map',
+  style: {
+    version: 8,
+    sources: {
+      'esri-satellite': {
+        type: 'raster',
+        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+        tileSize: 256,
+        attribution: 'Esri, Maxar, Earthstar Geographics',
+        maxzoom: 18,
+      }
+    },
+    layers: [{
+      id: 'satellite',
+      type: 'raster',
+      source: 'esri-satellite',
+      paint: { 'raster-brightness-max': 0.7, 'raster-contrast': 0.15, 'raster-saturation': -0.2 }
+    }]
+  },
+  center: [12.5, 41.9],
+  zoom: 1.8,
+  interactive: false,
+  attributionControl: false,
+});
+
+// Photo overlay elements
+const overlay = document.getElementById('photo-overlay');
+const labelEl = document.getElementById('photo-label');
+
+// Single country marker
+const markerEl = document.createElement('div');
+markerEl.className = 'cuisine-marker active';
+markerEl.style.opacity = '0';
+const marker = new maplibregl.Marker({ element: markerEl });
+
+// Build cuisine chips
+const chipsEl = document.getElementById('cuisine-chips');
+cuisines.forEach((c, i) => {
+  const chip = document.createElement('span');
+  chip.className = 'cuisine-chip' + (i === 0 ? ' active' : '');
+  chip.textContent = c.name;
+  chip.addEventListener('click', () => userSelected(i));
+  chipsEl.appendChild(chip);
+});
+
+let currentIdx = 0;
+let photoTimer = null;
+let autoTimer = null;
+let pauseTimeout = null;
+let allTimers = []; // track all timeouts for immediate cancel
+
+function cancelEverything() {
+  if (photoTimer) clearInterval(photoTimer);
+  if (autoTimer) clearInterval(autoTimer);
+  if (pauseTimeout) clearTimeout(pauseTimeout);
+  allTimers.forEach(t => clearTimeout(t));
+  allTimers = [];
+  photoTimer = null;
+}
+
+function showCuisine(idx) {
+  cancelEverything();
+  currentIdx = idx;
+  const c = cuisines[idx];
+
+  // Update dish info
+  document.getElementById('dish-country').textContent = c.name;
+  const itemsEl = document.getElementById('dish-items');
+  while (itemsEl.firstChild) itemsEl.removeChild(itemsEl.firstChild);
+  c.dishes.forEach(d => {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex;gap:12px;align-items:center;margin-bottom:16px;';
+    const img = document.createElement('img');
+    img.src = d.i;
+    img.alt = d.n;
+    img.loading = 'lazy';
+    img.style.cssText = 'width:72px;height:72px;border-radius:12px;object-fit:cover;flex-shrink:0;';
+    const text = document.createElement('div');
+    const nameEl = document.createElement('div');
+    nameEl.className = 'dish-name';
+    nameEl.textContent = d.n;
+    const descEl = document.createElement('div');
+    descEl.className = 'dish-desc';
+    descEl.textContent = d.d;
+    text.appendChild(nameEl);
+    text.appendChild(descEl);
+    wrap.appendChild(img);
+    wrap.appendChild(text);
+    itemsEl.appendChild(wrap);
+  });
+
+  // Highlight chip
+  document.querySelectorAll('.cuisine-chip').forEach((el, i) => el.classList.toggle('active', i === idx));
+
+  // Animate dish card
+  const card = document.getElementById('globe-dish');
+  card.classList.remove('active');
+  const t1 = setTimeout(() => card.classList.add('active'), 100);
+  allTimers.push(t1);
+
+  // Hide photo overlay during map flight
+  overlay.classList.remove('active');
+
+  // Show marker at country and fly there
+  markerEl.style.opacity = '0';
+  marker.setLngLat([c.lng, c.lat]).addTo(map);
+
+  map.flyTo({
+    center: [c.lng, c.lat],
+    zoom: 5,
+    speed: 1.2,
+    curve: 1.4,
+    essential: true,
+  });
+
+  // Once map lands, show marker briefly then start photo takeover
+  map.once('moveend', () => {
+    if (currentIdx !== idx) return; // interrupted
+    markerEl.style.opacity = '1';
+    startPhotoShow(c.name);
+  });
+}
+
+function startPhotoShow(countryName) {
+  const photos = countryPhotos[countryName] || [];
+  if (photos.length === 0) return;
+
+  // Clear old photos from overlay
+  const existingImgs = overlay.querySelectorAll('img');
+  existingImgs.forEach(img => img.remove());
+
+  // Preload all photos
+  photos.forEach(p => {
+    const img = document.createElement('img');
+    img.src = p.img;
+    img.alt = p.t;
+    overlay.insertBefore(img, labelEl);
+  });
+
+  let photoIdx = 0;
+
+  function showPhoto() {
+    const imgs = overlay.querySelectorAll('img');
+    const p = photos[photoIdx % photos.length];
+    imgs.forEach((img, i) => img.classList.toggle('visible', i === photoIdx % photos.length));
+    labelEl.querySelector('h3').textContent = p.t;
+    labelEl.querySelector('p').textContent = p.s;
+    photoIdx++;
+  }
+
+  // Fade in overlay after showing marker briefly
+  const t2 = setTimeout(() => {
+    markerEl.style.opacity = '0';
+    overlay.classList.add('active');
+    showPhoto();
+    photoTimer = setInterval(() => showPhoto(), 7000);
+  }, 800);
+  allTimers.push(t2);
+}
+
+// Auto-cycle to next country
+function nextCuisine() {
+  const nextIdx = (currentIdx + 1) % cuisines.length;
+  // Hide photos, zoom out, then fly to next
+  overlay.classList.remove('active');
+  map.flyTo({ zoom: 2, speed: 1.2, curve: 1, essential: true });
+  const t = setTimeout(() => showCuisine(nextIdx), 1800);
+  allTimers.push(t);
+}
+
+// User clicked — IMMEDIATELY interrupt everything, fly there
+function userSelected(idx) {
+  cancelEverything();
+  overlay.classList.remove('active');
+
+  // Zoom out then fly
+  map.flyTo({ zoom: 2, speed: 1.5, curve: 1, essential: true });
+  const t = setTimeout(() => {
+    showCuisine(idx);
+    // Pause auto for 40s after user interaction
+    pauseTimeout = setTimeout(() => {
+      autoTimer = setInterval(() => nextCuisine(), 30000);
+    }, 40000);
+  }, 1200);
+  allTimers.push(t);
+}
+
+// Start auto-cycling
+autoTimer = setInterval(() => nextCuisine(), 30000);
+
+// Start with first cuisine
+map.on('load', () => showCuisine(0));
 </script>
 
 </body>
