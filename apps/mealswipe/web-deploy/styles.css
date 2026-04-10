@@ -184,6 +184,65 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .btn-secondary { color: var(--text-muted); font-size: 14px; font-weight: 500; }
 
+/* Waitlist form */
+.waitlist-form {
+  display: flex;
+  gap: 10px;
+  max-width: 420px;
+  width: 100%;
+}
+.waitlist-form input {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.waitlist-form input:focus {
+  border-color: var(--accent);
+}
+.waitlist-form input::placeholder {
+  color: var(--text-muted);
+}
+.waitlist-form button {
+  padding: 14px 28px;
+  border-radius: 100px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px var(--accent-glow-strong);
+}
+.waitlist-form button:hover {
+  background: var(--accent-light);
+  transform: translateY(-1px);
+}
+.waitlist-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+.waitlist-msg {
+  font-size: 13px;
+  margin-top: 8px;
+  min-height: 20px;
+}
+.waitlist-msg.success { color: var(--green); }
+.waitlist-msg.error { color: #EF4444; }
+
+@media (max-width: 768px) {
+  .waitlist-form { flex-direction: column; }
+  .waitlist-form button { width: 100%; }
+}
+
 /* Phone mockup */
 .hero-phone { display: flex; justify-content: center; position: relative; }
 /* iPhone 15 Pro — titanium frame with 3D edge lighting */
@@ -438,21 +497,38 @@ img { max-width: 100%; height: auto; display: block; }
   margin: 0 auto;
   padding: 0 24px;
 }
+.showcase-scroll-wrapper {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+  padding: 20px 0 40px;
+}
+/* Fade edges */
+.showcase-scroll-wrapper::before, .showcase-scroll-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 60px;
+  z-index: 2;
+  pointer-events: none;
+}
+.showcase-scroll-wrapper::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+.showcase-scroll-wrapper::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+
 .showcase-scroll {
   display: flex;
-  gap: 20px;
-  padding: 20px 0 40px;
-  animation: marquee 30s linear infinite;
+  gap: 16px;
   width: max-content;
+  animation: showcase-marquee 25s linear infinite;
 }
 .showcase-scroll:hover { animation-play-state: paused; }
-@keyframes marquee {
+@keyframes showcase-marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 .showcase-card {
-  flex: 0 0 260px;
-  scroll-snap-align: start;
+  flex: 0 0 200px;
   background: var(--card);
   border-radius: var(--radius);
   border: 1px solid var(--card-border);
@@ -466,7 +542,7 @@ img { max-width: 100%; height: auto; display: block; }
   border-color: rgba(255,107,53,0.3);
 }
 .showcase-img {
-  height: 160px;
+  height: 130px;
   background-size: cover;
   background-position: center;
   position: relative;
@@ -813,7 +889,8 @@ img { max-width: 100%; height: auto; display: block; }
   .footer-inner { grid-template-columns: 1fr; gap: 32px; }
   .nav-links a:not(.nav-cta) { display: none; }
   .nav-cta { font-size: 12px !important; padding: 7px 16px; }
-  .showcase-card { flex: 0 0 220px; }
+  .showcase-card { flex: 0 0 160px; }
+  .showcase-scroll { gap: 12px; }
   .hero-cta-group { flex-direction: column; align-items: center; gap: 12px; }
   .btn-primary { width: 100%; justify-content: center; }
   .stats { gap: 12px; padding: 24px 16px; }

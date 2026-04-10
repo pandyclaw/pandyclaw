@@ -158,7 +158,7 @@
       <a href="#recipes">Recipes</a>
       <a href="#dietary">Dietary</a>
       <a href="#safety">Safety</a>
-      <a href="mailto:hello@mealswiped.com?subject=MealSwipe%20Waitlist" class="nav-cta">Join waitlist</a>
+      <a href="#final-cta" class="nav-cta">Join waitlist</a>
     </div>
   </div>
 </nav>
@@ -170,9 +170,11 @@
       <h1>Discover recipes <span>you'll actually cook</span></h1>
       <p>Swipe through 1,500 recipes across 23 cuisines. Plan your week, build smart grocery lists, and find what to cook with what's already in your kitchen — with allergen filters you can trust.</p>
       <div class="hero-cta-group">
-        <a href="mailto:hello@mealswiped.com?subject=MealSwipe%20Waitlist" class="btn-primary">
-          Join the waitlist
-        </a>
+        <form class="waitlist-form" onsubmit="return submitWaitlist(this, event)">
+          <input type="email" name="email" placeholder="Enter your email" required>
+          <button type="submit">Join waitlist</button>
+        </form>
+        <div class="waitlist-msg"></div>
         <span class="btn-secondary">Coming soon to iOS</span>
       </div>
     </div>
@@ -366,7 +368,7 @@
     <div class="section-label reveal">Browse by meal type</div>
     <h2 class="section-title reveal">From breakfast to dessert</h2>
   </div>
-  <div class="showcase-scroll">
+  <div class="showcase-scroll-wrapper"><div class="showcase-scroll">
     <div class="showcase-card">
       <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/22882256/pexels-photo-22882256.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍳</span></div>
       <div class="showcase-body">
@@ -423,64 +425,15 @@
         <div class="sc-tags"><span class="sc-tag sc-tag-orange">Quick bites</span></div>
       </div>
     </div>
-    <!-- Duplicate set for seamless loop -->
-    <div class="showcase-card">
-      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/22882256/pexels-photo-22882256.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍳</span></div>
-      <div class="showcase-body">
-        <h4>Breakfast</h4>
-        <div class="sc-meta">111 recipes &middot; Eggs, pancakes, oats, pastries</div>
-        <div class="sc-tags"><span class="sc-tag sc-tag-orange">Morning fuel</span></div>
-      </div>
-    </div>
-    <div class="showcase-card">
-      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/31793136/pexels-photo-31793136.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🥐</span></div>
-      <div class="showcase-body">
-        <h4>Brunch</h4>
-        <div class="sc-meta">52 recipes &middot; Frittatas, quiches, baked eggs</div>
-        <div class="sc-tags"><span class="sc-tag sc-tag-orange">Weekend vibes</span></div>
-      </div>
-    </div>
-    <div class="showcase-card">
-      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/8165371/pexels-photo-8165371.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🥗</span></div>
-      <div class="showcase-body">
-        <h4>Lunch</h4>
-        <div class="sc-meta">115 recipes &middot; Salads, soups, grain bowls</div>
-        <div class="sc-tags"><span class="sc-tag sc-tag-green">Light &amp; fresh</span></div>
-      </div>
-    </div>
-    <div class="showcase-card">
-      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/30112336/pexels-photo-30112336.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍽️</span></div>
-      <div class="showcase-body">
-        <h4>Dinner</h4>
-        <div class="sc-meta">857 recipes &middot; Mains from 23 cuisines</div>
-        <div class="sc-tags"><span class="sc-tag sc-tag-blue">The main event</span></div>
-      </div>
-    </div>
-    <div class="showcase-card">
-      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/31336127/pexels-photo-31336127.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍰</span></div>
-      <div class="showcase-body">
-        <h4>Dessert</h4>
-        <div class="sc-meta">199 recipes &middot; Cakes, cookies, frozen treats</div>
-        <div class="sc-tags"><span class="sc-tag sc-tag-orange">Sweet tooth</span></div>
-      </div>
-    </div>
-    <div class="showcase-card">
-      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/29006837/pexels-photo-29006837.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍹</span></div>
-      <div class="showcase-body">
-        <h4>Drinks</h4>
-        <div class="sc-meta">55 recipes &middot; Smoothies, cocktails, lattes</div>
-        <div class="sc-tags"><span class="sc-tag sc-tag-blue">Sip something</span></div>
-      </div>
-    </div>
-    <div class="showcase-card">
-      <div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/34279947/pexels-photo-34279947.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🥨</span></div>
-      <div class="showcase-body">
-        <h4>Snacks</h4>
-        <div class="sc-meta">106 recipes &middot; Appetizers, dips, bites</div>
-        <div class="sc-tags"><span class="sc-tag sc-tag-orange">Quick bites</span></div>
-      </div>
-    </div>
-  </div>
+    <!-- Duplicate for seamless loop -->
+    <div class="showcase-card"><div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/22882256/pexels-photo-22882256.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍳</span></div><div class="showcase-body"><h4>Breakfast</h4><div class="sc-meta">111 recipes</div><div class="sc-tags"><span class="sc-tag sc-tag-orange">Morning fuel</span></div></div></div>
+    <div class="showcase-card"><div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/31793136/pexels-photo-31793136.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🥐</span></div><div class="showcase-body"><h4>Brunch</h4><div class="sc-meta">52 recipes</div><div class="sc-tags"><span class="sc-tag sc-tag-orange">Weekend vibes</span></div></div></div>
+    <div class="showcase-card"><div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/8165371/pexels-photo-8165371.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🥗</span></div><div class="showcase-body"><h4>Lunch</h4><div class="sc-meta">115 recipes</div><div class="sc-tags"><span class="sc-tag sc-tag-green">Light &amp; fresh</span></div></div></div>
+    <div class="showcase-card"><div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/30112336/pexels-photo-30112336.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍽️</span></div><div class="showcase-body"><h4>Dinner</h4><div class="sc-meta">857 recipes</div><div class="sc-tags"><span class="sc-tag sc-tag-blue">The main event</span></div></div></div>
+    <div class="showcase-card"><div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/31336127/pexels-photo-31336127.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍰</span></div><div class="showcase-body"><h4>Dessert</h4><div class="sc-meta">199 recipes</div><div class="sc-tags"><span class="sc-tag sc-tag-orange">Sweet tooth</span></div></div></div>
+    <div class="showcase-card"><div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/29006837/pexels-photo-29006837.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🍹</span></div><div class="showcase-body"><h4>Drinks</h4><div class="sc-meta">55 recipes</div><div class="sc-tags"><span class="sc-tag sc-tag-blue">Sip something</span></div></div></div>
+    <div class="showcase-card"><div class="showcase-img" style="background-image: url('https://images.pexels.com/photos/34279947/pexels-photo-34279947.jpeg?auto=compress&cs=tinysrgb&h=350');"><span class="img-label">🥨</span></div><div class="showcase-body"><h4>Snacks</h4><div class="sc-meta">106 recipes</div><div class="sc-tags"><span class="sc-tag sc-tag-orange">Quick bites</span></div></div></div>
+  </div></div>
 </section>
 
 <!-- DIETARY -->
@@ -538,12 +491,14 @@
 </section>
 
 <!-- FINAL CTA -->
-<section class="final-cta">
+<section class="final-cta" id="final-cta">
   <h2 class="reveal">Ready to swipe?</h2>
   <p class="reveal">MealSwipe is coming soon to iOS. Join the waitlist to be the first to know.</p>
-  <a href="mailto:hello@mealswiped.com?subject=MealSwipe%20Waitlist" class="btn-primary reveal reveal-delay-1" style="font-size: 18px; padding: 18px 40px;">
-    Join the waitlist
-  </a>
+  <form class="waitlist-form reveal reveal-delay-1" style="margin:0 auto;" onsubmit="return submitWaitlist(this, event)">
+    <input type="email" name="email" placeholder="Enter your email" required>
+    <button type="submit">Join waitlist</button>
+  </form>
+  <div class="waitlist-msg reveal" style="text-align:center;"></div>
 </section>
 
 <!-- FOOTER -->
@@ -605,6 +560,47 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Waitlist form — sends to FormSubmit.co (free, no signup)
+function submitWaitlist(form, e) {
+  e.preventDefault();
+  const email = form.email.value.trim();
+  const btn = form.querySelector('button');
+  const msg = form.nextElementSibling;
+  if (!msg || !msg.classList.contains('waitlist-msg')) return false;
+
+  btn.disabled = true;
+  btn.textContent = 'Joining...';
+
+  fetch('https://formsubmit.co/ajax/hello@mealswiped.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      email: email,
+      _subject: 'MealSwipe Waitlist Signup',
+      _template: 'table',
+    })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      msg.textContent = "You're on the list! We'll notify you when MealSwipe launches.";
+      msg.className = 'waitlist-msg success';
+      form.email.value = '';
+      btn.textContent = 'Joined!';
+    } else {
+      throw new Error('failed');
+    }
+  })
+  .catch(() => {
+    msg.textContent = 'Something went wrong. Try again or email hello@mealswiped.com';
+    msg.className = 'waitlist-msg error';
+    btn.textContent = 'Join waitlist';
+    btn.disabled = false;
+  });
+
+  return false;
+}
 </script>
 
 <!-- Interactive Map — MapLibre GL (free, no API key) -->
@@ -841,7 +837,27 @@ const tours = {
 // Initialize map — satellite tiles
 const map = new maplibregl.Map({
   container: 'map',
-  style: 'https://tiles.stadiamaps.com/styles/alidade_smooth_dark.json',
+  style: {
+    version: 8,
+    sources: {
+      'esri-satellite': {
+        type: 'raster',
+        tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+        tileSize: 256,
+        maxzoom: 18,
+      },
+      'carto-labels': {
+        type: 'raster',
+        tiles: ['https://basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}@2x.png'],
+        tileSize: 256,
+        maxzoom: 18,
+      }
+    },
+    layers: [
+      { id: 'satellite', type: 'raster', source: 'esri-satellite', paint: { 'raster-brightness-max': 0.65, 'raster-contrast': 0.2, 'raster-saturation': -0.15 }},
+      { id: 'labels', type: 'raster', source: 'carto-labels', paint: { 'raster-opacity': 0.55 }}
+    ]
+  },
   center: [12.5, 41.9],
   zoom: 1.8,
   interactive: false,
