@@ -1,0 +1,111 @@
+MealSwipe Recipe Image Verification Report
+==================================================
+
+Total Pexels-sourced recipes checked: 673
+Verified (alt text matched): 643
+Mismatches found: 30
+Successfully re-fetched: 30
+Could not fix: 0
+Errors (no photo ID): 0
+
+--- Sample Changes (up to 20) ---
+
+  Recipe: Curried Chickpeas
+    Old URL: https://images.pexels.com/photos/9287035/pexels-photo-9287035.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/9345647/pexels-photo-9345647.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Close-up of a traditional Indian meal on a stainless steel tray, featuring flavorful curries and chickpeas."
+
+  Recipe: Crespelle Fiorentine
+    Old URL: https://images.pexels.com/photos/7613679/pexels-photo-7613679.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/8864543/pexels-photo-8864543.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Delicious steak topped with sauce served with creamy mushroom risotto. Italian cuisine on a white plate."
+
+  Recipe: Tonno e Fagioli
+    Old URL: https://images.pexels.com/photos/1024005/pexels-photo-1024005.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/34382330/pexels-photo-34382330.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "A close-up of flavorful Italian pasta with rich meat sauce garnished with basil and cheese."
+
+  Recipe: Cocido Madrileño
+    Old URL: https://images.pexels.com/photos/16819817/pexels-photo-16819817.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/32809026/pexels-photo-32809026.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Close-up of freshly cooked seafood paella with shrimp being served on a clear glass plate."
+
+  Recipe: Pastilla Au Lait
+    Old URL: https://images.pexels.com/photos/5865558/pexels-photo-5865558.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/36871906/pexels-photo-36871906.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Close-up of a Moroccan pastilla dessert garnished with mint and powdered sugar."
+
+  Recipe: Summer Eton Mess
+    Old URL: https://images.pexels.com/photos/26083401/pexels-photo-26083401.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/17335282/pexels-photo-17335282.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Sliced peaches and strawberries with cream on a gray plate, perfect for a summer treat."
+
+  Recipe: Zeppole di San Giuseppe
+    Old URL: https://images.pexels.com/photos/8738010/pexels-photo-8738010.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/13498651/pexels-photo-13498651.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "A low-angle view of the iconic San Siro Stadium in Milan, Italy, showcasing its distinctive architecture."
+
+  Recipe: Apple Tarte Tatin
+    Old URL: https://images.pexels.com/photos/5448352/pexels-photo-5448352.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/6607415/pexels-photo-6607415.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "High angle of delicious homemade tart Tatin decorated with caramelized pears placed on plate on cutting board on wooden table in light room"
+
+  Recipe: Canelés de Bordeaux
+    Old URL: https://images.pexels.com/photos/20413466/pexels-photo-20413466.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/5317217/pexels-photo-5317217.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Top-down view of colorful French macarons on a textured plate against a black background."
+
+  Recipe: Polvorones de Canela
+    Old URL: https://images.pexels.com/photos/12558761/pexels-photo-12558761.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/31768947/pexels-photo-31768947.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Mouthwatering dessert with mixed berries and kiwi, elegantly presented on a white plate."
+
+  Recipe: Suspiro a la Limeña
+    Old URL: https://images.pexels.com/photos/30820455/pexels-photo-30820455.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/16831916/pexels-photo-16831916.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Mouthwatering dessert served at a local restaurant in Huaraz, Peru. A treat for sweet lovers."
+
+  Recipe: Taiyaki
+    Old URL: https://images.pexels.com/photos/20802511/pexels-photo-20802511.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/30697953/pexels-photo-30697953.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Close-up of taiyaki being made in a fish-shaped iron mold, a popular Japanese snack."
+
+  Recipe: Ethiopian Dabo Kolo Sweet Bites
+    Old URL: https://images.pexels.com/photos/28613103/pexels-photo-28613103.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/19964363/pexels-photo-19964363.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "A top view of neatly arranged sweet snacks, perfect for food photography."
+
+  Recipe: Bellini
+    Old URL: https://images.pexels.com/photos/9840185/pexels-photo-9840185.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/29849801/pexels-photo-29849801.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Scrumptious homemade brunch featuring scrambled eggs, bacon, toast, and a vibrant red rose."
+
+  Recipe: Ham and Gruyère Puffs
+    Old URL: https://images.pexels.com/photos/9068414/pexels-photo-9068414.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/5961940/pexels-photo-5961940.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Elegant breakfast setting featuring French toast with fresh strawberries on a decorated table."
+
+  Recipe: Parmesan Herb Popcorn
+    Old URL: https://images.pexels.com/photos/30708538/pexels-photo-30708538.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/19964399/pexels-photo-19964399.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Close-up of crispy golden fried dumplings with popcorn garnish, showcasing tasty snack options."
+
+  Recipe: Furikake Popcorn
+    Old URL: https://images.pexels.com/photos/6589/food-salad-vegetables-party.jpg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/12199532/pexels-photo-12199532.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Close-up of a white bowl filled with rice topped with savory furikake seasoning, perfect for food lovers."
+
+  Recipe: Classic Trail Mix
+    Old URL: https://images.pexels.com/photos/11350074/pexels-photo-11350074.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/14122549/pexels-photo-14122549.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Top view of a bowl filled with mixed nuts and dried fruits including bananas, on a rustic wooden table."
+
+  Recipe: Tropical Trail Mix
+    Old URL: https://images.pexels.com/photos/11509787/pexels-photo-11509787.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/29188616/pexels-photo-29188616.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Close-up of a colorful tropical fruit salad garnished with edible flowers."
+
+  Recipe: Korean BBQ Meatballs
+    Old URL: https://images.pexels.com/photos/28976216/pexels-photo-28976216.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New URL: https://images.pexels.com/photos/28977930/pexels-photo-28977930.jpeg?auto=compress&cs=tinysrgb&h=650&w=940
+    New alt: "Delicious Korean barbecue set featuring bulgogi and traditional side dishes served with fresh lettuce."
