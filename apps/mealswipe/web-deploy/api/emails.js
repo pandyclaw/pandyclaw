@@ -72,8 +72,8 @@ export const welcome = {
         <tr><td style="padding:4px 0;">🔪 5 — <i>Sous Chef</i></td><td style="text-align:right;color:#fff;">1 month Pro</td></tr>
         <tr><td style="padding:4px 0;">👨‍🍳 10 — <i>Head Chef</i></td><td style="text-align:right;color:#fff;">2 months Pro</td></tr>
         <tr><td style="padding:4px 0;">⭐ 25 — <i>Executive Chef</i></td><td style="text-align:right;color:#fff;">6 months Pro</td></tr>
-        <tr><td style="padding:4px 0;">🌟 50 — <i>Michelin Star</i></td><td style="text-align:right;color:#fff;">1 year Pro</td></tr>
-        <tr><td style="padding:4px 0;color:${BRAND};font-weight:700;">🏆 100 — <i>Certified Chef</i></td><td style="text-align:right;color:${BRAND};font-weight:700;">Lifetime Pro</td></tr>
+        <tr><td style="padding:4px 0;">🏆 50 — <i>Certified Chef</i></td><td style="text-align:right;color:#fff;">1 year Pro</td></tr>
+        <tr><td style="padding:4px 0;color:${BRAND};font-weight:700;">⭐ 100 — <i>Michelin Star</i></td><td style="text-align:right;color:${BRAND};font-weight:700;">Lifetime Pro</td></tr>
       </table>
     </div>
   `),

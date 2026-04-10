@@ -129,8 +129,8 @@ export default async function handler(req, res) {
               <p style="color:#888;font-size:13px;margin:6px 0;">🔪 <b style="color:#fff">5 referrals</b> — <i>Sous Chef</i> → 1 month Pro free</p>
               <p style="color:#888;font-size:13px;margin:6px 0;">👨‍🍳 <b style="color:#fff">10 referrals</b> — <i>Head Chef</i> → 2 months Pro free</p>
               <p style="color:#888;font-size:13px;margin:6px 0;">⭐ <b style="color:#fff">25 referrals</b> — <i>Executive Chef</i> → 6 months Pro</p>
-              <p style="color:#888;font-size:13px;margin:6px 0;">🌟 <b style="color:#fff">50 referrals</b> — <i>Michelin Star</i> → 1 year Pro</p>
-              <p style="color:#FF6B35;font-size:13px;margin:6px 0;font-weight:700;">🏆 <b>100 referrals</b> — <i>Certified Chef</i> → Lifetime Pro</p>
+              <p style="color:#888;font-size:13px;margin:6px 0;">🏆 <b style="color:#fff">50 referrals</b> — <i>Certified Chef</i> → 1 year Pro</p>
+              <p style="color:#FF6B35;font-size:13px;margin:6px 0;font-weight:700;">⭐ <b>100 referrals</b> — <i>Michelin Star</i> → Lifetime Pro</p>
             </div>
             <p style="color:#888;font-size:14px;">— The MealSwipe Team</p>
           </div>`,

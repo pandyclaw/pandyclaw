@@ -105,8 +105,8 @@ BEGIN
         'position', w.position,
         'total_waitlist', (SELECT COUNT(*) FROM waitlist),
         'tier', CASE
-            WHEN w.referral_count >= 100 THEN 'certified_chef'
-            WHEN w.referral_count >= 50 THEN 'michelin_star'
+            WHEN w.referral_count >= 100 THEN 'michelin_star'
+            WHEN w.referral_count >= 50 THEN 'certified_chef'
             WHEN w.referral_count >= 25 THEN 'executive_chef'
             WHEN w.referral_count >= 10 THEN 'head_chef'
             WHEN w.referral_count >= 5 THEN 'sous_chef'
@@ -115,8 +115,8 @@ BEGIN
             ELSE 'none'
         END,
         'tier_name', CASE
-            WHEN w.referral_count >= 100 THEN 'Certified Chef'
-            WHEN w.referral_count >= 50 THEN 'Michelin Star'
+            WHEN w.referral_count >= 100 THEN 'Michelin Star'
+            WHEN w.referral_count >= 50 THEN 'Certified Chef'
             WHEN w.referral_count >= 25 THEN 'Executive Chef'
             WHEN w.referral_count >= 10 THEN 'Head Chef'
             WHEN w.referral_count >= 5 THEN 'Sous Chef'
@@ -125,8 +125,8 @@ BEGIN
             ELSE 'Newcomer'
         END,
         'reward', CASE
-            WHEN w.referral_count >= 100 THEN 'Lifetime Pro'
-            WHEN w.referral_count >= 50 THEN '1 year Pro'
+            WHEN w.referral_count >= 100 THEN 'Lifetime Pro'  -- Michelin Star
+            WHEN w.referral_count >= 50 THEN '1 year Pro'    -- Certified Chef
             WHEN w.referral_count >= 25 THEN '6 months Pro'
             WHEN w.referral_count >= 10 THEN '2 months Pro'
             WHEN w.referral_count >= 5 THEN '1 month Pro'
