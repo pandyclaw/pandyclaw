@@ -1,4 +1,7 @@
 {
+  "rewrites": [
+    { "source": "/r/:code", "destination": "/r/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

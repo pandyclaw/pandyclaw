@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Join MealSwipe — Your friend invited you!</title>
+<meta name="description" content="Your friend invited you to MealSwipe — 1,500 recipes, smart allergen filters, and meal prep made easy. Join the waitlist!">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body>
+<div style="max-width:520px;margin:0 auto;padding:60px 24px;text-align:center;">
+  <div class="nav-brand" style="font-size:28px;margin-bottom:32px;">MealSwipe</div>
+
+  <h1 style="font-size:32px;font-weight:800;line-height:1.2;margin-bottom:16px;">Your friend thinks you'll <span style="background:linear-gradient(135deg,#FF6B35,#FFB347);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">love this</span></h1>
+
+  <p style="color:var(--text-secondary);font-size:17px;line-height:1.7;margin-bottom:32px;">
+    Someone you know is already on the MealSwipe waitlist. Join them — discover 1,500 recipes across 23 cuisines with allergen filters you can actually trust.
+  </p>
+
+  <form class="waitlist-form" style="max-width:100%;" onsubmit="return submitReferral(this, event)">
+    <input type="email" name="email" placeholder="Enter your email" required>
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+    <button type="submit">Join waitlist</button>
+  </form>
+  <div class="waitlist-msg" id="ref-msg"></div>
+
+  <div style="margin-top:40px;background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:24px;text-align:left;">
+    <h3 style="color:#FF6B35;font-size:15px;margin-bottom:14px;">When you join, you'll also get a referral link</h3>
+    <div style="font-size:13px;color:var(--text-secondary);line-height:2;">
+      🎯 1 referral → Early access<br>
+      🎯 3 referrals → 3 months Plus free<br>
+      🎯 5 referrals → 6 months Pro free<br>
+      🎯 10 referrals → 1 year Pro + Founding Chef badge<br>
+      <span style="color:#FF6B35;font-weight:700;">🏆 25 referrals → Lifetime Pro</span>
+    </div>
+  </div>
+
+  <!-- Show referral link after signup -->
+  <div id="share-section" style="display:none;margin-top:24px;background:var(--card);border:1px solid #FF6B35;border-radius:16px;padding:24px;">
+    <h3 style="color:#FF6B35;font-size:15px;margin-bottom:8px;">Your referral link</h3>
+    <div id="my-link" style="background:#1F1F1F;border-radius:8px;padding:12px;font-size:14px;color:#FF6B35;font-weight:700;word-break:break-all;margin-bottom:12px;"></div>
+    <button onclick="copyLink()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#FF6B35;color:#fff;font-weight:700;cursor:pointer;">Copy link</button>
+    <div id="copy-msg" style="font-size:12px;color:#4ADE80;margin-top:8px;min-height:16px;"></div>
+  </div>
+
+  <p style="margin-top:40px;font-size:13px;color:var(--text-muted);">
+    <a href="/" style="color:#FF6B35;">Learn more about MealSwipe →</a>
+  </p>
+</div>
+
+<script>
+// Extract referral code from URL path: /r/abc123 or /r/?ref=abc123
+const pathCode = window.location.pathname.split('/r/')[1]?.replace(/\//g, '') || '';
+const urlParams = new URLSearchParams(window.location.search);
+const refCode = pathCode || urlParams.get('ref') || '';
+
+function submitReferral(form, e) {
+  e.preventDefault();
+  const email = form.email.value.trim();
+  const btn = form.querySelector('button');
+  const msg = document.getElementById('ref-msg');
+  if (form.website && form.website.value) return false;
+
+  btn.disabled = true;
+  btn.textContent = 'Joining...';
+
+  fetch('/api/waitlist', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, ref: refCode, website: '' })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success || data.message) {
+      msg.textContent = data.message || "You're on the list!";
+      msg.className = 'waitlist-msg success';
+      form.email.value = '';
+      btn.textContent = data.message ? 'Already joined' : 'Joined!';
+
+      // Show their referral link
+      if (data.referralLink) {
+        document.getElementById('share-section').style.display = 'block';
+        document.getElementById('my-link').textContent = data.referralLink;
+      }
+
+      setTimeout(() => { btn.disabled = false; btn.textContent = 'Join waitlist'; }, 5000);
+    } else {
+      throw new Error('fail');
+    }
+  })
+  .catch(() => {
+    msg.textContent = 'Something went wrong. Try again.';
+    msg.className = 'waitlist-msg error';
+    btn.textContent = 'Join waitlist';
+    btn.disabled = false;
+  });
+  return false;
+}
+
+function copyLink() {
+  const link = document.getElementById('my-link').textContent;
+  navigator.clipboard.writeText(link).then(() => {
+    document.getElementById('copy-msg').textContent = 'Copied!';
+    setTimeout(() => document.getElementById('copy-msg').textContent = '', 2000);
+  });
+}
+</script>
+</body>
+</html>

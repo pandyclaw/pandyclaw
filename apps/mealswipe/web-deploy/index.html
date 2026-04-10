@@ -587,6 +587,18 @@ function submitWaitlist(form, e) {
       form.email.value = '';
       btn.textContent = isExisting ? 'Already joined' : 'Joined!';
       if (!isExisting) btn.style.background = '#4ADE80';
+      // Show referral link if new signup
+      if (data.referralLink) {
+        msg.textContent = "You're on the list! Share your link to move up:";
+        const linkEl = document.createElement('div');
+        linkEl.style.cssText = 'margin-top:8px;padding:8px 12px;background:#141414;border-radius:8px;font-size:13px;';
+        const a = document.createElement('a');
+        a.href = data.referralLink;
+        a.textContent = data.referralLink;
+        a.style.cssText = 'color:#FF6B35;font-weight:700;text-decoration:none;';
+        linkEl.appendChild(a);
+        msg.appendChild(linkEl);
+      }
       setTimeout(() => { btn.disabled = false; btn.textContent = 'Join waitlist'; btn.style.background = ''; }, 5000);
     } else {
       throw new Error('failed');

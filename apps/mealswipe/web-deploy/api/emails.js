@@ -59,6 +59,20 @@ export const welcome = {
       </td></tr>
     </table>
     <p style="color:#888;font-size:14px;line-height:1.6;">We're putting the finishing touches on the app. Stay tuned.</p>
+    <div style="background:#0A0A0A;border-radius:12px;padding:20px;margin:20px 0;border:1px solid ${BRAND}33;">
+      <h3 style="color:${BRAND};font-size:16px;margin:0 0 10px;">Move up the waitlist</h3>
+      <p style="color:#aaa;font-size:14px;line-height:1.6;margin:0 0 12px;">Share your personal link and unlock rewards:</p>
+      <div style="background:#1F1F1F;border-radius:8px;padding:12px;margin-bottom:12px;text-align:center;">
+        <a href="{{{REFERRAL_LINK}}}" style="color:${BRAND};font-size:15px;font-weight:700;text-decoration:none;">{{{REFERRAL_LINK}}}</a>
+      </div>
+      <table style="width:100%;font-size:13px;color:#888;">
+        <tr><td style="padding:4px 0;">🎯 1 referral</td><td style="text-align:right;color:#fff;">Early access</td></tr>
+        <tr><td style="padding:4px 0;">🎯 3 referrals</td><td style="text-align:right;color:#fff;">3 months Plus free</td></tr>
+        <tr><td style="padding:4px 0;">🎯 5 referrals</td><td style="text-align:right;color:#fff;">6 months Pro free</td></tr>
+        <tr><td style="padding:4px 0;">🎯 10 referrals</td><td style="text-align:right;color:#fff;">1 year Pro + badge</td></tr>
+        <tr><td style="padding:4px 0;color:${BRAND};font-weight:700;">🏆 25 referrals</td><td style="text-align:right;color:${BRAND};font-weight:700;">Lifetime Pro</td></tr>
+      </table>
+    </div>
   `),
 };
 
