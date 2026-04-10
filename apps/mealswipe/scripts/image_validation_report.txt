@@ -1,0 +1,41 @@
+======================================================================
+MealSwipe COMPREHENSIVE Image Validation Report
+Date: 2026-04-10
+Run type: Full verification (all sources)
+======================================================================
+
+SUMMARY
+-------
+Total recipes:              1500
+All verified (imageVerified: true):   1500
+Unverified (imageVerified: false):    0
+Verification rate:          100.0%
+
+VERIFICATION BREAKDOWN
+----------------------
+Total verified in checkpoint:  1500
+Total failures found:          104
+Total auto-fixed:              104
+Unfixed:                       0
+
+FINAL SOURCE DISTRIBUTION
+--------------------------
+  pexels            765 (51.0%)
+  wikipedia         659 (43.9%)
+  themealdb          76 (5.1%)
+
+DUPLICATE CHECK
+---------------
+Duplicate URLs found: 0
+
+FIXES APPLIED
+-------------
+Total images replaced: 104
+All replacements sourced from: Pexels
+
+Failure breakdown (before fixes):
+  Photo not found (404)                 91
+  Alt text mismatch                     12
+  Image too small (<5KB)                 1
+
+STATUS: ALL 1,500 RECIPES VERIFIED
