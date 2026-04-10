@@ -8,7 +8,7 @@ struct OnboardingView: View {
     @State private var selectedCuisines: Set<String> = []
     @State private var selectedMoods: Set<String> = []
     private let dietaryOptions = ["vegan","vegetarian","gluten-free","dairy-free","nut-free","egg-free","halal","low-carb"]
-    private let cuisineOptions = ["Italian","Japanese","Mexican","Chinese","Indian","Thai","American","Mediterranean","Korean","French","Vietnamese","Greek"]
+    private let cuisineOptions = ["Italian","Japanese","Mexican","Chinese","Indian","Thai","American","Mediterranean","Korean","French","Vietnamese","Greek","Spanish","Brazilian","Ethiopian","Peruvian","German","British","Caribbean","Middle Eastern","Turkish","Moroccan","Indonesian"]
 
     var body: some View {
         ZStack {
@@ -38,47 +38,7 @@ struct OnboardingView: View {
                 }
                 .tag(0)
 
-                // Page 2: Moods
-                VStack(spacing: 24) {
-                    Spacer()
-                    Text("Pick Your Mood")
-                        .font(.system(size: 28, weight: .bold))
-                        .foregroundStyle(.white)
-
-                    VStack(spacing: 16) {
-                        ForEach(MoodCategory.allCases) { mood in
-                            HStack(spacing: 16) {
-                                ZStack {
-                                    Circle()
-                                        .fill(mood.color.opacity(0.2))
-                                        .frame(width: 48, height: 48)
-                                    Text(mood.emoji)
-                                        .font(.system(size: 24))
-                                }
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(mood.rawValue)
-                                        .font(.system(size: 16, weight: .semibold))
-                                        .foregroundStyle(.white)
-                                    Text(mood.subtitle)
-                                        .font(.system(size: 13))
-                                        .foregroundStyle(Color(hex: 0x888888))
-                                }
-                                Spacer()
-                            }
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 12)
-                            .background(Color(hex: 0x1A1A1A))
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-                    }
-                    .padding(.horizontal, 24)
-
-                    Spacer()
-                    nextButton
-                }
-                .tag(1)
-
-                // Page 3: Dietary prefs
+                // Page 2: Dietary prefs (mood selection moved to Page 3)
                 VStack(spacing: 20) {
                     Spacer()
                     Text("Any dietary preferences?")
@@ -114,7 +74,7 @@ struct OnboardingView: View {
                     Spacer()
                     nextButton
                 }
-                .tag(2)
+                .tag(1)
 
                 // Page 3: Pick cuisines you love
                 VStack(spacing: 20) {
@@ -154,7 +114,7 @@ struct OnboardingView: View {
                     Spacer()
                     nextButton
                 }
-                .tag(3)
+                .tag(2)
 
                 // Page 4: Pick favorite moods
                 VStack(spacing: 20) {
@@ -201,7 +161,7 @@ struct OnboardingView: View {
                     Spacer()
                     nextButton
                 }
-                .tag(4)
+                .tag(3)
 
                 // Page 5: Ready
                 VStack(spacing: 24) {
@@ -245,7 +205,7 @@ struct OnboardingView: View {
                     .padding(.horizontal, 24)
                     .padding(.bottom, 40)
                 }
-                .tag(5)
+                .tag(4)
             }
             .tabViewStyle(.page(indexDisplayMode: .always))
         }

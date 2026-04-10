@@ -95,9 +95,26 @@ final class RecipeStore {
     }
 
     private func loadRecipes() {
-        guard let url = Bundle.main.url(forResource: "recipes", withExtension: "json"),
-              let data = try? Data(contentsOf: url) else { return }
-        allRecipes = (try? JSONDecoder().decode([Recipe].self, from: data)) ?? []
+        // Load on a background thread to avoid watchdog SIGKILL
+        // on launch — recipes.json is ~4MB and decoding 1,500
+        // recipes synchronously on main thread can exceed the
+        // iOS launch time budget.
+        DispatchQueue.global(qos: .userInitiated).async { [self] in
+            guard let url = Bundle.main.url(forResource: "recipes", withExtension: "json"),
+                  let data = try? Data(contentsOf: url) else {
+                print("⚠️ recipes.json not found in bundle")
+                return
+            }
+            do {
+                let decoded = try JSONDecoder().decode([Recipe].self, from: data)
+                DispatchQueue.main.async {
+                    self.allRecipes = decoded
+                    print("✅ Loaded \(decoded.count) recipes")
+                }
+            } catch {
+                print("❌ Recipe decode FAILED: \(error)")
+            }
+        }
     }
 
     private func loadSavedIDs() {
