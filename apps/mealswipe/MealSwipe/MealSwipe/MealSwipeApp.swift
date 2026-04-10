@@ -59,17 +59,24 @@ struct MealSwipeApp: App {
                         }
                         .sheet(isPresented: $showUsernamePrompt) {
                             UsernameEditSheet(initial: SupabaseManager.shared.currentUser?.username ?? "")
+                                .environment(store)
+                                .environment(subscriptions)
                         }
                         // Cooking-safety acknowledgment — blocks the main
-                        // app until the user explicitly accepts.
-                        // fullScreenCover (not .sheet) so users cannot
-                        // swipe it away without tapping "I Understand".
-                        .fullScreenCover(isPresented: .constant(!hasAcknowledgedSafety)) {
+                        // app until the user explicitly accepts. Only show
+                        // after any username sheet is dismissed to avoid
+                        // "only one sheet at a time" conflict.
+                        .fullScreenCover(isPresented: Binding(
+                            get: { !hasAcknowledgedSafety && !showUsernamePrompt },
+                            set: { _ in }
+                        )) {
                             SafetyAcknowledgmentView {
                                 withAnimation {
                                     hasAcknowledgedSafety = true
                                 }
                             }
+                            .environment(store)
+                            .environment(subscriptions)
                             .preferredColorScheme(.dark)
                             .interactiveDismissDisabled(true)
                         }
