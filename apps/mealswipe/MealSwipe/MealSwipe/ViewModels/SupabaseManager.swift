@@ -542,7 +542,8 @@ final class SupabaseManager {
                 heartCount: heart_count,
                 chefCount: chef_count,
                 createdAt: created_at,
-                userReaction: reactions?.first?.reaction
+                userReaction: reactions?.first?.reaction,
+                status: .published
             )
         }
     }
@@ -617,7 +618,8 @@ final class SupabaseManager {
                 heartCount: 0,
                 chefCount: 0,
                 createdAt: row.created_at,
-                userReaction: nil
+                userReaction: nil,
+                status: .published
             )
         } catch {
             log.error("createPost failed: \(error.localizedDescription, privacy: .private)")
@@ -748,7 +750,8 @@ final class SupabaseManager {
                 heartCount: 0,
                 chefCount: 0,
                 createdAt: postRow.created_at,
-                userReaction: nil
+                userReaction: nil,
+                status: .published
             )
         } catch {
             log.error("createUserRecipePost post insert failed: \(error.localizedDescription, privacy: .private)")

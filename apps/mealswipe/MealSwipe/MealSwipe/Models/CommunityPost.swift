@@ -8,6 +8,12 @@ struct UserProfile: Identifiable, Codable {
     static let mock = UserProfile(id: "u1", username: "ChefAlex", avatarURL: nil)
 }
 
+enum PostStatus: String {
+    case published
+    case flagged
+    case hidden
+}
+
 struct CommunityPost: Identifiable, Equatable {
     let id: String
     let userID: String
@@ -21,6 +27,11 @@ struct CommunityPost: Identifiable, Equatable {
     var chefCount: Int
     let createdAt: Date
     var userReaction: String?
+    var status: PostStatus
+
+    /// True if this post is flagged and the viewer is the author.
+    /// Shows "under review" badge instead of hiding the post.
+    var isUnderReview: Bool { status == .flagged }
 
     static func mock(recipeName: String, idx: Int) -> CommunityPost {
         let users = ["ChefAlex", "FoodieMia", "PastaPete", "SpiceQueen", "GrillDan", "VeggieVic", "BakerBea", "SaucyTom"]
@@ -46,7 +57,8 @@ struct CommunityPost: Identifiable, Equatable {
             heartCount: Int.random(in: 1...42),
             chefCount: Int.random(in: 0...19),
             createdAt: Date().addingTimeInterval(-Double(idx) * 3600 * Double.random(in: 1...8)),
-            userReaction: nil
+            userReaction: nil,
+            status: .published
         )
     }
 }
