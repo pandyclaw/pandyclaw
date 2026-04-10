@@ -158,6 +158,9 @@ struct PostCookView: View {
                                 .foregroundStyle(.white.opacity(0.6))
                             TextField("How did it turn out?", text: $caption, axis: .vertical)
                                 .lineLimit(3...6)
+                                .onChange(of: caption) { _, new in
+                                    if new.count > 500 { caption = String(new.prefix(500)) }
+                                }
                                 .foregroundStyle(.white)
                                 .padding(14)
                                 .background(
@@ -329,10 +332,12 @@ struct PostCookView: View {
     }
 
     private func postIt() {
+        guard !isSubmitting else { return }
+        isSubmitting = true
+
         // Client-side Community Guidelines filter (Apple 1.2).
-        // Surface a specific, category-tagged error rather than a
-        // silent dismiss so the user can fix their caption and retry.
         if let reason = ContentFilter.check(caption) {
+            isSubmitting = false
             submissionError = reason.userMessage
             Haptics.medium()
             return

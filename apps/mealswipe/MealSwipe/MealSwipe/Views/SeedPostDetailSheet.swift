@@ -394,6 +394,9 @@ struct SeedPostDetailSheet: View {
                     .foregroundStyle(.white)
                     .lineLimit(1...4)
                     .focused($replyFieldFocused)
+                    .onChange(of: replyDraft) { _, new in
+                        if new.count > 300 { replyDraft = String(new.prefix(300)) }
+                    }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
                     .background(Capsule().fill(Color(hex: 0x1F1F1F)))
