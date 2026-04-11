@@ -4,6 +4,8 @@ struct OnboardingView: View {
     @Environment(RecipeStore.self) private var store
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var currentPage = 0
+    @State private var pageUnlockTime: Date = Date()
+    @State private var canAdvance = false
     @State private var selectedDietary: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "dietaryPreferences") ?? [])
     @State private var selectedCuisines: Set<String> = []
     @State private var selectedMoods: Set<String> = []
@@ -163,19 +165,32 @@ struct OnboardingView: View {
                 }
                 .tag(3)
 
-                // Page 5: Ready
+                // Page 5: Ready — gates on recipes being loaded
                 VStack(spacing: 24) {
                     Spacer()
-                    Image(systemName: "hand.thumbsup.fill")
-                        .font(.system(size: 64))
-                        .foregroundStyle(Color(hex: 0xFF6B35))
-                    Text("Ready to Cook?")
-                        .font(.system(size: 28, weight: .bold))
-                        .foregroundStyle(.white)
-                    Text("Swipe right to save, left to skip.\nBuild your perfect cookbook!")
-                        .font(.system(size: 16))
-                        .foregroundStyle(Color(hex: 0x888888))
-                        .multilineTextAlignment(.center)
+                    if store.allRecipes.isEmpty {
+                        // Still loading — show progress
+                        ProgressView()
+                            .tint(Color(hex: 0xFF6B35))
+                            .scaleEffect(1.5)
+                        Text("Preparing your recipes...")
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundStyle(.white)
+                        Text("This only happens once")
+                            .font(.system(size: 14))
+                            .foregroundStyle(Color(hex: 0x666666))
+                    } else {
+                        Image(systemName: "hand.thumbsup.fill")
+                            .font(.system(size: 64))
+                            .foregroundStyle(Color(hex: 0xFF6B35))
+                        Text("Ready to Cook!")
+                            .font(.system(size: 28, weight: .bold))
+                            .foregroundStyle(.white)
+                        Text("\(store.allRecipes.count) recipes loaded.\nSwipe right to save, left to skip!")
+                            .font(.system(size: 16))
+                            .foregroundStyle(Color(hex: 0x888888))
+                            .multilineTextAlignment(.center)
+                    }
                     Spacer()
 
                     Button {
@@ -188,20 +203,28 @@ struct OnboardingView: View {
                             hasCompletedOnboarding = true
                         }
                     } label: {
-                        Text("Let's get started")
-                            .font(.system(size: 17, weight: .bold))
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 16)
-                            .background(
-                                LinearGradient(
-                                    colors: [Color(hex: 0xFF6B35), Color(hex: 0xFF8F35)],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
+                        HStack {
+                            if store.allRecipes.isEmpty {
+                                ProgressView().tint(.white)
+                            }
+                            Text(store.allRecipes.isEmpty ? "Loading..." : "Let's get started")
+                                .font(.system(size: 17, weight: .bold))
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                        .background(
+                            LinearGradient(
+                                colors: store.allRecipes.isEmpty
+                                    ? [Color(hex: 0x333333), Color(hex: 0x333333)]
+                                    : [Color(hex: 0xFF6B35), Color(hex: 0xFF8F35)],
+                                startPoint: .leading,
+                                endPoint: .trailing
                             )
-                            .foregroundStyle(.white)
-                            .clipShape(RoundedRectangle(cornerRadius: 16))
+                        )
+                        .foregroundStyle(.white)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
+                    .disabled(store.allRecipes.isEmpty)
                     .padding(.horizontal, 24)
                     .padding(.bottom, 40)
                 }
@@ -215,6 +238,11 @@ struct OnboardingView: View {
         Button {
             withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
                 currentPage += 1
+                canAdvance = false
+                // Gate: user must spend at least 2s on each page
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                    canAdvance = true
+                }
             }
         } label: {
             HStack {
@@ -222,8 +250,16 @@ struct OnboardingView: View {
                     .font(.system(size: 17, weight: .semibold))
                 Image(systemName: "arrow.right")
             }
-            .foregroundStyle(Color(hex: 0xFF6B35))
+            .foregroundStyle(canAdvance ? Color(hex: 0xFF6B35) : Color(hex: 0xFF6B35).opacity(0.3))
         }
+        .disabled(!canAdvance)
         .padding(.bottom, 40)
+        .onAppear {
+            // First page starts unlocked after 1.5s
+            canAdvance = false
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                withAnimation { canAdvance = true }
+            }
+        }
     }
 }
