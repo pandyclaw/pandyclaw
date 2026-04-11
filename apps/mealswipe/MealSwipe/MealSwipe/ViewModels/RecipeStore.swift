@@ -134,6 +134,7 @@ final class RecipeStore {
                 let elapsed = CFAbsoluteTimeGetCurrent() - start
                 DispatchQueue.main.async {
                     self.allRecipes = decoded
+                    self.loadFeedRecipes()
                     print("✅ Loaded \(decoded.count) recipes in \(String(format: "%.2f", elapsed))s")
                 }
                 // Cache for next launch
@@ -155,6 +156,7 @@ final class RecipeStore {
     }
 
     func loadFeedRecipes() {
+        guard !allRecipes.isEmpty else { return }
         var pool = allRecipes
         if let mood = selectedMood { pool = pool.filter { $0.moodCategory == mood } }
         if let cuisine = selectedCuisine { pool = pool.filter { $0.cuisine == cuisine } }
