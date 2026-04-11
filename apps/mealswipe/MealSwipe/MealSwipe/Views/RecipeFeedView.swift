@@ -190,14 +190,19 @@ struct RecipeFeedView: View {
         }
         .fullScreenCover(isPresented: $showTonight) {
             TonightView()
+                .environment(store)
+                .environment(subscriptions)
         }
         .fullScreenCover(isPresented: $showDetail) {
             if let recipe = selectedRecipe {
                 RecipeDetailView(recipe: recipe)
+                    .environment(store)
+                    .environment(subscriptions)
             }
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView()
+                .environment(subscriptions)
         }
         .sheet(isPresented: $showFilters) {
             DiscoverFilterSheet(

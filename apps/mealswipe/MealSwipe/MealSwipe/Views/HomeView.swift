@@ -99,18 +99,28 @@ struct HomeView: View {
         .background(Color(hex: 0x0F0F0F))
         .fullScreenCover(item: $selectedRecipe) { recipe in
             RecipeDetailView(recipe: recipe)
+                .environment(store)
         }
         .sheet(isPresented: $showSettings) {
             SettingsView()
+                .environment(store)
         }
         .onAppear {
-            if featured == nil {
-                let pool = store.allRecipes.filter { $0.trending || $0.isNew }
-                featured = pool.randomElement() ?? store.allRecipes.randomElement()
-            }
-            if shuffledRecipes.isEmpty {
-                shuffledRecipes = store.allRecipes.shuffled()
-            }
+            populateIfNeeded()
+        }
+        .onChange(of: store.allRecipes.count) { _, _ in
+            populateIfNeeded()
+        }
+    }
+
+    private func populateIfNeeded() {
+        guard !store.allRecipes.isEmpty else { return }
+        if featured == nil {
+            let pool = store.allRecipes.filter { $0.trending || $0.isNew }
+            featured = pool.randomElement() ?? store.allRecipes.randomElement()
+        }
+        if shuffledRecipes.isEmpty {
+            shuffledRecipes = store.allRecipes.shuffled()
         }
     }
 
