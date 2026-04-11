@@ -5,11 +5,28 @@ struct SettingsView: View {
     @Environment(SubscriptionManager.self) private var subscriptions
     @Environment(\.dismiss) private var dismiss
 
-    @AppStorage("pref_vegetarian") private var vegetarian = false
-    @AppStorage("pref_vegan") private var vegan = false
-    @AppStorage("pref_glutenFree") private var glutenFree = false
-    @AppStorage("pref_dairyFree") private var dairyFree = false
-    @AppStorage("pref_nutFree") private var nutFree = false
+    @AppStorage("pref_vegetarian") private var vegetarian = false {
+        didSet { syncDietaryToStore() }
+    }
+    @AppStorage("pref_vegan") private var vegan = false {
+        didSet { syncDietaryToStore() }
+    }
+    @AppStorage("pref_glutenFree") private var glutenFree = false {
+        didSet { syncDietaryToStore() }
+    }
+    @AppStorage("pref_dairyFree") private var dairyFree = false {
+        didSet { syncDietaryToStore() }
+    }
+    @AppStorage("pref_nutFree") private var nutFree = false {
+        didSet { syncDietaryToStore() }
+    }
+
+    private func syncDietaryToStore() {
+        store.prefVegetarian = vegetarian
+        store.prefVegan = vegan
+        store.prefGlutenFree = glutenFree
+        store.prefDairyFree = dairyFree
+    }
     @AppStorage("useImperialUnits") private var useImperialUnits = false
 
     @State private var showPaywall = false

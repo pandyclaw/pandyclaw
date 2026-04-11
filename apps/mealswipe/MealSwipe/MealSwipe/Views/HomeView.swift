@@ -119,9 +119,8 @@ struct HomeView: View {
             let pool = store.allRecipes.filter { $0.trending || $0.isNew }
             featured = pool.randomElement() ?? store.allRecipes.randomElement()
         }
-        if shuffledRecipes.isEmpty {
-            shuffledRecipes = store.allRecipes.shuffled()
-        }
+        // Always rebuild — dietary prefs may have changed
+        shuffledRecipes = store.allRecipes.shuffled()
     }
 
     // MARK: - Header
