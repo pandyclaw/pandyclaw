@@ -193,8 +193,18 @@ struct HomeView: View {
     }
 
     private var filteredRecipes: [Recipe] {
-        if selectedCuisine == "All" { return shuffledRecipes }
-        return shuffledRecipes.filter { $0.cuisine == selectedCuisine }
+        var pool = shuffledRecipes
+
+        // Apply dietary filters (same logic as RecipeStore.loadFeedRecipes)
+        if store.prefVegan { pool = pool.filter { $0.isSafe(avoiding: Set(["animal_product"])) || $0.dietaryTags.contains("vegan") } }
+        else if store.prefVegetarian { pool = pool.filter { $0.isSafe(avoiding: Set(["meat"])) || $0.dietaryTags.contains("vegetarian") || $0.dietaryTags.contains("vegan") } }
+        if store.prefGlutenFree { pool = pool.filter { $0.isSafe(avoiding: Set(["gluten"])) || $0.dietaryTags.contains("gluten-free") } }
+        if store.prefDairyFree { pool = pool.filter { $0.isSafe(avoiding: Set(["dairy"])) || $0.dietaryTags.contains("dairy-free") } }
+
+        if selectedCuisine != "All" {
+            pool = pool.filter { $0.cuisine == selectedCuisine }
+        }
+        return pool
     }
 
     // MARK: - Time-contextual meal rail
