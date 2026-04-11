@@ -340,6 +340,7 @@ struct RecipeDetailView: View {
         }
         .fullScreenCover(isPresented: $showCookingMode) {
             CookingModeView(recipe: recipe)
+                .environment(store)
         }
         .onAppear {
             store.preferenceEngine.recordInteraction(recipe: recipe, type: .detail)
@@ -351,12 +352,15 @@ struct RecipeDetailView: View {
         }
         .sheet(isPresented: $showShareSheet) {
             ShareSheet(items: [shareText])
+                .environment(store)
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView()
+                .environment(store)
         }
         .sheet(isPresented: $showCommunityPost) {
             PostCookView(prefilledRecipe: recipe) { _ in }
+                .environment(store)
         }
     }
 

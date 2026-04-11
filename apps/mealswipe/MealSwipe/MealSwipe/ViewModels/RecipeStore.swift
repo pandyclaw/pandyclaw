@@ -163,10 +163,11 @@ final class RecipeStore {
         // Apply dietary filters
         if prefVegan { pool = pool.filter { $0.dietaryTags.contains("vegan") } }
         else if prefVegetarian { pool = pool.filter { $0.dietaryTags.contains("vegetarian") || $0.dietaryTags.contains("vegan") } }
-        if prefGlutenFree { pool = pool.filter { $0.dietaryTags.contains("gluten-free") } }
-        if prefDairyFree { pool = pool.filter { $0.dietaryTags.contains("dairy-free") || $0.dietaryTags.contains("vegan") } }
-        // Fallback: if filters too narrow, use all recipes
-        if pool.isEmpty { pool = allRecipes }
+        if prefGlutenFree { pool = pool.filter { $0.isSafe(avoiding: Set(["gluten"])) || $0.dietaryTags.contains("gluten-free") } }
+        if prefDairyFree { pool = pool.filter { $0.isSafe(avoiding: Set(["dairy"])) || $0.dietaryTags.contains("dairy-free") } }
+        if prefNutFree { pool = pool.filter { $0.isSafe(avoiding: Set(["peanut", "tree_nut"])) || $0.dietaryTags.contains("nut-free") } }
+        // No fallback — if filters leave empty pool, show empty state
+        // rather than silently showing restricted recipes
         var shuffled: [Recipe]
         if preferenceEngine.hasEnoughData {
             // Sort by personalized preference score.
@@ -342,34 +343,38 @@ final class RecipeStore {
             pool.first { !usedIDs.contains($0.id) }
         }
 
-        // Build mode-specific recipe pools
+        // Apply dietary filters BEFORE mode-specific filtering
+        var basePool = allRecipes
+        if prefVegan { basePool = basePool.filter { $0.isSafe(avoiding: Set(["animal_product"])) || $0.dietaryTags.contains("vegan") } }
+        else if prefVegetarian { basePool = basePool.filter { $0.isSafe(avoiding: Set(["meat"])) || $0.dietaryTags.contains("vegetarian") } }
+        if prefGlutenFree { basePool = basePool.filter { $0.isSafe(avoiding: Set(["gluten"])) || $0.dietaryTags.contains("gluten-free") } }
+        if prefDairyFree { basePool = basePool.filter { $0.isSafe(avoiding: Set(["dairy"])) || $0.dietaryTags.contains("dairy-free") } }
+        if prefNutFree { basePool = basePool.filter { $0.isSafe(avoiding: Set(["peanut", "tree_nut"])) || $0.dietaryTags.contains("nut-free") } }
+        guard !basePool.isEmpty else { return }
+
+        // Build mode-specific recipe pools from the dietary-filtered base
         let pool: [Recipe]
         switch mode {
         case .balanced:
-            pool = allRecipes.shuffled()
+            pool = basePool.shuffled()
         case .batchCook:
-            // Favor recipes with high servings (4+) so one cook
-            // feeds multiple days. Pick fewer unique recipes.
-            pool = allRecipes
+            pool = basePool
                 .filter { $0.servings >= 4 }
                 .sorted { $0.servings > $1.servings }
         case .healthy:
-            pool = allRecipes
+            pool = basePool
                 .filter { $0.calories <= 500 }
                 .sorted { $0.calories < $1.calories }
                 .shuffled()
         case .budget:
-            // Fewer unique ingredients = fewer things to buy.
-            // Sort by fewest ingredients first.
-            pool = allRecipes
+            pool = basePool
                 .sorted { $0.ingredients.count < $1.ingredients.count }
         case .quickWeeknight:
-            pool = allRecipes
+            pool = basePool
                 .filter { $0.totalTime <= 30 }
                 .shuffled()
         case .variety:
-            // Will be filtered per-day to avoid repeating cuisines
-            pool = allRecipes.shuffled()
+            pool = basePool.shuffled()
         }
 
         // Batch cook: pick 2-3 recipes, repeat them across the week

@@ -114,10 +114,14 @@ struct CookbookView: View {
         .fullScreenCover(isPresented: $showDetail) {
             if let recipe = selectedRecipe {
                 RecipeDetailView(recipe: recipe)
+                    .environment(store)
+                    .environment(subscriptions)
             }
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView()
+                .environment(store)
+                .environment(subscriptions)
         }
     }
 

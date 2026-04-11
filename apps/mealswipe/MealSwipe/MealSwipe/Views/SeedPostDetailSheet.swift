@@ -55,6 +55,7 @@ struct SeedPostDetailSheet: View {
         .fullScreenCover(isPresented: $showRecipe) {
             if let recipe {
                 RecipeDetailView(recipe: recipe)
+                    .environment(store)
             }
         }
         .sheet(isPresented: $showShareSheet, onDismiss: {
@@ -62,6 +63,7 @@ struct SeedPostDetailSheet: View {
             localShareBump += 1
         }) {
             ShareSheet(items: [shareText])
+                .environment(store)
         }
     }
 

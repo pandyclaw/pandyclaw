@@ -51,6 +51,7 @@ struct TonightView: View {
         }
         .fullScreenCover(item: $selectedRecipe) { recipe in
             RecipeDetailView(recipe: recipe)
+                .environment(store)
         }
     }
 

@@ -115,6 +115,7 @@ struct CommunityFeedView: View {
         }
         .sheet(item: $openedSeedPost) { seedPost in
             SeedPostDetailSheet(post: seedPost)
+                .environment(store)
         }
     }
 

@@ -26,6 +26,7 @@ struct SettingsView: View {
         store.prefVegan = vegan
         store.prefGlutenFree = glutenFree
         store.prefDairyFree = dairyFree
+        store.prefNutFree = nutFree
     }
     @AppStorage("useImperialUnits") private var useImperialUnits = false
 
@@ -300,15 +301,23 @@ struct SettingsView: View {
             }
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
+                    .environment(store)
+                    .environment(subscriptions)
             }
             .sheet(isPresented: $showUsernameSheet) {
                 UsernameEditSheet(initial: supabase.currentUser?.username ?? "")
+                    .environment(store)
+                    .environment(subscriptions)
             }
             .sheet(isPresented: $showDeleteAccountSheet) {
                 DeleteAccountSheet()
+                    .environment(store)
+                    .environment(subscriptions)
             }
             .sheet(item: $exportShareItem) { item in
                 ShareSheet(items: [item.url])
+                    .environment(store)
+                    .environment(subscriptions)
             }
             .alert("Reset Saved Recipes?", isPresented: $showResetRecipesAlert) {
                 Button("Cancel", role: .cancel) {}

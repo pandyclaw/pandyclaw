@@ -86,9 +86,11 @@ struct PantryView: View {
         .preferredColorScheme(.dark)
         .sheet(isPresented: $showPicker) {
             IngredientPickerSheet()
+                .environment(store)
         }
         .sheet(isPresented: $showCookSheet) {
             PantryRecipesSheet()
+                .environment(store)
         }
         .alert("Clear pantry?", isPresented: $showClearAlert) {
             Button("Cancel", role: .cancel) {}
@@ -386,6 +388,7 @@ struct PantryRecipesSheet: View {
         .preferredColorScheme(.dark)
         .fullScreenCover(item: $selectedRecipe) { recipe in
             RecipeDetailView(recipe: recipe)
+                .environment(store)
         }
     }
 

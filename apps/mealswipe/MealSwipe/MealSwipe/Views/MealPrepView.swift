@@ -76,18 +76,28 @@ struct MealPrepView: View {
         .background(Color(hex: 0x0F0F0F))
         .sheet(isPresented: $showRecipePicker) {
             RecipePickerSheet(slot: pickingSlot, date: selectedDate)
+                .environment(store)
+                .environment(subscriptions)
         }
         .sheet(isPresented: $showGroceryList) {
             GroceryListView(weekStart: visibleWeekStart)
+                .environment(store)
+                .environment(subscriptions)
         }
         .sheet(isPresented: $showPantrySheet) {
             PantryView()
+                .environment(store)
+                .environment(subscriptions)
         }
         .fullScreenCover(item: $selectedRecipeDetail) { recipe in
             RecipeDetailView(recipe: recipe)
+                .environment(store)
+                .environment(subscriptions)
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView()
+                .environment(store)
+                .environment(subscriptions)
         }
         .alert("Clear this week?", isPresented: $showClearWeekAlert) {
             Button("Cancel", role: .cancel) {}

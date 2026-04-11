@@ -64,6 +64,8 @@ struct GroceryListView: View {
             }
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
+                    .environment(store)
+                    .environment(subscriptions)
             }
         }
     }
