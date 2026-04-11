@@ -354,6 +354,7 @@ struct PostCookView: View {
                 if case .rejected(let reason) = result {
                     await MainActor.run {
                         submissionError = reason
+                        isSubmitting = false
                         Haptics.medium()
                     }
                     return

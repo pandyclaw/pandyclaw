@@ -290,7 +290,9 @@ struct DeleteAccountSheet: View {
             "pref_vegetarian", "pref_vegan", "pref_glutenFree", "pref_dairyFree", "pref_nutFree",
             "dietaryPreferences", "useImperialUnits",
             // Cookbook / meals / grocery — stored as JSON blobs by RecipeStore
-            "savedRecipes", "mealPlan", "groceryList", "cookHistory", "swipeCount",
+            "savedRecipeIDs", "mealPlansByDate", "groceryList", "cookHistory", "swipeCount",
+            // Legacy keys (may exist from older versions)
+            "savedRecipes", "mealPlan", "pantryInventory",
             // Preference engine
             "preferenceEngineState",
             // Local interactions on bundled seed community content
@@ -306,5 +308,9 @@ struct DeleteAccountSheet: View {
         for key in keysToClear {
             defaults.removeObject(forKey: key)
         }
+        // Also clear the recipe cache file
+        let cacheURL = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("recipes.plist")
+        try? FileManager.default.removeItem(at: cacheURL)
     }
 }
