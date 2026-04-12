@@ -994,12 +994,44 @@ final class RecipeStore {
         var s = name.lowercased()
             .trimmingCharacters(in: .whitespacesAndNewlines)
 
+        // Strip parenthetical notes: "chickpeas (or 2 cans, drained)" → "chickpeas"
+        s = s.replacingOccurrences(
+            of: #"\s*\([^)]*\)"#,
+            with: "",
+            options: .regularExpression
+        )
+
+        // Handle "X or Y" — take the first option
+        // "chicken breast or veal" → "chicken breast"
+        if let orRange = s.range(of: " or ", options: .literal) {
+            s = String(s[s.startIndex..<orRange.lowerBound])
+        }
+
+        // Handle "X and Y" compounds only when both are ingredients
+        // "flour and butter" → keep as-is (user needs both)
+        // "salt and pepper" → handled by pantry staples
+
         // Remove everything after a comma (prep instructions only)
         // "chicken breast, diced" → "chicken breast"
         // "parmesan, grated" → "parmesan"
         if let commaIdx = s.firstIndex(of: ",") {
             s = String(s[s.startIndex..<commaIdx])
                 .trimmingCharacters(in: .whitespaces)
+        }
+
+        // Strip trailing "for X" instructions
+        // "jamon serrano, diced, for garnish" → already handled by comma
+        // "apple cider vinegar for spritzing" → "apple cider vinegar"
+        if let forRange = s.range(of: " for ", options: .literal) {
+            s = String(s[s.startIndex..<forRange.lowerBound])
+        }
+
+        // Strip "plus extra for X"
+        if let plusRange = s.range(of: ", plus extra", options: .literal) {
+            s = String(s[s.startIndex..<plusRange.lowerBound])
+        }
+        if let plusRange = s.range(of: " plus extra", options: .literal) {
+            s = String(s[s.startIndex..<plusRange.lowerBound])
         }
 
         // Strip PREP method words (how you cut/prepare it — doesn't
