@@ -144,9 +144,9 @@ struct MealSwipeApp: App {
                 }
             }
             .task {
-                // Start catalog sync immediately — runs in parallel with
-                // onboarding so recipes download while user picks prefs.
-                await store.syncCatalog()
+                // Start catalog sync + content filter load in parallel with onboarding
+                async let _ = store.syncCatalog()
+                async let _ = ContentFilter.loadServerBlocklist()
             }
             .onAppear {
                 // Poll for recipes to be loaded, then hide splash.

@@ -229776,5 +229776,4354 @@
     "trending": false,
     "isTrending": false,
     "computedCanonicalIDs": []
+  },
+  {
+    "name": "Kubdari",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 30,
+    "cookTime": 45,
+    "difficulty": 3,
+    "calories": 560,
+    "servings": 4,
+    "description": "A savory stuffed bread from the Svaneti region, filled with spiced meat and onions.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "flour"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "beef, minced"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "pork, minced"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "name": "onion, finely chopped"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "coriander, ground"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "butter, melted"
+      }
+    ],
+    "steps": [
+      "In a bowl, mix flour, salt, and water to form a dough. Let it rest for 30 minutes.",
+      "In another bowl, combine minced beef, pork, onion, black pepper, and coriander.",
+      "Divide the dough into four portions and roll each into a circle.",
+      "Place the meat mixture in the center, fold the dough over, and seal tightly.",
+      "Brush with melted butter and bake at 200\u00b0C (392\u00b0F) for 30 minutes until golden."
+    ],
+    "tags": [
+      "bread",
+      "savory",
+      "stuffed"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 560,
+      "protein": 35,
+      "carbs": 70,
+      "fat": 15
+    },
+    "rating": 4.5,
+    "ratingCount": 150,
+    "id": "recipe_bac1c7c8d19c",
+    "computedAllergens": [
+      "animal_product",
+      "beef",
+      "dairy",
+      "gluten",
+      "meat",
+      "pork",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 9,
+      "resolved": 9,
+      "unresolved": []
+    },
+    "imageName": "kubdari",
+    "unsplashQuery": "Kubdari Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Khingali with Cheese",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 20,
+    "difficulty": 2,
+    "calories": 450,
+    "servings": 3,
+    "description": "Savory dumplings filled with a blend of cheese and herbs, a vegetarian twist on the classic Khinkali.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "flour"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "feta cheese"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "suluguni cheese"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh parsley, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "ml",
+        "name": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      }
+    ],
+    "steps": [
+      "Mix flour and salt, then gradually add water and knead into a smooth dough.",
+      "In a bowl, combine feta, suluguni, parsley, and olive oil.",
+      "Roll out the dough and cut into circles.",
+      "Place cheese filling in the center of each circle and fold to seal.",
+      "Boil the dumplings in salted water for about 10 minutes until they float."
+    ],
+    "tags": [
+      "dumplings",
+      "vegetarian",
+      "cheese"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 450,
+      "protein": 25,
+      "carbs": 55,
+      "fat": 15
+    },
+    "rating": 4.2,
+    "ratingCount": 200,
+    "id": "recipe_b29e3e2fb2b3",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "khingali-with-cheese",
+    "unsplashQuery": "Khingali with Cheese Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ochrebi",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 4,
+    "description": "A traditional Georgian dish of corn porridge, often served with cheese and butter.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "cornmeal"
+      },
+      {
+        "amount": "1",
+        "unit": "l",
+        "name": "water"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "suluguni cheese, grated"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "butter"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Bring water to a boil and add salt.",
+      "Gradually whisk in the cornmeal, stirring continuously to prevent lumps.",
+      "Cook for about 20 minutes until thickened, stirring frequently.",
+      "Serve hot, topped with grated suluguni and butter."
+    ],
+    "tags": [
+      "porridge",
+      "comfort food",
+      "cheese"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 350,
+      "protein": 10,
+      "carbs": 50,
+      "fat": 15
+    },
+    "rating": 4.1,
+    "ratingCount": 180,
+    "id": "recipe_bc44cdb65906",
+    "computedAllergens": [
+      "animal_product",
+      "dairy"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "ochrebi",
+    "unsplashQuery": "Ochrebi Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Megruli Khachapuri",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 30,
+    "difficulty": 3,
+    "calories": 600,
+    "servings": 2,
+    "description": "A rich and cheesy bread from the Samegrelo region, filled with cheese and topped with more cheese.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "flour"
+      },
+      {
+        "amount": "150",
+        "unit": "g",
+        "name": "suluguni cheese, grated"
+      },
+      {
+        "amount": "150",
+        "unit": "g",
+        "name": "mozzarella cheese, grated"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "yeast"
+      },
+      {
+        "amount": "150",
+        "unit": "ml",
+        "name": "warm water"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "olive oil"
+      }
+    ],
+    "steps": [
+      "Mix yeast, warm water, and salt; let it sit for 10 minutes.",
+      "Combine flour and the yeast mixture; knead into a soft dough.",
+      "Let the dough rise for 1 hour until doubled.",
+      "Roll out the dough and fill with suluguni and mozzarella.",
+      "Bake at 220\u00b0C (428\u00b0F) for 20 minutes until golden and cheese is melted."
+    ],
+    "tags": [
+      "cheesy",
+      "bread",
+      "comfort food"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 600,
+      "protein": 30,
+      "carbs": 70,
+      "fat": 25
+    },
+    "rating": 4.4,
+    "ratingCount": 300,
+    "id": "recipe_b0add9ecc006",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "megruli-khachapuri",
+    "unsplashQuery": "Megruli Khachapuri Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Gvinari",
+    "cuisine": "Georgian",
+    "moodCategory": "Quick",
+    "prepTime": 10,
+    "cookTime": 15,
+    "difficulty": 1,
+    "calories": 250,
+    "servings": 2,
+    "description": "A quick and easy dish featuring scrambled eggs with cheese and spices.",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "feta cheese, crumbled"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "butter"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "fresh dill, chopped"
+      }
+    ],
+    "steps": [
+      "Melt butter in a skillet over medium heat.",
+      "Whisk eggs with salt and black pepper in a bowl.",
+      "Pour eggs into the skillet and stir gently.",
+      "Add feta cheese and dill while eggs are still soft.",
+      "Cook until the eggs are set but still fluffy, about 5 minutes."
+    ],
+    "tags": [
+      "eggs",
+      "quick",
+      "breakfast"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 250,
+      "protein": 20,
+      "carbs": 5,
+      "fat": 15
+    },
+    "rating": 4.0,
+    "ratingCount": 150,
+    "id": "recipe_acb821cb7446",
+    "computedAllergens": [
+      "alcohol",
+      "animal_product",
+      "dairy",
+      "egg"
+    ],
+    "dietaryTags": [
+      "gluten-free",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "gvinari",
+    "unsplashQuery": "Gvinari Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Kachapuri with Potatoes",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 25,
+    "cookTime": 35,
+    "difficulty": 3,
+    "calories": 550,
+    "servings": 4,
+    "description": "A delicious variation of khachapuri, stuffed with mashed potatoes and cheese.",
+    "ingredients": [
+      {
+        "amount": "400",
+        "unit": "g",
+        "name": "potatoes, boiled and mashed"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "flour"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "suluguni cheese, grated"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "butter"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "ml",
+        "name": "water"
+      }
+    ],
+    "steps": [
+      "Mix flour, salt, and water to form a smooth dough.",
+      "Combine mashed potatoes with grated suluguni cheese.",
+      "Divide the dough into portions, roll out, and fill with potato mixture.",
+      "Seal and shape into boats, brushing with butter.",
+      "Bake at 200\u00b0C (392\u00b0F) for 30 minutes until golden brown."
+    ],
+    "tags": [
+      "bread",
+      "potatoes",
+      "cheesy"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 550,
+      "protein": 25,
+      "carbs": 70,
+      "fat": 20
+    },
+    "rating": 4.3,
+    "ratingCount": 180,
+    "id": "recipe_3126fdcfdeaa",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "kachapuri-with-potatoes",
+    "unsplashQuery": "Kachapuri with Potatoes Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ajika with Eggs",
+    "cuisine": "Georgian",
+    "moodCategory": "Adventurous",
+    "prepTime": 10,
+    "cookTime": 10,
+    "difficulty": 1,
+    "calories": 300,
+    "servings": 2,
+    "description": "Scrambled eggs with a spicy ajika sauce for a flavorful breakfast kick.",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "ajika"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "butter"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      }
+    ],
+    "steps": [
+      "Melt butter in a skillet over medium heat.",
+      "Whisk eggs with salt, pepper, and ajika in a bowl.",
+      "Pour into the skillet and scramble until set, about 5 minutes.",
+      "Serve hot with fresh bread."
+    ],
+    "tags": [
+      "spicy",
+      "eggs",
+      "quick"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 300,
+      "protein": 20,
+      "carbs": 5,
+      "fat": 20
+    },
+    "rating": 4.2,
+    "ratingCount": 160,
+    "id": "recipe_1f0fc9d8e92f",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg"
+    ],
+    "dietaryTags": [
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "ajika-with-eggs",
+    "unsplashQuery": "Ajika with Eggs Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Kakhetian Omelette",
+    "cuisine": "Georgian",
+    "moodCategory": "Healthy",
+    "prepTime": 10,
+    "cookTime": 10,
+    "difficulty": 1,
+    "calories": 200,
+    "servings": 2,
+    "description": "A light and fluffy omelette inspired by Kakheti's fresh herbs and local cheeses.",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "suluguni cheese, grated"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh cilantro, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "butter"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      }
+    ],
+    "steps": [
+      "Whisk eggs in a bowl with salt and pepper.",
+      "Melt butter in a skillet over medium heat.",
+      "Pour in eggs and reduce heat to low.",
+      "Sprinkle with cheese and cilantro, then cover to cook for 5 minutes.",
+      "Fold omelette and serve warm."
+    ],
+    "tags": [
+      "omelette",
+      "healthy",
+      "herbs"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 200,
+      "protein": 15,
+      "carbs": 5,
+      "fat": 15
+    },
+    "rating": 4.5,
+    "ratingCount": 200,
+    "id": "recipe_652aba50eae8",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg"
+    ],
+    "dietaryTags": [
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "kakhetian-omelette",
+    "unsplashQuery": "Kakhetian Omelette Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Gozinaki with Pomegranate",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 10,
+    "difficulty": 2,
+    "calories": 300,
+    "servings": 4,
+    "description": "A sweet nutty treat made with walnuts and a touch of pomegranate juice.",
+    "ingredients": [
+      {
+        "amount": "250",
+        "unit": "g",
+        "name": "walnuts, chopped"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "honey"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "pomegranate juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "In a saucepan, combine honey, pomegranate juice, sugar, and salt; heat until boiling.",
+      "Stir in walnuts and cook for an additional 5 minutes.",
+      "Pour mixture onto a greased surface and spread evenly.",
+      "Let cool and cut into squares."
+    ],
+    "tags": [
+      "sweet",
+      "nuts",
+      "snack"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 300,
+      "protein": 8,
+      "carbs": 30,
+      "fat": 18
+    },
+    "rating": 4.4,
+    "ratingCount": 100,
+    "id": "recipe_3e237f901efb",
+    "computedAllergens": [
+      "animal_product",
+      "tree_nut"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "gozinaki-with-pomegranate",
+    "unsplashQuery": "Gozinaki with Pomegranate Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Lobiani Mini Pies",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 30,
+    "cookTime": 25,
+    "difficulty": 3,
+    "calories": 420,
+    "servings": 6,
+    "description": "Miniature versions of lobiani, these pies are stuffed with spiced bean puree.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "flour"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "red beans, cooked and mashed"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "name": "onion, saut\u00e9ed"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "coriander, ground"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "egg",
+        "name": "beaten for egg wash"
+      }
+    ],
+    "steps": [
+      "Mix flour and salt, add water to form dough, and let rest.",
+      "Combine mashed beans, saut\u00e9ed onion, and coriander.",
+      "Roll out dough and cut into circles.",
+      "Fill with bean mixture, fold over, and seal edges.",
+      "Brush with egg wash and bake at 200\u00b0C (392\u00b0F) for 25 minutes."
+    ],
+    "tags": [
+      "mini pies",
+      "beans",
+      "savory"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 420,
+      "protein": 15,
+      "carbs": 50,
+      "fat": 15
+    },
+    "rating": 4.6,
+    "ratingCount": 120,
+    "id": "recipe_466c4f28e147",
+    "computedAllergens": [
+      "animal_product",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "lobiani-mini-pies",
+    "unsplashQuery": "Lobiani Mini Pies Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Chvishtari with Honey",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 10,
+    "cookTime": 15,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 4,
+    "description": "Corn fritters made with cheese, served hot with honey for drizzling.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "cornmeal"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "suluguni cheese, grated"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "name": "egg"
+      },
+      {
+        "amount": "200",
+        "unit": "ml",
+        "name": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "honey for serving"
+      }
+    ],
+    "steps": [
+      "Mix cornmeal, cheese, salt, egg, and water into a batter.",
+      "Heat oil in a skillet over medium heat.",
+      "Spoon batter into the skillet, forming small fritters.",
+      "Fry until golden brown, about 3-4 minutes per side.",
+      "Serve hot with a drizzle of honey."
+    ],
+    "tags": [
+      "fritters",
+      "cheese",
+      "sweet"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 350,
+      "protein": 12,
+      "carbs": 40,
+      "fat": 15
+    },
+    "rating": 4.5,
+    "ratingCount": 140,
+    "id": "recipe_facd401a8fd5",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg"
+    ],
+    "dietaryTags": [
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "chvishtari-with-honey",
+    "unsplashQuery": "Chvishtari with Honey Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Tklapi with Nuts",
+    "cuisine": "Georgian",
+    "moodCategory": "Healthy",
+    "prepTime": 10,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 200,
+    "servings": 4,
+    "description": "Dried fruit and nut rolls, perfect for a nutritious breakfast snack.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "plums, pureed"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "walnuts, chopped"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "honey"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "vanilla extract"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Mix pureed plums, walnuts, honey, vanilla, and salt in a bowl.",
+      "Spread mixture thinly on a baking tray lined with parchment.",
+      "Dry in an oven at low temperature for 3-4 hours until firm.",
+      "Cut into strips and roll up."
+    ],
+    "tags": [
+      "snack",
+      "healthy",
+      "nuts"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 200,
+      "protein": 5,
+      "carbs": 35,
+      "fat": 8
+    },
+    "rating": 4.2,
+    "ratingCount": 110,
+    "id": "recipe_df8885e6e21d",
+    "computedAllergens": [
+      "animal_product",
+      "tree_nut"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "tklapi-with-nuts",
+    "unsplashQuery": "Tklapi with Nuts Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Pelamushi",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 220,
+    "servings": 4,
+    "description": "A traditional Georgian dessert made from grape juice, cornstarch, and walnuts, often enjoyed during grape harvest season.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "grape juice"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "cornstarch"
+      },
+      {
+        "amount": "150",
+        "unit": "grams",
+        "name": "sugar"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "walnuts"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "vanilla extract"
+      }
+    ],
+    "steps": [
+      "In a pot, mix the grape juice and sugar, then bring to a boil.",
+      "In a separate bowl, dissolve the cornstarch in a bit of cold grape juice.",
+      "Once the grape juice boils, stir in the cornstarch mixture and cook until thick.",
+      "Pour into a mold and let it set in the refrigerator for a few hours.",
+      "Serve chilled, topped with crushed walnuts and a drizzle of honey."
+    ],
+    "tags": [
+      "traditional",
+      "sweet",
+      "walnuts"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 220,
+      "protein": 3,
+      "carbs": 40,
+      "fat": 8
+    },
+    "rating": 4.5,
+    "ratingCount": 150,
+    "id": "recipe_aebfa1d807e9",
+    "computedAllergens": [
+      "tree_nut"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "pelamushi",
+    "unsplashQuery": "Pelamushi Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Nadughi",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 10,
+    "difficulty": 2,
+    "calories": 180,
+    "servings": 6,
+    "description": "A delightful sweet made from fermented milk, sugar, and walnut crumbs, creating a creamy and rich texture.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "ml",
+        "name": "fermented milk"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "sugar"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "walnuts"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "vanilla extract"
+      }
+    ],
+    "steps": [
+      "In a bowl, whisk the fermented milk and sugar until combined.",
+      "Finely chop the walnuts and add them to the mixture.",
+      "Stir in vanilla extract and mix well.",
+      "Pour the mixture into individual cups and chill for at least 2 hours.",
+      "Serve cold, garnished with additional walnut pieces."
+    ],
+    "tags": [
+      "creamy",
+      "sweet",
+      "walnuts"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 180,
+      "protein": 5,
+      "carbs": 22,
+      "fat": 8
+    },
+    "rating": 4.2,
+    "ratingCount": 75,
+    "id": "recipe_d22cb6f4ade3",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "tree_nut"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 4,
+      "resolved": 4,
+      "unresolved": []
+    },
+    "imageName": "nadughi",
+    "unsplashQuery": "Nadughi Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Tklapi Deda",
+    "cuisine": "Georgian",
+    "moodCategory": "Healthy",
+    "prepTime": 15,
+    "cookTime": 60,
+    "difficulty": 1,
+    "calories": 150,
+    "servings": 8,
+    "description": "A healthy, dried fruit leather made from pureed plums and flavored with spices, perfect for snacking.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "kg",
+        "name": "plums"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "cinnamon"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "vanilla extract"
+      }
+    ],
+    "steps": [
+      "Wash and pit the plums, then puree them in a blender until smooth.",
+      "Mix in sugar, cinnamon, and vanilla extract.",
+      "Spread the mixture evenly on a baking sheet lined with parchment paper.",
+      "Dry in the oven at low temperature (60\u00b0C) for about 4-6 hours until firm.",
+      "Cut into strips and roll them up for storage."
+    ],
+    "tags": [
+      "healthy",
+      "snack",
+      "fruity"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 150,
+      "protein": 2,
+      "carbs": 35,
+      "fat": 0
+    },
+    "rating": 4.8,
+    "ratingCount": 200,
+    "id": "recipe_0b9a13e3139f",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 4,
+      "resolved": 4,
+      "unresolved": []
+    },
+    "imageName": "tklapi-deda",
+    "unsplashQuery": "Tklapi Deda Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Kurduli",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 30,
+    "cookTime": 45,
+    "difficulty": 3,
+    "calories": 250,
+    "servings": 6,
+    "description": "A unique Georgian dessert made from chickpea flour and boiled in water, often served with sweet toppings.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "grams",
+        "name": "chickpea flour"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "water"
+      },
+      {
+        "amount": "150",
+        "unit": "grams",
+        "name": "sugar"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "honey"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "cinnamon"
+      }
+    ],
+    "steps": [
+      "In a pot, bring the water to a boil and gradually add chickpea flour, stirring constantly.",
+      "Cook for 10-15 minutes until it thickens, then pour the mix into a mold.",
+      "Allow it to cool and set for at least 1 hour.",
+      "Cut into squares and drizzle with honey and sprinkle with cinnamon before serving.",
+      "Serve warm or at room temperature."
+    ],
+    "tags": [
+      "unique",
+      "chickpea",
+      "sweet"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 250,
+      "protein": 10,
+      "carbs": 40,
+      "fat": 5
+    },
+    "rating": 4.4,
+    "ratingCount": 120,
+    "id": "recipe_9824cd54ef9e",
+    "computedAllergens": [
+      "animal_product",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "kurduli",
+    "unsplashQuery": "Kurduli Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Kvari",
+    "cuisine": "Georgian",
+    "moodCategory": "Adventurous",
+    "prepTime": 20,
+    "cookTime": 15,
+    "difficulty": 2,
+    "calories": 210,
+    "servings": 4,
+    "description": "A sweet pudding made from fresh cheese, sugar, and flavored with citrus, often enjoyed as a refreshing dessert.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "grams",
+        "name": "fresh cheese"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "lemon",
+        "name": "juice and zest"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "vanilla extract"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "cream"
+      }
+    ],
+    "steps": [
+      "In a mixing bowl, combine fresh cheese, sugar, lemon juice, and zest.",
+      "Add vanilla extract and mix until smooth.",
+      "Whip the cream and gently fold it into the cheese mixture.",
+      "Transfer into dessert glasses and refrigerate for at least 1 hour.",
+      "Serve chilled with a slice of lemon on top."
+    ],
+    "tags": [
+      "pudding",
+      "refreshing",
+      "citrus"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 210,
+      "protein": 8,
+      "carbs": 18,
+      "fat": 12
+    },
+    "rating": 4.6,
+    "ratingCount": 85,
+    "id": "recipe_be5b9a8fd78b",
+    "computedAllergens": [
+      "animal_product",
+      "dairy"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "kvari",
+    "unsplashQuery": "Kvari Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Chiri",
+    "cuisine": "Georgian",
+    "moodCategory": "Quick",
+    "prepTime": 10,
+    "cookTime": 5,
+    "difficulty": 1,
+    "calories": 120,
+    "servings": 8,
+    "description": "A simple yet satisfying sweet treat made from flour, sugar, and nuts, often enjoyed with tea.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "grams",
+        "name": "flour"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "sugar"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "walnuts"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "baking powder"
+      },
+      {
+        "amount": "1",
+        "unit": "egg",
+        "name": "beaten"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 180\u00b0C and grease a baking dish.",
+      "In a bowl, mix flour, sugar, walnuts, and baking powder.",
+      "Add the beaten egg and mix until a dough forms.",
+      "Spread the dough into the prepared baking dish and bake for 15 minutes.",
+      "Cut into squares and serve warm or at room temperature."
+    ],
+    "tags": [
+      "quick",
+      "easy",
+      "nuts"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 120,
+      "protein": 3,
+      "carbs": 22,
+      "fat": 4
+    },
+    "rating": 4.1,
+    "ratingCount": 65,
+    "id": "recipe_765bc658822f",
+    "computedAllergens": [
+      "gluten",
+      "tree_nut",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "halal",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "chiri",
+    "unsplashQuery": "Chiri Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Mako",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 25,
+    "cookTime": 60,
+    "difficulty": 3,
+    "calories": 300,
+    "servings": 5,
+    "description": "A traditional Georgian dessert made from a rich batter of flour, milk, and eggs, often flavored with vanilla.",
+    "ingredients": [
+      {
+        "amount": "250",
+        "unit": "grams",
+        "name": "flour"
+      },
+      {
+        "amount": "500",
+        "unit": "ml",
+        "name": "milk"
+      },
+      {
+        "amount": "3",
+        "unit": "eggs",
+        "name": "large"
+      },
+      {
+        "amount": "150",
+        "unit": "grams",
+        "name": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "vanilla extract"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 180\u00b0C and grease a baking dish.",
+      "In a large bowl, whisk together flour, milk, eggs, sugar, and vanilla extract until smooth.",
+      "Pour the batter into the prepared baking dish.",
+      "Bake for 45-50 minutes or until golden brown.",
+      "Let cool slightly before slicing and serving."
+    ],
+    "tags": [
+      "baked",
+      "rich",
+      "vanilla"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 300,
+      "protein": 10,
+      "carbs": 40,
+      "fat": 8
+    },
+    "rating": 4.3,
+    "ratingCount": 90,
+    "id": "recipe_3e5162a3ee56",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "mako",
+    "unsplashQuery": "Mako Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Tklapi Elarji",
+    "cuisine": "Georgian",
+    "moodCategory": "Healthy",
+    "prepTime": 15,
+    "cookTime": 120,
+    "difficulty": 2,
+    "calories": 130,
+    "servings": 6,
+    "description": "A wholesome dessert made from a mixture of dried apricots and nuts, shaped into bars and dried until firm.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "grams",
+        "name": "dried apricots"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "almonds"
+      },
+      {
+        "amount": "50",
+        "unit": "grams",
+        "name": "honey"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "cinnamon"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "lemon juice"
+      }
+    ],
+    "steps": [
+      "Soak dried apricots in warm water for 30 minutes, then drain.",
+      "Blend soaked apricots, almonds, honey, cinnamon, and lemon juice until smooth.",
+      "Spread the mixture on a parchment-lined baking sheet and let dry for 1-2 hours.",
+      "Cut into bars and store in an airtight container.",
+      "Enjoy as a healthy snack or dessert."
+    ],
+    "tags": [
+      "healthy",
+      "fruity",
+      "snack"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 130,
+      "protein": 4,
+      "carbs": 28,
+      "fat": 2
+    },
+    "rating": 4.7,
+    "ratingCount": 70,
+    "id": "recipe_11cd895aeec9",
+    "computedAllergens": [
+      "animal_product",
+      "tree_nut"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "tklapi-elarji",
+    "unsplashQuery": "Tklapi Elarji Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Khilburi",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 30,
+    "cookTime": 20,
+    "difficulty": 2,
+    "calories": 190,
+    "servings": 4,
+    "description": "A traditional Georgian dessert made from semolina, milk, and sugar, sometimes flavored with saffron or cardamom.",
+    "ingredients": [
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "semolina"
+      },
+      {
+        "amount": "500",
+        "unit": "ml",
+        "name": "milk"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "saffron"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "cardamom"
+      }
+    ],
+    "steps": [
+      "In a pot, heat the milk and sugar until simmering.",
+      "Slowly add semolina while stirring continuously to avoid lumps.",
+      "Add saffron and cardamom, and cook until it thickens.",
+      "Pour the mixture into a mold and let it cool.",
+      "Slice and serve with a sprinkle of cardamom on top."
+    ],
+    "tags": [
+      "creamy",
+      "semolina",
+      "saffron"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 190,
+      "protein": 6,
+      "carbs": 30,
+      "fat": 5
+    },
+    "rating": 4.5,
+    "ratingCount": 80,
+    "id": "recipe_ca186352c0e6",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "khilburi",
+    "unsplashQuery": "Khilburi Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Dabali",
+    "cuisine": "Georgian",
+    "moodCategory": "Adventurous",
+    "prepTime": 20,
+    "cookTime": 30,
+    "difficulty": 3,
+    "calories": 260,
+    "servings": 6,
+    "description": "A layered cake made with crushed nuts, chocolate, and a hint of coffee, offering a unique taste experience.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "grams",
+        "name": "crushed nuts"
+      },
+      {
+        "amount": "100",
+        "unit": "grams",
+        "name": "chocolate"
+      },
+      {
+        "amount": "50",
+        "unit": "grams",
+        "name": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "strong coffee"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "vanilla extract"
+      }
+    ],
+    "steps": [
+      "Melt the chocolate in a double boiler and set aside.",
+      "In a bowl, mix crushed nuts, sugar, and coffee until combined.",
+      "Layer the nut mixture and melted chocolate in a cake pan.",
+      "Chill in the refrigerator for at least 2 hours until set.",
+      "Slice and serve chilled or at room temperature."
+    ],
+    "tags": [
+      "layered",
+      "chocolate",
+      "nuts"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 260,
+      "protein": 7,
+      "carbs": 15,
+      "fat": 18
+    },
+    "rating": 4.9,
+    "ratingCount": 50,
+    "id": "recipe_178d57c6cf79",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "dabali",
+    "unsplashQuery": "Dabali Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Khabizgina",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 4,
+    "description": "A traditional Georgian dish made from fried potato dumplings seasoned with herbs and spices.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "potatoes"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "feta cheese"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "parsley"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "flour"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "oil"
+      }
+    ],
+    "steps": [
+      "Boil the potatoes until tender, then mash them.",
+      "Mix the mashed potatoes with crumbled feta cheese, chopped parsley, salt, and pepper.",
+      "Form the mixture into small patties and coat them lightly in flour.",
+      "Heat oil in a pan over medium heat and fry the patties until golden brown on both sides.",
+      "Serve hot, garnished with additional parsley."
+    ],
+    "tags": [
+      "comfort food",
+      "potato",
+      "fried"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 350,
+      "protein": 9,
+      "carbs": 40,
+      "fat": 18
+    },
+    "rating": 4.5,
+    "ratingCount": 150,
+    "id": "recipe_efcce506fecf",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "khabizgina",
+    "unsplashQuery": "Khabizgina Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ajapsandali with Spinach",
+    "cuisine": "Georgian",
+    "moodCategory": "Healthy",
+    "prepTime": 15,
+    "cookTime": 25,
+    "difficulty": 2,
+    "calories": 280,
+    "servings": 4,
+    "description": "A vegetarian dish featuring a medley of vegetables, spices, and fresh spinach, served warm.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "medium",
+        "name": "onion"
+      },
+      {
+        "amount": "2",
+        "unit": "medium",
+        "name": "tomatoes"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "name": "bell pepper"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "spinach"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "coriander"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "oil"
+      }
+    ],
+    "steps": [
+      "Chop the onion, tomatoes, and bell pepper.",
+      "In a skillet, heat oil over medium heat and saut\u00e9 the onion until translucent.",
+      "Add the bell pepper and cook for another 5 minutes.",
+      "Stir in the tomatoes, garlic, and coriander, cooking until the mixture thickens.",
+      "Fold in the spinach and cook until wilted. Serve warm."
+    ],
+    "tags": [
+      "vegetarian",
+      "spinach",
+      "healthy"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 280,
+      "protein": 5,
+      "carbs": 18,
+      "fat": 20
+    },
+    "rating": 4.3,
+    "ratingCount": 75,
+    "id": "recipe_8388dd661583",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "ajapsandali-with-spinach",
+    "unsplashQuery": "Ajapsandali with Spinach Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Pkhali with Carrots",
+    "cuisine": "Georgian",
+    "moodCategory": "Adventurous",
+    "prepTime": 20,
+    "cookTime": 5,
+    "difficulty": 1,
+    "calories": 150,
+    "servings": 6,
+    "description": "A vibrant dish made from finely chopped carrots mixed with various herbs and walnuts.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "carrots"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "walnuts"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "cilantro"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "vinegar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Boil the carrots until tender, then let them cool and chop finely.",
+      "Blend the walnuts, garlic, and cilantro together until they form a paste.",
+      "Mix the chopped carrots with the walnut paste, vinegar, and salt.",
+      "Shape the mixture into small balls or serve as a spread.",
+      "Chill before serving to enhance flavors."
+    ],
+    "tags": [
+      "vegan",
+      "healthy",
+      "nut-based"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 150,
+      "protein": 6,
+      "carbs": 15,
+      "fat": 10
+    },
+    "rating": 4.4,
+    "ratingCount": 100,
+    "id": "recipe_68921ef4e602",
+    "computedAllergens": [
+      "tree_nut"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "pkhali-with-carrots",
+    "unsplashQuery": "Pkhali with Carrots Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Puri with Cheese",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 30,
+    "cookTime": 20,
+    "difficulty": 2,
+    "calories": 400,
+    "servings": 4,
+    "description": "A soft, cheesy bread that brings a warm, fulfilling taste characteristic of Georgian cuisine.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "flour"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "water"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "feta cheese"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "yeast"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "sugar"
+      }
+    ],
+    "steps": [
+      "Mix the flour, yeast, sugar, and salt in a bowl.",
+      "Gradually add water and knead until a smooth dough forms.",
+      "Let the dough rise in a warm place for about 1 hour.",
+      "Divide the dough into small balls, flatten each, and fill with crumbled feta.",
+      "Shape the dough into rounds and bake in a preheated oven until golden."
+    ],
+    "tags": [
+      "bread",
+      "cheese",
+      "freshly-baked"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 400,
+      "protein": 12,
+      "carbs": 60,
+      "fat": 10
+    },
+    "rating": 4.6,
+    "ratingCount": 90,
+    "id": "recipe_53cb1f20b1f6",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "puri-with-cheese",
+    "unsplashQuery": "Puri with Cheese Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Satsivi with Fish",
+    "cuisine": "Georgian",
+    "moodCategory": "Adventurous",
+    "prepTime": 15,
+    "cookTime": 40,
+    "difficulty": 3,
+    "calories": 500,
+    "servings": 4,
+    "description": "A unique twist on the classic Satsivi, featuring fish marinated in a walnut sauce.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "white fish fillets"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "walnuts"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "name": "onion"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "garlic"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "coriander"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "vinegar"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      }
+    ],
+    "steps": [
+      "Season the fish with salt and marinate with vinegar for 30 minutes.",
+      "Blend walnuts, onion, garlic, and coriander to create a paste.",
+      "Heat olive oil in a pan and cook the fish until golden.",
+      "Pour the walnut mixture over the fish and simmer for 10 minutes.",
+      "Serve chilled, garnished with fresh herbs."
+    ],
+    "tags": [
+      "fish",
+      "walnuts",
+      "marinated"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 500,
+      "protein": 35,
+      "carbs": 10,
+      "fat": 30
+    },
+    "rating": 4.7,
+    "ratingCount": 80,
+    "id": "recipe_24b7b9558431",
+    "computedAllergens": [
+      "animal_product",
+      "fish",
+      "meat",
+      "tree_nut"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "satsivi-with-fish",
+    "unsplashQuery": "Satsivi with Fish Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Chakapuli with Spinach",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 10,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 300,
+    "servings": 4,
+    "description": "A fresh version of Chakapuli made with tender lamb, tarragon, and spinach.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "lamb shoulder"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "spinach"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "tarragon"
+      },
+      {
+        "amount": "2",
+        "unit": "medium",
+        "name": "onion"
+      },
+      {
+        "amount": "200",
+        "unit": "ml",
+        "name": "white wine"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Cut lamb into small cubes and brown in a pot.",
+      "Add chopped onion and cook until soft.",
+      "Pour in white wine and simmer until reduced.",
+      "Add tarragon and spinach, cooking until wilted.",
+      "Serve hot with fresh bread."
+    ],
+    "tags": [
+      "meat",
+      "herbs",
+      "lamb"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 300,
+      "protein": 25,
+      "carbs": 7,
+      "fat": 15
+    },
+    "rating": 4.5,
+    "ratingCount": 60,
+    "id": "recipe_d68258783547",
+    "computedAllergens": [
+      "alcohol",
+      "animal_product",
+      "meat",
+      "sulfite"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "chakapuli-with-spinach",
+    "unsplashQuery": "Chakapuli with Spinach Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ajika with Peppers",
+    "cuisine": "Georgian",
+    "moodCategory": "Adventurous",
+    "prepTime": 15,
+    "cookTime": 10,
+    "difficulty": 1,
+    "calories": 200,
+    "servings": 6,
+    "description": "A spicy dip made from a blend of peppers and herbs, perfect for savory snacks.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "red peppers"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "hot peppers"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "vinegar"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "oil"
+      }
+    ],
+    "steps": [
+      "Roast the peppers until charred, then peel and chop.",
+      "Blend the roasted peppers, garlic, salt, and vinegar until smooth.",
+      "Heat oil in a skillet and saut\u00e9 the mixture for 10 minutes.",
+      "Allow to cool before serving as a dip.",
+      "Pair with bread or savory pastries."
+    ],
+    "tags": [
+      "spicy",
+      "dip",
+      "vegetarian"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 200,
+      "protein": 4,
+      "carbs": 10,
+      "fat": 18
+    },
+    "rating": 4.2,
+    "ratingCount": 110,
+    "id": "recipe_e323870232f3",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "ajika-with-peppers",
+    "unsplashQuery": "Ajika with Peppers Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Kachapuri with Mushrooms",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 25,
+    "cookTime": 15,
+    "difficulty": 3,
+    "calories": 450,
+    "servings": 4,
+    "description": "A cheesy, stuffed pastry filled with mushrooms and herbs, offering a delightful taste.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "mushrooms"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "cheese"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "dough"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "name": "onion"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "butter"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Saut\u00e9 chopped onions and mushrooms in butter until soft.",
+      "Mix in cheese and salt, allowing it to melt slightly.",
+      "Roll out the dough and place the mushroom mixture in the center.",
+      "Fold the dough over the filling and seal the edges.",
+      "Bake at 180\u00b0C until golden brown and serve hot."
+    ],
+    "tags": [
+      "cheesy",
+      "pastry",
+      "mushroom"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 450,
+      "protein": 15,
+      "carbs": 50,
+      "fat": 20
+    },
+    "rating": 4.8,
+    "ratingCount": 120,
+    "id": "recipe_e48d63b4731e",
+    "computedAllergens": [
+      "animal_product",
+      "dairy"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "kachapuri-with-mushrooms",
+    "unsplashQuery": "Kachapuri with Mushrooms Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Tklapi Juice",
+    "cuisine": "Georgian",
+    "moodCategory": "Healthy",
+    "prepTime": 30,
+    "cookTime": 0,
+    "difficulty": 2,
+    "calories": 60,
+    "servings": 4,
+    "description": "A refreshing juice made from pureed fruit leather, often enjoyed in summer for its natural sweetness.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "Tklapi (fruit leather)"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "water"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "honey"
+      }
+    ],
+    "steps": [
+      "Soak the Tklapi in warm water for 15 minutes until softened.",
+      "Blend the softened Tklapi with water and honey until smooth.",
+      "Strain the mixture to remove any solids.",
+      "Serve chilled over ice."
+    ],
+    "tags": [
+      "healthy",
+      "refreshing",
+      "fruit"
+    ],
+    "mealType": "drink",
+    "nutrition": {
+      "calories": 60,
+      "protein": 1,
+      "carbs": 14,
+      "fat": 0
+    },
+    "rating": 4.6,
+    "ratingCount": 200,
+    "id": "recipe_d94f9de99a2e",
+    "computedAllergens": [
+      "animal_product"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 3,
+      "resolved": 3,
+      "unresolved": []
+    },
+    "imageName": "tklapi-juice",
+    "unsplashQuery": "Tklapi Juice Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Kakhetian Lemonade",
+    "cuisine": "Georgian",
+    "moodCategory": "Quick",
+    "prepTime": 10,
+    "cookTime": 0,
+    "difficulty": 1,
+    "calories": 50,
+    "servings": 2,
+    "description": "A refreshing lemonade made with locally grown lemons from Kakheti, perfect for hot summer days.",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "lemons"
+      },
+      {
+        "amount": "500",
+        "unit": "ml",
+        "name": "sparkling water"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "name": "sugar"
+      },
+      {
+        "amount": "5",
+        "unit": "leaves",
+        "name": "fresh mint"
+      }
+    ],
+    "steps": [
+      "Juice the lemons into a pitcher, discarding the seeds.",
+      "Add sugar and stir until dissolved.",
+      "Pour in the sparkling water and mix gently.",
+      "Serve over ice with mint leaves for garnish."
+    ],
+    "tags": [
+      "refreshing",
+      "lemonade",
+      "quick"
+    ],
+    "mealType": "drink",
+    "nutrition": {
+      "calories": 50,
+      "protein": 0,
+      "carbs": 13,
+      "fat": 0
+    },
+    "rating": 4.7,
+    "ratingCount": 300,
+    "id": "recipe_232a6c24ac37",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 4,
+      "resolved": 4,
+      "unresolved": []
+    },
+    "imageName": "kakhetian-lemonade",
+    "unsplashQuery": "Kakhetian Lemonade Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Fruit Kompot",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 80,
+    "servings": 6,
+    "description": "A sweet, fruity beverage made by boiling assorted fruits, perfect for serving chilled or warm.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "apples"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "pears"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "plums"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "water"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "sugar"
+      }
+    ],
+    "steps": [
+      "Chop the fruits into small pieces and place in a large pot.",
+      "Add water and sugar to the pot and bring to a boil.",
+      "Reduce heat and simmer for 30 minutes.",
+      "Strain the liquid into a pitcher and refrigerate until chilled."
+    ],
+    "tags": [
+      "beverage",
+      "fruity",
+      "traditional"
+    ],
+    "mealType": "drink",
+    "nutrition": {
+      "calories": 80,
+      "protein": 0,
+      "carbs": 21,
+      "fat": 0
+    },
+    "rating": 4.4,
+    "ratingCount": 250,
+    "id": "recipe_df3fd19b5f9a",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "fruit-kompot",
+    "unsplashQuery": "Fruit Kompot Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Elderflower Infusion",
+    "cuisine": "Georgian",
+    "moodCategory": "Healthy",
+    "prepTime": 15,
+    "cookTime": 5,
+    "difficulty": 2,
+    "calories": 30,
+    "servings": 4,
+    "description": "A delicate infusion made from elderflowers, celebrated for its light, floral notes and refreshing taste.",
+    "ingredients": [
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "fresh elderflowers"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "water"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "honey"
+      }
+    ],
+    "steps": [
+      "Boil water in a pot and add the elderflowers.",
+      "Simmer for 5 minutes, then remove from heat.",
+      "Stir in honey and let steep for 10 minutes.",
+      "Strain into a pitcher and refrigerate until chilled."
+    ],
+    "tags": [
+      "herbal",
+      "refreshing",
+      "natural"
+    ],
+    "mealType": "drink",
+    "nutrition": {
+      "calories": 30,
+      "protein": 0,
+      "carbs": 8,
+      "fat": 0
+    },
+    "rating": 4.5,
+    "ratingCount": 100,
+    "id": "recipe_29c24a9ef8b4",
+    "computedAllergens": [
+      "animal_product"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 3,
+      "resolved": 3,
+      "unresolved": []
+    },
+    "imageName": "elderflower-infusion",
+    "unsplashQuery": "Elderflower Infusion Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ajika with Sun-dried Tomatoes",
+    "cuisine": "Georgian",
+    "moodCategory": "Adventurous",
+    "prepTime": 15,
+    "cookTime": 0,
+    "difficulty": 2,
+    "calories": 120,
+    "servings": 4,
+    "description": "Ajika with sun-dried tomatoes is a flavorful condiment that enhances any dish with its robust taste.",
+    "ingredients": [
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "sun-dried tomatoes"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "red chili flakes"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "coriander seeds"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "fenugreek seeds"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "vinegar"
+      }
+    ],
+    "steps": [
+      "Soak the sun-dried tomatoes in warm water for 10 minutes, then drain.",
+      "In a mortar and pestle, crush garlic, chili flakes, coriander seeds, fenugreek seeds, and salt into a paste.",
+      "Add the soaked tomatoes to the paste and mix well.",
+      "Drizzle in olive oil and vinegar, and stir until combined.",
+      "Store in an airtight container in the fridge for up to a week."
+    ],
+    "tags": [
+      "condiment",
+      "spicy",
+      "sauce"
+    ],
+    "mealType": "snack",
+    "nutrition": {
+      "calories": 120,
+      "protein": 2,
+      "carbs": 8,
+      "fat": 10
+    },
+    "rating": 4.5,
+    "ratingCount": 150,
+    "id": "recipe_936daf53ad02",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "ajika-with-sun-dried-tomatoes",
+    "unsplashQuery": "Ajika with Sun-dried Tomatoes Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Cheese Khachapuri Rolls",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 25,
+    "difficulty": 2,
+    "calories": 300,
+    "servings": 4,
+    "description": "These rolled pastries filled with cheese are a delightful variation of traditional khachapuri, perfect for a snack.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "7",
+        "unit": "g",
+        "name": "dry yeast"
+      },
+      {
+        "amount": "150",
+        "unit": "ml",
+        "name": "warm water"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "feta cheese"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "mozzarella cheese"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "sour cream"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "butter"
+      }
+    ],
+    "steps": [
+      "In a bowl, mix warm water, yeast, and a pinch of sugar; let it sit for 10 minutes until frothy.",
+      "In a large mixing bowl, combine flour and salt. Pour in yeast mixture and knead until smooth.",
+      "Let the dough rise in a warm place for 1 hour or until doubled in size.",
+      "Combine feta, mozzarella, and sour cream in a bowl to make the filling.",
+      "Roll out the dough into thin rectangles, fill with cheese mixture, and roll tightly. Bake at 180\u00b0C for 25 minutes until golden."
+    ],
+    "tags": [
+      "baked",
+      "cheesy",
+      "snack"
+    ],
+    "mealType": "snack",
+    "nutrition": {
+      "calories": 300,
+      "protein": 12,
+      "carbs": 35,
+      "fat": 13
+    },
+    "rating": 4.6,
+    "ratingCount": 250,
+    "id": "recipe_706932dcbb02",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "cheese-khachapuri-rolls",
+    "unsplashQuery": "Cheese Khachapuri Rolls Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Kachapuri with Potatoes and Dill",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 30,
+    "cookTime": 20,
+    "difficulty": 2,
+    "calories": 400,
+    "servings": 4,
+    "description": "A savory pastry filled with mashed potatoes and fresh dill, combining the comfort of kachapuri with a unique twist.",
+    "ingredients": [
+      {
+        "amount": "350",
+        "unit": "g",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "mashed potatoes"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "fresh dill, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "egg",
+        "name": "for egg wash"
+      },
+      {
+        "amount": "150",
+        "unit": "ml",
+        "name": "warm water"
+      },
+      {
+        "amount": "7",
+        "unit": "g",
+        "name": "dry yeast"
+      }
+    ],
+    "steps": [
+      "Mix warm water and yeast; let sit for 10 minutes.",
+      "In a bowl, combine flour and salt, then add yeast mixture and knead to form a soft dough.",
+      "Allow dough to rise for 1 hour in a warm place.",
+      "Mix mashed potatoes with dill and season with salt.",
+      "Roll out the dough, place the potato filling in the center, fold the edges, and bake at 190\u00b0C for 20 minutes until golden."
+    ],
+    "tags": [
+      "savory",
+      "comfort food",
+      "pastry"
+    ],
+    "mealType": "snack",
+    "nutrition": {
+      "calories": 400,
+      "protein": 10,
+      "carbs": 45,
+      "fat": 18
+    },
+    "rating": 4.4,
+    "ratingCount": 300,
+    "id": "recipe_3295689ad6bd",
+    "computedAllergens": [
+      "animal_product",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "kachapuri-with-potatoes-and-dill",
+    "unsplashQuery": "Kachapuri with Potatoes and Dill Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Kachapuri with Spinach and Cheese",
+    "cuisine": "Georgian",
+    "moodCategory": "Healthy",
+    "prepTime": 25,
+    "cookTime": 20,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 4,
+    "description": "A healthier alternative to traditional khachapuri, filled with nutritious spinach and rich cheese.",
+    "ingredients": [
+      {
+        "amount": "250",
+        "unit": "g",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "spinach, chopped"
+      },
+      {
+        "amount": "150",
+        "unit": "g",
+        "name": "feta cheese"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "kashkaval cheese"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "7",
+        "unit": "g",
+        "name": "dry yeast"
+      },
+      {
+        "amount": "150",
+        "unit": "ml",
+        "name": "warm water"
+      }
+    ],
+    "steps": [
+      "Combine warm water and yeast; let sit for 10 minutes.",
+      "In a bowl, mix flour and salt, then add yeast mixture and knead until smooth.",
+      "Allow dough to rise in a warm location for 1 hour.",
+      "In another bowl, combine chopped spinach and cheeses.",
+      "Roll out the dough, fill with the spinach mixture, fold over and bake at 200\u00b0C for 20 minutes until golden."
+    ],
+    "tags": [
+      "healthy",
+      "vegetarian",
+      "snack"
+    ],
+    "mealType": "snack",
+    "nutrition": {
+      "calories": 350,
+      "protein": 15,
+      "carbs": 30,
+      "fat": 20
+    },
+    "rating": 4.7,
+    "ratingCount": 120,
+    "id": "recipe_e2c5bbde3b91",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "kachapuri-with-spinach-and-cheese",
+    "unsplashQuery": "Kachapuri with Spinach and Cheese Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Koktebel Platter",
+    "cuisine": "Georgian",
+    "moodCategory": "Adventure",
+    "prepTime": 15,
+    "cookTime": 15,
+    "difficulty": 1,
+    "calories": 250,
+    "servings": 4,
+    "description": "A vibrant platter of local cheeses, cured meats, and seasonal vegetables, representing a variety of Georgian flavors.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "suluguni cheese"
+      },
+      {
+        "amount": "150",
+        "unit": "g",
+        "name": "smoked ham"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "pickled cucumbers"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "olives"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "fresh herbs (parsley, dill)"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      }
+    ],
+    "steps": [
+      "Arrange suluguni cheese, smoked ham, pickled cucumbers, and olives on a serving platter.",
+      "Drizzle with olive oil and sprinkle with fresh herbs, salt, and black pepper.",
+      "Let the platter rest for 5 minutes to allow flavors to meld.",
+      "Serve with crusty bread for an added texture.",
+      "Enjoy as a savory snack or appetizer!"
+    ],
+    "tags": [
+      "platter",
+      "fresh",
+      "snack"
+    ],
+    "mealType": "snack",
+    "nutrition": {
+      "calories": 250,
+      "protein": 13,
+      "carbs": 10,
+      "fat": 18
+    },
+    "rating": 4.8,
+    "ratingCount": 80,
+    "id": "recipe_4ac9d51fb19e",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "meat",
+      "pork"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "koktebel-platter",
+    "unsplashQuery": "Koktebel Platter Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ajika with Walnuts",
+    "cuisine": "Georgian",
+    "moodCategory": "Adventurous",
+    "prepTime": 15,
+    "cookTime": 0,
+    "difficulty": 1,
+    "calories": 120,
+    "servings": 4,
+    "description": "Ajika with walnuts is a spicy and flavorful condiment made with fresh herbs and nuts, perfect for enhancing any dish.",
+    "ingredients": [
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "walnuts"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "coriander"
+      },
+      {
+        "amount": "2",
+        "unit": "pieces",
+        "name": "garlic cloves"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "red chili pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "olive oil"
+      }
+    ],
+    "steps": [
+      "Toast the walnuts in a skillet over medium heat until fragrant.",
+      "In a food processor, combine the toasted walnuts, coriander, garlic, chili pepper, and salt.",
+      "Pulse until finely chopped but not pureed.",
+      "Add olive oil and pulse again until mixed well.",
+      "Serve immediately or store in an airtight container in the fridge."
+    ],
+    "tags": [
+      "condiment",
+      "spicy",
+      "vegetarian"
+    ],
+    "mealType": "side",
+    "nutrition": {
+      "calories": 120,
+      "protein": 3,
+      "carbs": 5,
+      "fat": 11
+    },
+    "rating": 4.5,
+    "ratingCount": 150,
+    "id": "recipe_fc381f75ca7e",
+    "computedAllergens": [
+      "tree_nut"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "ajika-with-walnuts",
+    "unsplashQuery": "Ajika with Walnuts Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Kuta with Cheese",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 30,
+    "cookTime": 25,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 6,
+    "description": "Kuta is a traditional Georgian cheese-filled pastry, crispy on the outside and soft on the inside, usually enjoyed as a snack or appetizer.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "feta cheese"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "suluguni cheese"
+      },
+      {
+        "amount": "150",
+        "unit": "ml",
+        "name": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "piece",
+        "name": "egg"
+      }
+    ],
+    "steps": [
+      "In a bowl, mix flour and salt, then gradually add water and olive oil to form a dough.",
+      "Knead for about 5 minutes until smooth, then let it rest for 15 minutes.",
+      "In another bowl, crumble the feta and suluguni cheese, mixing them together.",
+      "Divide the dough into small balls, flatten each ball, and place a spoonful of cheese filling in the center.",
+      "Seal the edges and gently flatten them to form a patty.",
+      "Cook in a preheated skillet over medium heat for about 5-7 minutes per side until golden brown."
+    ],
+    "tags": [
+      "pastry",
+      "snack",
+      "cheesy"
+    ],
+    "mealType": "side",
+    "nutrition": {
+      "calories": 350,
+      "protein": 15,
+      "carbs": 40,
+      "fat": 15
+    },
+    "rating": 4.3,
+    "ratingCount": 80,
+    "id": "recipe_3eba4e677ece",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "kuta-with-cheese",
+    "unsplashQuery": "Kuta with Cheese Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Chickpea Salad with Tkemali",
+    "cuisine": "Georgian",
+    "moodCategory": "Healthy",
+    "prepTime": 10,
+    "cookTime": 0,
+    "difficulty": 1,
+    "calories": 180,
+    "servings": 4,
+    "description": "This refreshing salad combines protein-rich chickpeas with the tangy flavor of tkemali, a Georgian sour plum sauce.",
+    "ingredients": [
+      {
+        "amount": "400",
+        "unit": "g",
+        "name": "canned chickpeas"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "tkemali sauce"
+      },
+      {
+        "amount": "1",
+        "unit": "piece",
+        "name": "cucumber"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "parsley"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      }
+    ],
+    "steps": [
+      "Rinse and drain the canned chickpeas.",
+      "Chop the cucumber and parsley finely.",
+      "In a large bowl, combine chickpeas, cucumber, and parsley.",
+      "In a separate bowl, mix tkemali, olive oil, salt, and pepper.",
+      "Pour the dressing over the salad and toss to combine."
+    ],
+    "tags": [
+      "salad",
+      "vegan",
+      "light"
+    ],
+    "mealType": "side",
+    "nutrition": {
+      "calories": 180,
+      "protein": 8,
+      "carbs": 30,
+      "fat": 7
+    },
+    "rating": 4.6,
+    "ratingCount": 120,
+    "id": "recipe_1244ffe9fef2",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "chickpea-salad-with-tkemali",
+    "unsplashQuery": "Chickpea Salad with Tkemali Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Grilled Eggplant with Garlic",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 10,
+    "difficulty": 2,
+    "calories": 200,
+    "servings": 4,
+    "description": "Grilled eggplants are drizzled with a garlic sauce, making for a delicious and healthy side dish that pairs well with many meals.",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "pieces",
+        "name": "eggplants"
+      },
+      {
+        "amount": "4",
+        "unit": "pieces",
+        "name": "garlic cloves"
+      },
+      {
+        "amount": "4",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "vinegar"
+      }
+    ],
+    "steps": [
+      "Slice the eggplants into rounds and sprinkle with salt. Let them sit for 10 minutes to draw out moisture.",
+      "Rinse the eggplant slices and pat them dry.",
+      "In a small bowl, crush the garlic and mix it with olive oil, vinegar, salt, and pepper.",
+      "Heat a grill pan over medium-high heat and grill the eggplant slices for about 5 minutes per side until tender.",
+      "Remove from the grill and drizzle with the garlic mixture before serving."
+    ],
+    "tags": [
+      "grilled",
+      "vegetarian",
+      "appetizer"
+    ],
+    "mealType": "side",
+    "nutrition": {
+      "calories": 200,
+      "protein": 3,
+      "carbs": 10,
+      "fat": 18
+    },
+    "rating": 4.4,
+    "ratingCount": 90,
+    "id": "recipe_8c3a6064e989",
+    "computedAllergens": [
+      "animal_product",
+      "egg"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "grilled-eggplant-with-garlic",
+    "unsplashQuery": "Grilled Eggplant with Garlic Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ketsili with Mushrooms",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 250,
+    "servings": 4,
+    "description": "Ketsili is a hearty Georgian dish made with a mixture of rice and mushrooms, often enjoyed as a filling side dish.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "rice"
+      },
+      {
+        "amount": "250",
+        "unit": "g",
+        "name": "mushrooms"
+      },
+      {
+        "amount": "1",
+        "unit": "piece",
+        "name": "onion"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "butter"
+      },
+      {
+        "amount": "500",
+        "unit": "ml",
+        "name": "vegetable broth"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      }
+    ],
+    "steps": [
+      "In a pot, melt the butter over medium heat and saut\u00e9 chopped onion until translucent.",
+      "Add chopped mushrooms and cook until they are softened.",
+      "Stir in the rice and toast it for 2-3 minutes.",
+      "Pour in the vegetable broth, salt, and pepper; bring to a boil.",
+      "Reduce heat, cover, and simmer for about 20 minutes until rice is cooked and liquid is absorbed."
+    ],
+    "tags": [
+      "rice",
+      "mushroom",
+      "comfort food"
+    ],
+    "mealType": "side",
+    "nutrition": {
+      "calories": 250,
+      "protein": 6,
+      "carbs": 34,
+      "fat": 10
+    },
+    "rating": 4.2,
+    "ratingCount": 70,
+    "id": "recipe_f4e51e12b432",
+    "computedAllergens": [
+      "animal_product",
+      "dairy"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "ketsili-with-mushrooms",
+    "unsplashQuery": "Ketsili with Mushrooms Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Badri with Eggs",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 10,
+    "cookTime": 15,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 2,
+    "description": "A delightful brunch dish featuring saut\u00e9ed badrijani (fried eggplant) topped with baked eggs and herbs.",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "eggplant"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "feta cheese"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh parsley"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "black pepper"
+      }
+    ],
+    "steps": [
+      "Slice the eggplant into thin strips and sprinkle salt on them. Let them sit for 10 minutes.",
+      "Rinse and pat the eggplant dry. Heat olive oil in a skillet over medium heat and saut\u00e9 the eggplant until golden brown.",
+      "Add minced garlic to the skillet and cook for another minute.",
+      "Preheat the oven to 180\u00b0C (350\u00b0F). Transfer the saut\u00e9ed eggplant to a baking dish.",
+      "Crack the eggs on top of the eggplant and crumble feta cheese over it.",
+      "Bake in the preheated oven for 10-12 minutes, or until the eggs are set.",
+      "Garnish with chopped parsley, season with salt and pepper, then serve warm."
+    ],
+    "tags": [
+      "Vegetarian",
+      "Egg-based",
+      "Savory"
+    ],
+    "mealType": "brunch",
+    "nutrition": {
+      "calories": 350,
+      "protein": 15,
+      "carbs": 20,
+      "fat": 24
+    },
+    "rating": 4.5,
+    "ratingCount": 120,
+    "id": "recipe_8874fca625dc",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg"
+    ],
+    "dietaryTags": [
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "badri-with-eggs",
+    "unsplashQuery": "Badri with Eggs Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Kurduli with Spinach",
+    "cuisine": "Georgian",
+    "moodCategory": "Healthy",
+    "prepTime": 15,
+    "cookTime": 25,
+    "difficulty": 2,
+    "calories": 280,
+    "servings": 3,
+    "description": "A healthy and delicious dish featuring steamed Kurdish dumplings stuffed with spinach and herbs.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "flour"
+      },
+      {
+        "amount": "150",
+        "unit": "g",
+        "name": "spinach"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "name": "onion"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "butter"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "black pepper"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "sour cream"
+      }
+    ],
+    "steps": [
+      "In a bowl, mix flour, water, and a pinch of salt to form a dough. Knead for 10 minutes and let it rest.",
+      "Saut\u00e9 chopped onion in butter until translucent. Add washed and chopped spinach, cooking until wilted.",
+      "Roll out the dough and cut it into small circles. Place a spoonful of the spinach mixture in the center.",
+      "Fold the dough over the filling and seal the edges to form dumplings.",
+      "Steam the dumplings for about 15 minutes until cooked through.",
+      "Serve with a side of sour cream for dipping."
+    ],
+    "tags": [
+      "Dumplings",
+      "Vegetarian",
+      "Healthy"
+    ],
+    "mealType": "brunch",
+    "nutrition": {
+      "calories": 280,
+      "protein": 10,
+      "carbs": 40,
+      "fat": 8
+    },
+    "rating": 4.3,
+    "ratingCount": 90,
+    "id": "recipe_9757a92c66c1",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "kurduli-with-spinach",
+    "unsplashQuery": "Kurduli with Spinach Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Chikhirtma",
+    "cuisine": "Georgian",
+    "moodCategory": "Comforting",
+    "prepTime": 10,
+    "cookTime": 20,
+    "difficulty": 2,
+    "calories": 400,
+    "servings": 4,
+    "description": "A traditional Georgian egg soup made with chicken, herbs and a touch of lemon.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "chicken breast"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "name": "onion"
+      },
+      {
+        "amount": "4",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh dill"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh cilantro"
+      },
+      {
+        "amount": "1",
+        "unit": "lemon",
+        "name": "juice"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "black pepper"
+      }
+    ],
+    "steps": [
+      "In a pot, boil chicken breast in water with chopped onion until cooked. Remove chicken and shred it.",
+      "In the same pot, strain the broth and return it to low heat.",
+      "Beat eggs in a bowl and temper with a bit of broth before slowly adding to the pot.",
+      "Add shredded chicken back into the pot, stirring gently.",
+      "Squeeze lemon juice and add chopped dill and cilantro, seasoning with salt and pepper.",
+      "Simmer for a few minutes and serve hot."
+    ],
+    "tags": [
+      "Soup",
+      "Comforting",
+      "Chicken-based"
+    ],
+    "mealType": "brunch",
+    "nutrition": {
+      "calories": 400,
+      "protein": 30,
+      "carbs": 5,
+      "fat": 25
+    },
+    "rating": 4.6,
+    "ratingCount": 80,
+    "id": "recipe_28ed64299a75",
+    "computedAllergens": [
+      "animal_product",
+      "egg",
+      "meat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "gluten-free",
+      "halal",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 9,
+      "resolved": 9,
+      "unresolved": []
+    },
+    "imageName": "chikhirtma",
+    "unsplashQuery": "Chikhirtma Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Lobiani Qababi",
+    "cuisine": "Georgian",
+    "moodCategory": "Adventurous",
+    "prepTime": 20,
+    "cookTime": 30,
+    "difficulty": 3,
+    "calories": 460,
+    "servings": 2,
+    "description": "Savory stuffed pancakes with a spiced bean filling, a perfect brunch treat to impress.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "red beans"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "flour"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "name": "onion"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "cumin"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "vegetable oil"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "water"
+      }
+    ],
+    "steps": [
+      "Soak beans overnight, then boil until tender. Mash and mix with saut\u00e9ed onions and cumin.",
+      "In a bowl, mix flour with water to form a batter, season with salt.",
+      "Heat a non-stick pan and pour a ladle of batter to form a pancake.",
+      "Spoon a portion of bean mixture onto the pancake, fold it over, and cook until golden.",
+      "Repeat with the remaining batter and filling.",
+      "Serve warm with a drizzle of oil or yogurt."
+    ],
+    "tags": [
+      "Pancakes",
+      "Stuffed",
+      "Savory"
+    ],
+    "mealType": "brunch",
+    "nutrition": {
+      "calories": 460,
+      "protein": 22,
+      "carbs": 65,
+      "fat": 10
+    },
+    "rating": 4.4,
+    "ratingCount": 75,
+    "id": "recipe_1d366b2e0b49",
+    "computedAllergens": [
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "lobiani-qababi",
+    "unsplashQuery": "Lobiani Qababi Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Krebs with Cheese",
+    "cuisine": "Georgian",
+    "moodCategory": "Quick",
+    "prepTime": 5,
+    "cookTime": 10,
+    "difficulty": 1,
+    "calories": 250,
+    "servings": 4,
+    "description": "Quick and easy fried cheese pastries that are crispy on the outside and soft on the inside.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "puff pastry"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "feta cheese"
+      },
+      {
+        "amount": "1",
+        "unit": "egg",
+        "name": "beaten"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "sesame seeds"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "black pepper"
+      },
+      {
+        "amount": "500",
+        "unit": "ml",
+        "name": "oil for frying"
+      }
+    ],
+    "steps": [
+      "Roll out puff pastry on a floured surface and cut into squares.",
+      "In a bowl, mix crumbled feta cheese with salt and pepper.",
+      "Place a spoonful of cheese mixture in the center of each square, fold over and seal the edges.",
+      "Heat oil in a deep pan over medium-high heat.",
+      "Fry each pastry until golden brown on both sides.",
+      "Remove and sprinkle with sesame seeds before serving."
+    ],
+    "tags": [
+      "Quick",
+      "Pastry",
+      "Cheese"
+    ],
+    "mealType": "brunch",
+    "nutrition": {
+      "calories": 250,
+      "protein": 8,
+      "carbs": 20,
+      "fat": 18
+    },
+    "rating": 4.7,
+    "ratingCount": 130,
+    "id": "recipe_a4257e8c7dd8",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "sesame"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "krebs-with-cheese",
+    "unsplashQuery": "Krebs with Cheese Georgian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
   }
 ]
