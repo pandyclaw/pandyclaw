@@ -8,13 +8,59 @@ struct CookingModeView: View {
 
     @State private var currentStep = 0
     @State private var showSoundPicker = false
-    @State private var timerSeconds: Int = 0
-    @State private var timerRunning = false
-    @State private var timerSet = false
-    @State private var timer: Timer?
+    /// Multiple concurrent timers — user can start dough rising and move to next step
+    @State private var activeTimers: [StepTimer] = []
+    @State private var timerTick: Timer?
 
+    struct StepTimer: Identifiable {
+        let id = UUID()
+        let stepNumber: Int
+        let label: String
+        var remaining: Int  // seconds
+        var isRunning: Bool = true
+    }
+
+    /// Parse time from step text (e.g., "cook for 8-10 minutes" → 540 seconds).
+    /// Falls back to evenly divided cook time if no time found.
     private var defaultStepSeconds: Int {
-        max(60, (recipe.cookTime * 60) / max(1, recipe.steps.count))
+        let step = currentStep < recipe.steps.count ? recipe.steps[currentStep] : ""
+        if let parsed = parseTimeFromStep(step) {
+            return parsed
+        }
+        return max(60, (recipe.cookTime * 60) / max(1, recipe.steps.count))
+    }
+
+    /// Extract time in seconds from step text.
+    /// Handles: "3 minutes", "8-10 minutes", "1 hour", "30 seconds",
+    /// "about 5 min", "for 20 mins", "45 min to 1 hour"
+    private func parseTimeFromStep(_ text: String) -> Int? {
+        let lower = text.lowercased()
+
+        // Match patterns like "N minutes", "N-M minutes", "N min"
+        let patterns: [(String, Int)] = [
+            (#"(\d+)\s*-\s*(\d+)\s*min"#, 60),      // "8-10 minutes" → avg
+            (#"(\d+)\s*min"#, 60),                     // "5 min" or "5 minutes"
+            (#"(\d+)\s*hour"#, 3600),                  // "1 hour"
+            (#"(\d+)\s*second"#, 1),                   // "30 seconds"
+        ]
+
+        for (pattern, multiplier) in patterns {
+            if let regex = try? NSRegularExpression(pattern: pattern),
+               let match = regex.firstMatch(in: lower, range: NSRange(lower.startIndex..., in: lower)) {
+                if match.numberOfRanges >= 3, multiplier == 60 {
+                    // Range pattern (8-10 minutes) — use the higher number
+                    if let r2 = Range(match.range(at: 2), in: lower),
+                       let num = Int(lower[r2]) {
+                        return num * multiplier
+                    }
+                }
+                if let r1 = Range(match.range(at: 1), in: lower),
+                   let num = Int(lower[r1]) {
+                    return num * multiplier
+                }
+            }
+        }
+        return nil
     }
 
     private var isLastStep: Bool {
@@ -112,54 +158,63 @@ struct CookingModeView: View {
                             removal: .move(edge: .leading).combined(with: .opacity)
                         ))
 
-                    // Timer
+                    // Timer for current step
                     VStack(spacing: 12) {
-                        if !timerSet {
-                            Button {
-                                setStepTimer()
-                            } label: {
-                                Text("Set Timer")
-                                    .font(.subheadline)
-                                    .fontWeight(.bold)
-                                    .foregroundStyle(.white)
-                                    .padding(.horizontal, 18)
-                                    .padding(.vertical, 10)
-                                    .background(Capsule().fill(recipe.moodCategory.color.opacity(0.4)))
-                            }
-                        } else {
-                        Text(timerFormatted)
-                            .font(.system(size: 48, weight: .light, design: .monospaced))
-                            .foregroundStyle(.white.opacity(0.7))
+                        let stepTime = defaultStepSeconds
+                        let hasTimer = activeTimers.contains { $0.stepNumber == currentStep + 1 }
 
-                        HStack(spacing: 20) {
+                        if !hasTimer && stepTime > 0 {
                             Button {
-                                toggleTimer()
+                                startTimer(step: currentStep + 1, seconds: stepTime,
+                                           label: "Step \(currentStep + 1)")
                             } label: {
-                                Image(systemName: timerRunning ? "pause.fill" : "play.fill")
-                                    .font(.title3)
-                                    .foregroundStyle(.white)
-                                    .frame(width: 50, height: 50)
-                                    .background(Circle().fill(recipe.moodCategory.color.opacity(0.3)))
-                            }
-
-                            Button {
-                                resetTimer()
-                            } label: {
-                                Image(systemName: "arrow.counterclockwise")
-                                    .font(.title3)
-                                    .foregroundStyle(.white)
-                                    .frame(width: 50, height: 50)
-                                    .background(Circle().fill(.white.opacity(0.1)))
+                                HStack(spacing: 6) {
+                                    Image(systemName: "timer")
+                                    Text("Start Timer (\(formatTime(stepTime)))")
+                                }
+                                .font(.subheadline)
+                                .fontWeight(.bold)
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 18)
+                                .padding(.vertical, 10)
+                                .background(Capsule().fill(recipe.moodCategory.color.opacity(0.4)))
                             }
                         }
+
+                        // Active timers strip — shows all running timers
+                        if !activeTimers.isEmpty {
+                            VStack(spacing: 6) {
+                                ForEach(activeTimers) { t in
+                                    HStack(spacing: 10) {
+                                        Circle()
+                                            .fill(t.remaining > 0 ? recipe.moodCategory.color : .green)
+                                            .frame(width: 8, height: 8)
+                                        Text(t.label)
+                                            .font(.caption)
+                                            .foregroundStyle(.white.opacity(0.7))
+                                        Spacer()
+                                        Text(t.remaining > 0 ? formatTime(t.remaining) : "Done!")
+                                            .font(.system(size: 16, weight: .bold, design: .monospaced))
+                                            .foregroundStyle(t.remaining > 0 ? .white : .green)
+                                        Button {
+                                            activeTimers.removeAll { $0.id == t.id }
+                                        } label: {
+                                            Image(systemName: "xmark.circle.fill")
+                                                .foregroundStyle(.white.opacity(0.3))
+                                                .font(.caption)
+                                        }
+                                    }
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 6)
+                                    .background(RoundedRectangle(cornerRadius: 8).fill(.white.opacity(0.05)))
+                                }
+                            }
+                            .padding(.horizontal, 20)
                         }
                     }
                 }
                 .onChange(of: currentStep) { _, _ in
-                    timer?.invalidate()
-                    timerRunning = false
-                    timerSet = false
-                    timerSeconds = 0
+                    // Don't clear timers on step change — they're concurrent
                 }
                 .animation(.spring(response: 0.4, dampingFraction: 0.8), value: currentStep)
 
@@ -234,59 +289,57 @@ struct CookingModeView: View {
         }
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
-            timer?.invalidate()
+            timerTick?.invalidate()
+            timerTick = nil
         }
         .sheet(isPresented: $showSoundPicker) {
             TimerSoundPicker()
         }
     }
 
-    private var timerFormatted: String {
-        let m = timerSeconds / 60
-        let s = timerSeconds % 60
-        return String(format: "%02d:%02d", m, s)
+    private func formatTime(_ seconds: Int) -> String {
+        if seconds >= 3600 {
+            let h = seconds / 3600
+            let m = (seconds % 3600) / 60
+            return m > 0 ? "\(h)h \(m)m" : "\(h)h"
+        }
+        let m = seconds / 60
+        let s = seconds % 60
+        return String(format: "%d:%02d", m, s)
     }
 
-    private func setStepTimer() {
-        timerSeconds = defaultStepSeconds
-        timerSet = true
-        requestNotificationPermission()
+    private func startTimer(step: Int, seconds: Int, label: String) {
+        let timer = StepTimer(stepNumber: step, label: label, remaining: seconds)
+        activeTimers.append(timer)
+        ensureTickRunning()
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
 
-    private func toggleTimer() {
-        if timerRunning {
-            timer?.invalidate()
-            timerRunning = false
-        } else {
-            timerRunning = true
-            timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
-                if timerSeconds > 0 {
-                    timerSeconds -= 1
-                    if timerSeconds == 0 {
-                        timer?.invalidate()
-                        timerRunning = false
+    private func ensureTickRunning() {
+        guard timerTick == nil else { return }
+        timerTick = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
+            var anyRunning = false
+            for i in activeTimers.indices {
+                if activeTimers[i].remaining > 0 && activeTimers[i].isRunning {
+                    activeTimers[i].remaining -= 1
+                    anyRunning = true
+                    if activeTimers[i].remaining == 0 {
                         playTimerSound()
-                        fireDoneNotification()
+                        fireDoneNotification(step: activeTimers[i].label)
                     }
                 }
+            }
+            if !anyRunning {
+                timerTick?.invalidate()
+                timerTick = nil
             }
         }
     }
 
-    private func resetTimer() {
-        timer?.invalidate()
-        timerRunning = false
-        timerSeconds = defaultStepSeconds
-    }
-
-    private func requestNotificationPermission() {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
-    }
-
-    private func fireDoneNotification() {
+    private func fireDoneNotification(step: String = "Step") {
         let content = UNMutableNotificationContent()
-        content.title = "Step done!"
-        content.body = "Move to the next step."
+        content.title = "\(step) timer done!"
+        content.body = "Check on your \(recipe.name)."
         content.sound = .default
         let req = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false))
         UNUserNotificationCenter.current().add(req, withCompletionHandler: nil)
