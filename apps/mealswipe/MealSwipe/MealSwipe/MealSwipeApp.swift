@@ -88,20 +88,19 @@ struct MealSwipeApp: App {
                         .environment(subscriptions)
                         .preferredColorScheme(.dark)
                         .task {
+                            // Single boot sequence — serialize Supabase calls
+                            // to avoid 3+ concurrent connections at launch.
+                            await SupabaseManager.shared.bootstrap()
+                            if !hasSetUsername {
+                                showUsernamePrompt = true
+                            }
+                            subscriptions.applyDevOverrideIfNeeded()
+                            // StoreKit can run after Supabase is connected
                             await subscriptions.loadProducts()
                             await subscriptions.updatePurchasedProducts()
                         }
                         .task {
                             await subscriptions.listenForTransactions()
-                        }
-                        .task {
-                            await SupabaseManager.shared.bootstrap()
-                            if !hasSetUsername {
-                                showUsernamePrompt = true
-                            }
-                            // DEBUG-only: apply dev subscription override
-                            // if the restored username matches a test account.
-                            subscriptions.applyDevOverrideIfNeeded()
                         }
                         .sheet(isPresented: $showUsernamePrompt) {
                             UsernameEditSheet(initial: SupabaseManager.shared.currentUser?.username ?? "")
@@ -140,12 +139,11 @@ struct MealSwipeApp: App {
                 }
             }
             .task {
-                // Start catalog sync + content filter load in parallel with onboarding.
-                // withTaskCancellationHandler ensures these complete even if the view re-renders.
-                await withTaskGroup(of: Void.self) { group in
-                    group.addTask { await store.syncCatalog() }
-                    group.addTask { await ContentFilter.loadServerBlocklist() }
-                }
+                // Catalog sync + filter load — runs AFTER Supabase bootstrap
+                // finishes (which happens in the ContentView .task above).
+                // These are lower priority than getting the UI visible.
+                await store.syncCatalog()
+                await ContentFilter.loadServerBlocklist()
             }
             .onAppear {
                 // Poll for recipes to be loaded, then hide splash.
