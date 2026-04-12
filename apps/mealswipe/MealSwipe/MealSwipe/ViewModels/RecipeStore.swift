@@ -1065,10 +1065,43 @@ final class RecipeStore {
             }
         }
 
+        // Map derived products to the whole ingredient you actually buy
+        let wholeItemMap: [String: String] = [
+            "lemon juice": "lemons",
+            "lemon zest": "lemons",
+            "lime juice": "limes",
+            "lime zest": "limes",
+            "orange juice": "oranges",
+            "orange zest": "oranges",
+            "garlic cloves": "garlic",
+            "garlic clove": "garlic",
+            "egg yolks": "eggs",
+            "egg yolk": "eggs",
+            "egg whites": "eggs",
+            "egg white": "eggs",
+            "tomato paste": "tomato paste",
+            "tomato sauce": "tomato sauce",
+            "coconut milk": "coconut milk",
+            "coconut cream": "coconut cream",
+            "chicken stock": "chicken stock",
+            "chicken broth": "chicken broth",
+            "beef stock": "beef stock",
+            "beef broth": "beef broth",
+            "vegetable stock": "vegetable stock",
+            "vegetable broth": "vegetable broth",
+            "soy sauce": "soy sauce",
+            "fish sauce": "fish sauce",
+        ]
+
         // Clean up whitespace
         s = s.components(separatedBy: .whitespaces)
             .filter { !$0.isEmpty }
             .joined(separator: " ")
+
+        // Apply whole-item mapping
+        if let mapped = wholeItemMap[s] {
+            s = mapped
+        }
 
         return s
     }
