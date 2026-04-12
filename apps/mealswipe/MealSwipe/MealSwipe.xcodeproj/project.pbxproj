@@ -340,7 +340,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10010 /* recipes.json in Resources */,
-				BB110008 /* seed-community.json in Resources */,
+				/* seed-community.json removed from bundle — served from Supabase */
 				BB110009 /* canonical-ingredients.json in Resources */,
 				A10011 /* Assets.xcassets in Resources */,
 				A10026 /* Configuration.storekit in Resources */,

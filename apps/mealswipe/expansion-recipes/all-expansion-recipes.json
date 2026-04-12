@@ -234125,5 +234125,6147 @@
     "trending": false,
     "isTrending": false,
     "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ahi Poke Nachos",
+    "cuisine": "Hawaiian",
+    "moodCategory": "Adventurous",
+    "prepTime": 15,
+    "cookTime": 0,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 4,
+    "description": "A fusion dish combining traditional Hawaiian poke with crunchy tortilla chips, fresh toppings, and a creamy sauce.",
+    "ingredients": [
+      {
+        "amount": "8",
+        "unit": "oz",
+        "name": "ahi tuna, diced"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "tortilla chips"
+      },
+      {
+        "amount": "1",
+        "unit": "avocado",
+        "name": "sliced"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "soy sauce"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "sesame oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "green onion, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "wasabi mayo"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "pickled ginger"
+      }
+    ],
+    "steps": [
+      "In a mixing bowl, combine diced ahi tuna, soy sauce, sesame oil, and chopped green onion.",
+      "Layer tortilla chips on a serving platter.",
+      "Spoon the poke mixture over the tortilla chips.",
+      "Top with avocado slices, wasabi mayo, and pickled ginger.",
+      "Serve immediately."
+    ],
+    "tags": [
+      "fusion",
+      "spicy",
+      "seafood"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 350,
+      "protein": 24,
+      "carbs": 30,
+      "fat": 18
+    },
+    "rating": 4.5,
+    "ratingCount": 120,
+    "id": "recipe_729ba6ce0276",
+    "computedAllergens": [
+      "alcohol",
+      "animal_product",
+      "fish",
+      "gluten",
+      "meat",
+      "sesame",
+      "soy",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "ahi-poke-nachos",
+    "unsplashQuery": "Ahi Poke Nachos Hawaiian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Kona Coffee-Rubbed Shrimp",
+    "cuisine": "Hawaiian",
+    "moodCategory": "Adventurous",
+    "prepTime": 10,
+    "cookTime": 8,
+    "difficulty": 2,
+    "calories": 250,
+    "servings": 4,
+    "description": "Succulent shrimp marinated in a unique Kona coffee rub, offering an aromatic and flavorful appetizer.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "name": "shrimp, peeled and deveined"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "Kona coffee grounds"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "brown sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "smoked paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "lemon juice"
+      }
+    ],
+    "steps": [
+      "In a small bowl, mix Kona coffee grounds, brown sugar, smoked paprika, and salt.",
+      "Rub the spice mixture over the shrimp evenly.",
+      "Heat olive oil in a skillet over medium-high heat.",
+      "Cook shrimp for 2-3 minutes on each side until pink and cooked through.",
+      "Drizzle with lemon juice before serving."
+    ],
+    "tags": [
+      "seafood",
+      "coffee",
+      "quick"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 250,
+      "protein": 25,
+      "carbs": 8,
+      "fat": 12
+    },
+    "rating": 4.6,
+    "ratingCount": 80,
+    "id": "recipe_12805621e310",
+    "computedAllergens": [
+      "animal_product",
+      "meat",
+      "shellfish"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "kona-coffee-rubbed-shrimp",
+    "unsplashQuery": "Kona Coffee-Rubbed Shrimp Hawaiian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Poi Bites",
+    "cuisine": "Hawaiian",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 10,
+    "difficulty": 1,
+    "calories": 180,
+    "servings": 6,
+    "description": "Crispy on the outside and soft on the inside, these bites are made with traditional poi and served with a coconut dipping sauce.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "poi"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "baking powder"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "coconut flakes"
+      },
+      {
+        "amount": "1",
+        "unit": "egg",
+        "name": "beaten"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "coconut milk"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 375\u00b0F (190\u00b0C).",
+      "In a bowl, mix poi, flour, sugar, baking powder, and salt until combined.",
+      "Add the beaten egg and coconut milk, stirring until a dough forms.",
+      "Shape into small bites and roll in coconut flakes.",
+      "Bake for 10 minutes or until golden brown."
+    ],
+    "tags": [
+      "traditional",
+      "snack",
+      "baked"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 180,
+      "protein": 4,
+      "carbs": 30,
+      "fat": 5
+    },
+    "rating": 4.4,
+    "ratingCount": 65,
+    "id": "recipe_e2daf87e1bc7",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "poi-bites",
+    "unsplashQuery": "Poi Bites Hawaiian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Lilikoi (Passion Fruit) Guacamole",
+    "cuisine": "Hawaiian",
+    "moodCategory": "Healthy",
+    "prepTime": 10,
+    "cookTime": 0,
+    "difficulty": 1,
+    "calories": 220,
+    "servings": 4,
+    "description": "A tropical twist on classic guacamole, using lilikoi to add a tangy sweetness that complements the creamy avocado.",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "ripe",
+        "name": "avocados"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "fresh lilikoi pulp"
+      },
+      {
+        "amount": "1",
+        "unit": "lime",
+        "name": "juice"
+      },
+      {
+        "amount": "1",
+        "unit": "small",
+        "name": "red onion, finely chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "small",
+        "name": "jalape\u00f1o, minced"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "cilantro, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "In a bowl, mash the avocados with a fork until smooth.",
+      "Stir in the lilikoi pulp, lime juice, red onion, jalape\u00f1o, cilantro, and salt.",
+      "Mix until well combined.",
+      "Serve with tortilla chips or fresh vegetables."
+    ],
+    "tags": [
+      "vegan",
+      "tropical",
+      "dip"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 220,
+      "protein": 3,
+      "carbs": 15,
+      "fat": 18
+    },
+    "rating": 4.7,
+    "ratingCount": 150,
+    "id": "recipe_09c8783db509",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "lilikoi-(passion-fruit)-guacamole",
+    "unsplashQuery": "Lilikoi (Passion Fruit) Guacamole Hawaiian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Hawaiian Style Crab Cakes",
+    "cuisine": "Hawaiian",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 15,
+    "difficulty": 2,
+    "calories": 300,
+    "servings": 4,
+    "description": "Delicious crab cakes made with fresh seafood and a blend of Hawaiian flavors, served with a spicy aioli.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "name": "fresh crab meat"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "bread crumbs"
+      },
+      {
+        "amount": "1",
+        "unit": "egg",
+        "name": "beaten"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "mayonnaise"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "green onions, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "worcestershire sauce"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "old bay seasoning"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt and pepper"
+      }
+    ],
+    "steps": [
+      "In a large bowl, combine crab meat, bread crumbs, beaten egg, mayonnaise, green onions, Worcestershire sauce, Old Bay seasoning, salt, and pepper.",
+      "Mix gently until combined.",
+      "Form into patties and chill for 15 minutes.",
+      "Heat oil in a skillet over medium heat and fry the patties for 5-7 minutes on each side until golden.",
+      "Serve with spicy aioli on the side."
+    ],
+    "tags": [
+      "seafood",
+      "comfort food",
+      "fried"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 300,
+      "protein": 20,
+      "carbs": 18,
+      "fat": 15
+    },
+    "rating": 4.8,
+    "ratingCount": 110,
+    "id": "recipe_6d67e66d0e0c",
+    "computedAllergens": [
+      "alcohol",
+      "animal_product",
+      "egg",
+      "gluten",
+      "meat",
+      "shellfish",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "hawaiian-style-crab-cakes",
+    "unsplashQuery": "Hawaiian Style Crab Cakes Hawaiian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Sweet Potato and Coconut Fritters",
+    "cuisine": "Hawaiian",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 5,
+    "difficulty": 1,
+    "calories": 200,
+    "servings": 4,
+    "description": "Light and fluffy fritters made from sweet potatoes and coconut, perfect for dipping in a spicy sauce.",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "medium",
+        "name": "sweet potatoes, cooked and mashed"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "shredded coconut"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "baking powder"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "oil",
+        "name": "for frying"
+      }
+    ],
+    "steps": [
+      "In a bowl, mix mashed sweet potatoes, flour, shredded coconut, sugar, baking powder, and salt until a dough forms.",
+      "Heat oil in a frying pan over medium heat.",
+      "Drop spoonfuls of the batter into the hot oil and fry until golden brown, about 2-3 minutes per side.",
+      "Drain on paper towels.",
+      "Serve warm with your favorite dipping sauce."
+    ],
+    "tags": [
+      "vegetarian",
+      "snack",
+      "fried"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 200,
+      "protein": 4,
+      "carbs": 30,
+      "fat": 8
+    },
+    "rating": 4.3,
+    "ratingCount": 75,
+    "id": "recipe_2c9e2fefcf7f",
+    "computedAllergens": [
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "sweet-potato-and-coconut-fritters",
+    "unsplashQuery": "Sweet Potato and Coconut Fritters Hawaiian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ginger-Sesame Chicken Wings",
+    "cuisine": "Hawaiian",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 400,
+    "servings": 4,
+    "description": "Crispy chicken wings coated in a savory ginger-sesame sauce, perfect for any gathering.",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "lb",
+        "name": "chicken wings"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "fresh ginger, grated"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "soy sauce"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "sesame oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "honey"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "rice vinegar"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "sesame seeds, for garnish"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt and pepper"
+      }
+    ],
+    "steps": [
+      "Preheat oven to 400\u00b0F (200\u00b0C).",
+      "In a bowl, mix ginger, soy sauce, sesame oil, honey, rice vinegar, salt, and pepper.",
+      "Toss chicken wings in the marinade, ensuring they are well coated.",
+      "Place wings on a baking sheet and bake for 30 minutes, flipping halfway through.",
+      "Garnish with sesame seeds before serving."
+    ],
+    "tags": [
+      "chicken",
+      "finger food",
+      "baked"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 400,
+      "protein": 28,
+      "carbs": 15,
+      "fat": 25
+    },
+    "rating": 4.5,
+    "ratingCount": 180,
+    "id": "recipe_0c9ae2d6072b",
+    "computedAllergens": [
+      "alcohol",
+      "animal_product",
+      "gluten",
+      "meat",
+      "sesame",
+      "soy",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "ginger-sesame-chicken-wings",
+    "unsplashQuery": "Ginger-Sesame Chicken Wings Hawaiian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Hawaiian Mango Salsa",
+    "cuisine": "Hawaiian",
+    "moodCategory": "Healthy",
+    "prepTime": 10,
+    "cookTime": 0,
+    "difficulty": 1,
+    "calories": 100,
+    "servings": 6,
+    "description": "A refreshing salsa made with ripe mangoes, perfect for pairing with chips or grilled meats.",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "ripe",
+        "name": "mango, diced"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "name": "red bell pepper, diced"
+      },
+      {
+        "amount": "1",
+        "unit": "small",
+        "name": "red onion, finely chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "jalape\u00f1o",
+        "name": "minced"
+      },
+      {
+        "amount": "1",
+        "unit": "lime",
+        "name": "juiced"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "cilantro, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "In a mixing bowl, combine diced mango, red bell pepper, red onion, and jalape\u00f1o.",
+      "Add lime juice, cilantro, and salt to the mixture.",
+      "Toss gently to combine all ingredients.",
+      "Let sit for 10 minutes to allow flavors to meld.",
+      "Serve with tortilla chips or as a topping for grilled meats."
+    ],
+    "tags": [
+      "vegan",
+      "fresh",
+      "salsa"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 100,
+      "protein": 2,
+      "carbs": 25,
+      "fat": 1
+    },
+    "rating": 4.6,
+    "ratingCount": 130,
+    "id": "recipe_228b8fbabb32",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "hawaiian-mango-salsa",
+    "unsplashQuery": "Hawaiian Mango Salsa Hawaiian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Aunty's Spam and Egg Sliders",
+    "cuisine": "Hawaiian",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 15,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 4,
+    "description": "Savory sliders made with grilled Spam slices and soft scrambled eggs, served on sweet Hawaiian rolls.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "can",
+        "name": "Spam, sliced"
+      },
+      {
+        "amount": "4",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "milk"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "butter"
+      },
+      {
+        "amount": "8",
+        "unit": "pieces",
+        "name": "Hawaiian rolls"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt and pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "green onions, chopped"
+      }
+    ],
+    "steps": [
+      "Heat a skillet over medium heat and fry Spam slices until golden brown, about 3-4 minutes per side.",
+      "In a bowl, whisk eggs with milk, salt, and pepper.",
+      "Melt butter in the same skillet, add the egg mixture, and scramble until fully cooked.",
+      "Assemble sliders by placing a slice of Spam and a spoonful of scrambled eggs on each Hawaiian roll.",
+      "Garnish with chopped green onions and serve."
+    ],
+    "tags": [
+      "breakfast",
+      "sliders",
+      "savory"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 350,
+      "protein": 20,
+      "carbs": 30,
+      "fat": 20
+    },
+    "rating": 4.5,
+    "ratingCount": 90,
+    "id": "recipe_62b649d59dd2",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg"
+    ],
+    "dietaryTags": [
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "auntys-spam-and-egg-sliders",
+    "unsplashQuery": "Aunty's Spam and Egg Sliders Hawaiian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ono's Seafood Skewers",
+    "cuisine": "Hawaiian",
+    "moodCategory": "Adventurous",
+    "prepTime": 20,
+    "cookTime": 10,
+    "difficulty": 2,
+    "calories": 300,
+    "servings": 4,
+    "description": "Grilled skewers featuring a mix of local seafood, marinated in a tangy citrus sauce.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "name": "mixed seafood (shrimp, fish, scallops)"
+      },
+      {
+        "amount": "1",
+        "unit": "orange",
+        "name": "juiced"
+      },
+      {
+        "amount": "1",
+        "unit": "lime",
+        "name": "juiced"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "soy sauce"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic, minced"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt and pepper"
+      },
+      {
+        "amount": "4",
+        "unit": "skewers",
+        "name": "for grilling"
+      }
+    ],
+    "steps": [
+      "In a bowl, mix orange juice, lime juice, soy sauce, olive oil, garlic, salt, and pepper.",
+      "Add mixed seafood to the marinade and let sit for 15 minutes.",
+      "Preheat the grill to medium heat.",
+      "Thread seafood onto skewers and grill for about 10 minutes, turning occasionally.",
+      "Serve hot with dipping sauce."
+    ],
+    "tags": [
+      "seafood",
+      "grilled",
+      "skewers"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 300,
+      "protein": 25,
+      "carbs": 10,
+      "fat": 15
+    },
+    "rating": 4.7,
+    "ratingCount": 140,
+    "id": "recipe_3239ceb32ed1",
+    "computedAllergens": [
+      "animal_product",
+      "fish",
+      "gluten",
+      "meat",
+      "shellfish",
+      "soy",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "halal",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "onos-seafood-skewers",
+    "unsplashQuery": "Ono's Seafood Skewers Hawaiian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Taro Chips with Spicy Salsa",
+    "cuisine": "Hawaiian",
+    "moodCategory": "Healthy",
+    "prepTime": 10,
+    "cookTime": 15,
+    "difficulty": 1,
+    "calories": 150,
+    "servings": 4,
+    "description": "Crispy taro chips served with a homemade spicy salsa for a crunchy, healthy snack.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "name": "taro root, thinly sliced"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "cherry tomatoes, diced"
+      },
+      {
+        "amount": "1",
+        "unit": "small",
+        "name": "red onion, diced"
+      },
+      {
+        "amount": "1",
+        "unit": "jalape\u00f1o",
+        "name": "minced"
+      },
+      {
+        "amount": "1",
+        "unit": "lime",
+        "name": "juiced"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "cilantro, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "oil",
+        "name": "for frying"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Heat oil in a deep fryer or heavy pot to 350\u00b0F (175\u00b0C).",
+      "Fry the taro slices in batches until golden and crispy, about 3-4 minutes.",
+      "Drain on paper towels and sprinkle with salt.",
+      "In a bowl, combine diced tomatoes, red onion, jalape\u00f1o, lime juice, and cilantro for the salsa.",
+      "Serve taro chips warm with the spicy salsa on the side."
+    ],
+    "tags": [
+      "snack",
+      "vegan",
+      "crispy"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 150,
+      "protein": 3,
+      "carbs": 30,
+      "fat": 5
+    },
+    "rating": 4.4,
+    "ratingCount": 60,
+    "id": "recipe_b6b14d12854c",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "taro-chips-with-spicy-salsa",
+    "unsplashQuery": "Taro Chips with Spicy Salsa Hawaiian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Coconut Shrimp with Mango Dipping Sauce",
+    "cuisine": "Hawaiian",
+    "moodCategory": "Adventurous",
+    "prepTime": 20,
+    "cookTime": 10,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 4,
+    "description": "Crispy coconut shrimp served with a sweet mango dipping sauce, perfect for a tropical appetizer.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "name": "shrimp, peeled and deveined"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "shredded coconut"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "bread crumbs"
+      },
+      {
+        "amount": "2",
+        "unit": "eggs",
+        "name": "beaten"
+      },
+      {
+        "amount": "1",
+        "unit": "ripe",
+        "name": "mango, diced"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "lime juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "honey"
+      },
+      {
+        "amount": "1",
+        "unit": "oil",
+        "name": "for frying"
+      }
+    ],
+    "steps": [
+      "In three separate bowls, place the shredded coconut, bread crumbs, and beaten eggs.",
+      "Dip each shrimp first in the egg, then in the bread crumbs, and finally in the coconut.",
+      "Heat oil in a frying pan over medium-high heat and fry shrimp until golden brown, about 2-3 minutes per side.",
+      "In a blender, combine mango, lime juice, and honey to make the dipping sauce.",
+      "Serve shrimp hot with mango sauce on the side."
+    ],
+    "tags": [
+      "seafood",
+      "tropical",
+      "fried"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 350,
+      "protein": 25,
+      "carbs": 30,
+      "fat": 15
+    },
+    "rating": 4.8,
+    "ratingCount": 130,
+    "id": "recipe_8423ccc996fa",
+    "computedAllergens": [
+      "alcohol",
+      "animal_product",
+      "gluten",
+      "meat",
+      "shellfish",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "coconut-shrimp-with-mango-dipping-sauce",
+    "unsplashQuery": "Coconut Shrimp with Mango Dipping Sauce Hawaiian food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Caldeirada de Peixe",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 40,
+    "difficulty": 2,
+    "calories": 450,
+    "servings": 4,
+    "description": "A traditional Portuguese fish stew made with various types of fish and shellfish, simmered with potatoes, onions, and tomatoes.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "assorted fish fillets"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "shrimp"
+      },
+      {
+        "amount": "4",
+        "unit": "medium",
+        "name": "potatoes"
+      },
+      {
+        "amount": "2",
+        "unit": "medium",
+        "name": "onions"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "400",
+        "unit": "g",
+        "name": "canned tomatoes"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh parsley"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "fish stock"
+      }
+    ],
+    "steps": [
+      "Peel and slice the potatoes into rounds.",
+      "Heat olive oil in a large pot and saut\u00e9 the onions and garlic until translucent.",
+      "Add the potatoes and cook for about 5 minutes.",
+      "Stir in the canned tomatoes, paprika, and fish stock; bring to a boil.",
+      "Reduce to a simmer and add the fish and shrimp. Cook for about 15 minutes.",
+      "Chop the parsley and sprinkle it over the stew before serving."
+    ],
+    "tags": [
+      "stew",
+      "seafood",
+      "hearty"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 450,
+      "protein": 35,
+      "carbs": 45,
+      "fat": 15
+    },
+    "rating": 4.5,
+    "ratingCount": 1000,
+    "id": "recipe_23365957f441",
+    "computedAllergens": [
+      "animal_product",
+      "fish",
+      "meat",
+      "shellfish"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 10,
+      "resolved": 10,
+      "unresolved": []
+    },
+    "imageName": "caldeirada-de-peixe",
+    "unsplashQuery": "Caldeirada de Peixe Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Feijoada \u00e0 Transmontana",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 30,
+    "cookTime": 180,
+    "difficulty": 3,
+    "calories": 600,
+    "servings": 6,
+    "description": "A hearty bean stew from the Tr\u00e1s-os-Montes region, made with assorted meats and spices, perfect for a filling dinner.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "black beans"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "chorizo"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "pork shoulder"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "beef"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "name": "onion"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "bay leaf"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "water"
+      }
+    ],
+    "steps": [
+      "Soak the black beans overnight.",
+      "In a large pot, heat olive oil and saut\u00e9 the onion and garlic until golden.",
+      "Add the meats and cook until browned on all sides.",
+      "Add the soaked beans, water, bay leaf, and paprika; bring to a boil.",
+      "Reduce heat and simmer for 2-3 hours, stirring occasionally.",
+      "Serve hot, garnished with fresh parsley."
+    ],
+    "tags": [
+      "stew",
+      "hearty",
+      "meat"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 600,
+      "protein": 40,
+      "carbs": 60,
+      "fat": 20
+    },
+    "rating": 4.7,
+    "ratingCount": 750,
+    "id": "recipe_1a22c7122040",
+    "computedAllergens": [
+      "animal_product",
+      "beef",
+      "meat",
+      "pork"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 10,
+      "resolved": 10,
+      "unresolved": []
+    },
+    "imageName": "feijoada-\u00e0-transmontana",
+    "unsplashQuery": "Feijoada \u00e0 Transmontana Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Alheira de Mirandela",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 450,
+    "servings": 4,
+    "description": "A traditional sausage from the Mirandela region, made with a mix of meats and bread, typically served with eggs and fries.",
+    "ingredients": [
+      {
+        "amount": "400",
+        "unit": "g",
+        "name": "alheira sausages"
+      },
+      {
+        "amount": "4",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "4",
+        "unit": "medium",
+        "name": "potatoes"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh parsley"
+      }
+    ],
+    "steps": [
+      "Peel and cut the potatoes into fries and fry them in olive oil until golden.",
+      "In another pan, cook the alheira sausages until browned and heated through.",
+      "Fry the eggs to your liking in the same pan used for the sausages.",
+      "Serve the sausages with fried eggs on top, accompanied by the fries.",
+      "Garnish with fresh parsley and a sprinkle of paprika."
+    ],
+    "tags": [
+      "sausage",
+      "comfort food",
+      "hearty"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 450,
+      "protein": 25,
+      "carbs": 40,
+      "fat": 25
+    },
+    "rating": 4.6,
+    "ratingCount": 300,
+    "id": "recipe_961764289ff4",
+    "computedAllergens": [
+      "animal_product",
+      "egg",
+      "meat",
+      "pork"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "alheira-de-mirandela",
+    "unsplashQuery": "Alheira de Mirandela Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Tangible de Batata",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 50,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 6,
+    "description": "A comforting potato pie made with layers of seasoned mashed potatoes and various fillings, often enjoyed during family gatherings.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "kg",
+        "name": "potatoes"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "minced meat"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "name": "onion"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "bread crumbs"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh parsley"
+      }
+    ],
+    "steps": [
+      "Boil the potatoes until tender, then mash and season with olive oil, salt, and pepper.",
+      "In a skillet, saut\u00e9 the onion and garlic in olive oil until translucent.",
+      "Add the minced meat and paprika; cook until browned.",
+      "In a greased baking dish, layer half of the mashed potatoes, followed by the meat mixture, and top with the remaining mash.",
+      "Beat the eggs and pour over the top, then sprinkle with bread crumbs.",
+      "Bake at 180\u00b0C for 30-40 minutes until golden."
+    ],
+    "tags": [
+      "potato",
+      "bake",
+      "family meal"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 350,
+      "protein": 20,
+      "carbs": 40,
+      "fat": 10
+    },
+    "rating": 4.3,
+    "ratingCount": 200,
+    "id": "recipe_d4a885862742",
+    "computedAllergens": [
+      "alcohol",
+      "animal_product",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 9,
+      "resolved": 9,
+      "unresolved": []
+    },
+    "imageName": "tangible-de-batata",
+    "unsplashQuery": "Tangible de Batata Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Arroz de Pato",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 30,
+    "cookTime": 90,
+    "difficulty": 3,
+    "calories": 700,
+    "servings": 6,
+    "description": "A classic duck rice dish, where duck is slow-cooked, shredded, and mixed with rice, often topped with chorizo and baked.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "kg",
+        "name": "duck legs"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "arborio rice"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "name": "onion"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "chorizo"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "water or broth"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh cilantro"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "paprika"
+      }
+    ],
+    "steps": [
+      "In a large pot, simmer the duck legs in water or broth until tender, then remove and shred.",
+      "Saut\u00e9 onion and garlic in olive oil until fragrant, then add rice and stir.",
+      "Pour in broth and bring to a boil, then reduce heat and add shredded duck.",
+      "Cook until rice is tender, about 20 minutes.",
+      "Transfer to a baking dish, top with sliced chorizo, and bake at 180\u00b0C for 20 minutes.",
+      "Garnish with chopped cilantro before serving."
+    ],
+    "tags": [
+      "duck",
+      "rice",
+      "bake"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 700,
+      "protein": 45,
+      "carbs": 70,
+      "fat": 25
+    },
+    "rating": 4.6,
+    "ratingCount": 600,
+    "id": "recipe_14fb74e0fed6",
+    "computedAllergens": [
+      "animal_product",
+      "meat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 9,
+      "resolved": 9,
+      "unresolved": []
+    },
+    "imageName": "arroz-de-pato",
+    "unsplashQuery": "Arroz de Pato Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Sopa de Pedra",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 90,
+    "difficulty": 3,
+    "calories": 300,
+    "servings": 4,
+    "description": "A traditional stone soup from the Almeirim region, made with various meats and vegetables, symbolizing community and abundance.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "chorizo"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "pork belly"
+      },
+      {
+        "amount": "2",
+        "unit": "medium",
+        "name": "carrots"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "name": "onion"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "water"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "cabbage"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "potatoes"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh parsley"
+      }
+    ],
+    "steps": [
+      "In a large pot, saut\u00e9 chorizo and pork belly until browned.",
+      "Add chopped onion and garlic, cooking until soft.",
+      "Stir in chopped carrots, cabbage, and potatoes.",
+      "Pour in water and bring to a boil; simmer for about an hour.",
+      "Blend for a smoother soup or leave chunky, as desired.",
+      "Garnish with fresh parsley before serving."
+    ],
+    "tags": [
+      "soup",
+      "hearty",
+      "traditional"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 300,
+      "protein": 20,
+      "carbs": 40,
+      "fat": 10
+    },
+    "rating": 4.2,
+    "ratingCount": 400,
+    "id": "recipe_fef5f0184780",
+    "computedAllergens": [
+      "animal_product",
+      "meat",
+      "pork"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 9,
+      "resolved": 9,
+      "unresolved": []
+    },
+    "imageName": "sopa-de-pedra",
+    "unsplashQuery": "Sopa de Pedra Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Cozido \u00e0 Portuguesa",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 30,
+    "cookTime": 180,
+    "difficulty": 3,
+    "calories": 800,
+    "servings": 6,
+    "description": "A traditional Portuguese boiled dinner featuring a variety of meats and vegetables, typically served on cold days.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "pork"
+      },
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "beef"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "chorizo"
+      },
+      {
+        "amount": "3",
+        "unit": "medium",
+        "name": "carrots"
+      },
+      {
+        "amount": "3",
+        "unit": "medium",
+        "name": "potatoes"
+      },
+      {
+        "amount": "1",
+        "unit": "cabbage",
+        "name": "green cabbage"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "water"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh parsley"
+      }
+    ],
+    "steps": [
+      "In a large pot, add all meats and cover with water.",
+      "Bring to a boil, skim off foam, and add salt.",
+      "Add chopped vegetables and simmer for about 2 hours.",
+      "Remove meats and vegetables, and slice meats.",
+      "Serve on a platter with vegetables, garnished with parsley.",
+      "Enjoy with mustard or sauce as desired."
+    ],
+    "tags": [
+      "boiled",
+      "hearty",
+      "traditional"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 800,
+      "protein": 50,
+      "carbs": 60,
+      "fat": 30
+    },
+    "rating": 4.5,
+    "ratingCount": 650,
+    "id": "recipe_1cad5949604a",
+    "computedAllergens": [
+      "animal_product",
+      "beef",
+      "meat",
+      "pork"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 9,
+      "resolved": 9,
+      "unresolved": []
+    },
+    "imageName": "cozido-\u00e0-portuguesa",
+    "unsplashQuery": "Cozido \u00e0 Portuguesa Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bifanas de Porco",
+    "cuisine": "Portuguese",
+    "moodCategory": "Quick",
+    "prepTime": 10,
+    "cookTime": 15,
+    "difficulty": 1,
+    "calories": 400,
+    "servings": 4,
+    "description": "Tender pork sandwiches marinated in spices and served in crusty bread, a popular street food in Portugal.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "pork loin"
+      },
+      {
+        "amount": "4",
+        "unit": "large",
+        "name": "crusty rolls"
+      },
+      {
+        "amount": "3",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "white wine"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "mustard"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "fresh coriander"
+      }
+    ],
+    "steps": [
+      "Slice pork loin into thin cutlets and marinate with garlic, wine, paprika, and olive oil for 30 minutes.",
+      "Heat a skillet over medium heat and cook the pork cutlets until browned, about 3-4 minutes per side.",
+      "Spread mustard on crusty rolls and place the cooked pork inside.",
+      "Top with fresh coriander and serve with a side of fries.",
+      "Enjoy as a street food favorite or a quick dinner option."
+    ],
+    "tags": [
+      "sandwich",
+      "quick",
+      "street food"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 400,
+      "protein": 30,
+      "carbs": 45,
+      "fat": 15
+    },
+    "rating": 4.4,
+    "ratingCount": 300,
+    "id": "recipe_45f81fae359d",
+    "computedAllergens": [
+      "alcohol",
+      "animal_product",
+      "meat",
+      "pork",
+      "sulfite"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "bifanas-de-porco",
+    "unsplashQuery": "Bifanas de Porco Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Peixinho da Horta",
+    "cuisine": "Portuguese",
+    "moodCategory": "Healthy",
+    "prepTime": 15,
+    "cookTime": 10,
+    "difficulty": 1,
+    "calories": 250,
+    "servings": 4,
+    "description": "A healthy dish of green beans or other vegetables that are battered and fried, often served as a side or appetizer.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "green beans"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "flour"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "name": "egg"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "water"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "fresh parsley"
+      }
+    ],
+    "steps": [
+      "Blanch green beans in boiling water for 3-4 minutes, then drain and cool.",
+      "In a bowl, mix flour, egg, water, and salt to create a batter.",
+      "Heat olive oil in a frying pan over medium heat.",
+      "Dip each green bean into the batter and fry until golden.",
+      "Drain on paper towels and serve hot, garnished with parsley."
+    ],
+    "tags": [
+      "vegetable",
+      "healthy",
+      "appetizer"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 250,
+      "protein": 10,
+      "carbs": 30,
+      "fat": 10
+    },
+    "rating": 4.3,
+    "ratingCount": 250,
+    "id": "recipe_db745a39834a",
+    "computedAllergens": [
+      "animal_product",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "peixinho-da-horta",
+    "unsplashQuery": "Peixinho da Horta Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Lingui\u00e7a Assada",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 10,
+    "cookTime": 30,
+    "difficulty": 1,
+    "calories": 500,
+    "servings": 4,
+    "description": "Grilled Portuguese sausage served with mustard and fresh bread, a beloved dish in many households.",
+    "ingredients": [
+      {
+        "amount": "400",
+        "unit": "g",
+        "name": "lingui\u00e7a sausage"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "onions"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh parsley"
+      },
+      {
+        "amount": "4",
+        "unit": "large",
+        "name": "crusty rolls"
+      }
+    ],
+    "steps": [
+      "Preheat the grill or skillet over medium heat.",
+      "Slice the onions and saut\u00e9 them in olive oil until caramelized.",
+      "Grill the lingui\u00e7a sausage until browned and cooked through, about 10-15 minutes.",
+      "Serve the sausage on crusty rolls with caramelized onions on top.",
+      "Garnish with fresh parsley and serve with mustard."
+    ],
+    "tags": [
+      "sausage",
+      "grill",
+      "comfort food"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 500,
+      "protein": 30,
+      "carbs": 35,
+      "fat": 30
+    },
+    "rating": 4.5,
+    "ratingCount": 300,
+    "id": "recipe_0cf8a82e742c",
+    "computedAllergens": [
+      "animal_product",
+      "meat",
+      "pork"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "lingui\u00e7a-assada",
+    "unsplashQuery": "Lingui\u00e7a Assada Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Migas \u00e0 Alentejana",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 45,
+    "difficulty": 2,
+    "calories": 400,
+    "servings": 4,
+    "description": "A traditional Alentejo dish made from leftover bread, garlic, and various ingredients, often served as a side or main dish.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "stale bread"
+      },
+      {
+        "amount": "4",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "coriander"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "chorizo"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "vegetable broth"
+      }
+    ],
+    "steps": [
+      "In a pan, heat olive oil and saut\u00e9 chopped garlic until golden.",
+      "Add diced chorizo and cook until crisp.",
+      "Soak stale bread in vegetable broth until soft, then add to the pan.",
+      "Stir until well mixed and heated through.",
+      "Fry eggs in a separate pan and serve on top of the migas.",
+      "Garnish with chopped coriander before serving."
+    ],
+    "tags": [
+      "bread",
+      "traditional",
+      "hearty"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 400,
+      "protein": 20,
+      "carbs": 30,
+      "fat": 25
+    },
+    "rating": 4.3,
+    "ratingCount": 450,
+    "id": "recipe_a742e38f4e47",
+    "computedAllergens": [
+      "animal_product",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "migas-\u00e0-alentejana",
+    "unsplashQuery": "Migas \u00e0 Alentejana Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Pudim Abade de Priscos",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 45,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 6,
+    "description": "A rich Portuguese pudding made with bacon, sugar, and eggs, known for its unique flavor and texture.",
+    "ingredients": [
+      {
+        "amount": "150",
+        "unit": "g",
+        "name": "bacon"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "4",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "water"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "vanilla extract"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Cook the bacon until crisp, then chop finely.",
+      "Whisk eggs and sugar until fluffy, then add water and vanilla.",
+      "Fold in the chopped bacon and pour into a greased mold.",
+      "Bake in a water bath at 180\u00b0C for 45 minutes.",
+      "Let cool before removing from the mold and slice to serve.",
+      "Enjoy the unique flavors of this traditional pudding."
+    ],
+    "tags": [
+      "dessert",
+      "rich",
+      "traditional"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 350,
+      "protein": 15,
+      "carbs": 40,
+      "fat": 15
+    },
+    "rating": 4.2,
+    "ratingCount": 300,
+    "id": "recipe_f3e505847399",
+    "computedAllergens": [
+      "animal_product",
+      "egg",
+      "meat",
+      "pork"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "pudim-abade-de-priscos",
+    "unsplashQuery": "Pudim Abade de Priscos Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Sardinhas Assadas",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 10,
+    "cookTime": 20,
+    "difficulty": 1,
+    "calories": 300,
+    "servings": 4,
+    "description": "Grilled sardines, a classic Portuguese dish, typically enjoyed during the summer months, served with bread and salad.",
+    "ingredients": [
+      {
+        "amount": "800",
+        "unit": "g",
+        "name": "fresh sardines"
+      },
+      {
+        "amount": "4",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh parsley"
+      }
+    ],
+    "steps": [
+      "Clean the sardines and pat them dry.",
+      "Rub with olive oil, minced garlic, and salt.",
+      "Preheat the grill to medium-high heat.",
+      "Grill the sardines for about 3-4 minutes on each side.",
+      "Serve hot, garnished with fresh parsley and lemon wedges.",
+      "Enjoy with crusty bread and a refreshing salad."
+    ],
+    "tags": [
+      "fish",
+      "grill",
+      "summer"
+    ],
+    "mealType": "dinner",
+    "nutrition": {
+      "calories": 300,
+      "protein": 25,
+      "carbs": 5,
+      "fat": 18
+    },
+    "rating": 4.5,
+    "ratingCount": 500,
+    "id": "recipe_67970779d93a",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "sardinhas-assadas",
+    "unsplashQuery": "Sardinhas Assadas Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "A\u00e7orda de Mariscos",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 400,
+    "servings": 4,
+    "description": "A traditional bread soup made with a fragrant broth of clams, shrimp, and garlic, seasoned with coriander and soaked bread.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "mixed seafood (clams, shrimp)"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "stale bread"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "fish stock"
+      },
+      {
+        "amount": "4",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh coriander"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "In a pot, heat olive oil and saut\u00e9 minced garlic until fragrant.",
+      "Add the mixed seafood and cook until they start to open or turn pink.",
+      "Pour in the fish stock and bring to a simmer.",
+      "Tear the stale bread into pieces and add to the pot.",
+      "Season with paprika, chopped coriander, and salt, stirring gently.",
+      "Simmer for about 10 minutes, allowing the bread to soak up the broth.",
+      "Serve hot, garnished with extra coriander."
+    ],
+    "tags": [
+      "seafood",
+      "soup",
+      "comfort food"
+    ],
+    "mealType": "lunch",
+    "nutrition": {
+      "calories": 400,
+      "protein": 30,
+      "carbs": 45,
+      "fat": 10
+    },
+    "rating": 4.5,
+    "ratingCount": 150,
+    "id": "recipe_e7b8f13f5080",
+    "computedAllergens": [
+      "animal_product",
+      "fish",
+      "gluten",
+      "meat",
+      "shellfish",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "halal",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "a\u00e7orda-de-mariscos",
+    "unsplashQuery": "A\u00e7orda de Mariscos Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Frango Piri-Piri",
+    "cuisine": "Portuguese",
+    "moodCategory": "Adventurous",
+    "prepTime": 20,
+    "cookTime": 40,
+    "difficulty": 2,
+    "calories": 500,
+    "servings": 4,
+    "description": "Grilled chicken marinated in a spicy and tangy piri-piri sauce, often served with rice and salad.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "kg",
+        "name": "chicken (whole or pieces)"
+      },
+      {
+        "amount": "4",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "cayenne pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "oregano"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "lemon juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "In a bowl, mix minced garlic, paprika, cayenne pepper, oregano, olive oil, lemon juice, and salt to create the marinade.",
+      "Rub the marinade all over the chicken and let it marinate for at least 1 hour (or overnight in the fridge).",
+      "Preheat the grill to medium-high heat.",
+      "Grill the chicken for about 35-40 minutes, turning occasionally until cooked through and charred.",
+      "Let the chicken rest for 10 minutes before serving.",
+      "Serve with rice and a fresh salad."
+    ],
+    "tags": [
+      "grilled",
+      "spicy",
+      "chicken"
+    ],
+    "mealType": "lunch",
+    "nutrition": {
+      "calories": 500,
+      "protein": 40,
+      "carbs": 20,
+      "fat": 25
+    },
+    "rating": 4.6,
+    "ratingCount": 300,
+    "id": "recipe_bafadb5dc895",
+    "computedAllergens": [
+      "animal_product",
+      "meat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "frango-piri-piri",
+    "unsplashQuery": "Frango Piri-Piri Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Carne de Porco \u00e0 Alentejana",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 25,
+    "cookTime": 60,
+    "difficulty": 3,
+    "calories": 600,
+    "servings": 4,
+    "description": "A hearty dish of pork cooked with clams, garlic, and a spicy sauce, popular in the Alentejo region.",
+    "ingredients": [
+      {
+        "amount": "800",
+        "unit": "g",
+        "name": "pork shoulder, cubed"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "clams"
+      },
+      {
+        "amount": "3",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "white wine"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh coriander"
+      }
+    ],
+    "steps": [
+      "In a large pot, heat olive oil and brown the pork cubes over medium heat.",
+      "Add minced garlic and cook until aromatic.",
+      "Stir in paprika, salt, and pepper, mixing well.",
+      "Pour in white wine and let it simmer for 10 minutes.",
+      "Add clams, cover, and cook until they open, about 10 minutes.",
+      "Garnish with chopped coriander before serving."
+    ],
+    "tags": [
+      "pork",
+      "clams",
+      "hearty"
+    ],
+    "mealType": "lunch",
+    "nutrition": {
+      "calories": 600,
+      "protein": 45,
+      "carbs": 20,
+      "fat": 40
+    },
+    "rating": 4.4,
+    "ratingCount": 180,
+    "id": "recipe_1de0b7f434b9",
+    "computedAllergens": [
+      "alcohol",
+      "animal_product",
+      "meat",
+      "pork",
+      "shellfish",
+      "sulfite"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 9,
+      "resolved": 9,
+      "unresolved": []
+    },
+    "imageName": "carne-de-porco-\u00e0-alentejana",
+    "unsplashQuery": "Carne de Porco \u00e0 Alentejana Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Roj\u00f5es \u00e0 Alentejana",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 30,
+    "cookTime": 120,
+    "difficulty": 3,
+    "calories": 650,
+    "servings": 4,
+    "description": "A traditional Alentejo dish featuring pork marinated in garlic, bay leaves, and red wine, then simmered until tender.",
+    "ingredients": [
+      {
+        "amount": "800",
+        "unit": "g",
+        "name": "pork shoulder, cubed"
+      },
+      {
+        "amount": "4",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "200",
+        "unit": "ml",
+        "name": "red wine"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      },
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "potatoes"
+      }
+    ],
+    "steps": [
+      "In a bowl, marinate the pork with garlic, bay leaves, red wine, salt, and pepper for at least 2 hours.",
+      "Heat olive oil in a pot and brown the marinated pork.",
+      "Add water to cover the pork and simmer for around 90 minutes until tender.",
+      "Meanwhile, peel and cut potatoes, fry them until golden.",
+      "Serve the pork alongside the fried potatoes with some of the cooking liquid.",
+      "Garnish with fresh herbs if desired."
+    ],
+    "tags": [
+      "pork",
+      "Alentejo",
+      "hearty"
+    ],
+    "mealType": "lunch",
+    "nutrition": {
+      "calories": 650,
+      "protein": 50,
+      "carbs": 45,
+      "fat": 30
+    },
+    "rating": 4.4,
+    "ratingCount": 90,
+    "id": "recipe_4ba63060544d",
+    "computedAllergens": [
+      "alcohol",
+      "animal_product",
+      "meat",
+      "pork",
+      "sulfite"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "roj\u00f5es-\u00e0-alentejana",
+    "unsplashQuery": "Roj\u00f5es \u00e0 Alentejana Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bacalhau \u00e0 Gomes de S\u00e1",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 60,
+    "difficulty": 3,
+    "calories": 500,
+    "servings": 4,
+    "description": "A classic cod dish baked with potatoes, onions, olives, and eggs, often served with a drizzle of olive oil.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "salted cod"
+      },
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "potatoes"
+      },
+      {
+        "amount": "2",
+        "unit": "medium",
+        "name": "onions"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "black olives"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "fresh parsley"
+      }
+    ],
+    "steps": [
+      "Soak the salted cod overnight, changing the water a few times.",
+      "Boil potatoes until tender, peel, and slice.",
+      "In a pan, saut\u00e9 sliced onions in olive oil until translucent.",
+      "Layer the cod, potatoes, onions, and olives in a baking dish.",
+      "Beat the eggs and pour over the layered mixture.",
+      "Bake at 180\u00b0C for about 30 minutes, until golden and set."
+    ],
+    "tags": [
+      "cod",
+      "baked",
+      "comfort food"
+    ],
+    "mealType": "lunch",
+    "nutrition": {
+      "calories": 500,
+      "protein": 35,
+      "carbs": 40,
+      "fat": 25
+    },
+    "rating": 4.6,
+    "ratingCount": 110,
+    "id": "recipe_51d9e5b2a180",
+    "computedAllergens": [
+      "animal_product",
+      "fish",
+      "meat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "bacalhau-\u00e0-gomes-de-s\u00e1",
+    "unsplashQuery": "Bacalhau \u00e0 Gomes de S\u00e1 Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Peito de Frango com Cogumelos",
+    "cuisine": "Portuguese",
+    "moodCategory": "Quick",
+    "prepTime": 10,
+    "cookTime": 20,
+    "difficulty": 1,
+    "calories": 350,
+    "servings": 4,
+    "description": "A quick and easy chicken breast dish cooked with mushrooms and cream, perfect for a busy lunch.",
+    "ingredients": [
+      {
+        "amount": "400",
+        "unit": "g",
+        "name": "chicken breast"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "mushrooms"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "heavy cream"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "fresh thyme"
+      }
+    ],
+    "steps": [
+      "Slice the chicken breast into strips and season with salt and pepper.",
+      "In a pan, heat olive oil and sear the chicken until golden.",
+      "Add minced garlic and sliced mushrooms, cooking until mushrooms are soft.",
+      "Pour in the heavy cream and thyme, stirring until the sauce thickens.",
+      "Serve hot, garnished with fresh thyme.",
+      "Accompany with rice or bread."
+    ],
+    "tags": [
+      "chicken",
+      "quick",
+      "mushrooms"
+    ],
+    "mealType": "lunch",
+    "nutrition": {
+      "calories": 350,
+      "protein": 40,
+      "carbs": 5,
+      "fat": 18
+    },
+    "rating": 4.3,
+    "ratingCount": 130,
+    "id": "recipe_ed08e3d47dac",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "meat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "peito-de-frango-com-cogumelos",
+    "unsplashQuery": "Peito de Frango com Cogumelos Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Feijoada de Vegetais",
+    "cuisine": "Portuguese",
+    "moodCategory": "Healthy",
+    "prepTime": 15,
+    "cookTime": 45,
+    "difficulty": 2,
+    "calories": 400,
+    "servings": 4,
+    "description": "A hearty vegetarian stew made with beans and seasonal vegetables, seasoned to perfection.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "mixed beans (canned or cooked)"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "name": "onion"
+      },
+      {
+        "amount": "2",
+        "unit": "carrots",
+        "name": ""
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "name": "sweet potato"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      }
+    ],
+    "steps": [
+      "In a pot, heat olive oil and saut\u00e9 chopped onions and minced garlic until fragrant.",
+      "Add diced carrots and sweet potato, cooking until slightly tender.",
+      "Stir in the mixed beans and paprika, cooking for an additional 5 minutes.",
+      "Add enough water to cover the vegetables and bring to a boil.",
+      "Reduce heat and simmer for about 30 minutes until everything is cooked through.",
+      "Serve hot, garnished with fresh herbs."
+    ],
+    "tags": [
+      "vegetarian",
+      "beans",
+      "healthy"
+    ],
+    "mealType": "lunch",
+    "nutrition": {
+      "calories": 400,
+      "protein": 20,
+      "carbs": 60,
+      "fat": 10
+    },
+    "rating": 4.5,
+    "ratingCount": 80,
+    "id": "recipe_a522864b2107",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 9,
+      "resolved": 9,
+      "unresolved": []
+    },
+    "imageName": "feijoada-de-vegetais",
+    "unsplashQuery": "Feijoada de Vegetais Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Peixes do Mar Grelhados",
+    "cuisine": "Portuguese",
+    "moodCategory": "Adventurous",
+    "prepTime": 15,
+    "cookTime": 20,
+    "difficulty": 2,
+    "calories": 300,
+    "servings": 4,
+    "description": "A selection of grilled fish seasoned with herbs and spices, often served with a lemon and olive oil dressing.",
+    "ingredients": [
+      {
+        "amount": "600",
+        "unit": "g",
+        "name": "mixed fresh fish (e.g., sardines, sea bream)"
+      },
+      {
+        "amount": "2",
+        "unit": "lemons",
+        "name": ""
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "olive oil"
+      },
+      {
+        "amount": "4",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "name": "oregano"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "black pepper"
+      }
+    ],
+    "steps": [
+      "Clean and prepare the fish, patting dry with paper towels.",
+      "In a bowl, mix olive oil, minced garlic, oregano, salt, and pepper.",
+      "Rub the mixture over the fish and let marinate for about 15 minutes.",
+      "Preheat the grill to medium-high heat.",
+      "Grill the fish for about 10 minutes on each side or until cooked through.",
+      "Serve with lemon wedges and a drizzle of olive oil."
+    ],
+    "tags": [
+      "grilled",
+      "fish",
+      "seafood"
+    ],
+    "mealType": "lunch",
+    "nutrition": {
+      "calories": 300,
+      "protein": 40,
+      "carbs": 5,
+      "fat": 15
+    },
+    "rating": 4.4,
+    "ratingCount": 140,
+    "id": "recipe_a492068356e0",
+    "computedAllergens": [
+      "animal_product",
+      "fish",
+      "meat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "peixes-do-mar-grelhados",
+    "unsplashQuery": "Peixes do Mar Grelhados Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "P\u00e3o de Deus",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 25,
+    "difficulty": 2,
+    "calories": 300,
+    "servings": 8,
+    "description": "P\u00e3o de Deus, or 'Bread of God', is a sweet bread topped with coconut and sugar, often enjoyed at breakfast.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "10",
+        "unit": "g",
+        "name": "instant yeast"
+      },
+      {
+        "amount": "250",
+        "unit": "ml",
+        "name": "milk"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "butter"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "grated coconut"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Warm the milk and dissolve the sugar and yeast in it.",
+      "In a bowl, combine the flour and salt. Add eggs and melted butter, then pour in the milk mixture.",
+      "Knead until smooth, let rise for 1 hour.",
+      "Shape the dough into rolls and place on a baking sheet.",
+      "Mix grated coconut with a bit of sugar and top the rolls with it.",
+      "Let rise for another 30 minutes, then bake at 180\u00b0C for 25 minutes."
+    ],
+    "tags": [
+      "sweet",
+      "bread",
+      "traditional"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 300,
+      "protein": 6,
+      "carbs": 45,
+      "fat": 12
+    },
+    "rating": 4.5,
+    "ratingCount": 150,
+    "id": "recipe_fbbc26b33e64",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "p\u00e3o-de-deus",
+    "unsplashQuery": "P\u00e3o de Deus Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Torrada com Manteiga e A\u00e7\u00facar",
+    "cuisine": "Portuguese",
+    "moodCategory": "Quick",
+    "prepTime": 5,
+    "cookTime": 5,
+    "difficulty": 1,
+    "calories": 250,
+    "servings": 2,
+    "description": "A simple yet delightful breakfast of toasted bread spread with butter and sprinkled with sugar.",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "slices",
+        "name": "white bread"
+      },
+      {
+        "amount": "40",
+        "unit": "g",
+        "name": "butter"
+      },
+      {
+        "amount": "20",
+        "unit": "g",
+        "name": "granulated sugar"
+      }
+    ],
+    "steps": [
+      "Toast the slices of bread until golden brown.",
+      "Spread a generous amount of butter on each slice while still warm.",
+      "Sprinkle sugar evenly over the buttered toast.",
+      "Serve immediately with coffee or tea."
+    ],
+    "tags": [
+      "simple",
+      "toast",
+      "quick"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 250,
+      "protein": 4,
+      "carbs": 35,
+      "fat": 10
+    },
+    "rating": 4.2,
+    "ratingCount": 80,
+    "id": "recipe_28943d075bbd",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 3,
+      "resolved": 3,
+      "unresolved": []
+    },
+    "imageName": "torrada-com-manteiga-e-a\u00e7\u00facar",
+    "unsplashQuery": "Torrada com Manteiga e A\u00e7\u00facar Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Queijo Fresco com Tomate",
+    "cuisine": "Portuguese",
+    "moodCategory": "Healthy",
+    "prepTime": 10,
+    "cookTime": 0,
+    "difficulty": 1,
+    "calories": 200,
+    "servings": 2,
+    "description": "A refreshing dish of fresh cheese served with ripe tomatoes, perfect for a light breakfast.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "fresh cheese"
+      },
+      {
+        "amount": "2",
+        "unit": "medium",
+        "name": "ripe tomatoes"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "pepper"
+      }
+    ],
+    "steps": [
+      "Slice the fresh cheese and tomatoes into thick pieces.",
+      "Arrange the cheese and tomatoes on a plate.",
+      "Drizzle olive oil over the top.",
+      "Sprinkle with salt and pepper to taste.",
+      "Serve with crusty bread if desired."
+    ],
+    "tags": [
+      "light",
+      "healthy",
+      "cheese"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 200,
+      "protein": 12,
+      "carbs": 10,
+      "fat": 14
+    },
+    "rating": 4.3,
+    "ratingCount": 60,
+    "id": "recipe_4d774433ed4f",
+    "computedAllergens": [
+      "animal_product",
+      "dairy"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "queijo-fresco-com-tomate",
+    "unsplashQuery": "Queijo Fresco com Tomate Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ovos Estrelados com Chouri\u00e7o",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 10,
+    "cookTime": 10,
+    "difficulty": 2,
+    "calories": 400,
+    "servings": 2,
+    "description": "Fried eggs served with slices of spicy chouri\u00e7o, a hearty start to the day.",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "chouri\u00e7o"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "pepper"
+      }
+    ],
+    "steps": [
+      "Slice the chouri\u00e7o and fry it in olive oil until crispy.",
+      "Remove the chouri\u00e7o and set aside, leaving the oil in the pan.",
+      "Crack the eggs into the same pan and fry until the whites are set.",
+      "Season with salt and pepper.",
+      "Serve the fried eggs topped with the crispy chouri\u00e7o."
+    ],
+    "tags": [
+      "hearty",
+      "eggs",
+      "chouri\u00e7o"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 400,
+      "protein": 25,
+      "carbs": 5,
+      "fat": 30
+    },
+    "rating": 4.7,
+    "ratingCount": 90,
+    "id": "recipe_572cf577f8dd",
+    "computedAllergens": [
+      "animal_product",
+      "egg"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "ovos-estrelados-com-chouri\u00e7o",
+    "unsplashQuery": "Ovos Estrelados com Chouri\u00e7o Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bolo de Milho",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 45,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 10,
+    "description": "A moist cornmeal cake, often enjoyed as a traditional breakfast dish in rural Portugal.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "cornmeal"
+      },
+      {
+        "amount": "150",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "200",
+        "unit": "ml",
+        "name": "milk"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "butter"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "baking powder"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 180\u00b0C and grease a baking pan.",
+      "In a bowl, mix cornmeal, sugar, baking powder, and salt.",
+      "In another bowl, beat the eggs, then mix in melted butter and milk.",
+      "Combine the wet and dry ingredients and stir until smooth.",
+      "Pour into the prepared pan and bake for 45 minutes."
+    ],
+    "tags": [
+      "cake",
+      "traditional",
+      "cornmeal"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 350,
+      "protein": 6,
+      "carbs": 60,
+      "fat": 12
+    },
+    "rating": 4.6,
+    "ratingCount": 75,
+    "id": "recipe_3a5f6fe42c80",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg"
+    ],
+    "dietaryTags": [
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "bolo-de-milho",
+    "unsplashQuery": "Bolo de Milho Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bolo de Laranja",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 40,
+    "difficulty": 2,
+    "calories": 350,
+    "servings": 8,
+    "description": "A moist orange cake, perfect for breakfast or as a snack, flavored with fresh oranges.",
+    "ingredients": [
+      {
+        "amount": "250",
+        "unit": "g",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "3",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "orange juice"
+      },
+      {
+        "amount": "1",
+        "unit": "zest",
+        "name": "orange"
+      },
+      {
+        "amount": "150",
+        "unit": "g",
+        "name": "butter"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "baking powder"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 180\u00b0C and grease a cake pan.",
+      "Cream the butter and sugar until light and fluffy.",
+      "Add the eggs, orange juice, and zest, mixing well.",
+      "In another bowl, whisk together flour, baking powder, and salt.",
+      "Combine wet and dry ingredients, pour into the pan, and bake for 40 minutes."
+    ],
+    "tags": [
+      "cake",
+      "orange",
+      "sweet"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 350,
+      "protein": 6,
+      "carbs": 55,
+      "fat": 12
+    },
+    "rating": 4.5,
+    "ratingCount": 90,
+    "id": "recipe_8ba676179644",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "bolo-de-laranja",
+    "unsplashQuery": "Bolo de Laranja Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bica de Caf\u00e9",
+    "cuisine": "Portuguese",
+    "moodCategory": "Quick",
+    "prepTime": 2,
+    "cookTime": 3,
+    "difficulty": 1,
+    "calories": 4,
+    "servings": 1,
+    "description": "A small but strong cup of traditional Portuguese coffee, perfect for a morning boost.",
+    "ingredients": [
+      {
+        "amount": "10",
+        "unit": "g",
+        "name": "espresso coffee"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "water"
+      }
+    ],
+    "steps": [
+      "Boil the water in a coffee maker.",
+      "Grind the espresso coffee if it's not pre-ground.",
+      "Add the ground coffee to the coffee maker.",
+      "Pour the boiling water over the coffee and let it brew for a few seconds.",
+      "Serve in a small cup."
+    ],
+    "tags": [
+      "coffee",
+      "quick",
+      "traditional"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 4,
+      "protein": 1,
+      "carbs": 0,
+      "fat": 0
+    },
+    "rating": 4.8,
+    "ratingCount": 400,
+    "id": "recipe_3352743b6933",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 2,
+      "resolved": 2,
+      "unresolved": []
+    },
+    "imageName": "bica-de-caf\u00e9",
+    "unsplashQuery": "Bica de Caf\u00e9 Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bifana de Frango",
+    "cuisine": "Portuguese",
+    "moodCategory": "Adventurous",
+    "prepTime": 10,
+    "cookTime": 15,
+    "difficulty": 2,
+    "calories": 400,
+    "servings": 2,
+    "description": "A variant of the classic bifana, this version uses chicken marinated in spices and served in crusty bread.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "chicken breast"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "garlic cloves"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "2",
+        "unit": "rolls",
+        "name": "crusty bread"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "pepper"
+      }
+    ],
+    "steps": [
+      "Marinate the chicken with garlic, paprika, salt, and pepper for 30 minutes.",
+      "Heat olive oil in a pan and cook the chicken until golden brown.",
+      "Slice the rolls open and fill with the cooked chicken.",
+      "Serve warm, optionally with mustard or hot sauce."
+    ],
+    "tags": [
+      "sandwich",
+      "chicken",
+      "spicy"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 400,
+      "protein": 40,
+      "carbs": 30,
+      "fat": 12
+    },
+    "rating": 4.5,
+    "ratingCount": 100,
+    "id": "recipe_58c2e3634c28",
+    "computedAllergens": [
+      "animal_product",
+      "gluten",
+      "meat",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "halal",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "bifana-de-frango",
+    "unsplashQuery": "Bifana de Frango Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ch\u00e1 com Biscoitos",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 5,
+    "cookTime": 0,
+    "difficulty": 1,
+    "calories": 150,
+    "servings": 2,
+    "description": "A warm cup of tea served with traditional Portuguese biscuits for a cozy breakfast.",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "cups",
+        "name": "boiling water"
+      },
+      {
+        "amount": "2",
+        "unit": "bags",
+        "name": "tea"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "biscotti or any biscuits"
+      }
+    ],
+    "steps": [
+      "Boil water and steep the tea bags for about 3-5 minutes.",
+      "Remove tea bags and serve tea in cups.",
+      "Place biscuits on a plate alongside the tea.",
+      "Enjoy the tea and biscuits together."
+    ],
+    "tags": [
+      "tea",
+      "biscuits",
+      "comforting"
+    ],
+    "mealType": "breakfast",
+    "nutrition": {
+      "calories": 150,
+      "protein": 3,
+      "carbs": 28,
+      "fat": 5
+    },
+    "rating": 4.2,
+    "ratingCount": 70,
+    "id": "recipe_7e40cbf8f1f8",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 3,
+      "resolved": 3,
+      "unresolved": []
+    },
+    "imageName": "ch\u00e1-com-biscoitos",
+    "unsplashQuery": "Ch\u00e1 com Biscoitos Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "P\u00e3o de L\u00f3 de Ovar",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 45,
+    "difficulty": 2,
+    "calories": 250,
+    "servings": 8,
+    "description": "A soft and airy sponge cake from Ovar, known for its light texture and sweet flavor.",
+    "ingredients": [
+      {
+        "amount": "6",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "baking powder"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 180\u00b0C (350\u00b0F) and grease a round cake pan.",
+      "In a large bowl, beat the eggs and sugar together until the mixture is pale and fluffy.",
+      "Sift the flour, baking powder, and salt together and gently fold into the egg mixture.",
+      "Pour the batter into the prepared pan and smooth the top.",
+      "Bake for 30-45 minutes or until a toothpick comes out clean.",
+      "Allow to cool in the pan for a few minutes before transferring to a wire rack."
+    ],
+    "tags": [
+      "cake",
+      "sponge",
+      "traditional"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 250,
+      "protein": 6,
+      "carbs": 40,
+      "fat": 7
+    },
+    "rating": 4.5,
+    "ratingCount": 150,
+    "id": "recipe_95dd149c64e8",
+    "computedAllergens": [
+      "animal_product",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "p\u00e3o-de-l\u00f3-de-ovar",
+    "unsplashQuery": "P\u00e3o de L\u00f3 de Ovar Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Queijadas de Vila Franca",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 180,
+    "servings": 12,
+    "description": "Sweet cheese pastries from Vila Franca do Campo, featuring a creamy filling encased in a flaky crust.",
+    "ingredients": [
+      {
+        "amount": "250",
+        "unit": "g",
+        "name": "fresh cheese"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "milk"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "puff pastry"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "vanilla extract"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "cinnamon"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 180\u00b0C (350\u00b0F).",
+      "In a bowl, mix the fresh cheese, sugar, eggs, milk, vanilla, and cinnamon until smooth.",
+      "Roll out the puff pastry and cut out circles to fit into greased muffin tins.",
+      "Fill each pastry shell with the cheese mixture.",
+      "Bake for 25-30 minutes until the filling is set and the pastry is golden brown.",
+      "Let cool slightly before serving."
+    ],
+    "tags": [
+      "pastry",
+      "cheese",
+      "traditional"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 180,
+      "protein": 5,
+      "carbs": 22,
+      "fat": 8
+    },
+    "rating": 4.3,
+    "ratingCount": 320,
+    "id": "recipe_77ce146e8b36",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg"
+    ],
+    "dietaryTags": [
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "queijadas-de-vila-franca",
+    "unsplashQuery": "Queijadas de Vila Franca Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Tarte de Am\u00eandoa",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 40,
+    "difficulty": 2,
+    "calories": 300,
+    "servings": 8,
+    "description": "A delicious almond tart with a buttery crust and a rich almond filling, popular in many Portuguese households.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "almond flour"
+      },
+      {
+        "amount": "150",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "butter"
+      },
+      {
+        "amount": "3",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "vanilla extract"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "ready-made",
+        "name": "pie crust"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 180\u00b0C (350\u00b0F).",
+      "In a bowl, cream the butter and sugar together until fluffy.",
+      "Add the eggs, almond flour, vanilla extract, and salt, mixing until well combined.",
+      "Pour the filling into the pie crust and smooth the top.",
+      "Bake for 30-40 minutes until the filling is set and golden on top.",
+      "Cool before slicing and serving."
+    ],
+    "tags": [
+      "tart",
+      "almond",
+      "dessert"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 300,
+      "protein": 7,
+      "carbs": 25,
+      "fat": 18
+    },
+    "rating": 4.4,
+    "ratingCount": 75,
+    "id": "recipe_b81092055a63",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg",
+      "gluten",
+      "tree_nut",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "halal",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "tarte-de-am\u00eandoa",
+    "unsplashQuery": "Tarte de Am\u00eandoa Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bolo de Bolacha com Caf\u00e9",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 0,
+    "difficulty": 2,
+    "calories": 220,
+    "servings": 10,
+    "description": "A no-bake biscuit cake layered with coffee and cream, perfect for coffee lovers.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "Marie biscuits"
+      },
+      {
+        "amount": "500",
+        "unit": "ml",
+        "name": "heavy cream"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "sweetened condensed milk"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "strong coffee"
+      },
+      {
+        "amount": "2",
+        "unit": "tablespoons",
+        "name": "cocoa powder"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "vanilla extract"
+      }
+    ],
+    "steps": [
+      "In a bowl, whip the heavy cream until soft peaks form.",
+      "Fold in the sweetened condensed milk and vanilla extract gently.",
+      "Dip each biscuit in coffee briefly and layer them in a serving dish.",
+      "Spread a layer of the cream mixture over the biscuits, then repeat the process until all ingredients are used.",
+      "Dust the top with cocoa powder.",
+      "Chill in the refrigerator for at least 4 hours before serving."
+    ],
+    "tags": [
+      "no-bake",
+      "cake",
+      "coffee"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 220,
+      "protein": 4,
+      "carbs": 30,
+      "fat": 10
+    },
+    "rating": 4.6,
+    "ratingCount": 180,
+    "id": "recipe_be68fa1ff255",
+    "computedAllergens": [
+      "animal_product",
+      "dairy"
+    ],
+    "dietaryTags": [
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "bolo-de-bolacha-com-caf\u00e9",
+    "unsplashQuery": "Bolo de Bolacha com Caf\u00e9 Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bolo de Cenoura com Nozes",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 35,
+    "difficulty": 2,
+    "calories": 290,
+    "servings": 10,
+    "description": "A moist carrot cake studded with walnuts, often enjoyed at family gatherings.",
+    "ingredients": [
+      {
+        "amount": "250",
+        "unit": "g",
+        "name": "carrots, grated"
+      },
+      {
+        "amount": "180",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "vegetable oil"
+      },
+      {
+        "amount": "3",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "baking powder"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "walnuts, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 180\u00b0C (350\u00b0F) and grease a round cake pan.",
+      "In a bowl, mix the grated carrots, sugar, and eggs until well combined.",
+      "Add the oil, flour, baking powder, and salt, mixing until smooth.",
+      "Fold in the chopped walnuts.",
+      "Pour the batter into the prepared pan and bake for 30-35 minutes.",
+      "Allow to cool before slicing and serving."
+    ],
+    "tags": [
+      "cake",
+      "carrot",
+      "walnuts"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 290,
+      "protein": 6,
+      "carbs": 40,
+      "fat": 12
+    },
+    "rating": 4.5,
+    "ratingCount": 120,
+    "id": "recipe_bbbedf116ae4",
+    "computedAllergens": [
+      "animal_product",
+      "egg",
+      "gluten",
+      "tree_nut",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "halal",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "bolo-de-cenoura-com-nozes",
+    "unsplashQuery": "Bolo de Cenoura com Nozes Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Tigelada",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 10,
+    "cookTime": 40,
+    "difficulty": 2,
+    "calories": 200,
+    "servings": 6,
+    "description": "A traditional pudding made with eggs and sugar, originating from the Beira region.",
+    "ingredients": [
+      {
+        "amount": "6",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "300",
+        "unit": "ml",
+        "name": "milk"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "cinnamon"
+      },
+      {
+        "amount": "1",
+        "unit": "tablespoon",
+        "name": "lemon zest"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 180\u00b0C (350\u00b0F).",
+      "In a bowl, whisk together the eggs, milk, sugar, cinnamon, lemon zest, and salt.",
+      "Pour the mixture into a greased baking dish.",
+      "Bake for 35-40 minutes until the top is lightly golden and set.",
+      "Allow to cool before serving.",
+      "Serve chilled or at room temperature."
+    ],
+    "tags": [
+      "pudding",
+      "traditional",
+      "egg"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 200,
+      "protein": 8,
+      "carbs": 18,
+      "fat": 9
+    },
+    "rating": 4.2,
+    "ratingCount": 90,
+    "id": "recipe_6ccb154165ec",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg"
+    ],
+    "dietaryTags": [
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "tigelada",
+    "unsplashQuery": "Tigelada Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Pudim de Leite",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 10,
+    "cookTime": 60,
+    "difficulty": 2,
+    "calories": 220,
+    "servings": 8,
+    "description": "A creamy milk pudding, popular throughout Portugal, served with caramel sauce.",
+    "ingredients": [
+      {
+        "amount": "400",
+        "unit": "ml",
+        "name": "milk"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "3",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "tablespoon",
+        "name": "vanilla extract"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "caramel sauce"
+      }
+    ],
+    "steps": [
+      "Preheat the oven to 180\u00b0C (350\u00b0F).",
+      "In a bowl, whisk together the milk, sugar, eggs, vanilla extract, and salt until smooth.",
+      "Pour the mixture into a greased baking dish.",
+      "Bake in a water bath for about 60 minutes until set.",
+      "Let cool before serving with caramel sauce drizzled on top.",
+      "Chill in the fridge before serving if desired."
+    ],
+    "tags": [
+      "pudding",
+      "milk",
+      "caramel"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 220,
+      "protein": 7,
+      "carbs": 25,
+      "fat": 10
+    },
+    "rating": 4.7,
+    "ratingCount": 160,
+    "id": "recipe_e32fcf811e19",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg"
+    ],
+    "dietaryTags": [
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "pudim-de-leite",
+    "unsplashQuery": "Pudim de Leite Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bava de Mo\u00e7a",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 30,
+    "difficulty": 3,
+    "calories": 350,
+    "servings": 8,
+    "description": "A rich and sweet egg-based dessert, often flavored with coconut, popular in the Azores.",
+    "ingredients": [
+      {
+        "amount": "6",
+        "unit": "large",
+        "name": "egg yolks"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "300",
+        "unit": "ml",
+        "name": "coconut milk"
+      },
+      {
+        "amount": "1",
+        "unit": "teaspoon",
+        "name": "vanilla extract"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "In a saucepan, combine coconut milk, sugar, and a pinch of salt over medium heat.",
+      "In a separate bowl, whisk the egg yolks until creamy.",
+      "Once the milk is warm, slowly pour it into the egg yolks while whisking constantly.",
+      "Return the mixture to the saucepan and cook over low heat until thickened, stirring constantly.",
+      "Remove from heat and stir in vanilla extract.",
+      "Pour into serving dishes and refrigerate until set."
+    ],
+    "tags": [
+      "egg",
+      "coconut",
+      "traditional"
+    ],
+    "mealType": "dessert",
+    "nutrition": {
+      "calories": 350,
+      "protein": 8,
+      "carbs": 40,
+      "fat": 17
+    },
+    "rating": 4.8,
+    "ratingCount": 75,
+    "id": "recipe_1ff0083f6407",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg"
+    ],
+    "dietaryTags": [
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "bava-de-mo\u00e7a",
+    "unsplashQuery": "Bava de Mo\u00e7a Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Queijo de Azeit\u00e3o",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 5,
+    "cookTime": 0,
+    "difficulty": 1,
+    "calories": 250,
+    "servings": 4,
+    "description": "Queijo de Azeit\u00e3o is a soft, creamy cheese from Portugal, typically served with bread or crackers and a drizzle of olive oil.",
+    "ingredients": [
+      {
+        "amount": "250",
+        "unit": "g",
+        "name": "Queijo de Azeit\u00e3o"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "extra virgin olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "loaf",
+        "name": "crusty bread"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "fresh herbs (e.g., thyme)"
+      }
+    ],
+    "steps": [
+      "Slice the Queijo de Azeit\u00e3o into wedges.",
+      "Arrange the cheese on a serving platter.",
+      "Drizzle olive oil over the cheese.",
+      "Sprinkle with fresh herbs for added flavor.",
+      "Serve with slices of crusty bread."
+    ],
+    "tags": [
+      "cheese",
+      "snack",
+      "appetizer"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 250,
+      "protein": 10,
+      "carbs": 20,
+      "fat": 18
+    },
+    "rating": 4.7,
+    "ratingCount": 120,
+    "id": "recipe_51f4264e0805",
+    "computedAllergens": [
+      "alcohol",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 4,
+      "resolved": 4,
+      "unresolved": []
+    },
+    "imageName": "queijo-de-azeit\u00e3o",
+    "unsplashQuery": "Queijo de Azeit\u00e3o Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Tremo\u00e7os",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 10,
+    "cookTime": 0,
+    "difficulty": 1,
+    "calories": 150,
+    "servings": 4,
+    "description": "Tremo\u00e7os are seasoned lupin beans, often enjoyed as a snack or appetizer in Portuguese bars.",
+    "ingredients": [
+      {
+        "amount": "400",
+        "unit": "g",
+        "name": "lupin beans (tremo\u00e7os)"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "sea salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "paprika"
+      }
+    ],
+    "steps": [
+      "Rinse the lupin beans under cold water.",
+      "In a bowl, combine olive oil, sea salt, and paprika.",
+      "Add the beans to the bowl and toss until well coated.",
+      "Let them marinate for at least 30 minutes before serving.",
+      "Serve chilled or at room temperature with toothpicks."
+    ],
+    "tags": [
+      "vegan",
+      "snack",
+      "bar food"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 150,
+      "protein": 10,
+      "carbs": 15,
+      "fat": 8
+    },
+    "rating": 4.4,
+    "ratingCount": 80,
+    "id": "recipe_a9d9a4bf1ae3",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 4,
+      "resolved": 4,
+      "unresolved": []
+    },
+    "imageName": "tremo\u00e7os",
+    "unsplashQuery": "Tremo\u00e7os Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Pataniscas de Legumes",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 10,
+    "difficulty": 2,
+    "calories": 200,
+    "servings": 4,
+    "description": "These vegetable fritters are a delicious and lighter twist on the traditional bacalhau patties, perfect as a starter.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "chopped spinach"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "grated carrot"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "zucchini (grated and drained)"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "name": "egg"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "name": "flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "baking powder"
+      },
+      {
+        "amount": "1",
+        "unit": "ml",
+        "name": "vegetable oil for frying"
+      }
+    ],
+    "steps": [
+      "In a bowl, combine spinach, grated carrot, and zucchini.",
+      "Add the egg, flour, and baking powder, mixing until well combined.",
+      "Heat oil in a frying pan over medium heat.",
+      "Spoon dollops of the mixture into the hot oil.",
+      "Fry until golden brown on both sides, about 2-3 minutes per side.",
+      "Drain on paper towels and serve warm."
+    ],
+    "tags": [
+      "vegetarian",
+      "fritters",
+      "appetizer"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 200,
+      "protein": 6,
+      "carbs": 24,
+      "fat": 9
+    },
+    "rating": 4.6,
+    "ratingCount": 90,
+    "id": "recipe_add3522fbe37",
+    "computedAllergens": [
+      "animal_product",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 7,
+      "resolved": 7,
+      "unresolved": []
+    },
+    "imageName": "pataniscas-de-legumes",
+    "unsplashQuery": "Pataniscas de Legumes Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Chouri\u00e7o \u00e0 Bombeiro",
+    "cuisine": "Portuguese",
+    "moodCategory": "Adventurous",
+    "prepTime": 10,
+    "cookTime": 15,
+    "difficulty": 2,
+    "calories": 250,
+    "servings": 4,
+    "description": "Chouri\u00e7o \u00e0 Bombeiro is a flamb\u00e9ed sausage dish, often enjoyed as a dramatic and tasty appetizer.",
+    "ingredients": [
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "chouri\u00e7o sausage"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "brandy"
+      },
+      {
+        "amount": "1",
+        "unit": "small",
+        "name": "bay leaf"
+      },
+      {
+        "amount": "1",
+        "unit": "clove",
+        "name": "garlic"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "olive oil"
+      }
+    ],
+    "steps": [
+      "Slice the chouri\u00e7o sausage into thick rounds.",
+      "Heat olive oil in a skillet and add the garlic and bay leaf.",
+      "Add the chouri\u00e7o slices and saut\u00e9 until lightly browned.",
+      "Carefully add the brandy and ignite to flamb\u00e9 the sausage.",
+      "Once the flames subside, serve immediately with toothpicks."
+    ],
+    "tags": [
+      "sausage",
+      "flamb\u00e9",
+      "party food"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 250,
+      "protein": 15,
+      "carbs": 3,
+      "fat": 20
+    },
+    "rating": 4.8,
+    "ratingCount": 130,
+    "id": "recipe_b48f4bf29077",
+    "computedAllergens": [
+      "animal_product",
+      "meat",
+      "pork"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "chouri\u00e7o-\u00e0-bombeiro",
+    "unsplashQuery": "Chouri\u00e7o \u00e0 Bombeiro Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ameijoas \u00e0 Bulh\u00e3o Pato",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 10,
+    "difficulty": 2,
+    "calories": 220,
+    "servings": 4,
+    "description": "Ameijoas \u00e0 Bulh\u00e3o Pato are clams cooked in a garlic and coriander sauce, a classic Portuguese seafood dish.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "kg",
+        "name": "clams"
+      },
+      {
+        "amount": "4",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "1",
+        "unit": "bunch",
+        "name": "coriander"
+      },
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "white wine"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "red pepper flakes"
+      }
+    ],
+    "steps": [
+      "Rinse the clams under cold water to remove sand.",
+      "In a pot, heat olive oil and saut\u00e9 the minced garlic until fragrant.",
+      "Add the clams, wine, coriander, and red pepper flakes.",
+      "Cover and cook until the clams open, about 5-7 minutes.",
+      "Serve immediately with crusty bread to soak up the sauce."
+    ],
+    "tags": [
+      "seafood",
+      "clams",
+      "garlic"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 220,
+      "protein": 22,
+      "carbs": 5,
+      "fat": 10
+    },
+    "rating": 4.9,
+    "ratingCount": 200,
+    "id": "recipe_ea42220fdbae",
+    "computedAllergens": [
+      "alcohol",
+      "animal_product",
+      "meat",
+      "shellfish",
+      "sulfite"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "ameijoas-\u00e0-bulh\u00e3o-pato",
+    "unsplashQuery": "Ameijoas \u00e0 Bulh\u00e3o Pato Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bolinhos de Arroz",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 20,
+    "cookTime": 10,
+    "difficulty": 2,
+    "calories": 180,
+    "servings": 4,
+    "description": "Bolinhos de Arroz are rice fritters, flavorful and crispy, ideal for snacking or as an appetizer.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "cooked rice"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "grated cheese"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "baking powder"
+      },
+      {
+        "amount": "500",
+        "unit": "ml",
+        "name": "vegetable oil for frying"
+      }
+    ],
+    "steps": [
+      "In a bowl, mix cooked rice, eggs, cheese, flour, and baking powder until well combined.",
+      "Heat oil in a frying pan over medium heat.",
+      "Spoon the rice mixture into the hot oil, forming small fritters.",
+      "Fry until golden brown on both sides, about 3-4 minutes.",
+      "Drain on paper towels and serve warm with a dipping sauce."
+    ],
+    "tags": [
+      "snack",
+      "fritters",
+      "rice"
+    ],
+    "mealType": "appetizer",
+    "nutrition": {
+      "calories": 180,
+      "protein": 6,
+      "carbs": 24,
+      "fat": 7
+    },
+    "rating": 4.5,
+    "ratingCount": 75,
+    "id": "recipe_61be55ae911f",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "bolinhos-de-arroz",
+    "unsplashQuery": "Bolinhos de Arroz Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Ginjinha de \u00d3bidos",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 10,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 100,
+    "servings": 4,
+    "description": "A sweet cherry liqueur traditionally served in small cups, often with a piece of fruit inside.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "ml",
+        "name": "a guardente"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "sour cherries"
+      },
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "cinnamon stick",
+        "name": "cinnamon stick"
+      },
+      {
+        "amount": "5",
+        "unit": "cloves",
+        "name": "cloves"
+      }
+    ],
+    "steps": [
+      "In a jar, combine the sour cherries and sugar. Let it sit for an hour.",
+      "Add the guardente, cinnamon stick, and cloves to the jar.",
+      "Seal the jar tightly and let it steep in a cool, dark place for at least 30 days.",
+      "After 30 days, strain the mixture to remove the solids.",
+      "Serve in small cups, optionally with a cherry in each glass."
+    ],
+    "tags": [
+      "sweet",
+      "liqueur",
+      "traditional"
+    ],
+    "mealType": "drink",
+    "nutrition": {
+      "calories": 100,
+      "protein": 0,
+      "carbs": 25,
+      "fat": 0
+    },
+    "rating": 4.7,
+    "ratingCount": 150,
+    "id": "recipe_2bab16e5d871",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "ginjinha-de-\u00f3bidos",
+    "unsplashQuery": "Ginjinha de \u00d3bidos Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bebida de Sumo de Tomate",
+    "cuisine": "Portuguese",
+    "moodCategory": "Healthy",
+    "prepTime": 5,
+    "cookTime": 0,
+    "difficulty": 1,
+    "calories": 67,
+    "servings": 2,
+    "description": "A refreshing tomato juice drink, perfect for a hot day or a light appetizer.",
+    "ingredients": [
+      {
+        "amount": "400",
+        "unit": "g",
+        "name": "ripe tomatoes"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "red wine vinegar"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "name": "fresh basil"
+      }
+    ],
+    "steps": [
+      "Blend the ripe tomatoes until smooth.",
+      "In a bowl, combine the blended tomatoes, olive oil, red wine vinegar, salt, and pepper.",
+      "Mix well to combine the flavors.",
+      "Chill in the refrigerator for at least 30 minutes.",
+      "Serve cold, garnished with fresh basil."
+    ],
+    "tags": [
+      "healthy",
+      "refreshing",
+      "appetizer"
+    ],
+    "mealType": "drink",
+    "nutrition": {
+      "calories": 67,
+      "protein": 2,
+      "carbs": 8,
+      "fat": 3
+    },
+    "rating": 4.5,
+    "ratingCount": 75,
+    "id": "recipe_ac90c6414e0a",
+    "computedAllergens": [
+      "alcohol",
+      "sulfite"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "bebida-de-sumo-de-tomate",
+    "unsplashQuery": "Bebida de Sumo de Tomate Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Aguardente Bagaceira",
+    "cuisine": "Portuguese",
+    "moodCategory": "Adventurous",
+    "prepTime": 10,
+    "cookTime": 0,
+    "difficulty": 2,
+    "calories": 40,
+    "servings": 2,
+    "description": "A potent Portuguese pomace brandy known for its strong flavor and high alcohol content.",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "kg",
+        "name": "grape pomace"
+      },
+      {
+        "amount": "5",
+        "unit": "liters",
+        "name": "water"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "lemon",
+        "name": "zest of lemon"
+      },
+      {
+        "amount": "1",
+        "unit": "stick",
+        "name": "cinnamon"
+      }
+    ],
+    "steps": [
+      "In a large pot, combine grape pomace and water, then bring to a simmer for 30 minutes.",
+      "Strain the mixture through a cloth to extract the liquid.",
+      "Return the liquid to the pot, add sugar, lemon zest, and cinnamon.",
+      "Simmer until the sugar is dissolved, about 10 minutes.",
+      "Let it cool, then bottle and let it age for at least 30 days."
+    ],
+    "tags": [
+      "strong",
+      "traditional",
+      "spirits"
+    ],
+    "mealType": "drink",
+    "nutrition": {
+      "calories": 40,
+      "protein": 0,
+      "carbs": 10,
+      "fat": 0
+    },
+    "rating": 4.3,
+    "ratingCount": 100,
+    "id": "recipe_ded5741465db",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "aguardente-bagaceira",
+    "unsplashQuery": "Aguardente Bagaceira Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Limonada de Mel e Hortel\u00e3",
+    "cuisine": "Portuguese",
+    "moodCategory": "Refreshing",
+    "prepTime": 10,
+    "cookTime": 0,
+    "difficulty": 1,
+    "calories": 95,
+    "servings": 4,
+    "description": "A revitalizing lemonade sweetened with honey and infused with fresh mint.",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "lemons",
+        "name": "fresh lemons"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "water"
+      },
+      {
+        "amount": "4",
+        "unit": "tbsp",
+        "name": "honey"
+      },
+      {
+        "amount": "10",
+        "unit": "leaves",
+        "name": "fresh mint"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Juice the lemons and place the juice in a large pitcher.",
+      "Add water, honey, and a pinch of salt to the lemon juice and stir until combined.",
+      "Bruise the mint leaves gently in your hand and add them to the pitcher.",
+      "Let the mixture sit for at least 10 minutes to infuse the flavors.",
+      "Serve over ice, garnished with extra mint leaves if desired."
+    ],
+    "tags": [
+      "refreshing",
+      "lemonade",
+      "healthy"
+    ],
+    "mealType": "drink",
+    "nutrition": {
+      "calories": 95,
+      "protein": 1,
+      "carbs": 24,
+      "fat": 0
+    },
+    "rating": 4.6,
+    "ratingCount": 200,
+    "id": "recipe_15039476b60d",
+    "computedAllergens": [
+      "animal_product"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 5,
+      "resolved": 5,
+      "unresolved": []
+    },
+    "imageName": "limonada-de-mel-e-hortel\u00e3",
+    "unsplashQuery": "Limonada de Mel e Hortel\u00e3 Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Caldo Verde com Vinho Verde",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 15,
+    "cookTime": 30,
+    "difficulty": 2,
+    "calories": 120,
+    "servings": 4,
+    "description": "A traditional green soup made with kale, potatoes, and finished with a splash of Vinho Verde.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "kale"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "potatoes"
+      },
+      {
+        "amount": "1",
+        "unit": "liter",
+        "name": "water"
+      },
+      {
+        "amount": "100",
+        "unit": "ml",
+        "name": "Vinho Verde"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "name": "olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Peel and chop the potatoes, then add to a pot with water and a pinch of salt.",
+      "Cook the potatoes until tender, about 15 minutes.",
+      "Add the chopped kale to the pot and simmer for another 10 minutes.",
+      "Blend the soup until smooth, then stir in the olive oil and Vinho Verde.",
+      "Serve hot, optionally drizzled with more olive oil."
+    ],
+    "tags": [
+      "soup",
+      "traditional",
+      "comforting"
+    ],
+    "mealType": "drink",
+    "nutrition": {
+      "calories": 120,
+      "protein": 3,
+      "carbs": 24,
+      "fat": 3
+    },
+    "rating": 4.4,
+    "ratingCount": 175,
+    "id": "recipe_5175d647077a",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 6,
+      "resolved": 6,
+      "unresolved": []
+    },
+    "imageName": "caldo-verde-com-vinho-verde",
+    "unsplashQuery": "Caldo Verde com Vinho Verde Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Pinga",
+    "cuisine": "Portuguese",
+    "moodCategory": "Adventurous",
+    "prepTime": 0,
+    "cookTime": 0,
+    "difficulty": 1,
+    "calories": 0,
+    "servings": 1,
+    "description": "A popular shot of Portuguese spirit made from fermented grapes, often enjoyed as an aperitif.",
+    "ingredients": [
+      {
+        "amount": "50",
+        "unit": "ml",
+        "name": "aguardente"
+      },
+      {
+        "amount": "1",
+        "unit": "slice",
+        "name": "lemon"
+      },
+      {
+        "amount": "1",
+        "unit": "pinch",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Pour aguardente into a shot glass.",
+      "Serve with a lemon slice and a pinch of salt on the side.",
+      "Optionally, squeeze the lemon into the shot before drinking."
+    ],
+    "tags": [
+      "shot",
+      "strong",
+      "appetizer"
+    ],
+    "mealType": "drink",
+    "nutrition": {
+      "calories": 0,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0
+    },
+    "rating": 4.8,
+    "ratingCount": 150,
+    "id": "recipe_875a8e8192d0",
+    "computedAllergens": [],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free",
+      "vegan",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 3,
+      "resolved": 3,
+      "unresolved": []
+    },
+    "imageName": "pinga",
+    "unsplashQuery": "Pinga Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bola de Berlim",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 30,
+    "cookTime": 15,
+    "difficulty": 2,
+    "calories": 300,
+    "servings": 6,
+    "description": "Bola de Berlim is a fluffy Portuguese pastry filled with sweet cream and dusted with sugar, perfect for a snack or dessert.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "75",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "10",
+        "unit": "g",
+        "name": "dry yeast"
+      },
+      {
+        "amount": "250",
+        "unit": "ml",
+        "name": "milk"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "unsalted butter"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "pastry cream"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "powdered sugar"
+      }
+    ],
+    "steps": [
+      "In a bowl, mix flour, sugar, and yeast. In a separate bowl, warm the milk and whisk in eggs and melted butter.",
+      "Combine the wet ingredients with the dry ingredients and knead the dough until smooth. Let it rise for 1 hour.",
+      "Once the dough has risen, divide it into balls and let them rest for another 30 minutes.",
+      "Fry the dough balls in hot oil until golden brown, then drain on paper towels.",
+      "Once cooled, inject each ball with pastry cream and dust with powdered sugar before serving."
+    ],
+    "tags": [
+      "pastry",
+      "sweet",
+      "fried",
+      "dessert"
+    ],
+    "mealType": "snack",
+    "nutrition": {
+      "calories": 300,
+      "protein": 6,
+      "carbs": 40,
+      "fat": 14
+    },
+    "rating": 4.5,
+    "ratingCount": 500,
+    "id": "recipe_510da3ec3bd5",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "bola-de-berlim",
+    "unsplashQuery": "Bola de Berlim Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Riss\u00f3is de Camar\u00e3o",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 40,
+    "cookTime": 20,
+    "difficulty": 3,
+    "calories": 250,
+    "servings": 8,
+    "description": "Riss\u00f3is de Camar\u00e3o are delicious shrimp-filled pastries, crispy on the outside and soft on the inside, often enjoyed as a snack.",
+    "ingredients": [
+      {
+        "amount": "200",
+        "unit": "g",
+        "name": "shrimp"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "onion"
+      },
+      {
+        "amount": "150",
+        "unit": "g",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "250",
+        "unit": "ml",
+        "name": "milk"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "butter"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "breadcrumbs"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "paprika"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      }
+    ],
+    "steps": [
+      "Saut\u00e9 chopped onion in butter until translucent, then add shrimp and paprika, cooking until shrimp are pink.",
+      "In a pan, heat milk and melt butter, then add salt and flour, stirring until a dough forms. Let it cool.",
+      "Roll out the dough and cut into circles. Place a spoonful of shrimp filling on each circle, fold, and seal the edges.",
+      "Dip each rissol in beaten eggs and coat with breadcrumbs.",
+      "Fry in hot oil until golden brown and crispy. Serve hot."
+    ],
+    "tags": [
+      "savory",
+      "fried",
+      "seafood",
+      "appetizer"
+    ],
+    "mealType": "snack",
+    "nutrition": {
+      "calories": 250,
+      "protein": 14,
+      "carbs": 30,
+      "fat": 10
+    },
+    "rating": 4.6,
+    "ratingCount": 350,
+    "id": "recipe_100ea2bf4f34",
+    "computedAllergens": [
+      "alcohol",
+      "animal_product",
+      "dairy",
+      "egg",
+      "gluten",
+      "meat",
+      "shellfish",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 9,
+      "resolved": 9,
+      "unresolved": []
+    },
+    "imageName": "riss\u00f3is-de-camar\u00e3o",
+    "unsplashQuery": "Riss\u00f3is de Camar\u00e3o Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Chamu\u00e7as",
+    "cuisine": "Portuguese",
+    "moodCategory": "Adventurous",
+    "prepTime": 30,
+    "cookTime": 20,
+    "difficulty": 2,
+    "calories": 180,
+    "servings": 10,
+    "description": "Chamu\u00e7as are crispy triangular pastries filled with spiced meat or vegetables, often enjoyed as a street food snack.",
+    "ingredients": [
+      {
+        "amount": "250",
+        "unit": "g",
+        "name": "ground beef"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "name": "onion"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "potatoes"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "name": "garlic"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "curry powder"
+      },
+      {
+        "amount": "250",
+        "unit": "g",
+        "name": "spring roll wrappers"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "name": "pepper"
+      }
+    ],
+    "steps": [
+      "In a pan, saut\u00e9 chopped onion and garlic until fragrant, then add ground beef, cooking until browned.",
+      "Add diced potatoes, curry powder, salt, and pepper. Cook until potatoes are tender, then let cool.",
+      "Cut spring roll wrappers into halves, and place a spoonful of filling on one end of each half.",
+      "Fold into triangles and seal the edges with water.",
+      "Fry in hot oil until golden brown and crispy. Drain on paper towels and serve hot."
+    ],
+    "tags": [
+      "savory",
+      "fried",
+      "spicy",
+      "street food"
+    ],
+    "mealType": "snack",
+    "nutrition": {
+      "calories": 180,
+      "protein": 10,
+      "carbs": 20,
+      "fat": 6
+    },
+    "rating": 4.4,
+    "ratingCount": 300,
+    "id": "recipe_f3a71487f8cc",
+    "computedAllergens": [
+      "animal_product",
+      "beef",
+      "meat"
+    ],
+    "dietaryTags": [
+      "dairy-free",
+      "egg-free",
+      "gluten-free",
+      "halal",
+      "nut-free"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "chamu\u00e7as",
+    "unsplashQuery": "Chamu\u00e7as Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
+  },
+  {
+    "name": "Bolas de Berlim de Ferradura",
+    "cuisine": "Portuguese",
+    "moodCategory": "Comforting",
+    "prepTime": 25,
+    "cookTime": 15,
+    "difficulty": 2,
+    "calories": 220,
+    "servings": 8,
+    "description": "These crescent-shaped pastries are a variation of the classic Bola de Berlim, filled with creamy custard and dusted with sugar.",
+    "ingredients": [
+      {
+        "amount": "500",
+        "unit": "g",
+        "name": "all-purpose flour"
+      },
+      {
+        "amount": "75",
+        "unit": "g",
+        "name": "sugar"
+      },
+      {
+        "amount": "15",
+        "unit": "g",
+        "name": "fresh yeast"
+      },
+      {
+        "amount": "250",
+        "unit": "ml",
+        "name": "milk"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "name": "eggs"
+      },
+      {
+        "amount": "50",
+        "unit": "g",
+        "name": "butter"
+      },
+      {
+        "amount": "300",
+        "unit": "g",
+        "name": "custard"
+      },
+      {
+        "amount": "100",
+        "unit": "g",
+        "name": "powdered sugar"
+      }
+    ],
+    "steps": [
+      "In a bowl, combine flour, sugar, and yeast. In a different bowl, warm the milk and whisk in eggs and melted butter.",
+      "Mix wet ingredients into dry ingredients and knead until smooth. Allow the dough to rise for 1 hour.",
+      "Once risen, shape the dough into crescents and let rise again for 30 minutes.",
+      "Fry in hot oil until golden brown, then let drain on paper towels.",
+      "Inject each crescent with custard and dust with powdered sugar before serving."
+    ],
+    "tags": [
+      "pastry",
+      "sweet",
+      "fried",
+      "dessert"
+    ],
+    "mealType": "snack",
+    "nutrition": {
+      "calories": 220,
+      "protein": 5,
+      "carbs": 34,
+      "fat": 9
+    },
+    "rating": 4.5,
+    "ratingCount": 450,
+    "id": "recipe_ded8af3511a2",
+    "computedAllergens": [
+      "animal_product",
+      "dairy",
+      "egg",
+      "gluten",
+      "wheat"
+    ],
+    "dietaryTags": [
+      "halal",
+      "nut-free",
+      "vegetarian"
+    ],
+    "allergenCoverage": {
+      "total": 8,
+      "resolved": 8,
+      "unresolved": []
+    },
+    "imageName": "bolas-de-berlim-de-ferradura",
+    "unsplashQuery": "Bolas de Berlim de Ferradura Portuguese food",
+    "resolvedImageURL": null,
+    "isNew": false,
+    "trending": false,
+    "isTrending": false,
+    "computedCanonicalIDs": []
   }
 ]

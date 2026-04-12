@@ -1,0 +1,23 @@
+{
+  "completed": {
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567801": "https://images.pexels.com/photos/5336537/pexels-photo-5336537.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567802": "https://www.themealdb.com/images/media/meals/wwuqvt1487345467.jpg",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567803": "https://images.unsplash.com/photo-1743439339281-ea6289823720?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjMwNDh8MHwxfHNlYXJjaHwzfHxQYXBwYSUyMGFsJTIwUG9tb2Rvcm8lMjBJdGFsaWFuJTIwZGlzaHxlbnwxfDJ8fHwxNzc2MDI2NDg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567804": "__AI_FALLBACK__a1b2c3d4-e5f6-7890-abcd-ef1234567804",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567805": "https://www.themealdb.com/images/media/meals/xrrwpx1487347049.jpg",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567806": "https://images.pexels.com/photos/5987316/pexels-photo-5987316.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567807": "https://images.unsplash.com/photo-1625944525803-d510d5a4a262?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjMwNTF8MHwxfHNlYXJjaHwxfHxUYWdsaWF0ZWxsZSUyMGFsJTIwUmFnJUMzJUI5JTIwcmVjaXBlfGVufDF8Mnx8fDE3NzYwMjY2NjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567808": "https://images.pexels.com/photos/7239436/pexels-photo-7239436.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567809": "https://images.pexels.com/photos/11190139/pexels-photo-11190139.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567810": "https://images.unsplash.com/photo-1669036614798-964136c481b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjMwNTN8MHwxfHNlYXJjaHwxfHxCcnVzY2hldHRhJTIwYWwlMjBQb21vZG9ybyUyMGZvb2QlMjBwaG90b2dyYXBoeXxlbnwxfDJ8fHwxNzc2MDI2NjgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567811": "https://images.pexels.com/photos/24838064/pexels-photo-24838064.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567812": "https://images.pexels.com/photos/36430173/pexels-photo-36430173.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+  },
+  "stats": {
+    "kept_original": 8,
+    "found_unsplash": 3,
+    "found_pexels": 0,
+    "ai_fallback": 1,
+    "no_photo": 0
+  }
+}
