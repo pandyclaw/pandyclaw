@@ -52,6 +52,7 @@ struct CommunityPost: Identifiable, Equatable {
     let createdAt: Date
     var userReaction: String?
     var status: PostStatus
+    var rankTitle: String?
 
     /// True if this post is flagged and the viewer is the author.
     /// Shows "under review" badge instead of hiding the post.

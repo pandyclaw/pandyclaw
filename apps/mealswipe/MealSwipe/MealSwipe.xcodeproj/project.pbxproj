@@ -24,6 +24,7 @@
 		BB100006 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000006 /* HealthKitManager.swift */; };
 		BB110008 /* seed-community.json in Resources */ = {isa = PBXBuildFile; fileRef = BB000008 /* seed-community.json */; };
 		BB110009 /* canonical-ingredients.json in Resources */ = {isa = PBXBuildFile; fileRef = BB000009 /* canonical-ingredients.json */; };
+		BB100010 /* UserRank.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000010 /* UserRank.swift */; };
 		A10001 /* MealSwipeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20001 /* MealSwipeApp.swift */; };
 		A10002 /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20002 /* Recipe.swift */; };
 		A10003 /* RecipeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20003 /* RecipeStore.swift */; };
@@ -144,6 +145,7 @@
 		BB000007 /* MealSwipe.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MealSwipe.entitlements; sourceTree = "<group>"; };
 		BB000008 /* seed-community.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "seed-community.json"; sourceTree = "<group>"; };
 		BB000009 /* canonical-ingredients.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "canonical-ingredients.json"; sourceTree = "<group>"; };
+		BB000010 /* UserRank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRank.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -199,6 +201,7 @@
 				A20040 /* CommunityPost.swift */,
 				C5AC48389730F3D64EEF893D /* CanonicalIngredient.swift */,
 				D8F940BEB889616AC09E6BFE /* UserRecipe.swift */,
+				BB000010 /* UserRank.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -404,6 +407,7 @@
 				BB100004 /* NutritionGoalsView.swift in Sources */,
 				BB100005 /* FamilyProfilesView.swift in Sources */,
 				BB100006 /* HealthKitManager.swift in Sources */,
+				BB100010 /* UserRank.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

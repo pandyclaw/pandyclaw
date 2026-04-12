@@ -27,11 +27,14 @@ struct CommunityPostCard: View {
                         .foregroundStyle(.white)
                 }
 
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(post.username)
-                        .font(.subheadline)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(.white)
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 6) {
+                        Text(post.username)
+                            .font(.subheadline)
+                            .fontWeight(.semibold)
+                            .foregroundStyle(.white)
+                        RankBadge(rank: UserRank.from(title: post.rankTitle ?? "Home Cook"))
+                    }
                     Text("made \(post.recipeName)")
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.6))

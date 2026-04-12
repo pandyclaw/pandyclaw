@@ -554,7 +554,7 @@ final class SupabaseManager {
         let profiles: ProfileEmbed?
         let reactions: [ReactionEmbed]?
 
-        struct ProfileEmbed: Decodable { let username: String }
+        struct ProfileEmbed: Decodable { let username: String; let rank_title: String? }
         struct ReactionEmbed: Decodable { let reaction: String }
 
         func toModel() -> CommunityPost {
@@ -571,7 +571,8 @@ final class SupabaseManager {
                 chefCount: chef_count,
                 createdAt: created_at,
                 userReaction: reactions?.first?.reaction,
-                status: .published
+                status: .published,
+                rankTitle: profiles?.rank_title
             )
         }
     }
@@ -581,7 +582,7 @@ final class SupabaseManager {
         do {
             let rows: [PostRow] = try await client
                 .from("community_posts")
-                .select("*, profiles(username), reactions(reaction)")
+                .select("*, profiles(username, rank_title), reactions(reaction)")
                 .eq("reactions.user_id", value: uid)
                 .order("created_at", ascending: false)
                 .limit(limit)

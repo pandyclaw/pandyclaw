@@ -49,9 +49,7 @@ struct CommunityFeedView: View {
                         socialProofStrip
                             .padding(.horizontal, 16)
 
-                        // Real posts come first (newest → oldest), then seed
-                        // posts below them. As real users post, seed content
-                        // naturally fades further down the scroll.
+                        // All posts (real + seed from Supabase) sorted newest first
                         ForEach(visiblePosts) { post in
                             CommunityPostCard(
                                 post: post,
@@ -69,14 +67,16 @@ struct CommunityFeedView: View {
                             .padding(.horizontal, 16)
                         }
 
-                        // Seed posts — bundled community content so the feed
-                        // is never empty and always feels active.
-                        ForEach(SeedCommunity.shared.posts) { seedPost in
-                            SeedPostCard(post: seedPost) {
-                                Haptics.light()
-                                openedSeedPost = seedPost
+                        // Fallback seed posts if Supabase returns empty
+                        // (offline or first launch before sync)
+                        if visiblePosts.isEmpty {
+                            ForEach(SeedCommunity.shared.posts) { seedPost in
+                                SeedPostCard(post: seedPost) {
+                                    Haptics.light()
+                                    openedSeedPost = seedPost
+                                }
+                                .padding(.horizontal, 16)
                             }
-                            .padding(.horizontal, 16)
                         }
                     }
                     .padding(.bottom, 100)
