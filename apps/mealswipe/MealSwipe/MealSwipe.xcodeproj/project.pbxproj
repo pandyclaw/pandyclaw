@@ -25,6 +25,7 @@
 		BB110008 /* seed-community.json in Resources */ = {isa = PBXBuildFile; fileRef = BB000008 /* seed-community.json */; };
 		BB110009 /* canonical-ingredients.json in Resources */ = {isa = PBXBuildFile; fileRef = BB000009 /* canonical-ingredients.json */; };
 		BB100010 /* UserRank.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000010 /* UserRank.swift */; };
+		BB100011 /* PostModerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000011 /* PostModerator.swift */; };
 		A10001 /* MealSwipeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20001 /* MealSwipeApp.swift */; };
 		A10002 /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20002 /* Recipe.swift */; };
 		A10003 /* RecipeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20003 /* RecipeStore.swift */; };
@@ -409,7 +410,7 @@
 				BB100005 /* FamilyProfilesView.swift in Sources */,
 				BB100006 /* HealthKitManager.swift in Sources */,
 				BB100010 /* UserRank.swift in Sources */,
-				BB100011 /* PostModerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000011 /* PostModerator.swift */; };
+				BB100011 /* PostModerator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
