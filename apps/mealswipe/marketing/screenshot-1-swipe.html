@@ -1,0 +1,163 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1284px;height:2778px;overflow:hidden;background:#0e0e0e;font-family:'DM Sans',sans-serif;position:relative}
+
+.glow{position:absolute;top:600px;left:50%;transform:translateX(-50%);width:1200px;height:1200px;background:radial-gradient(circle,rgba(242,100,25,0.15) 0%,rgba(242,100,25,0.05) 40%,transparent 70%);pointer-events:none}
+
+.headline{position:absolute;top:60px;left:0;right:0;text-align:center;z-index:20}
+.headline h1{font-family:'Bebas Neue',sans-serif;font-size:220px;color:#f0f0f0;letter-spacing:10px;line-height:1}
+.headline p{font-size:48px;color:#ccc;margin-top:8px;font-weight:400}
+
+/* Large phone filling the page */
+.iphone{
+  width:1180px;height:2300px;position:absolute;bottom:-260px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(180deg,#3A3A3C,#1C1C1E);
+  border-radius:150px;padding:10px;z-index:10;
+  overflow:visible;
+  box-shadow:0 40px 100px rgba(0,0,0,0.6),0 0 0 2px #333,inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+.screen{
+  width:100%;height:100%;
+  background:rgb(10,10,10);
+  border-radius:140px;overflow:visible;position:relative;
+}
+.island{position:absolute;top:28px;left:50%;transform:translateX(-50%);width:340px;height:96px;background:#000;border-radius:50px;z-index:10}
+.island::after{content:'';position:absolute;right:48px;top:50%;transform:translateY(-50%);width:26px;height:26px;background:radial-gradient(circle,#1a1a2e 30%,#000);border-radius:50%}
+
+/* ─── Actual Discover screen layout ─── */
+.app{padding:170px 42px 0;display:flex;flex-direction:column;height:calc(100% - 170px)}
+
+/* Header: Discover + Tonight + filter */
+.header{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-shrink:0}
+.header-title{font-size:64px;font-weight:700;color:#fff;flex:1}
+.tonight-pill{
+  display:flex;align-items:center;gap:6px;
+  padding:14px 22px;border-radius:50px;
+  background:rgba(242,100,25,0.15);
+  font-size:32px;font-weight:600;color:#f26419;
+}
+.filter-btn{
+  width:80px;height:80px;border-radius:40px;
+  background:#2A2A2A;display:flex;align-items:center;justify-content:center;
+  font-size:36px;color:#fff;position:relative;
+}
+.filter-dot{position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:9px;background:#f26419;border:3px solid rgb(10,10,10)}
+
+/* Card stack area — fills remaining space */
+.card-stack{flex:1;position:relative;margin-bottom:20px;min-height:0}
+
+/* Behind card (peeking) */
+.card-behind{
+  position:absolute;left:3%;right:3%;top:16px;bottom:16px;
+  border-radius:48px;overflow:hidden;background:#1a1a1a;
+  transform:scale(0.96);opacity:0.3;
+}
+.card-behind img{width:100%;height:100%;object-fit:cover}
+
+/* Front card — THE SWIPE CARD — breaks out right side */
+.card-front{
+  position:absolute;left:0;right:0;top:0;bottom:0;
+  border-radius:48px;overflow:hidden;background:#1a1a1a;
+  /* Mid-swipe: tilted and dragged right, extending past phone bezel */
+  transform:rotate(7deg) translateX(100px);
+  z-index:30;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6),0 0 50px rgba(242,100,25,0.14);
+}
+.card-front img{width:100%;height:100%;object-fit:cover}
+
+/* Gradient overlay at bottom of card */
+.card-grad{
+  position:absolute;bottom:0;left:0;right:0;height:40%;
+  background:linear-gradient(transparent,rgba(0,0,0,0.88));
+  border-radius:0 0 48px 48px;
+}
+
+/* Mood dot top-left */
+.mood-dot{position:absolute;top:36px;left:36px;width:24px;height:24px;border-radius:12px;background:#4ade80}
+
+/* SAVE indicator — Tinder green stamp */
+.save-stamp{
+  position:absolute;top:60px;left:60px;
+  font-size:72px;font-weight:800;color:#4ade80;
+  border:6px solid #4ade80;
+  padding:14px 40px;border-radius:20px;
+  transform:rotate(-20deg);
+  background:rgba(0,0,0,0.3);
+  letter-spacing:4px;z-index:5;
+}
+
+/* Card content at bottom */
+.card-content{position:absolute;bottom:0;left:0;right:0;padding:44px;z-index:2}
+.card-name{font-size:52px;font-weight:700;color:#fff;line-height:1.2}
+.card-desc{font-size:30px;color:rgba(255,255,255,0.7);margin-top:10px;line-height:1.4}
+.card-stats{font-size:32px;color:rgba(255,255,255,0.75);margin-top:12px}
+.card-tags{display:flex;gap:12px;margin-top:14px}
+.tag{padding:10px 22px;border-radius:50px;font-size:32px;font-weight:600}
+.tag.meal{background:rgba(242,100,25,0.3);color:#fff}
+.tag.diet{background:rgba(74,222,128,0.2);color:rgba(74,222,128,0.95)}
+
+/* Action buttons */
+.actions{display:flex;justify-content:center;gap:80px;flex-shrink:0;padding-bottom:30px}
+.act{
+  width:130px;height:130px;border-radius:65px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:52px;
+}
+.act.skip{background:rgba(224,82,82,0.08);border:2.5px solid rgba(224,82,82,0.3);color:#e05252}
+.act.save{background:rgba(74,222,128,0.08);border:2.5px solid rgba(74,222,128,0.3);color:#4ade80}
+
+/* Badges — in the visible gap on the left where the card tilted away */
+.badge{position:absolute;z-index:40;padding:24px 48px;border-radius:60px;font-size:44px;font-weight:700;box-shadow:0 16px 40px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.1)}
+.b1{top:1300px;left:10px;transform:rotate(-6deg);background:#1a1a1a;color:#f26419}
+.b2{top:1450px;left:30px;transform:rotate(4deg);background:#f26419;color:#fff}
+</style></head><body>
+<div class="glow"></div>
+<div class="headline"><h1>SWIPE</h1><p>Find your next meal in seconds</p></div>
+
+<div class="badge b1">🌍 Mediterranean</div>
+<div class="badge b2">🔥 280 cal</div>
+
+<div class="iphone"><div class="screen"><div class="island"></div>
+<div class="app">
+  <!-- Header matching actual app -->
+  <div class="header">
+    <div class="header-title">Discover</div>
+    <div class="tonight-pill">🍽️ Tonight</div>
+    <div class="filter-btn">☰<div class="filter-dot"></div></div>
+  </div>
+
+  <!-- Card stack — fills remaining space -->
+  <div class="card-stack">
+    <!-- Behind card -->
+    <div class="card-behind">
+      <img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800">
+    </div>
+    <!-- Front card — mid-swipe, breaks out right side of phone -->
+    <div class="card-front">
+      <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800">
+      <div class="mood-dot"></div>
+      <div class="save-stamp">SAVE</div>
+      <div class="card-grad"></div>
+      <div class="card-content">
+        <div class="card-name">Shakshuka</div>
+        <div class="card-desc">Eggs poached in vibrant spiced tomato and pepper sauce</div>
+        <div class="card-stats">⏱ 35 min · 🔥 280 cal</div>
+        <div class="card-tags">
+          <span class="tag meal">🍳 Breakfast</span>
+          <span class="tag diet">vegetarian</span>
+          <span class="tag diet">gluten-free</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="actions">
+    <div class="act skip">✕</div>
+    <div class="act save">♥</div>
+  </div>
+</div>
+</div></div>
+</body></html>

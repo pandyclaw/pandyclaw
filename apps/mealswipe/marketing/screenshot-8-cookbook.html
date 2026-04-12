@@ -1,0 +1,122 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1284px;height:2778px;overflow:hidden;background:#0e0e0e;font-family:'DM Sans',sans-serif;position:relative}
+
+.glow{position:absolute;top:500px;left:50%;transform:translateX(-50%);width:1400px;height:1400px;background:radial-gradient(circle,rgba(242,100,25,0.30) 0%,rgba(242,100,25,0.14) 40%,transparent 70%);pointer-events:none}
+
+.headline{position:absolute;top:60px;left:0;right:0;text-align:center;z-index:20}
+.headline h1{font-family:'Bebas Neue',sans-serif;font-size:220px;color:#f0f0f0;letter-spacing:10px;line-height:1}
+.headline p{font-size:48px;color:#ccc;margin-top:10px;font-weight:400}
+
+.iphone{
+  width:1180px;height:2300px;position:absolute;bottom:-260px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(180deg,#3A3A3C,#1C1C1E);
+  border-radius:150px;padding:10px;z-index:10;
+  overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,0.6),0 0 0 2px #333,inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+.screen{width:100%;height:100%;background:#0F0F0F;border-radius:140px;overflow:hidden;position:relative}
+.island{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:340px;height:96px;background:#000;border-radius:48px;z-index:10}
+.island::after{content:'';position:absolute;right:44px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:radial-gradient(circle,#1a1a2e 30%,#000);border-radius:50%}
+
+.app{padding:160px 48px 0;position:relative}
+
+/* Mood filter chips */
+.mood-chips{display:flex;gap:12px;margin-bottom:32px;overflow:hidden}
+.mood-chip{padding:16px 32px;border-radius:26px;font-size:36px;font-weight:600;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);white-space:nowrap}
+.mood-chip.on{background:#f26419;color:#fff}
+
+/* Hero saved card */
+.hero-card{position:relative;width:100%;height:440px;border-radius:32px;overflow:hidden;margin-bottom:20px}
+.hero-card img{width:100%;height:100%;object-fit:cover}
+.hero-card-heart{position:absolute;top:20px;right:20px;width:64px;height:64px;border-radius:50%;background:#f26419;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff}
+.hero-card-grad{position:absolute;bottom:0;left:0;right:0;height:50%;padding:32px;background:linear-gradient(transparent,rgba(0,0,0,0.9));display:flex;flex-direction:column;justify-content:flex-end}
+.hero-card-name{font-size:52px;font-weight:700;color:#fff}
+.hero-card-meta{font-size:34px;color:rgba(255,255,255,0.6);margin-top:6px}
+.hero-card-saved{display:inline-block;margin-top:10px;padding:6px 16px;border-radius:20px;font-size:34px;font-weight:600;background:rgba(74,222,128,0.2);color:#4ade80}
+
+/* 2-column grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gc{border-radius:24px;overflow:hidden;background:rgba(255,255,255,0.04);position:relative}
+.gc img{width:100%;height:220px;object-fit:cover}
+.gc-heart{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;background:rgba(255,59,48,0.7);display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;backdrop-filter:blur(6px)}
+.gc-body{padding:14px 18px}
+.gc-name{font-size:38px;font-weight:600;color:#fff}
+.gc-meta{font-size:32px;color:#888;margin-top:6px}
+
+/* Badges */
+.badge{
+  position:absolute;z-index:40;
+  padding:24px 48px;border-radius:60px;
+  font-size:44px;font-weight:700;
+  box-shadow:0 16px 40px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.1);
+}
+.b1{top:420px;right:40px;transform:rotate(6deg);background:#f26419;color:#fff}
+</style></head><body>
+<div class="glow"></div>
+<div class="headline"><h1>SAVE</h1><p>Build your personal cookbook</p></div>
+
+<div class="badge b1">&#10084; 32 saved</div>
+
+<div class="iphone"><div class="screen"><div class="island"></div>
+<div class="app">
+  <!-- Mood filter chips -->
+  <div class="mood-chips">
+    <div class="mood-chip on">All</div>
+    <div class="mood-chip">&#127922; Adventurous (5)</div>
+    <div class="mood-chip">&#127858; Comforting (8)</div>
+    <div class="mood-chip">&#129367; Healthy (12)</div>
+  </div>
+
+  <!-- Hero saved card — full width, big -->
+  <div class="hero-card">
+    <img src="https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=800">
+    <div class="hero-card-heart">&#9829;</div>
+    <div class="hero-card-grad">
+      <div class="hero-card-name">Chicken Wings</div>
+      <div class="hero-card-meta">&#9201; 20 min &middot; Easy</div>
+      <div class="hero-card-saved">&#10084; Saved</div>
+    </div>
+  </div>
+
+  <!-- 2-column grid below -->
+  <div class="grid">
+    <div class="gc">
+      <img src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=800">
+      <div class="gc-heart">&#9829;</div>
+      <div class="gc-body">
+        <div class="gc-name">Biryani</div>
+        <div class="gc-meta">&#9201; 45 min &middot; Medium</div>
+      </div>
+    </div>
+    <div class="gc">
+      <img src="https://images.pexels.com/photos/718742/pexels-photo-718742.jpeg?auto=compress&cs=tinysrgb&w=800">
+      <div class="gc-heart">&#9829;</div>
+      <div class="gc-body">
+        <div class="gc-name">Pancakes</div>
+        <div class="gc-meta">&#9201; 15 min &middot; Easy</div>
+      </div>
+    </div>
+    <div class="gc">
+      <img src="https://images.pexels.com/photos/1199957/pexels-photo-1199957.jpeg?auto=compress&cs=tinysrgb&w=800">
+      <div class="gc-heart">&#9829;</div>
+      <div class="gc-body">
+        <div class="gc-name">Burger</div>
+        <div class="gc-meta">&#9201; 20 min &middot; Easy</div>
+      </div>
+    </div>
+    <div class="gc">
+      <img src="https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=800">
+      <div class="gc-heart">&#9829;</div>
+      <div class="gc-body">
+        <div class="gc-name">Chocolate Cake</div>
+        <div class="gc-meta">&#9201; 50 min &middot; Medium</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div>
+</body></html>

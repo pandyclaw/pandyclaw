@@ -1,0 +1,62 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1284px;height:2778px;overflow:hidden;background:#0e0e0e;font-family:'DM Sans',sans-serif;
+  background-image:radial-gradient(circle at 50% 38%, rgba(242,100,25,0.2) 0%, transparent 50%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+
+/* Ambient decorative circles */
+.dc{position:absolute;border-radius:50%;background:rgba(242,100,25,0.04);pointer-events:none}
+
+.icon{
+  width:260px;height:260px;border-radius:60px;
+  background:linear-gradient(135deg,#f26419 0%,#e85520 100%);
+  display:flex;align-items:center;justify-content:center;font-size:130px;
+  box-shadow:0 30px 100px rgba(242,100,25,0.45),0 0 150px rgba(242,100,25,0.15);
+  position:relative;z-index:1;
+}
+
+.title{font-family:'Bebas Neue',sans-serif;font-size:200px;color:#f0f0f0;text-align:center;letter-spacing:6px;line-height:1;margin-top:50px;position:relative;z-index:1}
+.title span{color:#f26419}
+
+.sub{font-size:44px;color:#888;text-align:center;margin-top:24px;line-height:1.4;max-width:1000px;position:relative;z-index:1}
+
+.feats{display:flex;gap:24px;margin-top:70px;position:relative;z-index:1}
+.feat{
+  width:250px;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:28px;padding:36px 24px;text-align:center;
+}
+.feat-i{font-size:64px;margin-bottom:14px}
+.feat-t{font-size:36px;font-weight:700;color:#f0f0f0;margin-bottom:6px}
+.feat-d{font-size:32px;color:rgba(255,255,255,0.4);line-height:1.3}
+
+.btn{
+  margin-top:64px;padding:28px 120px;border-radius:28px;
+  background:linear-gradient(135deg,#f26419,#e85520);
+  color:#fff;font-size:52px;font-weight:700;border:none;
+  box-shadow:0 16px 60px rgba(242,100,25,0.45);
+  letter-spacing:0.5px;position:relative;z-index:1;
+}
+
+.store{font-size:34px;color:rgba(255,255,255,0.35);margin-top:28px;position:relative;z-index:1}
+</style></head><body>
+<div class="dc" style="width:500px;height:500px;top:180px;left:60px"></div>
+<div class="dc" style="width:380px;height:380px;bottom:280px;right:80px"></div>
+<div class="dc" style="width:250px;height:250px;top:1400px;right:100px"></div>
+
+<div class="icon">🍳</div>
+<div class="title">1,500 RECIPES<br><span>ONE SWIPE AWAY</span></div>
+<div class="sub">Discover meals you love, plan your week, and cook with community.</div>
+
+<div class="feats">
+  <div class="feat"><div class="feat-i">🔥</div><div class="feat-t">Swipe</div><div class="feat-d">Tinder-style discovery</div></div>
+  <div class="feat"><div class="feat-i">📅</div><div class="feat-t">Plan</div><div class="feat-d">Meal prep your week</div></div>
+  <div class="feat"><div class="feat-i">📖</div><div class="feat-t">Save</div><div class="feat-d">Personal cookbook</div></div>
+  <div class="feat"><div class="feat-i">👥</div><div class="feat-t">Share</div><div class="feat-d">Cook community</div></div>
+</div>
+
+<div class="btn">Download Free</div>
+<div class="store">Available on the App Store</div>
+</body></html>

@@ -22,6 +22,8 @@
 		BB100004 /* NutritionGoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000004 /* NutritionGoalsView.swift */; };
 		BB100005 /* FamilyProfilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000005 /* FamilyProfilesView.swift */; };
 		BB100006 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000006 /* HealthKitManager.swift */; };
+		BB110008 /* seed-community.json in Resources */ = {isa = PBXBuildFile; fileRef = BB000008 /* seed-community.json */; };
+		BB110009 /* canonical-ingredients.json in Resources */ = {isa = PBXBuildFile; fileRef = BB000009 /* canonical-ingredients.json */; };
 		A10001 /* MealSwipeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20001 /* MealSwipeApp.swift */; };
 		A10002 /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20002 /* Recipe.swift */; };
 		A10003 /* RecipeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20003 /* RecipeStore.swift */; };
@@ -140,6 +142,8 @@
 		BB000005 /* FamilyProfilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyProfilesView.swift; sourceTree = "<group>"; };
 		BB000006 /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
 		BB000007 /* MealSwipe.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MealSwipe.entitlements; sourceTree = "<group>"; };
+		BB000008 /* seed-community.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "seed-community.json"; sourceTree = "<group>"; };
+		BB000009 /* canonical-ingredients.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "canonical-ingredients.json"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -263,6 +267,8 @@
 			isa = PBXGroup;
 			children = (
 				A20010 /* recipes.json */,
+				BB000008 /* seed-community.json */,
+				BB000009 /* canonical-ingredients.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -329,6 +335,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10010 /* recipes.json in Resources */,
+				BB110008 /* seed-community.json in Resources */,
+				BB110009 /* canonical-ingredients.json in Resources */,
 				A10011 /* Assets.xcassets in Resources */,
 				A10026 /* Configuration.storekit in Resources */,
 			);

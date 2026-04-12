@@ -1,0 +1,154 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1284px;height:2778px;overflow:hidden;background:#0e0e0e;font-family:'DM Sans',sans-serif;position:relative}
+
+.glow{position:absolute;top:500px;left:50%;transform:translateX(-50%);width:1400px;height:1400px;background:radial-gradient(circle,rgba(242,100,25,0.30) 0%,rgba(242,100,25,0.14) 40%,transparent 70%);pointer-events:none}
+
+.headline{position:absolute;top:60px;left:0;right:0;text-align:center;z-index:20}
+.headline h1{font-family:'Bebas Neue',sans-serif;font-size:220px;color:#f0f0f0;letter-spacing:10px;line-height:1}
+.headline p{font-size:48px;color:#ccc;margin-top:10px;font-weight:400}
+
+.badge{position:absolute;z-index:40;padding:24px 48px;border-radius:60px;font-size:44px;font-weight:700;box-shadow:0 16px 40px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.1)}
+.b1{top:380px;left:40px;transform:rotate(-5deg);background:#1a1a1a;color:#4ade80}
+.b2{top:380px;right:40px;transform:rotate(4deg);background:#f26419;color:#fff}
+
+.iphone{
+  width:1180px;height:2300px;position:absolute;bottom:-260px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(180deg,#3A3A3C,#1C1C1E);
+  border-radius:150px;padding:10px;z-index:10;
+  overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,0.6),0 0 0 2px #333,inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+.screen{width:100%;height:100%;background:#0F0F0F;border-radius:140px;overflow:hidden;position:relative}
+.island{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:340px;height:96px;background:#000;border-radius:48px;z-index:10}
+.island::after{content:'';position:absolute;right:44px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:radial-gradient(circle,#1a1a2e 30%,#000);border-radius:50%}
+
+.app{padding:160px 44px 0}
+
+/* Header */
+.hdr{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.hdr-icon{font-size:52px}
+.hdr-title{font-size:64px;font-weight:700;color:#fff}
+.hdr-sub{font-size:36px;color:#888;margin-bottom:20px}
+
+/* Week navigator */
+.week{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.week-center{text-align:center}
+.week-t{font-size:38px;font-weight:700;color:#fff}
+.week-d{font-size:32px;color:#888;margin-top:4px}
+.week-arrow{width:60px;height:60px;border-radius:30px;background:#1A1A1A;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff}
+
+/* Day pills — horizontal row, Mon selected */
+.days{display:flex;gap:12px;margin-bottom:28px;justify-content:space-between}
+.day-pill{width:130px;padding:16px 0;border-radius:20px;text-align:center;background:#1A1A1A}
+.day-pill.on{background:#f26419}
+.day-pill .dow{font-size:30px;font-weight:600;color:rgba(255,255,255,0.6)}
+.day-pill.on .dow{color:#fff}
+.day-pill .num{font-size:44px;font-weight:700;color:#fff;margin-top:2px}
+.day-pill .count{font-size:30px;color:rgba(255,255,255,0.4);margin-top:2px}
+.day-pill.on .count{color:rgba(255,255,255,0.8)}
+
+/* Meal slot cards */
+.slot{background:#1A1A1A;border-radius:28px;margin-bottom:16px;overflow:hidden}
+.slot-hdr{padding:20px 28px 10px;font-size:36px;font-weight:600;color:#888}
+.slot-filled{display:flex;align-items:center;gap:20px;padding:10px 28px 20px}
+.slot-img{width:120px;height:120px;border-radius:20px;object-fit:cover;flex-shrink:0}
+.slot-info{flex:1}
+.slot-name{font-size:44px;font-weight:700;color:#fff}
+.slot-meta{font-size:36px;color:#aaa;margin-top:4px}
+.slot-cal{font-size:34px;color:#f26419;margin-top:4px}
+.slot-empty{display:flex;align-items:center;justify-content:center;gap:12px;padding:24px 28px;color:#666;font-size:38px}
+
+/* Weekly summary */
+.summary{background:#1A1A1A;border-radius:28px;padding:24px;margin-top:8px}
+.sum-title{font-size:36px;font-weight:700;color:#fff;margin-bottom:16px}
+.sum-grid{display:flex;gap:0}
+.sum-item{flex:1;text-align:center}
+.sum-val{font-size:42px;font-weight:700;color:#fff}
+.sum-lbl{font-size:32px;color:#888;margin-top:2px}
+.sum-div{width:1px;background:#333;margin:0 4px}
+
+/* Generate button */
+.gen-btn{margin-top:16px;padding:24px;border-radius:28px;background:#f26419;text-align:center}
+.gen-btn-text{font-size:36px;font-weight:700;color:#fff}
+
+/* Grocery list button */
+.gro-btn{margin-top:12px;padding:22px;border-radius:28px;background:#1A1A1A;text-align:center;border:1.5px solid rgba(242,100,25,0.3)}
+.gro-btn-text{font-size:34px;font-weight:600;color:#f26419}
+</style></head><body>
+<div class="glow"></div>
+<div class="headline"><h1>PREP</h1><p>Your whole week, sorted</p></div>
+
+<div class="badge b1">Week sorted ✓</div>
+<div class="badge b2">2,100 cal/day</div>
+
+<div class="iphone"><div class="screen"><div class="island"></div>
+<div class="app">
+  <div class="hdr"><span class="hdr-icon">📅</span><span class="hdr-title">Meal Prep</span></div>
+  <div class="hdr-sub">Plan your week, eat with purpose</div>
+
+  <!-- Week navigator -->
+  <div class="week">
+    <div class="week-arrow">‹</div>
+    <div class="week-center"><div class="week-t">This Week</div><div class="week-d">Apr 7 – 13</div></div>
+    <div class="week-arrow">›</div>
+  </div>
+
+  <!-- Day pills — Monday selected -->
+  <div class="days">
+    <div class="day-pill on"><div class="dow">Mon</div><div class="num">7</div><div class="count">3/3</div></div>
+    <div class="day-pill"><div class="dow">Tue</div><div class="num">8</div><div class="count">0/3</div></div>
+    <div class="day-pill"><div class="dow">Wed</div><div class="num">9</div><div class="count">2/3</div></div>
+    <div class="day-pill"><div class="dow">Thu</div><div class="num">10</div><div class="count">0/3</div></div>
+    <div class="day-pill"><div class="dow">Fri</div><div class="num">11</div><div class="count">1/3</div></div>
+    <div class="day-pill"><div class="dow">Sat</div><div class="num">12</div><div class="count">0/3</div></div>
+    <div class="day-pill"><div class="dow">Sun</div><div class="num">13</div><div class="count">1/3</div></div>
+  </div>
+
+  <!-- Monday's meal slots -->
+  <div class="slot">
+    <div class="slot-hdr">🌅 Breakfast</div>
+    <div class="slot-filled">
+      <img class="slot-img" src="https://images.pexels.com/photos/5409015/pexels-photo-5409015.jpeg?auto=compress&cs=tinysrgb&w=400">
+      <div class="slot-info"><div class="slot-name">Avocado Toast</div><div class="slot-meta">⏱ 10 min</div><div class="slot-cal">320 cal</div></div>
+    </div>
+  </div>
+
+  <div class="slot">
+    <div class="slot-hdr">🍽 Lunch</div>
+    <div class="slot-filled">
+      <img class="slot-img" src="https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=400">
+      <div class="slot-info"><div class="slot-name">Greek Salad Bowl</div><div class="slot-meta">⏱ 15 min</div><div class="slot-cal">280 cal</div></div>
+    </div>
+  </div>
+
+  <div class="slot">
+    <div class="slot-hdr">🌙 Dinner</div>
+    <div class="slot-filled">
+      <img class="slot-img" src="https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=400">
+      <div class="slot-info"><div class="slot-name">Cacio e Pepe</div><div class="slot-meta">⏱ 25 min</div><div class="slot-cal">520 cal</div></div>
+    </div>
+  </div>
+
+  <!-- Weekly summary -->
+  <div class="summary">
+    <div class="sum-title">Weekly Summary</div>
+    <div class="sum-grid">
+      <div class="sum-item"><div class="sum-val">2,100</div><div class="sum-lbl">Calories</div></div>
+      <div class="sum-div"></div>
+      <div class="sum-item"><div class="sum-val">4.5h</div><div class="sum-lbl">Prep Time</div></div>
+      <div class="sum-div"></div>
+      <div class="sum-item"><div class="sum-val">6</div><div class="sum-lbl">Meals</div></div>
+      <div class="sum-div"></div>
+      <div class="sum-item"><div class="sum-val">4</div><div class="sum-lbl">Cuisines</div></div>
+    </div>
+  </div>
+
+  <!-- Generate buttons -->
+  <div class="gen-btn"><div class="gen-btn-text">✨ Generate Plan</div></div>
+  <div class="gro-btn"><div class="gro-btn-text">🛒 Generate Grocery List</div></div>
+</div>
+</div></div>
+</body></html>

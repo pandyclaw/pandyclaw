@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MealSwipe — App Store Screenshots</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --orange: #FF6B35;
+    --orange-light: #FF8F35;
+    --bg: #0F0F0F;
+    --card: #1A1A1A;
+    --card2: #2A2A2A;
+  }
+
+  body {
+    background: #080808;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: white;
+    padding: 40px;
+  }
+
+  h1 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 12px;
+    color: var(--orange);
+  }
+  .instructions {
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 40px;
+  }
+
+  .screenshots-row {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Each screenshot is 1290x2796 ratio (6.7" iPhone) scaled down */
+  .screenshot-frame {
+    width: 320px;
+    height: 693px;
+    background: linear-gradient(180deg, #1a1a2e 0%, #0a0a14 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .ss-marketing {
+    padding: 30px 20px 16px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .ss-marketing h2 {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: white;
+  }
+  .ss-marketing h2 .highlight {
+    color: var(--orange);
+  }
+  .ss-marketing p {
+    font-size: 13px;
+    color: #aaa;
+    margin-top: 6px;
+  }
+
+  .ss-phone {
+    flex: 1;
+    margin: 0 24px 0;
+    background: var(--bg);
+    border-radius: 32px 32px 0 0;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 -4px 30px rgba(255,107,53,0.1);
+  }
+
+  .ss-phone-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 26px;
+    background: #000;
+    border-radius: 0 0 16px 16px;
+    z-index: 10;
+  }
+
+  /* ─── Screenshot 1: Home Feed ─── */
+  .ss1-content { padding: 40px 12px 0; }
+  .ss1-greeting { font-size: 10px; color: rgba(255,255,255,0.5); font-weight: 500; }
+  .ss1-title { font-size: 20px; font-weight: 700; margin-top: 1px; }
+  .ss1-cuisine {
+    display: flex; gap: 7px; margin-top: 12px; overflow: hidden;
+  }
+  .ss1-pill {
+    padding: 6px 12px; border-radius: 50px; font-size: 11px;
+    font-weight: 500; white-space: nowrap; flex-shrink: 0;
+  }
+  .ss1-pill.active { background: var(--orange); color: white; font-weight: 600; }
+  .ss1-pill.inactive { background: var(--card2); color: #aaa; }
+
+  .ss1-hero {
+    margin: 12px 0 0; height: 140px; border-radius: 12px;
+    overflow: hidden; position: relative; background: var(--card);
+  }
+  .ss1-hero img { width: 100%; height: 100%; object-fit: cover; }
+  .ss1-hero-grad {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 60%; background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  }
+  .ss1-hero-text {
+    position: absolute; bottom: 10px; left: 12px;
+  }
+  .ss1-hero-badge {
+    background: var(--orange); color: white; font-size: 8px;
+    font-weight: 700; padding: 2px 6px; border-radius: 50px;
+    display: inline-block; margin-bottom: 3px;
+  }
+  .ss1-hero-name { font-size: 16px; font-weight: 700; }
+  .ss1-hero-meta { font-size: 9px; color: rgba(255,255,255,0.8); margin-top: 2px; }
+
+  .ss1-rail { margin-top: 16px; }
+  .ss1-rail-title { font-size: 14px; font-weight: 700; }
+  .ss1-rail-sub { font-size: 9px; color: rgba(255,255,255,0.5); margin-top: 1px; }
+  .ss1-rail-cards { display: flex; gap: 10px; margin-top: 8px; overflow: hidden; }
+  .ss1-rcard { width: 120px; flex-shrink: 0; }
+  .ss1-rcard img {
+    width: 120px; height: 84px; border-radius: 8px;
+    object-fit: cover; background: var(--card);
+  }
+  .ss1-rcard-name { font-size: 10px; font-weight: 600; margin-top: 4px; }
+  .ss1-rcard-meta { font-size: 8px; color: #888; margin-top: 2px; }
+
+  /* ─── Screenshot 2: Swipe ─── */
+  .ss2-content { padding: 40px 12px 0; }
+  .ss2-title { font-size: 22px; font-weight: 700; }
+  .ss2-card {
+    margin-top: 10px; height: 360px; border-radius: 18px;
+    overflow: hidden; position: relative; background: var(--card);
+  }
+  .ss2-card img { width: 100%; height: 100%; object-fit: cover; }
+  .ss2-card-grad {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 50%; background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  }
+  .ss2-card-text {
+    position: absolute; bottom: 14px; left: 14px; right: 14px;
+  }
+  .ss2-card-name { font-size: 18px; font-weight: 700; }
+  .ss2-card-desc { font-size: 10px; color: rgba(255,255,255,0.7); margin-top: 3px; }
+  .ss2-card-stats { font-size: 9px; color: rgba(255,255,255,0.8); margin-top: 6px; display: flex; gap: 10px; }
+  .ss2-card-tags { display: flex; gap: 4px; margin-top: 6px; }
+  .ss2-tag {
+    font-size: 8px; font-weight: 600; padding: 2px 5px;
+    border-radius: 50px;
+  }
+  .ss2-tag.meal { background: rgba(255,107,53,0.2); color: var(--orange); }
+  .ss2-tag.diet { background: rgba(76,175,80,0.15); color: rgba(76,175,80,0.9); }
+
+  .ss2-save-indicator {
+    position: absolute; top: 16px; right: 16px;
+    font-size: 20px; font-weight: 800; color: #4CAF50;
+    border: 3px solid #4CAF50; border-radius: 8px;
+    padding: 4px 12px; transform: rotate(-15deg);
+  }
+
+  .ss2-buttons {
+    display: flex; justify-content: center; gap: 36px; margin-top: 14px;
+  }
+  .ss2-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .ss2-btn.skip { background: rgba(229,57,53,0.15); color: #E53935; }
+  .ss2-btn.save { background: rgba(76,175,80,0.15); color: #4CAF50; }
+
+  /* ─── Screenshot 3: Detail ─── */
+  .ss3-content { }
+  .ss3-hero {
+    height: 200px; position: relative; overflow: hidden;
+  }
+  .ss3-hero img { width: 100%; height: 100%; object-fit: cover; }
+  .ss3-hero-grad {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 50%; background: linear-gradient(transparent, #0A0A0A);
+  }
+  .ss3-detail { padding: 0 14px; position: relative; top: -20px; }
+  .ss3-name { font-size: 18px; font-weight: 700; }
+  .ss3-badges { display: flex; gap: 6px; margin-top: 6px; }
+  .ss3-badge {
+    font-size: 9px; font-weight: 600; padding: 3px 8px; border-radius: 50px;
+  }
+  .ss3-badge.c { background: rgba(255,107,53,0.2); color: var(--orange); }
+  .ss3-badge.m { background: rgba(76,175,80,0.2); color: #4CAF50; }
+  .ss3-rating { font-size: 11px; margin-top: 8px; }
+  .ss3-desc { font-size: 11px; color: #888; margin-top: 8px; line-height: 1.4; }
+  .ss3-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;
+  }
+  .ss3-stat {
+    background: var(--card); border-radius: 8px; padding: 10px; text-align: center;
+  }
+  .ss3-stat-val { font-size: 14px; font-weight: 700; }
+  .ss3-stat-label { font-size: 8px; color: #888; margin-top: 1px; }
+  .ss3-ings { margin-top: 14px; }
+  .ss3-ings-title { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+  .ss3-ing {
+    display: flex; justify-content: space-between;
+    padding: 6px 0; border-bottom: 0.5px solid #1F1F1F; font-size: 11px;
+  }
+  .ss3-ing-name { color: white; }
+  .ss3-ing-amt { color: #888; }
+
+  /* ─── Screenshot 4: Filters ─── */
+  .ss4-content { padding: 40px 12px 0; }
+  .ss4-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+  .ss4-section { margin-bottom: 20px; }
+  .ss4-section-title { font-size: 12px; font-weight: 600; color: #888; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .ss4-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ss4-pill {
+    padding: 10px 12px; border-radius: 10px; font-size: 12px;
+    font-weight: 500; text-align: center;
+  }
+  .ss4-pill.on { background: var(--orange); color: white; font-weight: 600; }
+  .ss4-pill.off { background: var(--card); color: #aaa; }
+
+  /* ─── Screenshot 5: CTA ─── */
+  .ss5-content {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; height: 100%; text-align: center;
+    padding: 0 20px;
+  }
+  .ss5-icon {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    border-radius: 20px; display: flex; align-items: center;
+    justify-content: center; font-size: 40px; margin-bottom: 20px;
+  }
+  .ss5-text { font-size: 20px; font-weight: 800; line-height: 1.3; }
+  .ss5-sub { font-size: 12px; color: #888; margin-top: 8px; line-height: 1.4; }
+  .ss5-cta {
+    margin-top: 24px; padding: 12px 36px;
+    background: linear-gradient(to right, var(--orange), var(--orange-light));
+    color: white; font-size: 14px; font-weight: 700;
+    border-radius: 12px; border: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>MealSwipe — App Store Screenshots</h1>
+<p class="instructions">Right-click each screenshot → "Save Image" or use a browser screenshot tool at 1290×2796 resolution</p>
+
+<div class="screenshots-row">
+
+  <!-- Screenshot 1: Home Feed -->
+  <div class="screenshot-frame">
+    <div class="ss-marketing">
+      <h2>Discover <span class="highlight">1,500+</span><br>recipes you'll love</h2>
+      <p>Curated feeds, smart filters, and personalized recommendations</p>
+    </div>
+    <div class="ss-phone">
+      <div class="ss-phone-notch"></div>
+      <div class="ss1-content">
+        <div class="ss1-greeting">Good evening</div>
+        <div class="ss1-title">MealSwipe</div>
+        <div class="ss1-cuisine">
+          <div class="ss1-pill active">All</div>
+          <div class="ss1-pill inactive">Italian</div>
+          <div class="ss1-pill inactive">Mexican</div>
+          <div class="ss1-pill inactive">Japanese</div>
+        </div>
+        <div class="ss1-hero">
+          <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&h=300&w=400" alt="">
+          <div class="ss1-hero-grad"></div>
+          <div class="ss1-hero-text">
+            <div class="ss1-hero-badge">TRENDING</div>
+            <div class="ss1-hero-name">Pad Thai</div>
+            <div class="ss1-hero-meta">⏱ 30 min · 🌍 Thai</div>
+          </div>
+        </div>
+        <div class="ss1-rail">
+          <div class="ss1-rail-title">🍽 Dinner tonight</div>
+          <div class="ss1-rail-sub">What's cooking?</div>
+          <div class="ss1-rail-cards">
+            <div class="ss1-rcard">
+              <img src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&h=150&w=200" alt="">
+              <div class="ss1-rcard-name">Butter Chicken</div>
+              <div class="ss1-rcard-meta">⏱ 40 min · Indian</div>
+            </div>
+            <div class="ss1-rcard">
+              <img src="https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&h=150&w=200" alt="">
+              <div class="ss1-rcard-name">Cacio e Pepe</div>
+              <div class="ss1-rcard-meta">⏱ 25 min · Italian</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot 2: Swipe -->
+  <div class="screenshot-frame">
+    <div class="ss-marketing">
+      <h2>Swipe <span class="highlight">right</span> to save,<br>left to skip</h2>
+      <p>Build your perfect cookbook one swipe at a time</p>
+    </div>
+    <div class="ss-phone">
+      <div class="ss-phone-notch"></div>
+      <div class="ss2-content">
+        <div class="ss2-title">Discover</div>
+        <div class="ss2-card">
+          <div class="ss2-save-indicator">SAVE ❤️</div>
+          <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&h=600&w=400" alt="">
+          <div class="ss2-card-grad"></div>
+          <div class="ss2-card-text">
+            <div class="ss2-card-name">Shakshuka</div>
+            <div class="ss2-card-desc">Eggs poached in spiced tomato sauce</div>
+            <div class="ss2-card-stats">
+              <span>⏱ 35 min</span>
+              <span>🔥 280 cal</span>
+              <span>🌍 Mediterranean</span>
+            </div>
+            <div class="ss2-card-tags">
+              <span class="ss2-tag meal">🍳 Breakfast</span>
+              <span class="ss2-tag diet">vegetarian</span>
+              <span class="ss2-tag diet">gluten-free</span>
+            </div>
+          </div>
+        </div>
+        <div class="ss2-buttons">
+          <div class="ss2-btn skip">✕</div>
+          <div class="ss2-btn save">❤</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot 3: Recipe Detail -->
+  <div class="screenshot-frame">
+    <div class="ss-marketing">
+      <h2>Complete <span class="highlight">nutrition</span><br>& allergen info</h2>
+      <p>Calories, macros, dietary tags — all verified</p>
+    </div>
+    <div class="ss-phone">
+      <div class="ss-phone-notch"></div>
+      <div class="ss3-content">
+        <div class="ss3-hero">
+          <img src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&h=400&w=400" alt="">
+          <div class="ss3-hero-grad"></div>
+        </div>
+        <div class="ss3-detail">
+          <div class="ss3-name">Butter Chicken</div>
+          <div class="ss3-badges">
+            <span class="ss3-badge c">Indian</span>
+            <span class="ss3-badge m">Comforting</span>
+          </div>
+          <div class="ss3-rating">⭐ <strong>4.8</strong> · 1,276 ratings</div>
+          <div class="ss3-desc">Chargrilled tandoor chicken in a rich, creamy tomato masala sauce.</div>
+          <div class="ss3-stats">
+            <div class="ss3-stat"><div class="ss3-stat-val">40 min</div><div class="ss3-stat-label">Total Time</div></div>
+            <div class="ss3-stat"><div class="ss3-stat-val">520 cal</div><div class="ss3-stat-label">Calories</div></div>
+            <div class="ss3-stat"><div class="ss3-stat-val">4</div><div class="ss3-stat-label">Servings</div></div>
+            <div class="ss3-stat"><div class="ss3-stat-val">Medium</div><div class="ss3-stat-label">Difficulty</div></div>
+          </div>
+          <div class="ss3-ings">
+            <div class="ss3-ings-title">Ingredients</div>
+            <div class="ss3-ing"><span class="ss3-ing-name">Chicken thigh</span><span class="ss3-ing-amt">500g</span></div>
+            <div class="ss3-ing"><span class="ss3-ing-name">Crushed tomatoes</span><span class="ss3-ing-amt">1 can</span></div>
+            <div class="ss3-ing"><span class="ss3-ing-name">Heavy cream</span><span class="ss3-ing-amt">1 cup</span></div>
+            <div class="ss3-ing"><span class="ss3-ing-name">Garam masala</span><span class="ss3-ing-amt">2 tbsp</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot 4: Dietary Filters -->
+  <div class="screenshot-frame">
+    <div class="ss-marketing">
+      <h2>Your diet,<br><span class="highlight">your rules</span></h2>
+      <p>Set it once — every recipe respects your preferences</p>
+    </div>
+    <div class="ss-phone">
+      <div class="ss-phone-notch"></div>
+      <div class="ss4-content">
+        <div class="ss4-title">Personalize Your Feed</div>
+        <div class="ss4-section">
+          <div class="ss4-section-title">Dietary Preferences</div>
+          <div class="ss4-grid">
+            <div class="ss4-pill on">🌱 Vegetarian</div>
+            <div class="ss4-pill off">🥬 Vegan</div>
+            <div class="ss4-pill on">🌾 Gluten-Free</div>
+            <div class="ss4-pill off">🥛 Dairy-Free</div>
+            <div class="ss4-pill off">🥜 Nut-Free</div>
+            <div class="ss4-pill off">🥚 Egg-Free</div>
+            <div class="ss4-pill on">☪ Halal</div>
+            <div class="ss4-pill off">🥩 Low-Carb</div>
+          </div>
+        </div>
+        <div class="ss4-section">
+          <div class="ss4-section-title">Favorite Cuisines</div>
+          <div class="ss4-grid">
+            <div class="ss4-pill on">🇮🇹 Italian</div>
+            <div class="ss4-pill on">🇯🇵 Japanese</div>
+            <div class="ss4-pill on">🇲🇽 Mexican</div>
+            <div class="ss4-pill off">🇮🇳 Indian</div>
+            <div class="ss4-pill off">🇹🇭 Thai</div>
+            <div class="ss4-pill on">🇰🇷 Korean</div>
+          </div>
+        </div>
+        <div class="ss4-section">
+          <div class="ss4-section-title">Cooking Mood</div>
+          <div class="ss4-grid">
+            <div class="ss4-pill on">⚡ Quick & Easy</div>
+            <div class="ss4-pill off">🍲 Comforting</div>
+            <div class="ss4-pill on">🥗 Healthy</div>
+            <div class="ss4-pill off">🌶 Adventurous</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot 5: CTA -->
+  <div class="screenshot-frame">
+    <div class="ss-marketing" style="padding-top:0;"></div>
+    <div class="ss-phone" style="border-radius:32px;">
+      <div class="ss-phone-notch"></div>
+      <div class="ss5-content">
+        <div class="ss5-icon">🍳</div>
+        <div class="ss5-text">1,500 recipes.<br>One swipe away.</div>
+        <div class="ss5-sub">Discover, save, and cook meals you'll love — personalized to your dietary needs and taste.</div>
+        <button class="ss5-cta">Download Free</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

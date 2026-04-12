@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1284px;height:2778px;overflow:hidden;background:#0e0e0e;font-family:'DM Sans',sans-serif;position:relative}
+
+.glow{position:absolute;top:500px;left:50%;transform:translateX(-50%);width:1400px;height:1400px;background:radial-gradient(circle,rgba(242,100,25,0.30) 0%,rgba(242,100,25,0.14) 40%,transparent 70%);pointer-events:none}
+
+.headline{position:absolute;top:60px;left:0;right:0;text-align:center;z-index:20}
+.headline h1{font-family:'Bebas Neue',sans-serif;font-size:220px;color:#f0f0f0;letter-spacing:10px;line-height:1}
+.headline p{font-size:48px;color:#ccc;margin-top:10px;font-weight:400}
+
+.iphone{
+  width:1180px;height:2300px;position:absolute;bottom:-260px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(180deg,#3A3A3C,#1C1C1E);
+  border-radius:150px;padding:10px;z-index:10;overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,0.6),0 0 0 2px #333,inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+.screen{width:100%;height:100%;background:#0F0F0F;border-radius:140px;overflow:hidden;position:relative}
+.island{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:340px;height:96px;background:#000;border-radius:48px;z-index:10}
+.island::after{content:'';position:absolute;right:44px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:radial-gradient(circle,#1a1a2e 30%,#000);border-radius:50%}
+
+.app{padding:160px 48px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.nav-title{font-size:56px;font-weight:700;color:#fff}
+.nav-share{width:80px;height:80px;border-radius:40px;background:#1A1A1A;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff}
+
+/* Category section */
+.cat-header{display:flex;align-items:center;gap:12px;margin-top:28px;margin-bottom:16px}
+.cat-emoji{font-size:32px}
+.cat-name{font-size:38px;font-weight:600;color:#f26419}
+.cat-count{font-size:36px;color:#888;margin-left:auto}
+
+/* Grocery item row */
+.item{display:flex;align-items:center;gap:20px;padding:24px 28px;background:#1A1A1A;border-radius:20px;margin-bottom:10px}
+.checkbox{width:48px;height:48px;border-radius:14px;border:2.5px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.checkbox.checked{background:#f26419;border-color:#f26419}
+.checkbox.checked::after{content:'✓';font-size:32px;color:#fff;font-weight:700}
+.item-name{font-size:42px;color:#fff;font-weight:500;flex:1}
+.item-name.struck{text-decoration:line-through;color:#666}
+.item-amount{font-size:36px;color:#888}
+.item-recipe{font-size:30px;color:rgba(242,100,25,0.7);margin-top:2px}
+
+/* Swipe hint */
+.swipe-hint{display:flex;align-items:center;gap:12px;padding:20px 28px;background:rgba(242,100,25,0.08);border-radius:20px;margin-top:20px;border:1px solid rgba(242,100,25,0.15)}
+.swipe-hint-text{font-size:32px;color:#888}
+.swipe-hint-text span{color:#f26419;font-weight:600}
+
+.badge{position:absolute;z-index:40;padding:24px 48px;border-radius:60px;font-size:44px;font-weight:700;box-shadow:0 16px 40px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.1)}
+.b1{top:420px;right:30px;transform:rotate(6deg);background:#f26419;color:#fff}
+.b2{top:570px;right:60px;transform:rotate(-4deg);background:#1a1a1a;color:#4ade80}
+</style></head><body>
+<div class="glow"></div>
+<div class="headline"><h1>SHOP</h1><p>Auto-generated grocery lists</p></div>
+
+<div class="badge b1">🛒 Smart list</div>
+<div class="badge b2">Pantry-aware ✓</div>
+
+<div class="iphone"><div class="screen"><div class="island"></div>
+<div class="app">
+  <div class="nav">
+    <div class="nav-title">Grocery List</div>
+    <div class="nav-share">↗</div>
+  </div>
+
+  <!-- Produce -->
+  <div class="cat-header"><span class="cat-emoji">🥬</span><span class="cat-name">Produce</span><span class="cat-count">4 items</span></div>
+  <div class="item"><div class="checkbox"></div><div><div class="item-name">Roma tomatoes</div><div class="item-recipe">Shakshuka, Pasta</div></div><div class="item-amount">6</div></div>
+  <div class="item"><div class="checkbox checked"></div><div><div class="item-name struck">Yellow onion</div></div><div class="item-amount">2</div></div>
+  <div class="item"><div class="checkbox"></div><div><div class="item-name">Fresh cilantro</div><div class="item-recipe">Pad Thai, Tacos</div></div><div class="item-amount">1 bunch</div></div>
+  <div class="item"><div class="checkbox"></div><div><div class="item-name">Lime</div><div class="item-recipe">Pad Thai</div></div><div class="item-amount">3</div></div>
+
+  <!-- Proteins -->
+  <div class="cat-header"><span class="cat-emoji">🥩</span><span class="cat-name">Proteins</span><span class="cat-count">2 items</span></div>
+  <div class="item"><div class="checkbox"></div><div><div class="item-name">Chicken thighs</div><div class="item-recipe">Butter Chicken</div></div><div class="item-amount">800g</div></div>
+  <div class="item"><div class="checkbox"></div><div><div class="item-name">Large shrimp</div><div class="item-recipe">Pad Thai</div></div><div class="item-amount">400g</div></div>
+
+  <!-- Dairy -->
+  <div class="cat-header"><span class="cat-emoji">🥛</span><span class="cat-name">Dairy & Eggs</span><span class="cat-count">2 items</span></div>
+  <div class="item"><div class="checkbox"></div><div><div class="item-name">Heavy cream</div><div class="item-recipe">Butter Chicken</div></div><div class="item-amount">200ml</div></div>
+  <div class="item"><div class="checkbox checked"></div><div><div class="item-name struck">Large eggs</div></div><div class="item-amount">6</div></div>
+
+  <div class="swipe-hint"><div class="swipe-hint-text">Swipe right → <span>"Have it"</span> moves to Pantry</div></div>
+</div>
+</div></div>
+</body></html>

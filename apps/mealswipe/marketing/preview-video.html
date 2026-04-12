@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MealSwipe — App Store Preview Video</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  width:886px;height:1920px;
+  background:#0F0F0F;
+  font-family:'Inter',-apple-system,sans-serif;
+  overflow:hidden;position:relative;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── iOS chrome ── */
+.di{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:126px;height:37px;background:#000;border-radius:20px;z-index:500}
+.di::after{content:'';position:absolute;right:18px;top:50%;transform:translateY(-50%);width:10px;height:10px;background:radial-gradient(circle,#1a1a2e 30%,#000);border-radius:50%}
+.sb{position:fixed;top:0;left:0;right:0;height:54px;z-index:499;display:flex;justify-content:space-between;align-items:center;padding:14px 32px 0}
+.sb-t{font-size:17px;font-weight:600;color:white;letter-spacing:-0.3px}
+.sb-r{display:flex;align-items:center;gap:7px}
+.hb{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;background:rgba(255,255,255,0.15);border-radius:3px;z-index:500}
+
+/* ── Touch indicator ── */
+.touch{
+  position:absolute;width:50px;height:50px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,0.35) 0%,rgba(255,255,255,0.1) 60%,transparent 100%);
+  pointer-events:none;z-index:600;
+  opacity:0;transform:scale(0.4);
+  transition:opacity 0.12s ease-out,transform 0.12s ease-out;
+}
+.touch.show{opacity:1;transform:scale(1)}
+.touch.up{opacity:0;transform:scale(1.4);transition:opacity 0.25s,transform 0.25s}
+
+/* ── Caption overlay ── */
+.cap{
+  position:fixed;top:62px;left:0;right:0;text-align:center;z-index:400;
+  opacity:0;transform:translateY(6px);
+  transition:opacity 0.4s ease,transform 0.4s ease;
+}
+.cap.on{opacity:1;transform:translateY(0)}
+.cap h3{
+  font-size:24px;font-weight:800;color:white;
+  text-shadow:0 2px 16px rgba(0,0,0,0.7);letter-spacing:-0.3px;
+}
+.cap p{font-size:13px;color:rgba(255,255,255,0.65);margin-top:3px;text-shadow:0 1px 8px rgba(0,0,0,0.6)}
+
+/* ── Scenes ── */
+.sc{position:absolute;inset:0;opacity:0;transition:opacity 0.7s ease;pointer-events:none;overflow:hidden}
+.sc.on{opacity:1;pointer-events:auto}
+
+/* ── Tab bar ── */
+.tb{
+  position:absolute;bottom:0;left:0;right:0;height:84px;
+  background:rgba(15,15,15,0.96);
+  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  border-top:0.5px solid rgba(255,255,255,0.06);
+  display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;z-index:50;
+}
+.ti{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:rgba(255,255,255,0.28);font-weight:500}
+.ti.a{color:#FF6B35}
+.ti-i{font-size:20px}
+
+/* ════════════════════════════════════════
+   SCENE 1: HOME FEED
+   ════════════════════════════════════════ */
+.s1{background:#0F0F0F;padding-top:60px}
+.s1s{transition:transform 1.4s cubic-bezier(0.22,1,0.36,1)}
+.s1s.up{transform:translateY(-220px)}
+
+.hd{padding:8px 20px 0}
+.gr{font-size:14px;color:rgba(255,255,255,0.5);font-weight:500}
+.at{font-size:28px;font-weight:700;color:white;margin-top:2px}
+.ge{position:absolute;top:70px;right:20px;width:42px;height:42px;background:#2A2A2A;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ge svg{width:20px;height:20px}
+
+.ps{display:flex;gap:10px;padding:14px 20px 0;overflow:hidden}
+.pl{padding:9px 17px;border-radius:50px;font-size:14px;font-weight:500;white-space:nowrap;flex-shrink:0;transition:all 0.35s ease}
+.pl.on{background:#FF6B35;color:white;font-weight:600}
+.pl.off{background:#2A2A2A;color:#AAA}
+
+.hr{margin:14px 20px 0;height:220px;border-radius:16px;overflow:hidden;position:relative;background:#1A1A1A}
+.hr img{width:100%;height:100%;object-fit:cover}
+.hr-g{position:absolute;bottom:0;left:0;right:0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,0.9))}
+.hr-t{position:absolute;bottom:16px;left:18px}
+.bg{display:inline-block;background:#FF6B35;color:white;font-size:10px;font-weight:700;padding:3px 9px;border-radius:50px;margin-bottom:5px}
+.hr-n{font-size:23px;font-weight:700;color:white}
+.hr-m{font-size:12px;color:rgba(255,255,255,0.8);margin-top:4px;display:flex;gap:12px}
+
+.rl{margin-top:22px}
+.rl-t{font-size:18px;font-weight:700;color:white;padding:0 20px}
+.rl-s{font-size:11px;color:rgba(255,255,255,0.4);padding:3px 20px 0}
+.rcs{display:flex;gap:14px;padding:10px 20px 0;overflow:hidden;transition:transform 0.9s cubic-bezier(0.22,1,0.36,1)}
+.rcs.sl{transform:translateX(-120px)}
+.rc{width:172px;flex-shrink:0}
+.rc img{width:172px;height:122px;border-radius:12px;object-fit:cover;display:block;background:#1A1A1A}
+.rc-tg{display:flex;gap:4px;margin-top:7px}
+.rt{font-size:9px;font-weight:600;padding:2.5px 6px;border-radius:50px}
+.rt.m{background:rgba(255,107,53,0.2);color:#FF6B35}
+.rt.d{background:rgba(76,175,80,0.15);color:rgba(76,175,80,0.9)}
+.rc-n{font-size:13px;font-weight:600;color:white;margin-top:4px;line-height:1.3}
+.rc-m{font-size:11px;color:#666;margin-top:3px}
+
+/* ════════════════════════════════════════
+   SCENE 2: SWIPE CARDS
+   ════════════════════════════════════════ */
+.s2{background:#0F0F0F;padding-top:60px}
+.s2t{font-size:28px;font-weight:700;color:white;padding:8px 20px}
+
+.stk{position:relative;margin:14px 20px;height:580px}
+.cb{position:absolute;inset:0;border-radius:24px;overflow:hidden;transform:scale(0.95) translateY(16px);opacity:0.3}
+.cb img{width:100%;height:100%;object-fit:cover}
+/* Second back card */
+.cb2{position:absolute;inset:0;border-radius:24px;overflow:hidden;transform:scale(0.90) translateY(32px);opacity:0.15}
+.cb2 img{width:100%;height:100%;object-fit:cover}
+
+.cf{
+  position:absolute;inset:0;border-radius:24px;overflow:hidden;
+  background:#1A1A1A;box-shadow:0 24px 64px rgba(0,0,0,0.5);
+  transition:transform 0.07s linear;will-change:transform;
+}
+.cf img{width:100%;height:100%;object-fit:cover}
+.cf-g{position:absolute;bottom:0;left:0;right:0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,0.92))}
+.cf-c{position:absolute;bottom:20px;left:20px;right:20px}
+.cf-n{font-size:24px;font-weight:700;color:white}
+.cf-d{font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px;line-height:1.4}
+.cf-st{font-size:11px;color:rgba(255,255,255,0.8);margin-top:8px;display:flex;gap:14px}
+.cf-tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tg{font-size:10px;font-weight:600;padding:3px 8px;border-radius:50px}
+.tg.m{background:rgba(255,107,53,0.22);color:#FF6B35}
+.tg.d{background:rgba(76,175,80,0.16);color:rgba(76,175,80,0.95)}
+
+.ind{
+  position:absolute;top:24px;z-index:10;
+  font-size:36px;font-weight:800;letter-spacing:2px;
+  padding:8px 22px;border-radius:12px;border:4px solid;
+  opacity:0;transition:opacity 0.2s;
+}
+.ind-s{right:24px;color:#4CAF50;border-color:#4CAF50;transform:rotate(-18deg)}
+.ind-x{left:24px;color:#E53935;border-color:#E53935;transform:rotate(18deg)}
+
+.cf.fly{animation:flyR 0.55s cubic-bezier(0.4,0,0.2,1) forwards}
+@keyframes flyR{to{transform:translateX(520px) rotate(30deg);opacity:0}}
+
+.abs{display:flex;justify-content:center;gap:50px;margin-top:18px}
+.ab{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;transition:transform 0.12s}
+.ab.sk{background:rgba(229,57,53,0.12);color:#E53935;border:2px solid rgba(229,57,53,0.25)}
+.ab.sv{background:rgba(76,175,80,0.12);color:#4CAF50;border:2px solid rgba(76,175,80,0.25)}
+.ab.pop{transform:scale(1.3)}
+
+/* ════════════════════════════════════════
+   SCENE 3: RECIPE DETAIL
+   ════════════════════════════════════════ */
+.s3{background:#0A0A0A}
+.s3s{transition:transform 1.3s cubic-bezier(0.22,1,0.36,1)}
+.s3s.up{transform:translateY(-340px)}
+
+.dh{height:440px;position:relative;overflow:hidden}
+.dh img{width:100%;height:100%;object-fit:cover}
+.dh-g{position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(transparent,#0A0A0A)}
+.dh-bk{position:absolute;top:66px;left:20px;width:42px;height:42px;background:rgba(0,0,0,0.45);border-radius:50%;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(12px);font-size:18px;color:white}
+.dh-sv{position:absolute;top:66px;right:20px;width:42px;height:42px;background:rgba(255,107,53,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:white}
+
+.db{padding:0 24px;margin-top:-24px;position:relative}
+.db-n{font-size:28px;font-weight:800;color:white}
+.db-bg{display:flex;gap:8px;margin-top:10px}
+.db-b{font-size:12px;font-weight:600;padding:5px 12px;border-radius:50px}
+.db-b.c{background:rgba(255,107,53,0.2);color:#FF6B35}
+.db-b.m{background:rgba(139,69,19,0.2);color:#CD853F}
+.db-r{font-size:14px;color:#AAA;margin-top:10px}
+.db-d{font-size:14px;color:#888;line-height:1.55;margin-top:10px}
+
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.st{background:#1A1A1A;border-radius:14px;padding:16px;text-align:center}
+.st-v{font-size:20px;font-weight:700;color:white}
+.st-l{font-size:10px;color:#666;margin-top:3px}
+
+.nr-t{font-size:17px;font-weight:700;color:white;margin-top:22px}
+.nr{display:flex;gap:10px;margin-top:10px}
+.nc{flex:1;background:#1A1A1A;border-radius:14px;padding:16px;text-align:center}
+.nc-v{font-size:20px;font-weight:800;color:#FF6B35}
+.nc-l{font-size:10px;color:#888;margin-top:3px}
+
+.ig-t{font-size:17px;font-weight:700;color:white;margin-top:22px;margin-bottom:8px}
+.ig{padding:11px 0;border-bottom:0.5px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;font-size:14px}
+.ig-n{color:white;font-weight:500}
+.ig-a{color:#888}
+
+/* ════════════════════════════════════════
+   SCENE 4: DIETARY FILTERS
+   ════════════════════════════════════════ */
+.s4{background:#0F0F0F;padding-top:60px}
+.s4t{font-size:24px;font-weight:700;color:white;padding:16px 24px 0}
+.s4s{font-size:11px;font-weight:700;color:#555;letter-spacing:1.5px;padding:22px 24px 10px;text-transform:uppercase}
+.cg{display:flex;flex-wrap:wrap;gap:9px;padding:0 24px}
+.ch{
+  padding:12px 0;border-radius:12px;font-size:14px;font-weight:600;
+  text-align:center;flex:1 1 calc(50% - 5px);min-width:calc(50% - 5px);
+  transition:all 0.3s ease;
+}
+.ch.on{background:#FF6B35;color:white;box-shadow:0 0 24px rgba(255,107,53,0.3)}
+.ch.off{background:#1A1A1A;color:#888}
+.ch.on.bl{background:rgba(59,130,246,0.8);box-shadow:0 0 24px rgba(59,130,246,0.3)}
+.ch.on.gn{background:rgba(76,175,80,0.8);box-shadow:0 0 24px rgba(76,175,80,0.3)}
+
+.cg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;padding:0 24px}
+.c3{padding:12px 0;border-radius:12px;font-size:14px;font-weight:600;text-align:center;transition:all 0.3s ease}
+.c3.on{background:#FF6B35;color:white;box-shadow:0 0 24px rgba(255,107,53,0.3)}
+.c3.off{background:#1A1A1A;color:#888}
+
+/* ════════════════════════════════════════
+   SCENE 5: CTA
+   ════════════════════════════════════════ */
+.s5{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 42%,#1f1510 0%,#0F0F0F 60%);
+  text-align:center;padding:0 40px;
+}
+.s5-i{
+  width:110px;height:110px;
+  background:linear-gradient(135deg,#FF6B35,#FF9A35);
+  border-radius:26px;display:flex;align-items:center;justify-content:center;
+  font-size:56px;box-shadow:0 20px 70px rgba(255,107,53,0.4);
+  animation:glow 2s ease infinite;
+}
+@keyframes glow{
+  0%,100%{box-shadow:0 20px 70px rgba(255,107,53,0.4)}
+  50%{box-shadow:0 24px 90px rgba(255,107,53,0.55)}
+}
+.s5-t{font-size:36px;font-weight:900;color:white;margin-top:30px;line-height:1.2;letter-spacing:-0.5px}
+.s5-d{font-size:15px;color:#888;margin-top:12px;line-height:1.5}
+.s5-b{
+  margin-top:36px;padding:16px 54px;
+  background:linear-gradient(135deg,#FF6B35,#FF8F35);
+  color:white;font-size:17px;font-weight:700;border-radius:16px;border:none;
+  box-shadow:0 8px 40px rgba(255,107,53,0.35);
+  opacity:0;transform:translateY(12px);
+  transition:opacity 0.5s 0.3s ease,transform 0.5s 0.3s ease;
+}
+.s5-b.go{opacity:1;transform:translateY(0)}
+.s5-st{font-size:12px;color:#555;margin-top:16px;opacity:0;transition:opacity 0.5s 0.5s}
+.s5-st.go{opacity:1}
+</style>
+</head>
+<body>
+<!-- iOS chrome -->
+<div class="di"></div>
+<div class="sb"><span class="sb-t">9:41</span><div class="sb-r"><svg width="17" height="12" viewBox="0 0 17 12" fill="white"><rect x="0" y="8" width="3" height="4" rx=".5"/><rect x="4.5" y="5.5" width="3" height="6.5" rx=".5"/><rect x="9" y="2.5" width="3" height="9.5" rx=".5"/><rect x="13.5" y="0" width="3" height="12" rx=".5"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="white"><path d="M8 10.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" transform="translate(0,-2)"/><path d="M4.5 8.5C5.4 7.3 6.6 6.5 8 6.5s2.6.8 3.5 2" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" transform="translate(0,-2)"/><path d="M1.5 5.5C3.2 3.3 5.4 2 8 2s4.8 1.3 6.5 3.5" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" transform="translate(0,-2)"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="22" height="12" rx="3" stroke="rgba(255,255,255,0.35)"/><rect x="23.5" y="4" width="2.5" height="5" rx="1" fill="rgba(255,255,255,0.35)"/><rect x="2" y="2" width="17" height="9" rx="1.5" fill="#34C759"/></svg></div></div>
+<div class="hb"></div>
+<div class="touch" id="T"></div>
+
+<!-- Captions -->
+<div class="cap" id="c1"><h3>Discover recipes you'll love</h3></div>
+<div class="cap" id="c2"><h3>Swipe right to save</h3><p>Left to skip. It's that simple.</p></div>
+<div class="cap" id="c3"><h3>Full nutrition & allergen details</h3><p>Calories, macros — all verified</p></div>
+<div class="cap" id="c4"><h3>Your diet, your rules</h3><p>Set preferences once</p></div>
+
+<!-- ═══ SCENE 1: HOME ═══ -->
+<div class="sc s1 on" id="S1">
+<div class="s1s" id="S1s">
+  <div class="hd"><div class="gr">Good evening</div><div class="at">MealSwipe</div></div>
+  <div class="ge"><svg viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+  <div class="ps">
+    <div class="pl on" id="P0">All</div>
+    <div class="pl off" id="P1">Italian</div>
+    <div class="pl off">Mexican</div>
+    <div class="pl off">Japanese</div>
+    <div class="pl off">Indian</div>
+    <div class="pl off">Thai</div>
+  </div>
+  <div class="hr">
+    <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=900">
+    <div class="hr-g"></div>
+    <div class="hr-t"><div class="bg">TRENDING</div><div class="hr-n">Pad Thai</div><div class="hr-m"><span>⏱ 30 min</span><span>🌍 Thai</span></div></div>
+  </div>
+  <div class="rl">
+    <div class="rl-t">🍽 Dinner tonight</div><div class="rl-s">What's cooking?</div>
+    <div class="rcs" id="R1">
+      <div class="rc"><img src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=400"><div class="rc-tg"><span class="rt m">🍽 Dinner</span><span class="rt d">halal</span></div><div class="rc-n">Butter Chicken</div><div class="rc-m">⏱ 40 min · Indian</div></div>
+      <div class="rc"><img src="https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=400"><div class="rc-tg"><span class="rt m">🍽 Dinner</span><span class="rt d">vegetarian</span></div><div class="rc-n">Cacio e Pepe</div><div class="rc-m">⏱ 25 min · Italian</div></div>
+      <div class="rc"><img src="https://images.pexels.com/photos/3186654/pexels-photo-3186654.jpeg?auto=compress&cs=tinysrgb&w=400"><div class="rc-tg"><span class="rt m">🍽 Dinner</span></div><div class="rc-n">Shoyu Ramen</div><div class="rc-m">⏱ 25 min · Japanese</div></div>
+      <div class="rc"><img src="https://images.pexels.com/photos/2092507/pexels-photo-2092507.jpeg?auto=compress&cs=tinysrgb&w=400"><div class="rc-tg"><span class="rt m">🍽 Dinner</span><span class="rt d">gluten-free</span></div><div class="rc-n">Fish Tacos</div><div class="rc-m">⏱ 20 min · Mexican</div></div>
+    </div>
+  </div>
+  <div class="rl" style="margin-top:20px">
+    <div class="rl-t">⚡ Quick tonight</div><div class="rl-s">Ready in 30 min or less</div>
+    <div class="rcs">
+      <div class="rc"><img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=400"><div class="rc-tg"><span class="rt m">🍳 Breakfast</span><span class="rt d">vegetarian</span></div><div class="rc-n">Shakshuka</div><div class="rc-m">⏱ 20 min · Med.</div></div>
+      <div class="rc"><img src="https://images.pexels.com/photos/1146760/pexels-photo-1146760.jpeg?auto=compress&cs=tinysrgb&w=400"><div class="rc-tg"><span class="rt m">🍽 Dinner</span></div><div class="rc-n">Margherita</div><div class="rc-m">⏱ 25 min · Italian</div></div>
+    </div>
+  </div>
+</div>
+<div class="tb"><div class="ti a"><div class="ti-i">🏠</div>Home</div><div class="ti"><div class="ti-i">🔍</div>Discover</div><div class="ti"><div class="ti-i">📅</div>Meal Prep</div><div class="ti"><div class="ti-i">📖</div>Cookbook</div><div class="ti"><div class="ti-i">👥</div>Community</div></div>
+</div>
+
+<!-- ═══ SCENE 2: SWIPE ═══ -->
+<div class="sc s2" id="S2">
+<div class="s2t">Discover</div>
+<div class="stk">
+  <div class="cb2"><img src="https://images.pexels.com/photos/1146760/pexels-photo-1146760.jpeg?auto=compress&cs=tinysrgb&w=900"></div>
+  <div class="cb"><img src="https://images.pexels.com/photos/3186654/pexels-photo-3186654.jpeg?auto=compress&cs=tinysrgb&w=900"></div>
+  <div class="cf" id="CF">
+    <div class="ind ind-s" id="IS">SAVE</div>
+    <div class="ind ind-x" id="IX">SKIP</div>
+    <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=900">
+    <div class="cf-g"></div>
+    <div class="cf-c">
+      <div class="cf-n">Shakshuka</div>
+      <div class="cf-d">Eggs poached in vibrant spiced tomato sauce — a Mediterranean breakfast classic</div>
+      <div class="cf-st"><span>⏱ 35 min</span><span>🔥 280 cal</span><span>🌍 Mediterranean</span></div>
+      <div class="cf-tags"><span class="tg m">🍳 Breakfast</span><span class="tg d">vegetarian</span><span class="tg d">gluten-free</span><span class="tg d">nut-free</span></div>
+    </div>
+  </div>
+</div>
+<div class="abs"><div class="ab sk">✕</div><div class="ab sv" id="BS">❤</div></div>
+<div class="tb"><div class="ti"><div class="ti-i">🏠</div>Home</div><div class="ti a"><div class="ti-i">🔍</div>Discover</div><div class="ti"><div class="ti-i">📅</div>Meal Prep</div><div class="ti"><div class="ti-i">📖</div>Cookbook</div><div class="ti"><div class="ti-i">👥</div>Community</div></div>
+</div>
+
+<!-- ═══ SCENE 3: DETAIL ═══ -->
+<div class="sc s3" id="S3">
+<div class="s3s" id="S3s">
+  <div class="dh">
+    <img src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=900">
+    <div class="dh-g"></div>
+    <div class="dh-bk">‹</div>
+    <div class="dh-sv">♥</div>
+  </div>
+  <div class="db">
+    <div class="db-n">Butter Chicken</div>
+    <div class="db-bg"><span class="db-b c">Indian</span><span class="db-b m">Comforting</span></div>
+    <div class="db-r">⭐ <b>4.8</b> · 1,276 ratings</div>
+    <div class="db-d">Rich, creamy tomato-based curry with tender marinated chicken. A beloved classic from Northern India.</div>
+    <div class="sg">
+      <div class="st"><div class="st-v">40 min</div><div class="st-l">Total Time</div></div>
+      <div class="st"><div class="st-v">520</div><div class="st-l">Calories</div></div>
+      <div class="st"><div class="st-v">4</div><div class="st-l">Servings</div></div>
+      <div class="st"><div class="st-v">Medium</div><div class="st-l">Difficulty</div></div>
+    </div>
+    <div class="nr-t">Nutrition per serving</div>
+    <div class="nr">
+      <div class="nc"><div class="nc-v">36g</div><div class="nc-l">Protein</div></div>
+      <div class="nc"><div class="nc-v">14g</div><div class="nc-l">Carbs</div></div>
+      <div class="nc"><div class="nc-v">26g</div><div class="nc-l">Fat</div></div>
+    </div>
+    <div class="ig-t">Ingredients</div>
+    <div class="ig"><span class="ig-n">Chicken thigh, boneless</span><span class="ig-a">800g</span></div>
+    <div class="ig"><span class="ig-n">Crushed tomatoes</span><span class="ig-a">1 can</span></div>
+    <div class="ig"><span class="ig-n">Coconut cream</span><span class="ig-a">1 cup</span></div>
+    <div class="ig"><span class="ig-n">Garam masala</span><span class="ig-a">2 tbsp</span></div>
+    <div class="ig"><span class="ig-n">Ginger, grated</span><span class="ig-a">1 tbsp</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ SCENE 4: FILTERS ═══ -->
+<div class="sc s4" id="S4">
+<div class="s4t">Personalize Your Feed</div>
+<div class="s4s">DIETARY PREFERENCES</div>
+<div class="cg">
+  <div class="ch off" id="V">🌱 Vegetarian</div>
+  <div class="ch off">🥬 Vegan</div>
+  <div class="ch off" id="G">🌾 Gluten-Free</div>
+  <div class="ch off">🥛 Dairy-Free</div>
+  <div class="ch off">🥜 Nut-Free</div>
+  <div class="ch off">🥚 Egg-Free</div>
+  <div class="ch off" id="H">☪️ Halal</div>
+  <div class="ch off">🥩 Low-Carb</div>
+</div>
+<div class="s4s">FAVORITE CUISINES</div>
+<div class="cg3">
+  <div class="c3 off" id="CI">🇮🇹 Italian</div>
+  <div class="c3 off" id="CJ">🇯🇵 Japanese</div>
+  <div class="c3 off" id="CM">🇲🇽 Mexican</div>
+  <div class="c3 off">🇮🇳 Indian</div>
+  <div class="c3 off">🇹🇭 Thai</div>
+  <div class="c3 off" id="CK">🇰🇷 Korean</div>
+</div>
+<div class="s4s">COOKING MOOD</div>
+<div class="cg">
+  <div class="ch off" id="MQ">⚡ Quick & Easy</div>
+  <div class="ch off">🍲 Comforting</div>
+  <div class="ch off" id="MH">🥗 Healthy</div>
+  <div class="ch off">🌶️ Adventurous</div>
+</div>
+<div class="tb"><div class="ti"><div class="ti-i">🏠</div>Home</div><div class="ti"><div class="ti-i">🔍</div>Discover</div><div class="ti"><div class="ti-i">📅</div>Meal Prep</div><div class="ti"><div class="ti-i">📖</div>Cookbook</div><div class="ti"><div class="ti-i">👥</div>Community</div></div>
+</div>
+
+<!-- ═══ SCENE 5: CTA ═══ -->
+<div class="sc s5" id="S5">
+<div class="s5-i">🍳</div>
+<div class="s5-t">1,500 recipes.<br>One swipe away.</div>
+<div class="s5-d">Personalized to your taste and dietary needs.<br>Free to download.</div>
+<div class="s5-b" id="CB">Download MealSwipe</div>
+<div class="s5-st" id="CS">Available on the App Store</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),T=$('T');
+
+function tap(x,y,d=280){
+  T.style.left=(x-25)+'px';T.style.top=(y-25)+'px';
+  T.classList.remove('up');T.classList.add('show');
+  setTimeout(()=>{T.classList.remove('show');T.classList.add('up')},d);
+  setTimeout(()=>T.classList.remove('up'),d+250);
+}
+
+function show(id){document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));$(id).classList.add('on')}
+function cap(id,on){document.querySelectorAll('.cap').forEach(c=>c.classList.remove('on'));if(on)$(id).classList.add('on')}
+
+function reset(){
+  $('S1s').classList.remove('up');$('R1').classList.remove('sl');
+  $('P0').className='pl on';$('P1').className='pl off';
+  $('CF').classList.remove('fly');$('CF').style.transform='';
+  $('IS').style.opacity='0';$('IX').style.opacity='0';
+  $('BS').classList.remove('pop');
+  $('S3s').classList.remove('up');
+  ['V','G','H'].forEach(id=>$(id).className='ch off');
+  ['CI','CJ','CM','CK'].forEach(id=>$(id).className='c3 off');
+  $('MQ').className='ch off';$('MH').className='ch off';
+  $('CB').classList.remove('go');$('CS').classList.remove('go');
+  document.querySelectorAll('.cap').forEach(c=>c.classList.remove('on'));
+}
+
+function run(){
+  reset();let t=0;
+  const q=(d,fn)=>{t+=d;setTimeout(fn,t)};
+
+  // ── Scene 1: Home (6s) ──
+  q(0,()=>{show('S1');cap('c1',true)});
+  q(1600,()=>{tap(443,960);$('S1s').classList.add('up')});
+  q(1400,()=>{tap(650,780);$('R1').classList.add('sl')});
+  q(1200,()=>{tap(168,232);$('P0').className='pl off';$('P1').className='pl on'});
+  q(1400,()=>cap('c1',false));
+
+  // ── Scene 2: Swipe (6s) ──
+  q(400,()=>{show('S2');cap('c2',true)});
+  q(1000,()=>{$('CF').style.transform='translateX(20px) rotate(2deg)';$('IS').style.opacity='0.4'});
+  q(250,()=>{$('CF').style.transform='translateX(45px) rotate(4deg)';$('IS').style.opacity='0.7'});
+  q(250,()=>{$('CF').style.transform='translateX(75px) rotate(7deg)';$('IS').style.opacity='1'});
+  q(350,()=>{$('CF').classList.add('fly');$('BS').classList.add('pop')});
+  q(500,()=>$('BS').classList.remove('pop'));
+  q(1500,()=>cap('c2',false));
+
+  // ── Scene 3: Detail (5s) ──
+  q(400,()=>{show('S3');cap('c3',true)});
+  q(1800,()=>{tap(443,1300);$('S3s').classList.add('up')});
+  q(2700,()=>cap('c3',false));
+
+  // ── Scene 4: Filters (5.5s) ──
+  q(400,()=>{show('S4');cap('c4',true)});
+  q(600,()=>{tap(220,350);$('V').className='ch on'});
+  q(350,()=>{tap(660,430);$('G').className='ch on'});
+  q(350,()=>{tap(220,590);$('H').className='ch on'});
+  q(400,()=>{tap(150,780);$('CI').className='c3 on'});
+  q(250,()=>{tap(443,780);$('CJ').className='c3 on'});
+  q(250,()=>{tap(736,780);$('CM').className='c3 on'});
+  q(250,()=>{tap(736,860);$('CK').className='c3 on'});
+  q(350,()=>{tap(220,1020);$('MQ').className='ch on bl'});
+  q(300,()=>{tap(660,1020);$('MH').className='ch on gn'});
+  q(1200,()=>cap('c4',false));
+
+  // ── Scene 5: CTA (3.5s) ──
+  q(400,()=>show('S5'));
+  q(500,()=>{$('CB').classList.add('go');$('CS').classList.add('go')});
+
+  q(3500,run);
+}
+
+window.addEventListener('load',()=>setTimeout(run,600));
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1284px;height:2778px;overflow:hidden;background:#0e0e0e;font-family:'DM Sans',sans-serif;position:relative}
+
+.glow{position:absolute;top:500px;left:50%;transform:translateX(-50%);width:1400px;height:1400px;background:radial-gradient(circle,rgba(242,100,25,0.30) 0%,rgba(242,100,25,0.14) 40%,transparent 70%);pointer-events:none}
+
+.headline{position:absolute;top:60px;left:0;right:0;text-align:center;z-index:20}
+.headline h1{font-family:'Bebas Neue',sans-serif;font-size:220px;color:#f0f0f0;letter-spacing:10px;line-height:1}
+.headline p{font-size:48px;color:#ccc;margin-top:10px;font-weight:400}
+
+.iphone{
+  width:1180px;height:2300px;position:absolute;bottom:-260px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(180deg,#3A3A3C,#1C1C1E);
+  border-radius:150px;padding:10px;z-index:10;overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,0.6),0 0 0 2px #333,inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+.screen{width:100%;height:100%;background:#0F0F0F;border-radius:140px;overflow:hidden;position:relative}
+.island{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:340px;height:96px;background:#000;border-radius:48px;z-index:10}
+.island::after{content:'';position:absolute;right:44px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:radial-gradient(circle,#1a1a2e 30%,#000);border-radius:50%}
+
+.app{padding:160px 48px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.nav-title{font-size:56px;font-weight:700;color:#fff}
+.nav-add{width:80px;height:80px;border-radius:40px;background:rgba(242,100,25,0.15);border:1.5px solid rgba(242,100,25,0.3);display:flex;align-items:center;justify-content:center;font-size:40px;color:#f26419}
+.nav-sub{font-size:36px;color:#888;margin-bottom:28px}
+
+/* Category sections */
+.cat{margin-bottom:24px}
+.cat-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cat-emoji{font-size:30px}
+.cat-name{font-size:36px;font-weight:600;color:#f26419}
+
+/* Ingredient chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:10px;padding:16px 24px;background:#1A1A1A;border-radius:20px;font-size:38px;color:#fff;font-weight:500}
+.chip-x{font-size:30px;color:#666;margin-left:4px}
+
+/* Cook with what you have CTA */
+.cook-cta{
+  position:absolute;bottom:160px;left:48px;right:48px;
+  padding:28px;border-radius:28px;
+  background:linear-gradient(135deg,#f26419,#e85520);
+  text-align:center;z-index:5;
+  box-shadow:0 12px 40px rgba(242,100,25,0.35);
+}
+.cook-cta-title{font-size:34px;font-weight:700;color:#fff}
+.cook-cta-sub{font-size:32px;color:rgba(255,255,255,0.7);margin-top:6px}
+
+/* Match result card */
+.match-card{background:#1A1A1A;border-radius:24px;padding:24px;margin-top:20px;border:1px solid rgba(242,100,25,0.15)}
+.match-h{font-size:30px;font-weight:700;color:#fff;margin-bottom:12px}
+.match-recipe{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.match-img{width:80px;height:80px;border-radius:16px;object-fit:cover}
+.match-name{font-size:38px;font-weight:600;color:#fff}
+.match-meta{font-size:32px;color:#888;margin-top:2px}
+.match-pct{font-size:32px;font-weight:700;color:#4ade80;margin-left:auto}
+
+.badge{position:absolute;z-index:40;padding:24px 48px;border-radius:60px;font-size:44px;font-weight:700;box-shadow:0 16px 40px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.1)}
+.b1{top:420px;left:30px;transform:rotate(-5deg);background:#f26419;color:#fff}
+.b2{top:570px;left:60px;transform:rotate(4deg);background:#1a1a1a;color:#4ade80}
+</style></head><body>
+<div class="glow"></div>
+<div class="headline"><h1>PANTRY</h1><p>Cook with what you already have</p></div>
+
+<div class="badge b1">🧊 Smart matching</div>
+<div class="badge b2">Skip the store ✓</div>
+
+<div class="iphone"><div class="screen"><div class="island"></div>
+<div class="app">
+  <div class="nav">
+    <div class="nav-title">My Pantry</div>
+    <div class="nav-add">+</div>
+  </div>
+  <div class="nav-sub">12 ingredients</div>
+
+  <!-- Produce -->
+  <div class="cat">
+    <div class="cat-h"><span class="cat-emoji">🥬</span><span class="cat-name">Produce</span></div>
+    <div class="chips">
+      <div class="chip">Onions <span class="chip-x">×</span></div>
+      <div class="chip">Garlic <span class="chip-x">×</span></div>
+      <div class="chip">Tomatoes <span class="chip-x">×</span></div>
+      <div class="chip">Spinach <span class="chip-x">×</span></div>
+    </div>
+  </div>
+
+  <!-- Proteins -->
+  <div class="cat">
+    <div class="cat-h"><span class="cat-emoji">🥩</span><span class="cat-name">Proteins</span></div>
+    <div class="chips">
+      <div class="chip">Chicken breast <span class="chip-x">×</span></div>
+      <div class="chip">Eggs <span class="chip-x">×</span></div>
+    </div>
+  </div>
+
+  <!-- Dairy -->
+  <div class="cat">
+    <div class="cat-h"><span class="cat-emoji">🥛</span><span class="cat-name">Dairy</span></div>
+    <div class="chips">
+      <div class="chip">Butter <span class="chip-x">×</span></div>
+      <div class="chip">Parmesan <span class="chip-x">×</span></div>
+      <div class="chip">Heavy cream <span class="chip-x">×</span></div>
+    </div>
+  </div>
+
+  <!-- Pantry -->
+  <div class="cat">
+    <div class="cat-h"><span class="cat-emoji">🫙</span><span class="cat-name">Pantry</span></div>
+    <div class="chips">
+      <div class="chip">Rice <span class="chip-x">×</span></div>
+      <div class="chip">Pasta <span class="chip-x">×</span></div>
+      <div class="chip">Soy sauce <span class="chip-x">×</span></div>
+    </div>
+  </div>
+
+  <!-- Match results -->
+  <div class="match-card">
+    <div class="match-h">🍳 You can make 8 recipes</div>
+    <div class="match-recipe">
+      <img class="match-img" src="https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=200">
+      <div><div class="match-name">Cacio e Pepe</div><div class="match-meta">25 min · Italian</div></div>
+      <div class="match-pct">100%</div>
+    </div>
+    <div class="match-recipe">
+      <img class="match-img" src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=200">
+      <div><div class="match-name">Shakshuka</div><div class="match-meta">35 min · Med.</div></div>
+      <div class="match-pct">80%</div>
+    </div>
+  </div>
+
+  <div class="cook-cta">
+    <div class="cook-cta-title">Cook with what you have</div>
+    <div class="cook-cta-sub">8 recipes you can make right now</div>
+  </div>
+</div>
+</div></div>
+</body></html>

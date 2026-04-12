@@ -1,0 +1,168 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1284px;height:2778px;overflow:hidden;background:#0e0e0e;font-family:'DM Sans',sans-serif;position:relative}
+
+.glow{position:absolute;top:500px;left:50%;transform:translateX(-50%);width:1400px;height:1400px;background:radial-gradient(circle,rgba(242,100,25,0.30) 0%,rgba(242,100,25,0.14) 40%,transparent 70%);pointer-events:none}
+
+.headline{position:absolute;top:60px;left:0;right:0;text-align:center;z-index:20}
+.headline h1{font-family:'Bebas Neue',sans-serif;font-size:220px;color:#f0f0f0;letter-spacing:10px;line-height:1}
+.headline p{font-size:48px;color:#ccc;margin-top:10px;font-weight:400}
+
+.iphone{
+  width:1180px;height:2300px;position:absolute;bottom:-260px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(180deg,#3A3A3C,#1C1C1E);
+  border-radius:150px;padding:10px;z-index:10;
+  overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,0.6),0 0 0 2px #333,inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+.screen{width:100%;height:100%;background:#0F0F0F;border-radius:140px;overflow:hidden;position:relative}
+.island{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:340px;height:96px;background:#000;border-radius:48px;z-index:10}
+.island::after{content:'';position:absolute;right:44px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:radial-gradient(circle,#1a1a2e 30%,#000);border-radius:50%}
+
+.app{padding:160px 48px 0}
+
+/* Header */
+.greeting{font-size:30px;color:rgba(255,255,255,0.55)}
+.app-title{font-size:60px;font-weight:700;color:#fff;margin-top:6px;display:flex;align-items:center;justify-content:space-between}
+.gear{width:80px;height:80px;border-radius:50%;background:#2A2A2A;display:flex;align-items:center;justify-content:center;font-size:36px;color:rgba(255,255,255,0.5)}
+
+/* Cuisine pills */
+.cpills{display:flex;gap:16px;margin-top:24px;margin-bottom:32px;overflow:hidden}
+.cp{padding:16px 32px;border-radius:30px;font-size:30px;font-weight:600;background:#2A2A2A;color:#AAA;white-space:nowrap}
+.cp.on{background:#f26419;color:#fff}
+
+/* Hero card — HUGE and immersive */
+.hero{
+  position:relative;width:100%;height:600px;border-radius:32px;overflow:hidden;margin-bottom:32px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.7);
+}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero-badge{position:absolute;top:24px;left:24px;background:rgba(242,100,25,0.9);color:#fff;font-size:32px;font-weight:700;padding:12px 28px;border-radius:40px}
+.hero-grad{position:absolute;bottom:0;left:0;right:0;height:40%;padding:40px;background:linear-gradient(transparent,rgba(0,0,0,0.9));display:flex;flex-direction:column;justify-content:flex-end}
+.hero-name{font-size:52px;font-weight:700;color:#fff}
+.hero-meta{font-size:32px;color:rgba(255,255,255,0.6);margin-top:8px}
+
+/* Rail sections */
+.sec{margin-bottom:28px}
+.sec-header{margin-bottom:16px}
+.sec-title{font-size:38px;font-weight:700;color:#fff}
+.sec-sub{font-size:32px;color:#888;margin-top:4px}
+.rail{display:flex;gap:14px;overflow:hidden}
+
+/* Recipe cards */
+.rc{width:340px;min-width:340px;border-radius:24px;overflow:hidden;background:rgba(255,255,255,0.04)}
+.rc img{width:100%;height:260px;object-fit:cover}
+.rc-body{padding:16px 20px}
+.rc-badges{display:flex;gap:8px;margin-bottom:8px}
+.rc-pill{font-size:30px;font-weight:600;padding:6px 14px;border-radius:20px}
+.rc-pill.orange{background:rgba(242,100,25,0.2);color:#f26419}
+.rc-pill.green{background:rgba(76,175,80,0.2);color:#4caf50}
+.rc-name{font-size:30px;font-weight:600;color:#fff}
+.rc-meta{font-size:32px;color:#888;margin-top:6px}
+
+/* Badges */
+.badge{
+  position:absolute;z-index:40;
+  padding:24px 48px;border-radius:60px;
+  font-size:44px;font-weight:700;
+  box-shadow:0 16px 40px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.1);
+  background:#1a1a1a;
+}
+.b1{top:400px;left:20px;transform:rotate(-6deg);color:#f26419}
+.b2{top:560px;left:50px;transform:rotate(5deg);background:#f26419;color:#fff}
+</style></head><body>
+<div class="glow"></div>
+<div class="headline"><h1>DISCOVER</h1><p>23 cuisines from around the world</p></div>
+
+<div class="badge b1">&#127471;&#127477; Japanese</div>
+<div class="badge b2">&#127790; Mexican</div>
+
+<div class="iphone"><div class="screen"><div class="island"></div>
+<div class="app">
+  <div class="greeting">Good evening</div>
+  <div class="app-title"><span>MealSwipe</span><div class="gear">&#9881;</div></div>
+
+  <div class="cpills">
+    <div class="cp on">All</div>
+    <div class="cp">Italian</div>
+    <div class="cp">Mexican</div>
+    <div class="cp">Japanese</div>
+    <div class="cp">Indian</div>
+    <div class="cp">Thai</div>
+  </div>
+
+  <!-- Hero card — HUGE 600px, food dominates -->
+  <div class="hero">
+    <img src="https://images.pexels.com/photos/2673353/pexels-photo-2673353.jpeg?auto=compress&cs=tinysrgb&w=800">
+    <div class="hero-badge">TRENDING</div>
+    <div class="hero-grad">
+      <div class="hero-name">Pad Thai</div>
+      <div class="hero-meta">&#9201; 30 min &middot; &#127758; Thai</div>
+    </div>
+  </div>
+
+  <!-- Rail 1 -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-title">&#127869; Dinner tonight</div>
+      <div class="sec-sub">What's cooking?</div>
+    </div>
+    <div class="rail">
+      <div class="rc">
+        <img src="https://images.pexels.com/photos/1410236/pexels-photo-1410236.jpeg?auto=compress&cs=tinysrgb&w=800">
+        <div class="rc-body">
+          <div class="rc-badges"><span class="rc-pill orange">Dinner</span><span class="rc-pill green">High Protein</span></div>
+          <div class="rc-name">Grilled Steak</div>
+          <div class="rc-meta">&#9201; 40 min &middot; American</div>
+        </div>
+      </div>
+      <div class="rc">
+        <img src="https://images.pexels.com/photos/1351238/pexels-photo-1351238.jpeg?auto=compress&cs=tinysrgb&w=800">
+        <div class="rc-body">
+          <div class="rc-badges"><span class="rc-pill orange">Dinner</span><span class="rc-pill green">Vegetarian</span></div>
+          <div class="rc-name">Pasta Carbonara</div>
+          <div class="rc-meta">&#9201; 20 min &middot; Italian</div>
+        </div>
+      </div>
+      <div class="rc">
+        <img src="https://images.pexels.com/photos/2116094/pexels-photo-2116094.jpeg?auto=compress&cs=tinysrgb&w=800">
+        <div class="rc-body">
+          <div class="rc-badges"><span class="rc-pill orange">Quick</span><span class="rc-pill green">Gluten-Free</span></div>
+          <div class="rc-name">Street Tacos</div>
+          <div class="rc-meta">&#9201; 15 min &middot; Mexican</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rail 2 -->
+  <div class="sec">
+    <div class="sec-header">
+      <div class="sec-title">&#9889; Quick tonight</div>
+      <div class="sec-sub">Ready in 30 min</div>
+    </div>
+    <div class="rail">
+      <div class="rc">
+        <img src="https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800">
+        <div class="rc-body">
+          <div class="rc-badges"><span class="rc-pill orange">Lunch</span><span class="rc-pill green">Healthy</span></div>
+          <div class="rc-name">Greek Salad</div>
+          <div class="rc-meta">&#9201; 10 min &middot; Greek</div>
+        </div>
+      </div>
+      <div class="rc">
+        <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=800">
+        <div class="rc-body">
+          <div class="rc-badges"><span class="rc-pill orange">Dinner</span><span class="rc-pill green">Dairy-Free</span></div>
+          <div class="rc-name">Noodle Bowl</div>
+          <div class="rc-meta">&#9201; 15 min &middot; Asian</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div>
+</body></html>

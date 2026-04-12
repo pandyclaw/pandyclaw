@@ -1,0 +1,136 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1284px;height:2778px;overflow:hidden;background:#0e0e0e;font-family:'DM Sans',sans-serif;position:relative}
+
+.glow{position:absolute;top:500px;left:50%;transform:translateX(-50%);width:1400px;height:1400px;background:radial-gradient(circle,rgba(242,100,25,0.30) 0%,rgba(242,100,25,0.14) 40%,transparent 70%);pointer-events:none}
+
+.headline{position:absolute;top:60px;left:0;right:0;text-align:center;z-index:20}
+.headline h1{font-family:'Bebas Neue',sans-serif;font-size:220px;color:#f0f0f0;letter-spacing:10px;line-height:1}
+.headline p{font-size:48px;color:#ccc;margin-top:10px;font-weight:400}
+
+/* Food photo collage above phone */
+.collage{position:absolute;top:420px;left:0;right:0;height:900px;z-index:15}
+.food-photo{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.08)}
+.food-photo img{width:100%;height:100%;object-fit:cover}
+.fp1{left:30px;top:20px;width:520px;height:400px;transform:rotate(-4deg)}
+.fp2{right:30px;top:0;width:420px;height:400px;transform:rotate(3deg)}
+.fp3{left:200px;top:360px;width:480px;height:380px;transform:rotate(2deg)}
+.fp4{right:80px;top:400px;width:380px;height:360px;transform:rotate(-3deg)}
+
+/* Tag pills on photos */
+.food-tag{position:absolute;background:#4ade80;color:#fff;font-size:32px;font-weight:700;padding:8px 18px;border-radius:50px;white-space:nowrap;z-index:2}
+
+/* Badges between collage and phone */
+.badge{
+  position:absolute;z-index:40;
+  padding:24px 48px;border-radius:60px;
+  font-size:44px;font-weight:700;
+  box-shadow:0 16px 40px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.1);
+}
+.b1{top:1240px;left:40px;transform:rotate(-4deg);background:#f26419;color:#fff}
+.b2{top:1240px;right:40px;transform:rotate(5deg);background:#1a1a1a;color:#4ade80}
+
+/* Smaller phone for settings */
+.iphone{
+  width:1080px;height:1400px;position:absolute;bottom:-160px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(180deg,#3A3A3C,#1C1C1E);
+  border-radius:140px;padding:10px;z-index:10;
+  overflow:visible;
+  box-shadow:0 40px 100px rgba(0,0,0,0.6),0 0 0 2px #333,inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+.screen{width:100%;height:100%;background:#0F0F0F;border-radius:130px;overflow:visible;position:relative}
+.island{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:340px;height:96px;background:#000;border-radius:48px;z-index:10}
+.island::after{content:'';position:absolute;right:44px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:radial-gradient(circle,#1a1a2e 30%,#000);border-radius:50%}
+
+.app{padding:160px 48px 0}
+.sec-title{font-size:36px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+
+/* Toggle rows */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:28px 32px;background:#1A1A1A;border-radius:20px;margin-bottom:12px}
+.toggle-label{font-size:38px;font-weight:500;color:#fff}
+.toggle{width:72px;height:40px;border-radius:20px;position:relative;cursor:pointer}
+.toggle.on{background:#f26419}
+.toggle.off{background:rgba(255,255,255,0.12)}
+.toggle::after{content:'';position:absolute;top:4px;width:32px;height:32px;border-radius:50%;background:#fff;transition:left 0.2s}
+.toggle.on::after{left:36px}
+.toggle.off::after{left:4px}
+
+/* Allergen section */
+.allergen-section{margin-top:24px}
+.allergen-label{font-size:32px;color:#888;margin-bottom:14px}
+.allergen-pills{display:flex;flex-wrap:wrap;gap:10px}
+.allergen-pill{padding:10px 20px;border-radius:16px;font-size:30px;font-weight:600;background:#1A1A1A;color:#f26419}
+</style></head><body>
+<div class="glow"></div>
+<div class="headline"><h1>SAFE</h1><p>Every dietary need, covered</p></div>
+
+<!-- Food photo collage with dietary tags -->
+<div class="collage">
+  <div class="food-photo fp1">
+    <img src="https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=800">
+    <div class="food-tag" style="top:16px;left:16px">&#127793; Vegetarian</div>
+    <div class="food-tag" style="bottom:16px;right:16px">Gluten-Free</div>
+  </div>
+  <div class="food-photo fp2">
+    <img src="https://images.pexels.com/photos/5409015/pexels-photo-5409015.jpeg?auto=compress&cs=tinysrgb&w=800">
+    <div class="food-tag" style="top:16px;right:16px">&#129372; Nut-Free</div>
+    <div class="food-tag" style="bottom:16px;left:16px">Halal</div>
+  </div>
+  <div class="food-photo fp3">
+    <img src="https://images.pexels.com/photos/842571/pexels-photo-842571.jpeg?auto=compress&cs=tinysrgb&w=800">
+    <div class="food-tag" style="top:16px;left:16px">&#129371; Dairy-Free</div>
+  </div>
+  <div class="food-photo fp4">
+    <img src="https://images.pexels.com/photos/2092507/pexels-photo-2092507.jpeg?auto=compress&cs=tinysrgb&w=800">
+    <div class="food-tag" style="top:16px;left:16px">&#127806; Gluten-Free</div>
+    <div class="food-tag" style="bottom:16px;right:16px">Vegan</div>
+  </div>
+</div>
+
+<div class="badge b1">13 dietary filters</div>
+<div class="badge b2">AI-verified allergens ✓</div>
+
+<div class="iphone"><div class="screen"><div class="island"></div>
+<div class="app">
+  <div class="sec-title">Dietary Preferences</div>
+
+  <div class="toggle-row">
+    <div class="toggle-label">Vegetarian</div>
+    <div class="toggle on"></div>
+  </div>
+  <div class="toggle-row">
+    <div class="toggle-label">Vegan</div>
+    <div class="toggle off"></div>
+  </div>
+  <div class="toggle-row">
+    <div class="toggle-label">Gluten-Free</div>
+    <div class="toggle on"></div>
+  </div>
+  <div class="toggle-row">
+    <div class="toggle-label">Dairy-Free</div>
+    <div class="toggle off"></div>
+  </div>
+  <div class="toggle-row">
+    <div class="toggle-label">Nut-Free</div>
+    <div class="toggle off"></div>
+  </div>
+
+  <div class="allergen-section">
+    <div class="allergen-label">15 allergen categories tracked</div>
+    <div class="allergen-pills">
+      <div class="allergen-pill">Gluten</div>
+      <div class="allergen-pill">Dairy</div>
+      <div class="allergen-pill">Egg</div>
+      <div class="allergen-pill">Shellfish</div>
+      <div class="allergen-pill">Tree Nuts</div>
+      <div class="allergen-pill">Peanut</div>
+      <div class="allergen-pill">Soy</div>
+      <div class="allergen-pill">Sesame</div>
+    </div>
+  </div>
+</div>
+</div></div>
+</body></html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1284px;height:2778px;overflow:hidden;background:#0e0e0e;font-family:'DM Sans',sans-serif;position:relative}
+
+.glow{position:absolute;top:500px;left:50%;transform:translateX(-50%);width:1400px;height:1400px;background:radial-gradient(circle,rgba(242,100,25,0.30) 0%,rgba(242,100,25,0.14) 40%,transparent 70%);pointer-events:none}
+
+.headline{position:absolute;top:60px;left:0;right:0;text-align:center;z-index:20}
+.headline h1{font-family:'Bebas Neue',sans-serif;font-size:220px;color:#f0f0f0;letter-spacing:10px;line-height:1}
+.headline p{font-size:48px;color:#ccc;margin-top:10px;font-weight:400}
+
+.iphone{
+  width:1180px;height:2300px;position:absolute;bottom:-260px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(180deg,#3A3A3C,#1C1C1E);
+  border-radius:150px;padding:10px;z-index:10;
+  overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,0.6),0 0 0 2px #333,inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+.screen{width:100%;height:100%;background:#0F0F0F;border-radius:140px;overflow:hidden;position:relative}
+.island{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:340px;height:96px;background:#000;border-radius:48px;z-index:10}
+.island::after{content:'';position:absolute;right:44px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:radial-gradient(circle,#1a1a2e 30%,#000);border-radius:50%}
+
+/* Hero image */
+.d-hero{width:calc(100% - 96px);height:460px;position:relative;overflow:hidden;margin-top:140px;margin-left:48px;margin-right:48px;border-radius:32px}
+.d-hero img{width:100%;height:100%;object-fit:cover;border-radius:32px}
+.d-hero-grad{position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(transparent,#0F0F0F)}
+.d-back{position:absolute;top:40px;left:48px;width:72px;height:72px;background:rgba(0,0,0,0.5);backdrop-filter:blur(10px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff}
+.d-heart{position:absolute;top:40px;right:48px;width:72px;height:72px;background:#f26419;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff}
+
+.d-body{padding:0 48px}
+.d-title{font-size:56px;font-weight:700;color:#fff}
+.d-tags{display:flex;gap:12px;margin-top:16px}
+.d-tag{padding:10px 24px;border-radius:20px;font-size:32px;font-weight:600}
+.d-tag.orange{background:rgba(242,100,25,0.15);color:#f26419}
+.d-tag.muted{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7)}
+.d-rating{font-size:36px;font-weight:700;color:#fff;margin-top:16px}
+.d-rating span{font-size:32px;font-weight:400;color:#888;margin-left:8px}
+.d-desc{font-size:34px;color:#888;line-height:1.5;margin-top:14px}
+
+/* Stats 2x2 grid */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.stat{background:#1A1A1A;border-radius:24px;padding:24px;text-align:center}
+.stat-val{font-size:48px;font-weight:700;color:#fff}
+.stat-lbl{font-size:32px;color:#888;margin-top:6px}
+
+/* Nutrition section — THE HERO */
+.nutrition{
+  background:#1A1A1A;border-radius:28px;padding:36px;margin-top:28px;
+  position:relative;
+}
+.nutr-header{font-size:32px;color:#888;margin-bottom:28px}
+.nutr-row{margin-bottom:26px}
+.nutr-row-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.nutr-label{font-size:40px;font-weight:600;color:#fff}
+.nutr-val{font-size:48px;font-weight:800;color:#f26419}
+.nutr-bar{width:100%;height:12px;border-radius:6px;background:rgba(255,255,255,0.08);overflow:hidden}
+.nutr-fill{height:100%;border-radius:6px}
+.nutr-fill.protein{background:#4A90D9;width:72%}
+.nutr-fill.carbs{background:#F5A623;width:28%}
+.nutr-fill.fat{background:#4CAF50;width:52%}
+
+/* Ingredients */
+.ingredients{margin-top:28px}
+.ingr-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.ingr-dot{width:12px;height:12px;border-radius:50%;background:#f26419;flex-shrink:0}
+.ingr-name{font-size:30px;color:rgba(255,255,255,0.7)}
+
+/* Badges */
+.badge{
+  position:absolute;z-index:40;
+  padding:24px 48px;border-radius:60px;
+  font-size:44px;font-weight:700;
+  box-shadow:0 16px 40px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.1);
+  background:#1a1a1a;
+}
+.b1{top:440px;right:20px;transform:rotate(6deg);color:#4ade80}
+.b2{top:580px;right:50px;transform:rotate(-4deg);background:#f26419;color:#fff}
+</style></head><body>
+<div class="glow"></div>
+<div class="headline"><h1>PLAN</h1><p>Every calorie, macro &amp; allergen &mdash; verified</p></div>
+
+<div class="badge b1">&#10003; Allergens verified</div>
+<div class="badge b2">&#128293; 520 cal</div>
+
+<div class="iphone"><div class="screen"><div class="island"></div>
+
+  <!-- Hero image -->
+  <div class="d-hero">
+    <img src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=800">
+    <div class="d-hero-grad"></div>
+    <div class="d-back">&#8249;</div>
+    <div class="d-heart">&#9829;</div>
+  </div>
+
+  <div class="d-body">
+    <div class="d-title">Butter Chicken</div>
+    <div class="d-tags">
+      <span class="d-tag orange">Indian</span>
+      <span class="d-tag muted">Comforting</span>
+    </div>
+    <div class="d-rating">&#11088; 4.8 <span>1,276 ratings</span></div>
+    <div class="d-desc">Tender chicken in rich, creamy tomato sauce with aromatic spices and a touch of fenugreek.</div>
+
+    <!-- Stats 2x2 -->
+    <div class="stats">
+      <div class="stat"><div class="stat-val">40 min</div><div class="stat-lbl">Cook Time</div></div>
+      <div class="stat"><div class="stat-val">520</div><div class="stat-lbl">Calories</div></div>
+      <div class="stat"><div class="stat-val">4</div><div class="stat-lbl">Servings</div></div>
+      <div class="stat"><div class="stat-val">Medium</div><div class="stat-lbl">Difficulty</div></div>
+    </div>
+
+    <!-- Nutrition — THE HERO SECTION -->
+    <div class="nutrition">
+      <div class="nutr-header">Per serving</div>
+      <div class="nutr-row">
+        <div class="nutr-row-top">
+          <div class="nutr-label">Protein</div>
+          <div class="nutr-val">36g</div>
+        </div>
+        <div class="nutr-bar"><div class="nutr-fill protein"></div></div>
+      </div>
+      <div class="nutr-row">
+        <div class="nutr-row-top">
+          <div class="nutr-label">Carbs</div>
+          <div class="nutr-val">14g</div>
+        </div>
+        <div class="nutr-bar"><div class="nutr-fill carbs"></div></div>
+      </div>
+      <div class="nutr-row">
+        <div class="nutr-row-top">
+          <div class="nutr-label">Fat</div>
+          <div class="nutr-val">26g</div>
+        </div>
+        <div class="nutr-bar"><div class="nutr-fill fat"></div></div>
+      </div>
+    </div>
+
+    <!-- Ingredients -->
+    <div class="ingredients">
+      <div class="ingr-row"><div class="ingr-dot"></div><div class="ingr-name">Chicken thighs, cubed</div></div>
+      <div class="ingr-row"><div class="ingr-dot"></div><div class="ingr-name">Heavy cream</div></div>
+      <div class="ingr-row"><div class="ingr-dot"></div><div class="ingr-name">Crushed tomatoes</div></div>
+    </div>
+  </div>
+
+</div></div>
+</body></html>
