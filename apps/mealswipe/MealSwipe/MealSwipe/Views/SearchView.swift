@@ -47,7 +47,7 @@ struct SearchView: View {
             pool = pool.filter { $0.isSafe(avoiding: excludedAllergens) }
         }
 
-        // 3. Text search
+        // 3. Text search — ranked by relevance (name > cuisine > tag > ingredient)
         if searchText.isEmpty {
             return (excludedAllergens.isEmpty && selectedMealTypes.isEmpty) ? [] : pool
         }
@@ -57,12 +57,21 @@ struct SearchView: View {
                 recipe.ingredients.contains(where: { $0.name.lowercased().contains(query) })
             }
         }
-        return pool.filter { recipe in
-            recipe.name.lowercased().contains(query) ||
-            recipe.cuisine.lowercased().contains(query) ||
-            recipe.tags.contains(where: { $0.lowercased().contains(query) }) ||
-            recipe.ingredients.contains(where: { $0.name.lowercased().contains(query) })
+
+        // Score each recipe: name match (3), cuisine (2), tag (1), ingredient (1)
+        let scored = pool.compactMap { recipe -> (Recipe, Int)? in
+            var score = 0
+            let name = recipe.name.lowercased()
+            if name.contains(query) {
+                score += name.hasPrefix(query) ? 4 : 3  // exact prefix > contains
+            }
+            if recipe.cuisine.lowercased().contains(query) { score += 2 }
+            if recipe.tags.contains(where: { $0.lowercased().contains(query) }) { score += 1 }
+            if recipe.ingredients.contains(where: { $0.name.lowercased().contains(query) }) { score += 1 }
+            if recipe.description.lowercased().contains(query) { score += 1 }
+            return score > 0 ? (recipe, score) : nil
         }
+        return scored.sorted { $0.1 > $1.1 }.map(\.0)
     }
 
     private var ingredientToggleBar: some View {
