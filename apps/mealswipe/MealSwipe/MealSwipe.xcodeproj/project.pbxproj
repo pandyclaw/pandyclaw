@@ -16,16 +16,6 @@
 		5EA14CBCB3B8F5EA6F2F03BB /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29344F26BFB5D897C12C7BD2 /* ImagePicker.swift */; };
 		675F47B4A5DF979E7D088D5E /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D147529553F9140413AC26 /* Secrets.swift */; };
 		6AD34ABE9F80AD485D1A83EC /* SeedPostCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE684CD0AF8545BFA8C58FF7 /* SeedPostCard.swift */; };
-		BB100001 /* RecipeIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001 /* RecipeIndex.swift */; };
-		BB100002 /* RecipeCacheManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000002 /* RecipeCacheManager.swift */; };
-		BB100003 /* TasteProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000003 /* TasteProfileView.swift */; };
-		BB100004 /* NutritionGoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000004 /* NutritionGoalsView.swift */; };
-		BB100005 /* FamilyProfilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000005 /* FamilyProfilesView.swift */; };
-		BB100006 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000006 /* HealthKitManager.swift */; };
-		BB110008 /* seed-community.json in Resources */ = {isa = PBXBuildFile; fileRef = BB000008 /* seed-community.json */; };
-		BB110009 /* canonical-ingredients.json in Resources */ = {isa = PBXBuildFile; fileRef = BB000009 /* canonical-ingredients.json */; };
-		BB100010 /* UserRank.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000010 /* UserRank.swift */; };
-		BB100011 /* PostModerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000011 /* PostModerator.swift */; };
 		A10001 /* MealSwipeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20001 /* MealSwipeApp.swift */; };
 		A10002 /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20002 /* Recipe.swift */; };
 		A10003 /* RecipeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20003 /* RecipeStore.swift */; };
@@ -62,6 +52,15 @@
 		A10099 /* UnsplashCompliance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20099 /* UnsplashCompliance.swift */; };
 		AD8C459EBA1CC054BF6C036C /* SafetyAcknowledgmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9349429DBEB107F7CA8C8F13 /* SafetyAcknowledgmentView.swift */; };
 		B0504D8094ECBE9BF88CDF21 /* CanonicalIngredient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5AC48389730F3D64EEF893D /* CanonicalIngredient.swift */; };
+		BB100001 /* RecipeIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001 /* RecipeIndex.swift */; };
+		BB100002 /* RecipeCacheManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000002 /* RecipeCacheManager.swift */; };
+		BB100003 /* TasteProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000003 /* TasteProfileView.swift */; };
+		BB100004 /* NutritionGoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000004 /* NutritionGoalsView.swift */; };
+		BB100005 /* FamilyProfilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000005 /* FamilyProfilesView.swift */; };
+		BB100006 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000006 /* HealthKitManager.swift */; };
+		BB100010 /* UserRank.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000010 /* UserRank.swift */; };
+		BB100011 /* PostModerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000011 /* PostModerator.swift */; };
+		BB110009 /* canonical-ingredients.json in Resources */ = {isa = PBXBuildFile; fileRef = BB000009 /* canonical-ingredients.json */; };
 		C1EB41438903A9A0C75A53B1 /* DeleteAccountSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7747474CBCE6D6CE343B48BB /* DeleteAccountSheet.swift */; };
 		C2EA4EC0B83B19A3F9490FD2 /* FoodPhotoValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74BF4BC0BF852E9814AF8572 /* FoodPhotoValidator.swift */; };
 		D1074EDF910BE51136D82E92 /* IngredientResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375647C5A382E2D9BCEF3C1A /* IngredientResolver.swift */; };
@@ -73,17 +72,18 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		08334963B54AB85FD6A0B99A /* ReportPostSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReportPostSheet.swift; path = MealSwipe/Views/ReportPostSheet.swift; sourceTree = SOURCE_ROOT; };
-		29344F26BFB5D897C12C7BD2 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ImagePicker.swift; path = MealSwipe/Views/ImagePicker.swift; sourceTree = SOURCE_ROOT; };
-		375647C5A382E2D9BCEF3C1A /* IngredientResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IngredientResolver.swift; path = MealSwipe/ViewModels/IngredientResolver.swift; sourceTree = SOURCE_ROOT; };
-		4E0F4B6B9BF572D6CC0572C9 /* SeedCommunity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SeedCommunity.swift; path = MealSwipe/ViewModels/SeedCommunity.swift; sourceTree = SOURCE_ROOT; };
-		501B4737B4EC360140B93D74 /* ContentFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ContentFilter.swift; path = MealSwipe/ViewModels/ContentFilter.swift; sourceTree = SOURCE_ROOT; };
-		742F4689B39EAA325E5FD91B /* PantryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PantryView.swift; path = MealSwipe/Views/PantryView.swift; sourceTree = SOURCE_ROOT; };
-		74BF4BC0BF852E9814AF8572 /* FoodPhotoValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FoodPhotoValidator.swift; path = MealSwipe/ViewModels/FoodPhotoValidator.swift; sourceTree = SOURCE_ROOT; };
-		750D4EF9A42F150042A42E29 /* CollapsibleSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CollapsibleSection.swift; path = MealSwipe/Views/CollapsibleSection.swift; sourceTree = SOURCE_ROOT; };
-		7747474CBCE6D6CE343B48BB /* DeleteAccountSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DeleteAccountSheet.swift; path = MealSwipe/Views/DeleteAccountSheet.swift; sourceTree = SOURCE_ROOT; };
-		9349429DBEB107F7CA8C8F13 /* SafetyAcknowledgmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SafetyAcknowledgmentView.swift; path = MealSwipe/Views/SafetyAcknowledgmentView.swift; sourceTree = SOURCE_ROOT; };
-		98D04756969401B3B002C50E /* IngredientPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IngredientPickerSheet.swift; path = MealSwipe/Views/IngredientPickerSheet.swift; sourceTree = SOURCE_ROOT; };
+		08334963B54AB85FD6A0B99A /* ReportPostSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportPostSheet.swift; sourceTree = "<group>"; };
+		29344F26BFB5D897C12C7BD2 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		375647C5A382E2D9BCEF3C1A /* IngredientResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientResolver.swift; sourceTree = "<group>"; };
+		3B827F002F8C6130008C0067 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4E0F4B6B9BF572D6CC0572C9 /* SeedCommunity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedCommunity.swift; sourceTree = "<group>"; };
+		501B4737B4EC360140B93D74 /* ContentFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentFilter.swift; sourceTree = "<group>"; };
+		742F4689B39EAA325E5FD91B /* PantryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PantryView.swift; sourceTree = "<group>"; };
+		74BF4BC0BF852E9814AF8572 /* FoodPhotoValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodPhotoValidator.swift; sourceTree = "<group>"; };
+		750D4EF9A42F150042A42E29 /* CollapsibleSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsibleSection.swift; sourceTree = "<group>"; };
+		7747474CBCE6D6CE343B48BB /* DeleteAccountSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteAccountSheet.swift; sourceTree = "<group>"; };
+		9349429DBEB107F7CA8C8F13 /* SafetyAcknowledgmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafetyAcknowledgmentView.swift; sourceTree = "<group>"; };
+		98D04756969401B3B002C50E /* IngredientPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientPickerSheet.swift; sourceTree = "<group>"; };
 		A20001 /* MealSwipeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealSwipeApp.swift; sourceTree = "<group>"; };
 		A20002 /* Recipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recipe.swift; sourceTree = "<group>"; };
 		A20003 /* RecipeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeStore.swift; sourceTree = "<group>"; };
@@ -120,34 +120,22 @@
 		A20099 /* UnsplashCompliance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsplashCompliance.swift; sourceTree = "<group>"; };
 		A30001 /* MealSwipe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MealSwipe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A3A042C489E36090013278A7 /* PhotoSanitizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSanitizer.swift; sourceTree = "<group>"; };
-		C5AC48389730F3D64EEF893D /* CanonicalIngredient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanonicalIngredient.swift; sourceTree = "<group>"; };
-		CD93438093B55FFA6EF34CEE /* SeedPostDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedPostDetailSheet.swift; sourceTree = "<group>"; };
-		D4D147529553F9140413AC26 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
-		D8F940BEB889616AC09E6BFE /* UserRecipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRecipe.swift; sourceTree = "<group>"; };
-		D92D40DA8D75E1C2B8195F7D /* RecipePolish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePolish.swift; sourceTree = "<group>"; };
-		FE684CD0AF8545BFA8C58FF7 /* SeedPostCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedPostCard.swift; sourceTree = "<group>"; };
-		742F4689B39EAA325E5FD91B /* PantryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PantryView.swift; sourceTree = "<group>"; };
-		29344F26BFB5D897C12C7BD2 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
-		7747474CBCE6D6CE343B48BB /* DeleteAccountSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteAccountSheet.swift; sourceTree = "<group>"; };
-		74BF4BC0BF852E9814AF8572 /* FoodPhotoValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodPhotoValidator.swift; sourceTree = "<group>"; };
-		375647C5A382E2D9BCEF3C1A /* IngredientResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientResolver.swift; sourceTree = "<group>"; };
-		4E0F4B6B9BF572D6CC0572C9 /* SeedCommunity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedCommunity.swift; sourceTree = "<group>"; };
-		98D04756969401B3B002C50E /* IngredientPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientPickerSheet.swift; sourceTree = "<group>"; };
-		501B4737B4EC360140B93D74 /* ContentFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentFilter.swift; sourceTree = "<group>"; };
-		9349429DBEB107F7CA8C8F13 /* SafetyAcknowledgmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafetyAcknowledgmentView.swift; sourceTree = "<group>"; };
-		750D4EF9A42F150042A42E29 /* CollapsibleSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsibleSection.swift; sourceTree = "<group>"; };
-		08334963B54AB85FD6A0B99A /* ReportPostSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportPostSheet.swift; sourceTree = "<group>"; };
 		BB000001 /* RecipeIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeIndex.swift; sourceTree = "<group>"; };
 		BB000002 /* RecipeCacheManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeCacheManager.swift; sourceTree = "<group>"; };
 		BB000003 /* TasteProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasteProfileView.swift; sourceTree = "<group>"; };
 		BB000004 /* NutritionGoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionGoalsView.swift; sourceTree = "<group>"; };
 		BB000005 /* FamilyProfilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyProfilesView.swift; sourceTree = "<group>"; };
 		BB000006 /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
-		BB000007 /* MealSwipe.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MealSwipe.entitlements; sourceTree = "<group>"; };
 		BB000008 /* seed-community.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "seed-community.json"; sourceTree = "<group>"; };
 		BB000009 /* canonical-ingredients.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "canonical-ingredients.json"; sourceTree = "<group>"; };
 		BB000010 /* UserRank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRank.swift; sourceTree = "<group>"; };
 		BB000011 /* PostModerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostModerator.swift; sourceTree = "<group>"; };
+		C5AC48389730F3D64EEF893D /* CanonicalIngredient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanonicalIngredient.swift; sourceTree = "<group>"; };
+		CD93438093B55FFA6EF34CEE /* SeedPostDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedPostDetailSheet.swift; sourceTree = "<group>"; };
+		D4D147529553F9140413AC26 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
+		D8F940BEB889616AC09E6BFE /* UserRecipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRecipe.swift; sourceTree = "<group>"; };
+		D92D40DA8D75E1C2B8195F7D /* RecipePolish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePolish.swift; sourceTree = "<group>"; };
+		FE684CD0AF8545BFA8C58FF7 /* SeedPostCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedPostCard.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -173,6 +161,7 @@
 		A50002 /* MealSwipe */ = {
 			isa = PBXGroup;
 			children = (
+				3B827F002F8C6130008C0067 /* Info.plist */,
 				A20001 /* MealSwipeApp.swift */,
 				A20012 /* ContentView.swift */,
 				A20024 /* Haptics.swift */,
@@ -545,14 +534,13 @@
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MealSwipe/Info.plist;
+				INFOPLIST_KEY_BGTaskSchedulerPermittedIdentifiers = com.pandyclaw.MealSwipe.catalogSync;
 				INFOPLIST_KEY_CFBundleDisplayName = MealSwipe;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "MealSwipe reads your step count and active calories to show calories in vs calories burned alongside your nutrition goals.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "MealSwipe can log your planned meal nutrition to Apple Health so all your health data stays in one place.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_BGTaskSchedulerPermittedIdentifiers = (
-					"com.pandyclaw.MealSwipe.catalogSync",
-				);
 				INFOPLIST_KEY_UIBackgroundModes = "(fetch)";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -583,14 +571,13 @@
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MealSwipe/Info.plist;
+				INFOPLIST_KEY_BGTaskSchedulerPermittedIdentifiers = com.pandyclaw.MealSwipe.catalogSync;
 				INFOPLIST_KEY_CFBundleDisplayName = MealSwipe;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "MealSwipe reads your step count and active calories to show calories in vs calories burned alongside your nutrition goals.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "MealSwipe can log your planned meal nutrition to Apple Health so all your health data stays in one place.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_BGTaskSchedulerPermittedIdentifiers = (
-					"com.pandyclaw.MealSwipe.catalogSync",
-				);
 				INFOPLIST_KEY_UIBackgroundModes = "(fetch)";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
