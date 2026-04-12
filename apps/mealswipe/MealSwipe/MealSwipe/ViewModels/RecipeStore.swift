@@ -1066,6 +1066,11 @@ final class RecipeStore {
         }
 
         // Map derived products to the whole ingredient you actually buy
+        // Map derived products → the whole item you buy at the store.
+        // ONLY for cases where the derived product literally comes from
+        // the whole item (juice/zest from fruit, yolks from eggs).
+        // Processed products (coconut milk, chicken stock, tomato paste)
+        // are NOT mapped — they're separate store purchases.
         let wholeItemMap: [String: String] = [
             "lemon juice": "lemons",
             "lemon zest": "lemons",
@@ -1079,18 +1084,6 @@ final class RecipeStore {
             "egg yolk": "eggs",
             "egg whites": "eggs",
             "egg white": "eggs",
-            "tomato paste": "tomato paste",
-            "tomato sauce": "tomato sauce",
-            "coconut milk": "coconut milk",
-            "coconut cream": "coconut cream",
-            "chicken stock": "chicken stock",
-            "chicken broth": "chicken broth",
-            "beef stock": "beef stock",
-            "beef broth": "beef broth",
-            "vegetable stock": "vegetable stock",
-            "vegetable broth": "vegetable broth",
-            "soy sauce": "soy sauce",
-            "fish sauce": "fish sauce",
         ]
 
         // Clean up whitespace
