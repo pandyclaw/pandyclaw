@@ -251,7 +251,30 @@ struct RecipeDetailView: View {
                                 )
                         )
 
-                                                // 11. Start Cooking button
+                        // Cooking safety disclaimer
+                        HStack(alignment: .top, spacing: 8) {
+                            Image(systemName: "flame.fill")
+                                .font(.caption)
+                                .foregroundStyle(.red.opacity(0.7))
+                                .padding(.top, 1)
+                            Text("Cooking safety: Cook times and temperatures are estimates. Always use a food thermometer for meat, poultry, and seafood. USDA safe minimums: poultry 165°F (74°C), ground meat 160°F (71°C), steaks/fish 145°F (63°C). Timers in this app are guides — always verify doneness before serving.")
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.5))
+                                .lineSpacing(3)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .padding(12)
+                        .background(
+                            RoundedRectangle(cornerRadius: 10)
+                                .fill(Color(hex: 0x1A1A1A))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .strokeBorder(Color.red.opacity(0.2), lineWidth: 1)
+                                )
+                        )
+
+                        // 11. Start Cooking button
                         Button {
                             Haptics.medium()
                             store.preferenceEngine.recordInteraction(recipe: recipe, type: .cook)
