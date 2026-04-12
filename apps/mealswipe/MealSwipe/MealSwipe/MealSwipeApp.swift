@@ -19,24 +19,20 @@ struct MealSwipeApp: App {
 
     init() {
         configureTabBarAppearance()
-        registerBackgroundTasks()
-    }
-
-    private func registerBackgroundTasks() {
+        // Background task registration. The "not advertised in Info.plist"
+        // warning appears in simulator but works on device when the
+        // BGTaskSchedulerPermittedIdentifiers capability is set in
+        // Signing & Capabilities. Foreground .task sync is the primary
+        // sync mechanism — background refresh is a bonus.
         BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.bgTaskID, using: nil) { task in
             guard let bgTask = task as? BGAppRefreshTask else { return }
             Task { @MainActor in
                 await RecipeStore().syncCatalog()
                 bgTask.setTaskCompleted(success: true)
             }
-            scheduleNextSync()
         }
-        scheduleNextSync()
-    }
-
-    private func scheduleNextSync() {
         let request = BGAppRefreshTaskRequest(identifier: Self.bgTaskID)
-        request.earliestBeginDate = Date(timeIntervalSinceNow: 4 * 3600) // every 4 hours
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 4 * 3600)
         try? BGTaskScheduler.shared.submit(request)
     }
 
