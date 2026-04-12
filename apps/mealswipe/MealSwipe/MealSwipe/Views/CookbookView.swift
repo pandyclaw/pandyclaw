@@ -5,7 +5,6 @@ struct CookbookView: View {
     @Environment(SubscriptionManager.self) private var subscriptions
     @State private var selectedMoodFilter: MoodCategory?
     @State private var selectedRecipe: Recipe?
-    @State private var showDetail = false
     @State private var showPaywall = false
     @State private var switchToHomeTab: (() -> Void)?
 
@@ -96,7 +95,7 @@ struct CookbookView: View {
                                 CookbookCard(recipe: recipe)
                                     .onTapGesture {
                                         selectedRecipe = recipe
-                                        showDetail = true
+                                        // selectedRecipe set triggers fullScreenCover
                                     }
                             }
                         }
@@ -111,12 +110,10 @@ struct CookbookView: View {
         .onAppear {
             store.isPremium = subscriptions.currentTier >= .plus
         }
-        .fullScreenCover(isPresented: $showDetail) {
-            if let recipe = selectedRecipe {
-                RecipeDetailView(recipe: recipe)
-                    .environment(store)
-                    .environment(subscriptions)
-            }
+        .fullScreenCover(item: $selectedRecipe) { recipe in
+            RecipeDetailView(recipe: recipe)
+                .environment(store)
+                .environment(subscriptions)
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView()
