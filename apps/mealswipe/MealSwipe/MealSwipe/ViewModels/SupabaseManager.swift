@@ -599,24 +599,67 @@ final class SupabaseManager {
 
     private var lastPostTime: Date?
     private let postCooldown: TimeInterval = 30
-    /// Hourly post count — prevents spam that burns GPT moderation budget.
-    /// Resets each hour. Max 10 posts/hour for any user.
+
+    // Rate limits — prevents spam + controls GPT moderation cost
     private var hourlyPostCount: Int = 0
     private var hourlyResetDate: Date = .distantPast
-    private let maxPostsPerHour = 10
+    private var dailyPostCount: Int = 0
+    private var dailyResetDate: Date = .distantPast
+    private var monthlyPostCount: Int = 0
+    private var monthlyResetDate: Date = .distantPast
 
-    private func checkHourlyLimit() -> Bool {
+    private let maxPostsPerHour = 10
+    private let maxPostsPerDay = 30
+    private let maxPostsPerMonth = 200
+
+    private func checkRateLimits() -> Bool {
         let now = Date()
+
+        // Hourly reset
         if now.timeIntervalSince(hourlyResetDate) > 3600 {
             hourlyPostCount = 0
             hourlyResetDate = now
         }
-        return hourlyPostCount < maxPostsPerHour
+
+        // Daily reset
+        if !Calendar.current.isDate(now, inSameDayAs: dailyResetDate) {
+            dailyPostCount = 0
+            dailyResetDate = now
+        }
+
+        // Monthly reset
+        let nowMonth = Calendar.current.component(.month, from: now)
+        let resetMonth = Calendar.current.component(.month, from: monthlyResetDate)
+        if nowMonth != resetMonth {
+            monthlyPostCount = 0
+            monthlyResetDate = now
+        }
+
+        if hourlyPostCount >= maxPostsPerHour {
+            log.notice("Post blocked — hourly limit (\(maxPostsPerHour)/hr)")
+            return false
+        }
+        if dailyPostCount >= maxPostsPerDay {
+            log.notice("Post blocked — daily limit (\(maxPostsPerDay)/day)")
+            return false
+        }
+        if monthlyPostCount >= maxPostsPerMonth {
+            log.notice("Post blocked — monthly limit (\(maxPostsPerMonth)/mo)")
+            return false
+        }
+        return true
+    }
+
+    private func recordPost() {
+        lastPostTime = Date()
+        hourlyPostCount += 1
+        dailyPostCount += 1
+        monthlyPostCount += 1
     }
 
     func createPost(recipeID: String, recipeName: String, caption: String, photoData: Data?) async -> CommunityPost? {
         if let last = lastPostTime, Date().timeIntervalSince(last) < postCooldown { return nil }
-        guard checkHourlyLimit() else {
+        guard checkRateLimits() else {
             log.notice("Post blocked — hourly rate limit (\(maxPostsPerHour)/hr)")
             return nil
         }
@@ -653,8 +696,7 @@ final class SupabaseManager {
                 .single()
                 .execute()
                 .value
-            lastPostTime = Date()
-                hourlyPostCount += 1
+            recordPost()
             return CommunityPost(
                 id: row.id.uuidString,
                 userID: uid.uuidString,
@@ -687,7 +729,7 @@ final class SupabaseManager {
     /// surface a generic "couldn't share" error.
     func createUserRecipePost(_ recipe: UserRecipe, caption: String, photoData: Data?) async -> CommunityPost? {
         if let last = lastPostTime, Date().timeIntervalSince(last) < postCooldown { return nil }
-        guard checkHourlyLimit() else {
+        guard checkRateLimits() else {
             log.notice("User recipe post blocked — hourly rate limit")
             return nil
         }
@@ -795,8 +837,7 @@ final class SupabaseManager {
                 .single()
                 .execute()
                 .value
-            lastPostTime = Date()
-                hourlyPostCount += 1
+            recordPost()
             return CommunityPost(
                 id: postRow.id.uuidString,
                 userID: uid.uuidString,
