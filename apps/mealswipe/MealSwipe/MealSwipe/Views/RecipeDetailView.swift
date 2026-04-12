@@ -165,13 +165,21 @@ struct RecipeDetailView: View {
                         ) {
                             VStack(alignment: .leading, spacing: 8) {
                                 ForEach(recipe.ingredients) { ingredient in
-                                    HStack(alignment: .top, spacing: 8) {
-                                        Text("•")
-                                            .foregroundStyle(recipe.moodCategory.color)
-                                        Text(displayIngredient(ingredient))
-                                            .font(.subheadline)
-                                            .foregroundStyle(.white.opacity(0.85))
-                                            .fixedSize(horizontal: false, vertical: true)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        HStack(alignment: .top, spacing: 8) {
+                                            Text("•")
+                                                .foregroundStyle(recipe.moodCategory.color)
+                                            Text(displayIngredient(ingredient))
+                                                .font(.subheadline)
+                                                .foregroundStyle(.white.opacity(0.85))
+                                                .fixedSize(horizontal: false, vertical: true)
+                                        }
+                                        if let note = ingredient.note, !note.isEmpty {
+                                            Text("💡 \(note)")
+                                                .font(.caption2)
+                                                .foregroundStyle(Color(hex: 0xFF6B35).opacity(0.8))
+                                                .padding(.leading, 16)
+                                        }
                                     }
                                 }
                             }
