@@ -25,7 +25,7 @@ final class SubscriptionManager {
     var dailySwipeCount: Int = 0
     private let swipeCountKey = "dailySwipeCount"
     private let swipeDateKey = "swipeCountDate"
-    static let freeSwipeLimit = 20
+    static let freeSwipeLimit = 50
     static let savedRecipeCap = 30
 
     func canSave(currentSavedCount: Int) -> Bool {
