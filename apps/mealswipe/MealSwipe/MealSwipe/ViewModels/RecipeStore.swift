@@ -463,9 +463,10 @@ final class RecipeStore {
     }
 
     var hasMoreCards: Bool {
-        // If we've exhausted the deck, auto-reshuffle so user always has cards
+        // Auto-reshuffle when deck is exhausted — user always has cards
         if currentIndex >= currentFeedRecipes.count && !currentFeedRecipes.isEmpty {
-            return false  // Show "seen everything" briefly, Shuffle button resets
+            loadFeedRecipes()  // reshuffle with new random order
+            return !currentFeedRecipes.isEmpty
         }
         return currentIndex < currentFeedRecipes.count && !currentFeedRecipes.isEmpty
     }

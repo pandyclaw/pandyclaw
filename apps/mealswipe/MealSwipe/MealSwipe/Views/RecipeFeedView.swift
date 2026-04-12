@@ -7,7 +7,7 @@ struct RecipeFeedView: View {
     @State private var showPaywall = false
     @State private var showTonight = false
     @State private var showFilters = false
-    @State private var showMoodPicker = true  // Show on first enter
+    @State private var showMoodPicker = false
 
     /// True when any filter other than the defaults is applied — drives the
     /// "active" dot on the filter button, Bumble-style.
