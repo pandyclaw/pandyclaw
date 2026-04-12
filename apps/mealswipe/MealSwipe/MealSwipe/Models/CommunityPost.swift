@@ -4,8 +4,32 @@ struct UserProfile: Identifiable, Codable {
     let id: String
     let username: String
     let avatarURL: String?
+    /// Server-side Pro override for demo/reviewer accounts.
+    /// When true, the app grants Pro tier without a StoreKit purchase.
+    let proOverride: Bool
 
-    static let mock = UserProfile(id: "u1", username: "ChefAlex", avatarURL: nil)
+    static let mock = UserProfile(id: "u1", username: "ChefAlex", avatarURL: nil, proOverride: false)
+
+    enum CodingKeys: String, CodingKey {
+        case id, username
+        case avatarURL = "avatar_url"
+        case proOverride = "pro_override"
+    }
+
+    init(id: String, username: String, avatarURL: String?, proOverride: Bool = false) {
+        self.id = id
+        self.username = username
+        self.avatarURL = avatarURL
+        self.proOverride = proOverride
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        username = try c.decode(String.self, forKey: .username)
+        avatarURL = try c.decodeIfPresent(String.self, forKey: .avatarURL)
+        proOverride = try c.decodeIfPresent(Bool.self, forKey: .proOverride) ?? false
+    }
 }
 
 enum PostStatus: String {

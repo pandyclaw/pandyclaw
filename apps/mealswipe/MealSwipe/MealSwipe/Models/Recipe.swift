@@ -218,6 +218,9 @@ struct Ingredient: Codable, Identifiable {
     let amount: String
     let unit: String
     let name: String
+    /// Optional note for alternatives (e.g., "store-bought, or make fresh with...").
+    /// Not scanned by the allergen system — only `name` is used for allergen detection.
+    let note: String?
 
     var groceryCategory: GroceryCategory {
         let lower = name.lowercased()
@@ -256,8 +259,8 @@ struct Recipe: Codable, Identifiable {
     let unsplashQuery: String
     let resolvedImageURL: String?
     let nutrition: Nutrition
-    let trending: Bool
-    let isNew: Bool
+    var trending: Bool
+    var isNew: Bool
     let description: String
     let rating: Double
     let ratingCount: Int
@@ -320,8 +323,8 @@ struct Recipe: Codable, Identifiable {
         unsplashQuery = try c.decode(String.self, forKey: .unsplashQuery)
         resolvedImageURL = try c.decodeIfPresent(String.self, forKey: .resolvedImageURL)
         nutrition = try c.decode(Nutrition.self, forKey: .nutrition)
-        trending = try c.decode(Bool.self, forKey: .trending)
-        isNew = try c.decode(Bool.self, forKey: .isNew)
+        trending = (try? c.decode(Bool.self, forKey: .trending)) ?? false
+        isNew = (try? c.decode(Bool.self, forKey: .isNew)) ?? false
         description = try c.decode(String.self, forKey: .description)
         rating = try c.decode(Double.self, forKey: .rating)
         ratingCount = (try? c.decode(Int.self, forKey: .ratingCount)) ?? 0

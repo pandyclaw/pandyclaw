@@ -6,6 +6,7 @@ import SwiftUI
 /// UserDefaults since seed posts don't exist in Supabase.
 struct SeedPostDetailSheet: View {
     @Environment(RecipeStore.self) private var store
+    @Environment(SubscriptionManager.self) private var subscriptions
     @Environment(\.dismiss) private var dismiss
     let post: SeedCommunity.SeedPost
 
@@ -56,6 +57,7 @@ struct SeedPostDetailSheet: View {
             if let recipe {
                 RecipeDetailView(recipe: recipe)
                     .environment(store)
+                    .environment(subscriptions)
             }
         }
         .sheet(isPresented: $showShareSheet, onDismiss: {

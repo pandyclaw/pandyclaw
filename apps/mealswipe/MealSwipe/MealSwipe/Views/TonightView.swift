@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TonightView: View {
     @Environment(RecipeStore.self) private var store
+    @Environment(SubscriptionManager.self) private var subscriptions
     @Environment(\.dismiss) private var dismiss
 
     @State private var hunger: String? = nil
@@ -52,6 +53,7 @@ struct TonightView: View {
         .fullScreenCover(item: $selectedRecipe) { recipe in
             RecipeDetailView(recipe: recipe)
                 .environment(store)
+                .environment(subscriptions)
         }
     }
 

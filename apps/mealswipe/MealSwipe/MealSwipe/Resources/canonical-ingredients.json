@@ -1311,9 +1311,7 @@
       "id": "water_chestnut",
       "name": "Water Chestnut",
       "category": "produce",
-      "allergens": [
-        "tree_nut"
-      ],
+      "allergens": [],
       "aliases": [
         "water chestnut",
         "water chestnuts"
@@ -1401,10 +1399,7 @@
       "id": "spaghetti_squash",
       "name": "Spaghetti Squash",
       "category": "produce",
-      "allergens": [
-        "gluten",
-        "wheat"
-      ],
+      "allergens": [],
       "aliases": [
         "spaghetti squash"
       ],
@@ -1776,9 +1771,7 @@
       "id": "cremini",
       "name": "Cremini Mushroom",
       "category": "produce",
-      "allergens": [
-        "tree_nut"
-      ],
+      "allergens": [],
       "aliases": [
         "baby bella",
         "baby bella mushrooms",
@@ -8149,7 +8142,10 @@
       "id": "freekeh",
       "name": "Freekeh",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "cracked freekeh",
         "freekeh"
@@ -8215,7 +8211,10 @@
       "id": "buckwheat",
       "name": "Buckwheat",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "buckwheat",
         "buckwheat groats",
@@ -8680,7 +8679,10 @@
       "id": "cannelloni",
       "name": "Cannelloni",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "cannelloni",
         "cannelloni tubes"
@@ -8693,7 +8695,10 @@
       "id": "manicotti",
       "name": "Manicotti",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "manicotti"
       ],
@@ -10123,7 +10128,10 @@
       "id": "crackers",
       "name": "Crackers",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "crackers",
         "saltine crackers",
@@ -10635,7 +10643,9 @@
       "id": "dried_mango",
       "name": "Dried Mango",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "sulfite"
+      ],
       "aliases": [
         "dried mango",
         "dried mangoes"
@@ -10648,7 +10658,9 @@
       "id": "dried_pineapple",
       "name": "Dried Pineapple",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "sulfite"
+      ],
       "aliases": [
         "dried pineapple"
       ]
@@ -13386,7 +13398,9 @@
       "id": "ssamjang",
       "name": "Ssamjang",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "ssamjang"
       ],
@@ -13399,7 +13413,11 @@
       "id": "doubanjiang",
       "name": "Doubanjiang",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "soy",
+        "wheat"
+      ],
       "aliases": [
         "broad bean chili paste",
         "doubanjiang",
@@ -13434,7 +13452,9 @@
       "id": "yellow_bean_sauce",
       "name": "Yellow Bean Sauce",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "ground bean sauce",
         "yellow bean sauce"
@@ -13447,7 +13467,9 @@
       "id": "black_bean_sauce",
       "name": "Black Bean Sauce",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "black bean sauce",
         "douchi",
@@ -13545,7 +13567,11 @@
       "id": "ketjap_manis",
       "name": "Kecap Manis",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "soy",
+        "wheat"
+      ],
       "aliases": [
         "kecap",
         "ketjap",
@@ -13606,7 +13632,10 @@
       "id": "bagoong",
       "name": "Bagoong",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "shellfish"
+      ],
       "aliases": [
         "bagoong",
         "bagoong alamang"
@@ -13855,7 +13884,11 @@
       "id": "pesto",
       "name": "Pesto",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "tree_nut"
+      ],
       "aliases": [
         "basil pesto",
         "pesto",
@@ -13911,7 +13944,9 @@
       "id": "mole_paste",
       "name": "Mole Paste",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "sesame"
+      ],
       "aliases": [
         "mole negro",
         "mole paste",
@@ -13969,7 +14004,10 @@
       "id": "tartar_sauce",
       "name": "Tartar Sauce",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "egg"
+      ],
       "aliases": [
         "tartar sauce",
         "tartare sauce"
@@ -14092,7 +14130,11 @@
       "id": "kimchi",
       "name": "Kimchi",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "fish",
+        "shellfish"
+      ],
       "aliases": [
         "baechu kimchi",
         "kimchi",
@@ -14157,7 +14199,10 @@
       "id": "dipping_sauce_mam_nem",
       "name": "Mam Nem Dipping Sauce",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "fish"
+      ],
       "aliases": [
         "mam nem",
         "mam nem dipping sauce"
@@ -14167,7 +14212,11 @@
       "id": "dipping_sauce_tentsuyu",
       "name": "Tentsuyu",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "fish",
+        "soy"
+      ],
       "aliases": [
         "tentsuyu",
         "tentsuyu dipping sauce"
@@ -14616,7 +14665,9 @@
       "id": "chocolate_dark",
       "name": "Dark Chocolate",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "70% chocolate",
         "bittersweet chocolate",
@@ -14650,7 +14701,11 @@
       "id": "chocolate_white",
       "name": "White Chocolate",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "soy"
+      ],
       "aliases": [
         "white chocolate"
       ],
@@ -14660,7 +14715,9 @@
       "id": "chocolate_unsweetened",
       "name": "Unsweetened Chocolate",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "baker's chocolate",
         "baking chocolate",
@@ -14774,7 +14831,9 @@
       "id": "peppermint_extract",
       "name": "Peppermint Extract",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "alcohol"
+      ],
       "aliases": [
         "mint extract",
         "peppermint extract"
@@ -14785,7 +14844,9 @@
       "id": "lemon_extract",
       "name": "Lemon Extract",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "alcohol"
+      ],
       "aliases": [
         "lemon extract"
       ],
@@ -14896,7 +14957,12 @@
       "id": "ladyfingers",
       "name": "Ladyfingers",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "egg",
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "ladyfingers",
         "savoiardi",
@@ -14908,7 +14974,9 @@
       "id": "marshmallow",
       "name": "Marshmallow",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "animal_product"
+      ],
       "aliases": [
         "marshmallow",
         "marshmallows",
@@ -15134,7 +15202,9 @@
       "id": "hard_cider",
       "name": "Hard Cider",
       "category": "beverages_alcohol",
-      "allergens": [],
+      "allergens": [
+        "alcohol"
+      ],
       "aliases": [
         "cider",
         "hard cider"
@@ -15311,7 +15381,9 @@
       "id": "bitters",
       "name": "Bitters",
       "category": "beverages_alcohol",
-      "allergens": [],
+      "allergens": [
+        "alcohol"
+      ],
       "aliases": [
         "angostura",
         "angostura bitters",
@@ -15384,7 +15456,9 @@
       "id": "creme_de_cassis",
       "name": "Creme de Cassis",
       "category": "beverages_alcohol",
-      "allergens": [],
+      "allergens": [
+        "alcohol"
+      ],
       "aliases": [
         "cassis",
         "creme de cassis"
@@ -15394,7 +15468,9 @@
       "id": "limoncello",
       "name": "Limoncello",
       "category": "beverages_alcohol",
-      "allergens": [],
+      "allergens": [
+        "alcohol"
+      ],
       "aliases": [
         "limoncello"
       ]
@@ -15798,7 +15874,13 @@
       "id": "crepe",
       "name": "Crepe",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "egg",
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "crepe",
         "crepes",
@@ -16001,7 +16083,10 @@
       "id": "rendang_paste",
       "name": "Rendang Paste",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "shellfish"
+      ],
       "aliases": [
         "rendang",
         "rendang paste"
@@ -16143,7 +16228,9 @@
       "id": "mixed_dried_fruit",
       "name": "Mixed Dried Fruit",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "sulfite"
+      ],
       "aliases": [
         "dried mixed fruit",
         "mixed dried fruit",
@@ -16287,7 +16374,9 @@
       "id": "aspic",
       "name": "Aspic",
       "category": "prepared_other",
-      "allergens": [],
+      "allergens": [
+        "animal_product"
+      ],
       "aliases": [
         "aspic",
         "green jelly",
@@ -16389,7 +16478,10 @@
       "id": "massaman_paste",
       "name": "Massaman Curry Paste",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "shellfish"
+      ],
       "aliases": [
         "massaman curry paste",
         "massaman paste"
@@ -16402,7 +16494,10 @@
       "id": "panang_paste",
       "name": "Panang Curry Paste",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "shellfish"
+      ],
       "aliases": [
         "panang curry paste",
         "panang paste"
@@ -16415,7 +16510,10 @@
       "id": "laksa_paste",
       "name": "Laksa Paste",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "shellfish"
+      ],
       "aliases": [
         "laksa paste"
       ],
@@ -16733,7 +16831,10 @@
       "id": "cacik",
       "name": "Cacik",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
       "aliases": [
         "cacik",
         "tzatziki"
@@ -16862,7 +16963,9 @@
       "id": "chocolate_generic",
       "name": "Chocolate (Generic)",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "chocolate",
         "chocolate, chopped",
@@ -17156,7 +17259,10 @@
       "id": "gingersnap",
       "name": "Gingersnap Cookies",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "ginger cookies",
         "gingersnap",
@@ -17216,7 +17322,11 @@
       "id": "kimchi_base",
       "name": "Kimchi Paste",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "fish",
+        "shellfish"
+      ],
       "aliases": [
         "kimchi base",
         "kimchi paste",
@@ -17834,11 +17944,7 @@
       "id": "chirimoya",
       "name": "Chirimoya (Custard Apple)",
       "category": "produce",
-      "allergens": [
-        "animal_product",
-        "dairy",
-        "egg"
-      ],
+      "allergens": [],
       "aliases": [
         "chirimoya",
         "chirimoyas",
@@ -17937,7 +18043,9 @@
       "id": "candlenut",
       "name": "Candlenut",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "tree_nut"
+      ],
       "aliases": [
         "candlenut",
         "candlenuts",
@@ -18097,7 +18205,10 @@
       "id": "okonomiyaki_mix",
       "name": "Okonomiyaki Batter Mix",
       "category": "prepared_other",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "okonomiyaki batter mix",
         "okonomiyaki flour"
@@ -18139,7 +18250,9 @@
       "id": "chunjang",
       "name": "Chunjang (Korean Black Bean Paste)",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "chunjang",
         "chunjang black bean paste",
@@ -18193,7 +18306,11 @@
       "id": "birria_consomme",
       "name": "Birria Consomme",
       "category": "prepared_other",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "beef",
+        "meat"
+      ],
       "aliases": [
         "birria",
         "birria consomme",
@@ -18234,7 +18351,9 @@
       "id": "hummus",
       "name": "Hummus",
       "category": "prepared_other",
-      "allergens": [],
+      "allergens": [
+        "sesame"
+      ],
       "aliases": [
         "hummus"
       ],
@@ -18325,7 +18444,12 @@
       "id": "mincemeat",
       "name": "Mincemeat",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "beef",
+        "meat",
+        "sulfite"
+      ],
       "aliases": [
         "mincemeat",
         "luxury mincemeat",
@@ -18337,7 +18461,13 @@
       "id": "nilla_wafer",
       "name": "Vanilla Wafer Cookies",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "egg",
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "nilla wafer",
         "nilla wafer cookies",
@@ -18350,7 +18480,10 @@
       "id": "gullac",
       "name": "Gullac Wafers",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
       "aliases": [
         "gullac",
         "gullac wafers",
@@ -18390,7 +18523,9 @@
       "id": "granola",
       "name": "Granola",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten"
+      ],
       "aliases": [
         "granola",
         "muesli"
@@ -18569,7 +18704,10 @@
       "id": "coleslaw",
       "name": "Coleslaw",
       "category": "prepared_other",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "egg"
+      ],
       "aliases": [
         "coleslaw",
         "cole slaw"
@@ -18594,7 +18732,12 @@
       "id": "vatapa",
       "name": "Vatapa",
       "category": "prepared_other",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "peanut",
+        "shellfish",
+        "tree_nut"
+      ],
       "aliases": [
         "vatapá",
         "vatapa",
@@ -18619,7 +18762,10 @@
       "id": "ragu_meat",
       "name": "Meat Ragu",
       "category": "prepared_other",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "meat"
+      ],
       "aliases": [
         "meat ragù",
         "meat ragu",
@@ -18644,7 +18790,10 @@
       "id": "sev_noodles",
       "name": "Sev (Crispy Chickpea Noodles)",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "sev",
         "sev crispy noodles",
@@ -18883,7 +19032,10 @@
       "id": "shortbread_cookies",
       "name": "Shortbread Cookies",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "wheat"
+      ],
       "aliases": [
         "shortbread",
         "shortbread biscuits",
@@ -19539,7 +19691,9 @@
       "id": "tonkatsu_sauce",
       "name": "Tonkatsu Sauce",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "bulldog sauce",
         "japanese brown sauce",
@@ -19554,7 +19708,9 @@
       "id": "okonomiyaki_sauce",
       "name": "Okonomiyaki Sauce",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "okonomi sauce",
         "okonomiyaki sauce"
@@ -19565,7 +19721,9 @@
       "id": "takoyaki_sauce",
       "name": "Takoyaki Sauce",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "takoyaki sauce"
       ],
@@ -19729,7 +19887,9 @@
       "id": "golden_mountain_sauce",
       "name": "Golden Mountain Sauce",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "golden mountain sauce",
         "thai seasoning sauce"
@@ -19740,7 +19900,11 @@
       "id": "maggi_seasoning",
       "name": "Maggi Seasoning",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "soy",
+        "wheat"
+      ],
       "aliases": [
         "maggi",
         "maggi sauce",
@@ -19754,7 +19918,11 @@
       "id": "knorr_seasoning",
       "name": "Knorr Liquid Seasoning",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "gluten",
+        "soy",
+        "wheat"
+      ],
       "aliases": [
         "knorr liquid seasoning",
         "knorr seasoning"
@@ -19776,7 +19944,9 @@
       "id": "red_mole_paste",
       "name": "Red Mole Paste",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "sesame"
+      ],
       "aliases": [
         "mole rojo",
         "red mole",
@@ -19788,7 +19958,9 @@
       "id": "green_mole_paste",
       "name": "Green Mole Paste",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "sesame"
+      ],
       "aliases": [
         "green mole",
         "mole verde"
@@ -19935,7 +20107,9 @@
       "id": "romesco",
       "name": "Romesco",
       "category": "condiments_sauces",
-      "allergens": [],
+      "allergens": [
+        "tree_nut"
+      ],
       "aliases": [
         "romesco",
         "romesco sauce",
@@ -20338,7 +20512,11 @@
       "id": "ruby_chocolate",
       "name": "Ruby Chocolate",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "soy"
+      ],
       "aliases": [
         "pink chocolate",
         "ruby chocolate"
@@ -20349,7 +20527,11 @@
       "id": "blonde_chocolate",
       "name": "Blonde Chocolate",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "dairy",
+        "soy"
+      ],
       "aliases": [
         "blonde chocolate",
         "caramelized white chocolate"
@@ -20360,7 +20542,9 @@
       "id": "chocolate_chunks",
       "name": "Chocolate Chunks",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "chocolate chunk",
         "chocolate chunks",
@@ -20396,7 +20580,10 @@
       "id": "royal_icing",
       "name": "Royal Icing",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "egg"
+      ],
       "aliases": [
         "royal icing",
         "royal icing mix"
@@ -20674,11 +20861,7 @@
       "id": "finger_lime",
       "name": "Finger Lime",
       "category": "produce",
-      "allergens": [
-        "animal_product",
-        "fish",
-        "meat"
-      ],
+      "allergens": [],
       "aliases": [
         "australian finger lime",
         "caviar lime",
@@ -20718,7 +20901,9 @@
       "id": "impossible_burger",
       "name": "Impossible Burger",
       "category": "prepared_other",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "impossible burger",
         "impossible meat burger",
@@ -20746,7 +20931,9 @@
       "id": "impossible_ground",
       "name": "Impossible Ground",
       "category": "prepared_other",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "impossible ground",
         "impossible meat",
@@ -20760,7 +20947,9 @@
       "id": "plant_based_chicken",
       "name": "Plant-Based Chicken",
       "category": "prepared_other",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "chickn",
         "faux chicken",
@@ -20776,7 +20965,9 @@
       "id": "plant_based_sausage",
       "name": "Plant-Based Sausage",
       "category": "prepared_other",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "beyond sausage",
         "plant based sausage",
@@ -21286,7 +21477,10 @@
       "id": "stick_margarine",
       "name": "Stick Margarine",
       "category": "dairy_eggs",
-      "allergens": [],
+      "allergens": [
+        "animal_product",
+        "dairy"
+      ],
       "aliases": [
         "margarine stick",
         "baking margarine"
@@ -21299,7 +21493,9 @@
       "id": "tub_margarine",
       "name": "Tub Margarine",
       "category": "dairy_eggs",
-      "allergens": [],
+      "allergens": [
+        "soy"
+      ],
       "aliases": [
         "soft margarine",
         "spreadable margarine"
@@ -22705,7 +22901,9 @@
       "id": "dried_tart_cherries",
       "name": "Dried Tart Cherries",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "sulfite"
+      ],
       "aliases": [
         "dried sour cherries",
         "montmorency dried"
@@ -22716,7 +22914,9 @@
       "id": "dried_sweet_cherries",
       "name": "Dried Sweet Cherries",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "sulfite"
+      ],
       "aliases": [
         "dried bing cherries"
       ],
@@ -22805,7 +23005,9 @@
       "id": "shredded_coconut_sweetened",
       "name": "Sweetened Shredded Coconut",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "tree_nut"
+      ],
       "aliases": [
         "sweetened flaked coconut",
         "bakers coconut"
@@ -22816,7 +23018,9 @@
       "id": "shredded_coconut_unsweetened",
       "name": "Unsweetened Shredded Coconut",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "tree_nut"
+      ],
       "aliases": [
         "desiccated coconut",
         "unsweetened flaked coconut"
@@ -22827,7 +23031,9 @@
       "id": "coconut_chips",
       "name": "Coconut Chips",
       "category": "pantry_grains",
-      "allergens": [],
+      "allergens": [
+        "tree_nut"
+      ],
       "aliases": [
         "toasted coconut chips",
         "large flake coconut"
@@ -23873,7 +24079,9 @@
       "id": "pandan_extract",
       "name": "Pandan Extract",
       "category": "baking",
-      "allergens": [],
+      "allergens": [
+        "alcohol"
+      ],
       "aliases": [
         "pandan flavoring",
         "pandan essence"

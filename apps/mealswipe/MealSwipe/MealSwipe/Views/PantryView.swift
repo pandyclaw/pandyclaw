@@ -22,6 +22,7 @@ import SwiftUI
 ///   - "+ Add ingredient" button opens `IngredientPickerSheet`
 struct PantryView: View {
     @Environment(RecipeStore.self) private var store
+    @Environment(SubscriptionManager.self) private var subscriptions
     @Environment(\.dismiss) private var dismiss
     @State private var showPicker = false
     @State private var showCookSheet = false
@@ -91,6 +92,7 @@ struct PantryView: View {
         .sheet(isPresented: $showCookSheet) {
             PantryRecipesSheet()
                 .environment(store)
+                .environment(subscriptions)
         }
         .alert("Clear pantry?", isPresented: $showClearAlert) {
             Button("Cancel", role: .cancel) {}
@@ -347,6 +349,7 @@ struct PantryView: View {
 /// salt in them" which is useless).
 struct PantryRecipesSheet: View {
     @Environment(RecipeStore.self) private var store
+    @Environment(SubscriptionManager.self) private var subscriptions
     @Environment(\.dismiss) private var dismiss
     @State private var selectedRecipe: Recipe?
 
@@ -389,6 +392,7 @@ struct PantryRecipesSheet: View {
         .fullScreenCover(item: $selectedRecipe) { recipe in
             RecipeDetailView(recipe: recipe)
                 .environment(store)
+                .environment(subscriptions)
         }
     }
 

@@ -36,6 +36,34 @@ struct MealSwipeApp: App {
             ZStack {
                 // Prevent white flash before views render
                 Color.black.ignoresSafeArea()
+
+                if showSplash {
+                    // Splash screen while recipes load
+                    VStack(spacing: 16) {
+                        Image(systemName: "fork.knife")
+                            .font(.system(size: 48))
+                            .foregroundStyle(Color(hex: 0xFF6B35))
+                        Text("MealSwipe")
+                            .font(.system(size: 28, weight: .bold))
+                            .foregroundStyle(.white)
+                        ProgressView()
+                            .tint(Color(hex: 0xFF6B35))
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color(hex: 0x0F0F0F).ignoresSafeArea())
+                    .onAppear {
+                        // Dismiss splash once recipes are loaded
+                        Task {
+                            while store.allRecipes.isEmpty {
+                                try? await Task.sleep(nanoseconds: 100_000_000) // 100ms
+                            }
+                            withAnimation(.easeOut(duration: 0.3)) {
+                                showSplash = false
+                            }
+                        }
+                    }
+                }
+
                 if hasCompletedOnboarding {
                     ContentView()
                         .environment(store)

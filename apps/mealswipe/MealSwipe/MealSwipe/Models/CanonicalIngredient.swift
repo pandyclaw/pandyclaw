@@ -54,6 +54,30 @@ enum IngredientCategory: String, Codable, CaseIterable, Hashable {
     case frozen
     case baking
 
+    // The canonical-ingredients.json uses different category names than
+    // the Swift enum. Map them here so the JSON decodes correctly.
+    init(from decoder: Decoder) throws {
+        let raw = try decoder.singleValueContainer().decode(String.self)
+        switch raw {
+        case "produce":            self = .produce
+        case "meat_seafood":       self = .proteins
+        case "dairy_eggs":         self = .dairy
+        case "pantry_grains":      self = .grains
+        case "condiments_sauces":  self = .condiments
+        case "spices_herbs":       self = .spices
+        case "beverages_alcohol":  self = .pantry
+        case "prepared_other":     self = .pantry
+        case "baking":             self = .baking
+        default:
+            // Try raw value as fallback
+            if let cat = IngredientCategory(rawValue: raw) {
+                self = cat
+            } else {
+                self = .pantry
+            }
+        }
+    }
+
     /// Order used for grouped display in the pantry view and picker.
     /// Rough "supermarket aisle" order: fresh stuff first, shelf-stable
     /// after, baking last (since people browse less often there).
@@ -101,7 +125,14 @@ enum IngredientCategory: String, Codable, CaseIterable, Hashable {
 }
 
 /// Top-level JSON envelope for the bundled canonical dictionary.
+/// The JSON file uses `canonicals` as the key name; we map it to
+/// `ingredients` for the in-memory model.
 struct CanonicalIngredientBundle: Codable {
     let version: Int
     let ingredients: [CanonicalIngredient]
+
+    enum CodingKeys: String, CodingKey {
+        case version
+        case ingredients = "canonicals"
+    }
 }

@@ -125,7 +125,10 @@ final class SupabaseManager {
     }
 
     private func loadProfile(userID: UUID) async {
-        struct Row: Decodable { let id: UUID; let username: String; let avatar_url: String? }
+        struct Row: Decodable {
+            let id: UUID; let username: String; let avatar_url: String?
+            let pro_override: Bool?
+        }
         do {
             let row: Row = try await client
                 .from("profiles")
@@ -134,7 +137,12 @@ final class SupabaseManager {
                 .single()
                 .execute()
                 .value
-            currentUser = UserProfile(id: row.id.uuidString, username: row.username, avatarURL: row.avatar_url)
+            currentUser = UserProfile(
+                id: row.id.uuidString,
+                username: row.username,
+                avatarURL: row.avatar_url,
+                proOverride: row.pro_override ?? false
+            )
         } catch {
             currentUser = nil
         }
@@ -159,6 +167,26 @@ final class SupabaseManager {
             .upsert(
                 ReportRow(reporter_id: uid, post_id: postUUID, category: category, details: details),
                 onConflict: "reporter_id,post_id"
+            )
+            .execute()
+    }
+
+    /// Submit a report against a recipe (wrong image, missing allergen,
+    /// incorrect ingredients, etc.). Uses upsert so re-reporting the same
+    /// recipe updates the existing row.
+    func reportRecipe(recipeID: String, category: String, details: String?) async throws {
+        guard let uid = try? await client.auth.session.user.id else { return }
+        struct ReportRow: Encodable {
+            let reporter_id: UUID
+            let recipe_id: String
+            let category: String
+            let details: String?
+        }
+        try await client
+            .from("recipe_reports")
+            .upsert(
+                ReportRow(reporter_id: uid, recipe_id: recipeID, category: category, details: details),
+                onConflict: "reporter_id,recipe_id"
             )
             .execute()
     }

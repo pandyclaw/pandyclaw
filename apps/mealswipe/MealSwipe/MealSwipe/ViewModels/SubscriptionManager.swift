@@ -100,15 +100,26 @@ final class SubscriptionManager {
     ]
     #endif
 
-    /// Applies a Debug-only subscription override if the current Supabase
-    /// username matches a test account in `debugProUsernames`. No-op in
-    /// Release builds because the `#if DEBUG` block is empty.
+    /// Applies subscription overrides:
+    /// 1. Server-side `pro_override` flag on the Supabase profile (works in
+    ///    Release builds — used for Apple reviewer demo accounts).
+    /// 2. Debug-only username list (compiled out of Release builds).
     ///
     /// Call this:
     ///   - at the end of `updatePurchasedProducts()` (already wired)
     ///   - after the user sets or changes their username (UsernameEditSheet)
     ///   - after Supabase bootstrap completes (MealSwipeApp)
     func applyDevOverrideIfNeeded() {
+        // Server-side Pro override — works in both Debug and Release.
+        // Used for Apple reviewer demo accounts and internal testing.
+        if let user = SupabaseManager.shared.currentUser, user.proOverride {
+            if currentTier != .pro {
+                print("⚙️ Promoting '\(user.username)' to Pro tier (server override)")
+            }
+            currentTier = .pro
+            return
+        }
+
         #if DEBUG
         guard let uname = SupabaseManager.shared.currentUser?.username.lowercased(),
               !uname.isEmpty else { return }

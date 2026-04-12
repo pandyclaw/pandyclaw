@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SearchView: View {
     @Environment(RecipeStore.self) private var store
+    @Environment(SubscriptionManager.self) private var subscriptions
     @Environment(\.dismiss) private var dismiss
     @State private var searchText = ""
     @State private var selectedRecipe: Recipe?
@@ -263,6 +264,7 @@ struct SearchView: View {
             .fullScreenCover(item: $selectedRecipe) { recipe in
                 RecipeDetailView(recipe: recipe)
                     .environment(store)
+                    .environment(subscriptions)
             }
         }
     }

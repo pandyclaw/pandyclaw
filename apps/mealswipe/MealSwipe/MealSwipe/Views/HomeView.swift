@@ -6,15 +6,30 @@ import SwiftUI
 /// browse breadth at a glance rather than scrolling through a long grid.
 struct HomeView: View {
     @Environment(RecipeStore.self) private var store
+    @Environment(SubscriptionManager.self) private var subscriptions
     @State private var selectedCuisine: String = "All"
     @State private var selectedRecipe: Recipe?
     @State private var showSettings = false
-    @State private var featured: Recipe?
     @State private var shuffledRecipes: [Recipe] = []
 
-    private let cuisines = ["All", "Italian", "Mexican", "Japanese", "Indian", "Thai", "Chinese", "Korean", "French", "American", "Mediterranean"]
+    private let cuisines: [(label: String, value: String)] = [
+        ("✨ For You", "All"),
+        ("🇮🇹 Italian", "Italian"),
+        ("🇲🇽 Mexican", "Mexican"),
+        ("🇯🇵 Japanese", "Japanese"),
+        ("🇮🇳 Indian", "Indian"),
+        ("🇹🇭 Thai", "Thai"),
+        ("🇨🇳 Chinese", "Chinese"),
+        ("🇰🇷 Korean", "Korean"),
+        ("🇫🇷 French", "French"),
+        ("🇺🇸 American", "American"),
+        ("🏺 Mediterranean", "Mediterranean"),
+    ]
 
     var body: some View {
+        let filtered = applyFilters(shuffledRecipes)
+        let featured = Array(filtered.filter { $0.trending || $0.isNew }.prefix(8))
+
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: 24) {
                 header
@@ -36,61 +51,56 @@ struct HomeView: View {
                     .padding(.horizontal, 16)
                 }
 
-                if let featured {
-                    FeaturedHeroCard(recipe: featured) {
-                        selectedRecipe = featured
+                // Featured carousel — trending & new recipes
+                if !featured.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        LazyHStack(spacing: 12) {
+                            ForEach(featured) { recipe in
+                                FeaturedHeroCard(recipe: recipe) {
+                                    selectedRecipe = recipe
+                                }
+                                .frame(width: UIScreen.main.bounds.width - 32)
+                            }
+                        }
+                        .padding(.horizontal, 16)
                     }
                 }
 
-                // Time-contextual meal rail — surfaces the right meal
-                // type for the time of day without the user filtering.
-                timeContextualRail
+                // Time-contextual meal rail — breakfast/lunch/dinner
+                timeContextualRail(filtered)
+
+                // Pantry picks — highest-intent rail, what you can actually make
+                pantryRail
 
                 rail(
                     title: "Quick tonight",
                     subtitle: "Ready in 30 min or less",
                     icon: "bolt.fill",
-                    recipes: filteredRecipes.filter { $0.totalTime <= 30 }
+                    recipes: filtered.filter { $0.totalTime <= 30 }
                 )
                 rail(
-                    title: "Trending now",
-                    subtitle: "What everyone's cooking",
-                    icon: "flame.fill",
-                    recipes: filteredRecipes.filter { $0.trending }
+                    title: "Top rated",
+                    subtitle: "Community favorites",
+                    icon: "star.fill",
+                    recipes: filtered.filter { $0.rating >= 4.5 }
                 )
                 rail(
                     title: "New this week",
                     subtitle: "Fresh additions",
                     icon: "sparkles",
-                    recipes: filteredRecipes.filter { $0.isNew }
+                    recipes: filtered.filter { $0.isNew }
                 )
                 rail(
-                    title: "\(MealType.dessert.emoji) Sweet tooth",
-                    subtitle: "Cakes, cookies, and treats",
-                    icon: "birthday.cake",
-                    recipes: filteredRecipes.filter { $0.effectiveMealType == .dessert }
-                )
-                rail(
-                    title: "\(MealType.snack.emoji) Snacks & bites",
-                    subtitle: "Appetizers and quick bites",
-                    icon: "popcorn",
-                    recipes: filteredRecipes.filter {
-                        $0.effectiveMealType == .snack || $0.effectiveMealType == .appetizer
+                    title: "Something lighter",
+                    subtitle: "Desserts, snacks & drinks",
+                    icon: "leaf",
+                    recipes: filtered.filter {
+                        $0.effectiveMealType == .dessert ||
+                        $0.effectiveMealType == .snack ||
+                        $0.effectiveMealType == .appetizer ||
+                        $0.effectiveMealType == .drink
                     }
                 )
-                rail(
-                    title: "\(MealType.drink.emoji) Drinks",
-                    subtitle: "Smoothies, cocktails, and more",
-                    icon: "wineglass",
-                    recipes: filteredRecipes.filter { $0.effectiveMealType == .drink }
-                )
-                rail(
-                    title: "For adventurous eaters",
-                    subtitle: "Bold, global flavors",
-                    icon: "globe.americas.fill",
-                    recipes: filteredRecipes.filter { $0.moodCategory == .adventurous }
-                )
-                pantryRail
                 Color.clear.frame(height: 80)
             }
             .padding(.top, 8)
@@ -100,12 +110,17 @@ struct HomeView: View {
         .fullScreenCover(item: $selectedRecipe) { recipe in
             RecipeDetailView(recipe: recipe)
                 .environment(store)
+                .environment(subscriptions)
         }
-        .sheet(isPresented: $showSettings) {
+        .sheet(isPresented: $showSettings, onDismiss: {
+            syncDietaryFromDefaults()
+        }) {
             SettingsView()
                 .environment(store)
+                .environment(subscriptions)
         }
         .onAppear {
+            syncDietaryFromDefaults()
             populateIfNeeded()
         }
         .onChange(of: store.allRecipes.count) { _, _ in
@@ -113,13 +128,19 @@ struct HomeView: View {
         }
     }
 
+    /// Re-read dietary prefs from UserDefaults into the store. This
+    /// catches changes made in SettingsView (which writes to AppStorage)
+    /// so the Home feed filters update immediately when Settings dismisses.
+    private func syncDietaryFromDefaults() {
+        store.prefVegetarian = UserDefaults.standard.bool(forKey: "pref_vegetarian")
+        store.prefVegan = UserDefaults.standard.bool(forKey: "pref_vegan")
+        store.prefGlutenFree = UserDefaults.standard.bool(forKey: "pref_glutenFree")
+        store.prefDairyFree = UserDefaults.standard.bool(forKey: "pref_dairyFree")
+        store.prefNutFree = UserDefaults.standard.bool(forKey: "pref_nutFree")
+    }
+
     private func populateIfNeeded() {
         guard !store.allRecipes.isEmpty else { return }
-        if featured == nil {
-            let pool = store.allRecipes.filter { $0.trending || $0.isNew }
-            featured = pool.randomElement() ?? store.allRecipes.randomElement()
-        }
-        // Always rebuild — dietary prefs may have changed
         shuffledRecipes = store.allRecipes.shuffled()
     }
 
@@ -131,7 +152,7 @@ struct HomeView: View {
                 Text(greeting)
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(.white.opacity(0.55))
-                Text("MealSwipe")
+                Text(SupabaseManager.shared.currentUser?.username ?? "MealSwipe")
                     .font(.system(size: 26, weight: .bold))
                     .foregroundStyle(.white)
             }
@@ -147,6 +168,7 @@ struct HomeView: View {
                             .foregroundStyle(.gray)
                     )
             }
+            .buttonStyle(.plain)
         }
         .padding(.horizontal, 16)
     }
@@ -166,23 +188,24 @@ struct HomeView: View {
     private var cuisineStrip: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 10) {
-                ForEach(cuisines, id: \.self) { cuisine in
+                ForEach(cuisines, id: \.value) { cuisine in
+                    let isSelected = selectedCuisine == cuisine.value
                     Button {
                         Haptics.light()
                         withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
-                            selectedCuisine = cuisine
+                            selectedCuisine = cuisine.value
                         }
                     } label: {
-                        Text(cuisine)
-                            .font(.system(size: 14, weight: selectedCuisine == cuisine ? .semibold : .medium))
+                        Text(cuisine.label)
+                            .font(.system(size: 14, weight: isSelected ? .semibold : .medium))
                             .lineLimit(1)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 9)
                             .background(
                                 Capsule()
-                                    .fill(selectedCuisine == cuisine ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A))
+                                    .fill(isSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A))
                             )
-                            .foregroundStyle(selectedCuisine == cuisine ? .white : Color(hex: 0xAAAAAA))
+                            .foregroundStyle(isSelected ? .white : Color(hex: 0xAAAAAA))
                     }
                 }
             }
@@ -192,19 +215,16 @@ struct HomeView: View {
         .scrollIndicators(.hidden)
     }
 
-    private var filteredRecipes: [Recipe] {
-        var pool = shuffledRecipes
-
-        // Apply dietary filters (same logic as RecipeStore.loadFeedRecipes)
+    /// Single-pass dietary + cuisine filter applied to all rails.
+    /// Computed once per body evaluation via the `let filtered = ...` in body.
+    private func applyFilters(_ recipes: [Recipe]) -> [Recipe] {
+        var pool = recipes
         if store.prefVegan { pool = pool.filter { $0.isSafe(avoiding: Set(["animal_product"])) || $0.dietaryTags.contains("vegan") } }
         else if store.prefVegetarian { pool = pool.filter { $0.isSafe(avoiding: Set(["meat"])) || $0.dietaryTags.contains("vegetarian") || $0.dietaryTags.contains("vegan") } }
         if store.prefGlutenFree { pool = pool.filter { $0.isSafe(avoiding: Set(["gluten"])) || $0.dietaryTags.contains("gluten-free") } }
         if store.prefDairyFree { pool = pool.filter { $0.isSafe(avoiding: Set(["dairy"])) || $0.dietaryTags.contains("dairy-free") } }
         if store.prefNutFree { pool = pool.filter { $0.isSafe(avoiding: Set(["peanut", "tree_nut"])) || $0.dietaryTags.contains("nut-free") } }
-
-        if selectedCuisine != "All" {
-            pool = pool.filter { $0.cuisine == selectedCuisine }
-        }
+        if selectedCuisine != "All" { pool = pool.filter { $0.cuisine == selectedCuisine } }
         return pool
     }
 
@@ -215,7 +235,7 @@ struct HomeView: View {
     /// primary way the new MealType axis becomes discoverable without
     /// the user needing to open Search and tap a filter.
     @ViewBuilder
-    private var timeContextualRail: some View {
+    private func timeContextualRail(_ filtered: [Recipe]) -> some View {
         let hour = Calendar.current.component(.hour, from: Date())
         switch hour {
         case 5..<11:
@@ -223,28 +243,28 @@ struct HomeView: View {
                 title: "\(MealType.breakfast.emoji) Breakfast ideas",
                 subtitle: "Start your day right",
                 icon: "sun.and.horizon",
-                recipes: filteredRecipes.filter { $0.effectiveMealType == .breakfast || $0.effectiveMealType == .brunch }
+                recipes: filtered.filter { $0.effectiveMealType == .breakfast || $0.effectiveMealType == .brunch }
             )
         case 11..<14:
             rail(
                 title: "\(MealType.lunch.emoji) Lunch picks",
                 subtitle: "Midday meals and salads",
                 icon: "takeoutbag.and.cup.and.straw",
-                recipes: filteredRecipes.filter { $0.effectiveMealType == .lunch }
+                recipes: filtered.filter { $0.effectiveMealType == .lunch }
             )
         case 14..<17:
             rail(
                 title: "\(MealType.brunch.emoji) Afternoon snack",
                 subtitle: "Something to tide you over",
                 icon: "popcorn",
-                recipes: filteredRecipes.filter { $0.effectiveMealType == .snack || $0.effectiveMealType == .appetizer }
+                recipes: filtered.filter { $0.effectiveMealType == .snack || $0.effectiveMealType == .appetizer }
             )
         default:
             rail(
                 title: "\(MealType.dinner.emoji) Dinner tonight",
                 subtitle: "What's cooking?",
                 icon: "fork.knife",
-                recipes: filteredRecipes.filter { $0.effectiveMealType == .dinner }
+                recipes: filtered.filter { $0.effectiveMealType == .dinner }
             )
         }
     }
@@ -274,7 +294,7 @@ struct HomeView: View {
 
     @ViewBuilder
     private func rail(title: String, subtitle: String, icon: String = "sparkles", recipes: [Recipe]) -> some View {
-        if !recipes.isEmpty {
+        if recipes.count >= 3 {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .firstTextBaseline) {
                     VStack(alignment: .leading, spacing: 2) {

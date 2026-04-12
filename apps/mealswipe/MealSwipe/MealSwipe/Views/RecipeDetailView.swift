@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RecipeDetailView: View {
     @Environment(RecipeStore.self) private var store
+    @Environment(SubscriptionManager.self) private var subscriptions
     @Environment(\.dismiss) private var dismiss
     let recipe: Recipe
 
@@ -10,6 +11,7 @@ struct RecipeDetailView: View {
     @State private var showShareSheet = false
     @State private var showCommunityPost = false
     @State private var showPaywall = false
+    @State private var showReportRecipe = false
     @AppStorage("useImperialUnits") private var useImperialUnits = false
 
     private let columns = [
@@ -39,11 +41,11 @@ struct RecipeDetailView: View {
                             Spacer()
                             Button {
                                 Haptics.light()
-                                reportWrongPhoto()
+                                showReportRecipe = true
                             } label: {
                                 HStack(spacing: 4) {
                                     Image(systemName: "flag")
-                                    Text("Wrong photo?")
+                                    Text("Report issue")
                                 }
                                 .font(.caption2)
                                 .foregroundStyle(.white.opacity(0.4))
@@ -357,10 +359,15 @@ struct RecipeDetailView: View {
         .sheet(isPresented: $showPaywall) {
             PaywallView()
                 .environment(store)
+                .environment(subscriptions)
         }
         .sheet(isPresented: $showCommunityPost) {
             PostCookView(prefilledRecipe: recipe) { _ in }
                 .environment(store)
+                .environment(subscriptions)
+        }
+        .sheet(isPresented: $showReportRecipe) {
+            ReportRecipeSheet(recipe: recipe)
         }
     }
 
@@ -689,7 +696,7 @@ struct FlowLayout: Layout {
         let maxWidth = proposal.width ?? .infinity
         for subview in subviews {
             let size = subview.sizeThatFits(.unspecified)
-            if currentX + size.width > maxWidth && !rows.last!.isEmpty {
+            if currentX + size.width > maxWidth && !(rows.last?.isEmpty ?? true) {
                 rows.append([])
                 currentX = 0
             }
@@ -697,5 +704,104 @@ struct FlowLayout: Layout {
             currentX += size.width + spacing
         }
         return rows
+    }
+}
+
+// MARK: - Report Recipe Sheet
+
+struct ReportRecipeSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let recipe: Recipe
+
+    @State private var selectedCategory: String?
+    @State private var details = ""
+    @State private var isSubmitting = false
+    @State private var submitted = false
+    @State private var errorMessage: String?
+
+    private let categories: [(id: String, title: String, icon: String)] = [
+        ("wrong_image", "Wrong or unrelated photo", "photo"),
+        ("wrong_ingredients", "Incorrect ingredients", "list.bullet"),
+        ("missing_allergen", "Missing or wrong allergen info", "exclamationmark.triangle"),
+        ("wrong_nutrition", "Incorrect nutrition values", "flame"),
+        ("wrong_cuisine", "Wrong cuisine category", "globe"),
+        ("offensive_content", "Offensive or inappropriate", "eye.slash"),
+        ("duplicate_recipe", "Duplicate recipe", "doc.on.doc"),
+        ("other", "Something else", "ellipsis.circle"),
+    ]
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                Color(hex: 0x0A0A0A).ignoresSafeArea()
+                if submitted {
+                    VStack(spacing: 16) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.system(size: 56))
+                            .foregroundStyle(Color(hex: 0xFF6B35))
+                        Text("Report Submitted")
+                            .font(.title3).bold().foregroundStyle(.white)
+                        Text("Thank you for helping improve MealSwipe.")
+                            .font(.subheadline).foregroundStyle(.gray)
+                            .multilineTextAlignment(.center)
+                        Button("Done") { dismiss() }
+                            .font(.headline).foregroundStyle(Color(hex: 0xFF6B35))
+                            .padding(.top, 8)
+                    }
+                } else if let cat = selectedCategory {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Button { withAnimation { selectedCategory = nil } } label: {
+                            HStack(spacing: 6) { Image(systemName: "chevron.left"); Text("Back") }
+                                .font(.subheadline).foregroundStyle(Color(hex: 0xFF6B35))
+                        }
+                        Text(categories.first { $0.id == cat }?.title ?? "")
+                            .font(.headline).foregroundStyle(.white)
+                        TextField("", text: $details, prompt: Text("Add details (optional)...").foregroundStyle(.white.opacity(0.3)), axis: .vertical)
+                            .foregroundStyle(.white).lineLimit(3...6)
+                            .padding(14).background(RoundedRectangle(cornerRadius: 12).fill(Color(hex: 0x141414)))
+                        if let err = errorMessage {
+                            Text(err).font(.caption).foregroundStyle(.red)
+                        }
+                        Spacer()
+                        Button {
+                            Task {
+                                isSubmitting = true; errorMessage = nil
+                                do {
+                                    try await SupabaseManager.shared.reportRecipe(recipeID: recipe.id, category: cat, details: details.isEmpty ? nil : details)
+                                    withAnimation { submitted = true }
+                                } catch { errorMessage = "Failed. Try again." }
+                                isSubmitting = false
+                            }
+                        } label: {
+                            Text(isSubmitting ? "Submitting..." : "Submit Report")
+                                .fontWeight(.semibold).frame(maxWidth: .infinity)
+                                .padding(.vertical, 16).background(Color(hex: 0xFF6B35))
+                                .foregroundStyle(.white).clipShape(RoundedRectangle(cornerRadius: 14))
+                        }.disabled(isSubmitting)
+                    }.padding(20)
+                } else {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("What's wrong?").font(.title3).bold().foregroundStyle(.white)
+                            Text(recipe.name).font(.subheadline).foregroundStyle(Color(hex: 0xFF6B35)).padding(.bottom, 8)
+                            ForEach(categories, id: \.id) { cat in
+                                Button { withAnimation { selectedCategory = cat.id } } label: {
+                                    HStack(spacing: 14) {
+                                        Image(systemName: cat.icon).font(.system(size: 18)).frame(width: 24).foregroundStyle(Color(hex: 0xFF6B35))
+                                        Text(cat.title).font(.system(size: 15)).foregroundStyle(.white)
+                                        Spacer()
+                                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.white.opacity(0.3))
+                                    }
+                                    .padding(.horizontal, 16).padding(.vertical, 14)
+                                    .background(Color(hex: 0x1A1A1A)).clipShape(RoundedRectangle(cornerRadius: 12))
+                                }
+                            }
+                        }.padding(20)
+                    }
+                }
+            }
+            .navigationTitle("Report Recipe").navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.foregroundStyle(.white.opacity(0.7)) } }
+        }.preferredColorScheme(.dark)
     }
 }

@@ -55,6 +55,8 @@ struct RecipeListView: View {
         .toolbarColorScheme(.dark, for: .navigationBar)
         .fullScreenCover(item: $selectedRecipe) { recipe in
             RecipeDetailView(recipe: recipe)
+                .environment(store)
+                .environment(subscriptions)
         }
     }
 }

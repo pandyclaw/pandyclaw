@@ -107,13 +107,21 @@ final class RecipeStore {
             let cacheURL = Self.recipeCacheURL
             let bundleURL = Bundle.main.url(forResource: "recipes", withExtension: "json")
 
-            // Check if cache exists and is newer than the bundle file
+            // Check if cache exists and matches the bundle file (by size).
+            // Date comparison alone isn't reliable in simulators since the
+            // bundle modification date doesn't always update between builds.
             if let cacheData = try? Data(contentsOf: cacheURL),
-               let bundleDate = try? bundleURL?.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate,
-               let cacheDate = try? cacheURL.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate,
-               cacheDate > bundleDate {
-                // Cache is fresh — decode from cached JSON (same format, just local file = faster I/O)
-                if let decoded = try? JSONDecoder().decode([Recipe].self, from: cacheData) {
+               let bundleData = try? Data(contentsOf: bundleURL!),
+               cacheData.count == bundleData.count {
+                // Cache matches bundle — decode from cached copy (faster I/O)
+                if var decoded = try? JSONDecoder().decode([Recipe].self, from: cacheData) {
+                    let week = Calendar.current.component(.weekOfYear, from: Date())
+                    for i in decoded.indices {
+                        let h = abs(decoded[i].id.hashValue)
+                        decoded[i].isNew = (h &+ week) % 30 == 0
+                        let rBoost = decoded[i].rating >= 4.5 ? 10 : (decoded[i].rating >= 4.0 ? 5 : 0)
+                        decoded[i].trending = (h &+ week &* 7) % max(1, 25 - rBoost) == 0
+                    }
                     DispatchQueue.main.async {
                         self.allRecipes = decoded
                         print("✅ Loaded \(decoded.count) recipes from cache")
@@ -130,7 +138,17 @@ final class RecipeStore {
             }
             do {
                 let start = CFAbsoluteTimeGetCurrent()
-                let decoded = try JSONDecoder().decode([Recipe].self, from: data)
+                var decoded = try JSONDecoder().decode([Recipe].self, from: data)
+                // Rotate "New" and "Trending" flags based on current week.
+                // ~50 recipes are "New" each week, rotating through all 1500
+                // every ~30 weeks. "Trending" favors higher-rated recipes.
+                let week = Calendar.current.component(.weekOfYear, from: Date())
+                for i in decoded.indices {
+                    let h = abs(decoded[i].id.hashValue)
+                    decoded[i].isNew = (h &+ week) % 30 == 0
+                    let rBoost = decoded[i].rating >= 4.5 ? 10 : (decoded[i].rating >= 4.0 ? 5 : 0)
+                    decoded[i].trending = (h &+ week &* 7) % max(1, 25 - rBoost) == 0
+                }
                 let elapsed = CFAbsoluteTimeGetCurrent() - start
                 DispatchQueue.main.async {
                     self.allRecipes = decoded
