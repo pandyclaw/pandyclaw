@@ -201,9 +201,9 @@ struct MealPrepView: View {
             Button {
                 Haptics.light()
                 withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
-                    if let newDate = Calendar.current.date(byAdding: .weekOfYear, value: -1, to: selectedDate) {
-                        selectedDate = newDate
-                    }
+                    // Jump to Monday of the previous week
+                    let prevWeekStart = RecipeStore.weekStart(for: Calendar.current.date(byAdding: .weekOfYear, value: -1, to: visibleWeekStart) ?? selectedDate)
+                    selectedDate = prevWeekStart
                 }
             } label: {
                 Image(systemName: "chevron.left")
@@ -227,9 +227,9 @@ struct MealPrepView: View {
             Button {
                 Haptics.light()
                 withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
-                    if let newDate = Calendar.current.date(byAdding: .weekOfYear, value: 1, to: selectedDate) {
-                        selectedDate = newDate
-                    }
+                    // Jump to Monday of the next week
+                    let nextWeekStart = RecipeStore.weekStart(for: Calendar.current.date(byAdding: .weekOfYear, value: 1, to: visibleWeekStart) ?? selectedDate)
+                    selectedDate = nextWeekStart
                 }
             } label: {
                 Image(systemName: "chevron.right")
