@@ -1313,7 +1313,7 @@
         "amount": "280",
         "unit": "g",
         "name": "pizza dough",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "100",
@@ -2521,7 +2521,7 @@
         "amount": "500",
         "unit": "g",
         "name": "ricotta",
-        "note": "use store-bought, or optionally make from whole milk, vinegar, and salt"
+        "note": "use store-bought, or optionally make fresh: heat 4 cups whole milk to 90\u00b0C, add 2 tbsp white vinegar, stir gently, let sit 10 min, strain through cheesecloth"
       },
       {
         "amount": "300",
@@ -2888,7 +2888,7 @@
         "amount": "500",
         "unit": "g",
         "name": "pizza dough",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "4",
@@ -3266,7 +3266,7 @@
         "amount": "500",
         "unit": "ml",
         "name": "dashi stock, cooled",
-        "note": "use instant dashi powder, or optionally make from kombu and bonito flakes"
+        "note": "use instant dashi powder (1 tsp per cup of water), or optionally simmer 1 piece kombu + 1 cup bonito flakes in 4 cups water for 10 min, strain"
       },
       {
         "amount": "8",
@@ -3452,13 +3452,13 @@
         "amount": "200",
         "unit": "g",
         "name": "fresh ramen noodles",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "3",
         "unit": "tbsp",
         "name": "white or red miso paste",
-        "note": "use store-bought (find in refrigerated section)"
+        "note": "use store-bought (find near tofu in the refrigerated section)"
       },
       {
         "amount": "600",
@@ -4031,7 +4031,7 @@
         "amount": "1.2",
         "unit": "cup",
         "name": "tempura batter mix",
-        "note": "use store-bought mix, or optionally make from flour, cornstarch, and ice water"
+        "note": "use store-bought mix, or optionally make: whisk 1 cup flour, 1 tbsp cornstarch, 1 cup ice-cold sparkling water until just combined (lumps are fine)"
       },
       {
         "amount": "1",
@@ -4390,7 +4390,7 @@
         "amount": "200",
         "unit": "g",
         "name": "ramen noodles",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "800",
@@ -5328,13 +5328,13 @@
         "amount": "3",
         "unit": "tbsp",
         "name": "white miso paste",
-        "note": "use store-bought (find in refrigerated section)"
+        "note": "use store-bought (find near tofu in the refrigerated section)"
       },
       {
         "amount": "800",
         "unit": "ml",
         "name": "dashi stock",
-        "note": "use instant dashi powder, or optionally make from kombu and bonito flakes"
+        "note": "use instant dashi powder (1 tsp per cup of water), or optionally simmer 1 piece kombu + 1 cup bonito flakes in 4 cups water for 10 min, strain"
       },
       {
         "amount": "150",
@@ -5881,7 +5881,7 @@
         "amount": "200",
         "unit": "g",
         "name": "ramen noodles",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "2",
@@ -15652,7 +15652,7 @@
         "amount": "350",
         "unit": "g",
         "name": "pizza dough (butter-enriched)",
-        "note": "use store-bought, or optionally make from scratch with flour, yeast, olive oil, salt, and water"
+        "note": "use store-bought, or optionally make fresh: mix 3 cups flour, 1 tsp yeast, 1 tsp salt, 1 tbsp oil, 1 cup warm water. Knead 8 min, rise 1 hour, shape and use"
       },
       {
         "amount": "400",
@@ -23016,7 +23016,7 @@
         "amount": "4",
         "unit": "",
         "name": "pita breads, warmed",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "200",
@@ -23097,7 +23097,7 @@
         "amount": "4",
         "unit": "",
         "name": "pita breads, split open",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "400",
@@ -28713,7 +28713,7 @@
         "amount": "1",
         "unit": "cup",
         "name": "250g bread dough or pizza dough",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "id": "i_023a87",
@@ -67013,7 +67013,7 @@
         "amount": "4",
         "unit": "",
         "name": "pita breads",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "id": "i7_d0261",
@@ -67680,7 +67680,7 @@
         "amount": "200",
         "unit": "g",
         "name": "ricotta or anthotyros cheese",
-        "note": "use store-bought, or optionally make from whole milk, vinegar, and salt"
+        "note": "use store-bought, or optionally make fresh: heat 4 cups whole milk to 90\u00b0C, add 2 tbsp white vinegar, stir gently, let sit 10 min, strain through cheesecloth"
       },
       {
         "id": "i2_db613",
@@ -76414,7 +76414,7 @@
         "amount": "4",
         "unit": "pieces",
         "name": "pita bread",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "id": "i7_cdadb",
@@ -76848,7 +76848,7 @@
         "amount": "2",
         "unit": "pieces",
         "name": "pita bread, split",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "id": "i1_983a9",
@@ -77455,7 +77455,7 @@
         "amount": "2",
         "unit": "pieces",
         "name": "pita bread, toasted and broken",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "id": "i3_ab3d9",
@@ -78524,7 +78524,7 @@
         "amount": "2",
         "unit": "pieces",
         "name": "pita bread",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "id": "i4_23f61",
@@ -79830,7 +79830,7 @@
         "amount": "4",
         "unit": "pieces",
         "name": "pide bread or pita",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "id": "i7_d6c1f",
@@ -81373,7 +81373,7 @@
         "amount": "80",
         "unit": "g",
         "name": "ricotta salata, grated",
-        "note": "use store-bought, or optionally make from whole milk, vinegar, and salt"
+        "note": "use store-bought, or optionally make fresh: heat 4 cups whole milk to 90\u00b0C, add 2 tbsp white vinegar, stir gently, let sit 10 min, strain through cheesecloth"
       },
       {
         "amount": "3",
@@ -81902,7 +81902,7 @@
         "amount": "300",
         "unit": "g",
         "name": "ricotta",
-        "note": "use store-bought, or optionally make from whole milk, vinegar, and salt"
+        "note": "use store-bought, or optionally make fresh: heat 4 cups whole milk to 90\u00b0C, add 2 tbsp white vinegar, stir gently, let sit 10 min, strain through cheesecloth"
       },
       {
         "amount": "200",
@@ -82573,7 +82573,7 @@
         "amount": "1",
         "unit": "L",
         "name": "dashi stock",
-        "note": "use instant dashi powder, or optionally make from kombu and bonito flakes"
+        "note": "use instant dashi powder (1 tsp per cup of water), or optionally simmer 1 piece kombu + 1 cup bonito flakes in 4 cups water for 10 min, strain"
       },
       {
         "amount": "3",
@@ -82807,7 +82807,7 @@
         "amount": "2",
         "unit": "tbsp",
         "name": "dashi stock",
-        "note": "use instant dashi powder, or optionally make from kombu and bonito flakes"
+        "note": "use instant dashi powder (1 tsp per cup of water), or optionally simmer 1 piece kombu + 1 cup bonito flakes in 4 cups water for 10 min, strain"
       },
       {
         "amount": "1",
@@ -83020,7 +83020,7 @@
         "amount": "4",
         "unit": "cups",
         "name": "dashi stock",
-        "note": "use instant dashi powder, or optionally make from kombu and bonito flakes"
+        "note": "use instant dashi powder (1 tsp per cup of water), or optionally simmer 1 piece kombu + 1 cup bonito flakes in 4 cups water for 10 min, strain"
       },
       {
         "amount": "1",
@@ -83238,7 +83238,7 @@
         "amount": "2",
         "unit": "portions",
         "name": "fresh ramen noodles",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "300",
@@ -83591,7 +83591,7 @@
         "amount": "1.2",
         "unit": "cup",
         "name": "pepitas, toasted",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "1",
@@ -89751,7 +89751,7 @@
         "amount": "3",
         "unit": "tbsp",
         "name": "rose harissa",
-        "note": "use store-bought, or optionally make from scratch"
+        "note": "use store-bought, or optionally make from scratch \u2014 see recipe steps for details"
       },
       {
         "amount": "2",
@@ -92763,7 +92763,7 @@
         "amount": "4",
         "unit": "",
         "name": "pita breads",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "1",
@@ -93188,7 +93188,7 @@
         "amount": "300",
         "unit": "g",
         "name": "pizza dough",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "300",
@@ -108680,7 +108680,7 @@
         "amount": "2",
         "unit": "cups",
         "name": "ricotta cheese, drained",
-        "note": "use store-bought, or optionally make from whole milk, vinegar, and salt"
+        "note": "use store-bought, or optionally make fresh: heat 4 cups whole milk to 90\u00b0C, add 2 tbsp white vinegar, stir gently, let sit 10 min, strain through cheesecloth"
       },
       {
         "amount": "1",
@@ -108861,7 +108861,7 @@
         "amount": "1",
         "unit": "cup",
         "name": "ricotta cheese",
-        "note": "use store-bought, or optionally make from whole milk, vinegar, and salt"
+        "note": "use store-bought, or optionally make fresh: heat 4 cups whole milk to 90\u00b0C, add 2 tbsp white vinegar, stir gently, let sit 10 min, strain through cheesecloth"
       },
       {
         "amount": "1",
@@ -119437,7 +119437,7 @@
         "amount": "3/4",
         "unit": "cup",
         "name": "ricotta cheese",
-        "note": "use store-bought, or optionally make from whole milk, vinegar, and salt"
+        "note": "use store-bought, or optionally make fresh: heat 4 cups whole milk to 90\u00b0C, add 2 tbsp white vinegar, stir gently, let sit 10 min, strain through cheesecloth"
       },
       {
         "amount": "2",
@@ -121475,7 +121475,7 @@
         "amount": "1/4",
         "unit": "cup",
         "name": "ricotta cheese",
-        "note": "use store-bought, or optionally make from whole milk, vinegar, and salt"
+        "note": "use store-bought, or optionally make fresh: heat 4 cups whole milk to 90\u00b0C, add 2 tbsp white vinegar, stir gently, let sit 10 min, strain through cheesecloth"
       },
       {
         "amount": "1",
@@ -121568,7 +121568,7 @@
         "amount": "1/2",
         "unit": "cup",
         "name": "ricotta cheese",
-        "note": "use store-bought, or optionally make from whole milk, vinegar, and salt"
+        "note": "use store-bought, or optionally make fresh: heat 4 cups whole milk to 90\u00b0C, add 2 tbsp white vinegar, stir gently, let sit 10 min, strain through cheesecloth"
       },
       {
         "amount": "2",
@@ -122244,7 +122244,7 @@
         "amount": "1",
         "unit": "tbsp",
         "name": "white miso paste",
-        "note": "use store-bought (find in refrigerated section)"
+        "note": "use store-bought (find near tofu in the refrigerated section)"
       },
       {
         "amount": "1",
@@ -123574,7 +123574,7 @@
         "amount": "1",
         "unit": "tbsp",
         "name": "dashi stock",
-        "note": "use instant dashi powder, or optionally make from kombu and bonito flakes"
+        "note": "use instant dashi powder (1 tsp per cup of water), or optionally simmer 1 piece kombu + 1 cup bonito flakes in 4 cups water for 10 min, strain"
       },
       {
         "amount": "1",
@@ -128331,7 +128331,7 @@
         "amount": "1/2",
         "unit": "cup",
         "name": "ricotta cheese",
-        "note": "use store-bought, or optionally make from whole milk, vinegar, and salt"
+        "note": "use store-bought, or optionally make fresh: heat 4 cups whole milk to 90\u00b0C, add 2 tbsp white vinegar, stir gently, let sit 10 min, strain through cheesecloth"
       },
       {
         "amount": "2",
@@ -132486,7 +132486,7 @@
         "amount": "2",
         "unit": "tbsp",
         "name": "white miso paste",
-        "note": "use store-bought (find in refrigerated section)"
+        "note": "use store-bought (find near tofu in the refrigerated section)"
       },
       {
         "amount": "1/4",
@@ -140422,7 +140422,7 @@
         "amount": "2",
         "unit": "tbsp",
         "name": "harissa paste",
-        "note": "use store-bought, or optionally make from scratch"
+        "note": "use store-bought, or optionally make from scratch \u2014 see recipe steps for details"
       },
       {
         "amount": "2",
@@ -140512,7 +140512,7 @@
         "amount": "3",
         "unit": "tbsp",
         "name": "white miso paste",
-        "note": "use store-bought (find in refrigerated section)"
+        "note": "use store-bought (find near tofu in the refrigerated section)"
       },
       {
         "amount": "2",
@@ -145035,7 +145035,7 @@
         "amount": "4",
         "unit": "",
         "name": "pita breads",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "1/4",
@@ -146233,7 +146233,7 @@
         "amount": "200",
         "unit": "g",
         "name": "ramen noodles",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "4",
@@ -146347,7 +146347,7 @@
         "amount": "200",
         "unit": "g",
         "name": "ramen noodles",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "4",
@@ -146462,19 +146462,19 @@
         "amount": "200",
         "unit": "g",
         "name": "ramen noodles",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "4",
         "unit": "cups",
         "name": "dashi stock",
-        "note": "use instant dashi powder, or optionally make from kombu and bonito flakes"
+        "note": "use instant dashi powder (1 tsp per cup of water), or optionally simmer 1 piece kombu + 1 cup bonito flakes in 4 cups water for 10 min, strain"
       },
       {
         "amount": "2",
         "unit": "tbsp",
         "name": "white miso paste",
-        "note": "use store-bought (find in refrigerated section)"
+        "note": "use store-bought (find near tofu in the refrigerated section)"
       },
       {
         "amount": "150",
@@ -146579,7 +146579,7 @@
         "amount": "200",
         "unit": "g",
         "name": "ramen noodles",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "4",
@@ -151785,7 +151785,7 @@
         "amount": "2",
         "unit": "tbsp",
         "name": "harissa dressing",
-        "note": "use store-bought, or optionally make from scratch"
+        "note": "use store-bought, or optionally make from scratch \u2014 see recipe steps for details"
       },
       {
         "amount": "2",
@@ -153298,7 +153298,7 @@
         "amount": "2",
         "unit": "",
         "name": "pita bread, toasted and torn",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "2",
@@ -155296,7 +155296,7 @@
         "amount": "1",
         "unit": "cup",
         "name": "ricotta cheese",
-        "note": "use store-bought, or optionally make from whole milk, vinegar, and salt"
+        "note": "use store-bought, or optionally make fresh: heat 4 cups whole milk to 90\u00b0C, add 2 tbsp white vinegar, stir gently, let sit 10 min, strain through cheesecloth"
       },
       {
         "amount": "1",
@@ -156429,7 +156429,7 @@
         "amount": "4",
         "unit": "",
         "name": "pita breads",
-        "note": "use store-bought, or optionally make fresh"
+        "note": "use store-bought, or optionally make fresh: mix 2 cups flour, 3 eggs, pinch of salt. Knead 10 min until smooth, rest 30 min wrapped, roll thin and cut"
       },
       {
         "amount": "1/2",
