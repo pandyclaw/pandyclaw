@@ -60,6 +60,7 @@
 		BB100006 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000006 /* HealthKitManager.swift */; };
 		BB100010 /* UserRank.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000010 /* UserRank.swift */; };
 		BB100011 /* PostModerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000011 /* PostModerator.swift */; };
+		BB100012 /* ReferralView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000012 /* ReferralView.swift */; };
 		BB110009 /* canonical-ingredients.json in Resources */ = {isa = PBXBuildFile; fileRef = BB000009 /* canonical-ingredients.json */; };
 		C1EB41438903A9A0C75A53B1 /* DeleteAccountSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7747474CBCE6D6CE343B48BB /* DeleteAccountSheet.swift */; };
 		C2EA4EC0B83B19A3F9490FD2 /* FoodPhotoValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74BF4BC0BF852E9814AF8572 /* FoodPhotoValidator.swift */; };
@@ -136,6 +137,7 @@
 		D8F940BEB889616AC09E6BFE /* UserRecipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRecipe.swift; sourceTree = "<group>"; };
 		D92D40DA8D75E1C2B8195F7D /* RecipePolish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePolish.swift; sourceTree = "<group>"; };
 		FE684CD0AF8545BFA8C58FF7 /* SeedPostCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedPostCard.swift; sourceTree = "<group>"; };
+		BB000012 /* ReferralView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferralView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -254,6 +256,7 @@
 				BB000003 /* TasteProfileView.swift */,
 				BB000004 /* NutritionGoalsView.swift */,
 				BB000005 /* FamilyProfilesView.swift */,
+				BB000012 /* ReferralView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -400,6 +403,7 @@
 				BB100006 /* HealthKitManager.swift in Sources */,
 				BB100010 /* UserRank.swift in Sources */,
 				BB100011 /* PostModerator.swift in Sources */,
+				BB100012 /* ReferralView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

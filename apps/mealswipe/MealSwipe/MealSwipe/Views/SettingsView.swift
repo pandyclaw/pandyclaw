@@ -27,6 +27,7 @@ struct SettingsView: View {
     @State private var showDeleteAccountSheet = false
     @State private var showFamilyProfiles = false
     @State private var showTimerSounds = false
+    @State private var showReferral = false
     @State private var isExporting = false
     @State private var exportShareItem: ExportShareItem?
     private var supabase = SupabaseManager.shared
@@ -43,6 +44,31 @@ struct SettingsView: View {
         NavigationStack {
             List {
                 // Account
+                // Referral — prominent placement above Account
+                Section {
+                    Button {
+                        showReferral = true
+                    } label: {
+                        HStack(spacing: 12) {
+                            Text("🎁")
+                                .font(.system(size: 22))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Invite Friends, Earn Pro")
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundStyle(.white)
+                                Text("100 referrals = Lifetime Pro free")
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(Color(hex: 0xFF6B35))
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.3))
+                        }
+                    }
+                    .listRowBackground(Color(hex: 0xFF6B35).opacity(0.1))
+                }
+
                 Section("Account") {
                     Button {
                         showUsernameSheet = true
@@ -363,6 +389,10 @@ struct SettingsView: View {
                 DeleteAccountSheet()
                     .environment(store)
                     .environment(subscriptions)
+            }
+            .sheet(isPresented: $showReferral) {
+                ReferralView()
+                    .environment(store)
             }
             .sheet(isPresented: $showFamilyProfiles) {
                 FamilyProfilesView()
