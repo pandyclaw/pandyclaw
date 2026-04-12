@@ -503,7 +503,7 @@ final class RecipeStore {
     /// slots (breakfast + lunch + dinner × 7 days) produces a grocery
     /// list with 50+ items which is overwhelming and unrealistic. Pass
     /// an explicit slot set to fill other combinations.
-    func generateWeeklyPlan(weekStart: Date, slots: Set<MealSlot> = [.dinner], mode: MealPrepMode = .balanced) {
+    func generateWeeklyPlan(weekStart: Date, slots: Set<MealSlot> = [.dinner], mode: MealPrepMode = .balanced, cuisine: String? = nil, mood: MoodCategory? = nil) {
         let today = Calendar(identifier: .gregorian).startOfDay(for: Date())
         let dates = Self.datesInWeek(containing: weekStart).filter { $0 >= today }
         guard !dates.isEmpty else { return }
@@ -515,8 +515,26 @@ final class RecipeStore {
             pool.first { !usedIDs.contains($0.id) }
         }
 
-        // Apply dietary filters BEFORE mode-specific filtering
+        /// Filter pool to recipes appropriate for a meal slot.
+        /// Breakfast slot gets breakfast/brunch recipes, dinner gets dinner/appetizer, etc.
+        func slotFiltered(_ pool: [Recipe], for slot: MealSlot) -> [Recipe] {
+            let validTypes: Set<MealType>
+            switch slot {
+            case .breakfast: validTypes = [.breakfast, .brunch]
+            case .lunch: validTypes = [.lunch, .appetizer, .side]
+            case .dinner: validTypes = [.dinner, .appetizer]
+            }
+            let filtered = pool.filter { validTypes.contains($0.effectiveMealType) }
+            // Fall back to full pool if nothing matches (small catalogs)
+            return filtered.isEmpty ? pool : filtered
+        }
+
+        // Apply cuisine and mood filters first
         var basePool = allRecipes
+        if let cuisine { basePool = basePool.filter { $0.cuisine == cuisine } }
+        if let mood { basePool = basePool.filter { $0.moodCategory == mood } }
+
+        // Apply dietary filters
         if prefVegan { basePool = basePool.filter { $0.isSafe(avoiding: Set(["animal_product"])) || $0.dietaryTags.contains("vegan") } }
         else if prefVegetarian { basePool = basePool.filter { $0.isSafe(avoiding: Set(["meat"])) || $0.dietaryTags.contains("vegetarian") } }
         if prefGlutenFree { basePool = basePool.filter { $0.isSafe(avoiding: Set(["gluten"])) || $0.dietaryTags.contains("gluten-free") } }
@@ -556,14 +574,16 @@ final class RecipeStore {
             pool = basePool.shuffled()
         }
 
-        // Batch cook: pick 2-3 recipes, repeat them across the week
+        // Batch cook: pick 2-3 recipes per slot type, repeat across the week
         if mode == .batchCook {
-            let batchRecipes = Array(pool.prefix(3))
             var batchIdx = 0
             for date in dates {
                 let key = Self.dayKey(for: date)
                 var plan = mealPlans[key] ?? DayPlan(id: key)
                 for slot in slots {
+                    let slotPool = slotFiltered(pool, for: slot)
+                    let batchRecipes = Array(slotPool.prefix(3))
+                    guard !batchRecipes.isEmpty else { continue }
                     let recipe = batchRecipes[batchIdx % batchRecipes.count]
                     plan.setRecipe(recipe.id, for: slot)
                     batchIdx += 1
@@ -580,24 +600,23 @@ final class RecipeStore {
             var plan = mealPlans[key] ?? DayPlan(id: key)
 
             for slot in slots.sorted(by: { $0.rawValue < $1.rawValue }) {
+                // Filter pool to recipes appropriate for this meal slot
+                let slotPool = slotFiltered(pool, for: slot)
                 let candidate: Recipe?
 
                 switch mode {
                 case .variety:
-                    // No repeated cuisines
-                    candidate = pool.first { !usedIDs.contains($0.id) && !usedCuisines.contains($0.cuisine) }
-                        ?? pick(from: pool)
+                    candidate = slotPool.first { !usedIDs.contains($0.id) && !usedCuisines.contains($0.cuisine) }
+                        ?? pick(from: slotPool)
                 case .quickWeeknight:
-                    // Weekdays (Mon-Fri, dayIndex 0-4) must be quick;
-                    // weekends can be anything
                     let isWeekday = dayIndex < 5
                     if isWeekday {
-                        candidate = pick(from: pool)
+                        candidate = pick(from: slotPool)
                     } else {
-                        candidate = pick(from: allRecipes.shuffled())
+                        candidate = pick(from: slotFiltered(allRecipes.shuffled(), for: slot))
                     }
                 default:
-                    candidate = pick(from: pool)
+                    candidate = pick(from: slotPool)
                 }
 
                 if let recipe = candidate {

@@ -464,6 +464,8 @@ struct MealPrepView: View {
     @State private var planBreakfast = false
     @State private var planLunch = false
     @State private var planDinner = true
+    @State private var planCuisine: String? = nil
+    @State private var planMood: MoodCategory? = nil
 
     private var selectedSlots: Set<MealSlot> {
         var s = Set<MealSlot>()
@@ -484,6 +486,36 @@ struct MealPrepView: View {
                     mealToggle("🌅 Breakfast", isOn: $planBreakfast)
                     mealToggle("☀️ Lunch", isOn: $planLunch)
                     mealToggle("🌙 Dinner", isOn: $planDinner)
+                }
+            }
+            .padding(.horizontal, 16)
+
+            // Cuisine filter
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Cuisine")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        cuisineChip(nil, label: "Any")
+                        ForEach(["Italian","Mexican","Japanese","Indian","Thai","Chinese","Korean","French","Mediterranean","American"], id: \.self) { c in
+                            cuisineChip(c, label: c)
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 16)
+
+            // Mood filter
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Mood")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white)
+                HStack(spacing: 8) {
+                    moodChip(nil, label: "Any", emoji: "🎲")
+                    ForEach(MoodCategory.allCases) { mood in
+                        moodChip(mood, label: mood.rawValue, emoji: mood.emoji)
+                    }
                 }
             }
             .padding(.horizontal, 16)
@@ -539,7 +571,7 @@ struct MealPrepView: View {
                     guard !selectedSlots.isEmpty else { return }
                     Haptics.medium()
                     withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
-                        store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: selectedSlots, mode: selectedPrepMode)
+                        store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: selectedSlots, mode: selectedPrepMode, cuisine: planCuisine, mood: planMood)
                     }
                 } else {
                     showPaywall = true
@@ -603,6 +635,40 @@ struct MealPrepView: View {
     }
 
     // MARK: - Clear buttons (this week / all) + Pantry entry point
+
+    private func cuisineChip(_ value: String?, label: String) -> some View {
+        let selected = planCuisine == value
+        return Button {
+            Haptics.light()
+            planCuisine = value
+        } label: {
+            Text(label)
+                .font(.system(size: 12, weight: .semibold))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(Capsule().fill(selected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A)))
+                .foregroundStyle(selected ? .white : Color(hex: 0xAAAAAA))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func moodChip(_ value: MoodCategory?, label: String, emoji: String) -> some View {
+        let selected = planMood == value
+        return Button {
+            Haptics.light()
+            planMood = value
+        } label: {
+            HStack(spacing: 3) {
+                Text(emoji).font(.system(size: 12))
+                Text(label).font(.system(size: 12, weight: .semibold))
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 7)
+            .background(Capsule().fill(selected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A)))
+            .foregroundStyle(selected ? .white : Color(hex: 0xAAAAAA))
+        }
+        .buttonStyle(.plain)
+    }
 
     private func mealToggle(_ label: String, isOn: Binding<Bool>) -> some View {
         Button {
