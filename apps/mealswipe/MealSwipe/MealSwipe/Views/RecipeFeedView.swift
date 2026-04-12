@@ -7,6 +7,7 @@ struct RecipeFeedView: View {
     @State private var showPaywall = false
     @State private var showTonight = false
     @State private var showFilters = false
+    @State private var showMoodPicker = true  // Show on first enter
 
     /// True when any filter other than the defaults is applied — drives the
     /// "active" dot on the filter button, Bumble-style.
@@ -73,7 +74,35 @@ struct RecipeFeedView: View {
                 .padding(.horizontal, 16)
                 .frame(maxWidth: .infinity)
 
-                if store.hasMoreCards {
+                // Quick mood picker — shows when entering Discover
+                if showMoodPicker {
+                    VStack(spacing: 16) {
+                        Text("What are you craving?")
+                            .font(.system(size: 20, weight: .bold))
+                            .foregroundStyle(.white)
+
+                        // Time-of-day suggestion
+                        Text(Self.suggestedMealLabel + " time — or pick your mood:")
+                            .font(.system(size: 13))
+                            .foregroundStyle(.gray)
+
+                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                            quickMoodButton("🍽️ Everything", mood: nil, cuisine: nil)
+                            quickMoodButton("🥗 Healthy", mood: .healthy, cuisine: nil)
+                            quickMoodButton("⚡ Quick (<30 min)", mood: .quick, cuisine: nil)
+                            quickMoodButton("🍜 Comfort Food", mood: .comforting, cuisine: nil)
+                            quickMoodButton("🌍 Adventurous", mood: .adventurous, cuisine: nil)
+                            quickMoodButton("🍰 Desserts", mood: nil, cuisine: nil, mealType: "dessert")
+                            quickMoodButton("🍹 Drinks", mood: nil, cuisine: nil, mealType: "drink")
+                            quickMoodButton("🎲 Surprise Me", mood: nil, cuisine: nil, shuffle: true)
+                        }
+                        .padding(.horizontal, 20)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color(red: 0.04, green: 0.04, blue: 0.04))
+                }
+
+                if !showMoodPicker && store.hasMoreCards {
                     // Card stack fills all remaining vertical space. No
                     // GeometryReader — flex layout via maxHeight: .infinity
                     // avoids the invalid-frame precondition crash we hit
@@ -261,6 +290,41 @@ struct CircleButton: View {
 /// dietary filters are gated behind Plus — tapping a locked filter dismisses
 /// the sheet and opens the paywall. This gives free users a real filter
 /// experience while creating a clear upgrade lever for power users.
+// MARK: - Quick Mood Picker helpers
+
+extension RecipeFeedView {
+    func quickMoodButton(_ label: String, mood: MoodCategory?, cuisine: String?, mealType: String? = nil, shuffle: Bool = false) -> some View {
+        Button {
+            Haptics.medium()
+            store.selectMood(mood)
+            store.selectCuisine(cuisine)
+            store.loadFeedRecipes()
+            withAnimation(.spring(response: 0.3)) {
+                showMoodPicker = false
+            }
+        } label: {
+            Text(label)
+                .font(.system(size: 14, weight: .semibold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color(hex: 0x1A1A1A)))
+                .foregroundStyle(.white)
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// Suggested meal type based on time of day
+    static var suggestedMealLabel: String {
+        let hour = Calendar.current.component(.hour, from: Date())
+        switch hour {
+        case 5..<11:  return "🌅 Breakfast"
+        case 11..<14: return "☀️ Lunch"
+        case 14..<17: return "🍪 Snack"
+        default:      return "🌙 Dinner"
+        }
+    }
+}
+
 struct DiscoverFilterSheet: View {
     @Environment(RecipeStore.self) private var store
     @Environment(\.dismiss) private var dismiss
