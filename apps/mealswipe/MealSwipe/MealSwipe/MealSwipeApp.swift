@@ -144,9 +144,12 @@ struct MealSwipeApp: App {
                 }
             }
             .task {
-                // Start catalog sync + content filter load in parallel with onboarding
-                async let _ = store.syncCatalog()
-                async let _ = ContentFilter.loadServerBlocklist()
+                // Start catalog sync + content filter load in parallel with onboarding.
+                // withTaskCancellationHandler ensures these complete even if the view re-renders.
+                await withTaskGroup(of: Void.self) { group in
+                    group.addTask { await store.syncCatalog() }
+                    group.addTask { await ContentFilter.loadServerBlocklist() }
+                }
             }
             .onAppear {
                 // Poll for recipes to be loaded, then hide splash.

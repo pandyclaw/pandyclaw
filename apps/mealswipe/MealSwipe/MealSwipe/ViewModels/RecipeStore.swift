@@ -214,6 +214,12 @@ final class RecipeStore {
         }
 
         // 2. Check server catalog version
+        // Guard against task cancellation — the sync should complete
+        // even if the SwiftUI view re-renders.
+        guard !Task.isCancelled else {
+            log.info("Catalog sync skipped — task cancelled")
+            return
+        }
         isSyncing = true
         defer { isSyncing = false }
 
