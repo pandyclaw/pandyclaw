@@ -1013,7 +1013,7 @@ final class RecipeStore {
     /// the filter reduces a typical 7-day list by ~30% to ~50% and
     /// focuses the list on what the user actually needs to buy.
     func generateGroceryList(for weekStart: Date) -> [GroceryItem] {
-        var combined: [String: (amount: String, unit: String, category: GroceryCategory, displayName: String)] = [:]
+        var combined: [String: (amount: String, unit: String, category: GroceryCategory, displayName: String, homemadeNote: String?)] = [:]
 
         for date in Self.datesInWeek(containing: weekStart) {
             let plan = self.plan(for: date)
@@ -1023,13 +1023,16 @@ final class RecipeStore {
                     if hasOnHand(ingredient.name) { continue }
                     let key = Self.normalizeGroceryName(ingredient.name)
                     let display = key.capitalized
+                    // Capture homemade note if ingredient has "optionally" in its note
+                    let note = ingredient.note
+                    let homemade = note?.contains("optionally") == true ? note : nil
                     if combined[key] == nil {
-                        combined[key] = (ingredient.amount, ingredient.unit, ingredient.groceryCategory, display)
+                        combined[key] = (ingredient.amount, ingredient.unit, ingredient.groceryCategory, display, homemade)
                     } else {
                         let existing = combined[key]!
                         if let existingNum = Double(existing.amount), let newNum = Double(ingredient.amount),
                            existing.unit == ingredient.unit {
-                            combined[key] = ("\(Int(existingNum + newNum))", existing.unit, existing.category, display)
+                            combined[key] = ("\(Int(existingNum + newNum))", existing.unit, existing.category, display, existing.homemadeNote ?? homemade)
                         }
                     }
                 }
@@ -1037,7 +1040,7 @@ final class RecipeStore {
         }
 
         return combined.map { _, value in
-            GroceryItem(name: value.displayName, amount: value.amount, unit: value.unit, category: value.category)
+            GroceryItem(name: value.displayName, amount: value.amount, unit: value.unit, category: value.category, homemadeNote: value.homemadeNote)
         }
         .sorted { $0.name < $1.name }
     }

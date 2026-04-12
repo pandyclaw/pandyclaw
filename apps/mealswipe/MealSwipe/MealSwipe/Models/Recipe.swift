@@ -505,10 +505,22 @@ struct DayPlan: Identifiable, Codable {
 }
 
 struct GroceryItem: Identifiable {
-    let id = UUID()
+    let id: String
     let name: String
     let amount: String
     let unit: String
     let category: GroceryCategory
     var isBought: Bool = false
+    /// If this ingredient has a homemade alternative, this note describes it.
+    /// Items with this set appear in the "Optional Homemade" section.
+    var homemadeNote: String? = nil
+
+    init(name: String, amount: String, unit: String, category: GroceryCategory, homemadeNote: String? = nil) {
+        self.id = name.lowercased()
+        self.name = name
+        self.amount = amount
+        self.unit = unit
+        self.category = category
+        self.homemadeNote = homemadeNote
+    }
 }
