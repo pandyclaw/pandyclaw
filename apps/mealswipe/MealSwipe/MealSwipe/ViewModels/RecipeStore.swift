@@ -979,50 +979,64 @@ final class RecipeStore {
         .sorted { $0.name < $1.name }
     }
 
-    /// Normalize ingredient names for grocery list grouping.
-    /// Strips prep methods (diced, sliced, grated, etc.), freshness
-    /// qualifiers (fresh, frozen), and style modifiers (unsalted,
-    /// softened) so "Fresh Mozzarella, Cubed" and "Mozzarella, Shredded"
-    /// both become "mozzarella".
+    /// Normalize ingredient names for grocery list grouping ONLY.
+    /// Does NOT modify recipe instructions — only used for the
+    /// grocery list deduplication.
+    ///
+    /// Rules:
+    /// - Strip prep methods AFTER commas ("mozzarella, shredded" → "mozzarella")
+    /// - Strip prep adjectives before the item ("diced tomatoes" → "tomatoes")
+    /// - KEEP meaningful qualifiers that change what you buy:
+    ///   salted/unsalted, whole/skim, extra virgin, boneless/skinless,
+    ///   dried vs fresh (dried oregano ≠ fresh oregano)
+    /// - Merge "fresh mozzarella" + "mozzarella" (same product at the store)
     static func normalizeGroceryName(_ name: String) -> String {
         var s = name.lowercased()
             .trimmingCharacters(in: .whitespacesAndNewlines)
 
-        // Remove everything after a comma (prep instructions)
+        // Remove everything after a comma (prep instructions only)
+        // "chicken breast, diced" → "chicken breast"
+        // "parmesan, grated" → "parmesan"
         if let commaIdx = s.firstIndex(of: ",") {
             s = String(s[s.startIndex..<commaIdx])
                 .trimmingCharacters(in: .whitespaces)
         }
 
-        // Strip prep method words
-        let prepWords = [
+        // Strip PREP method words (how you cut/prepare it — doesn't
+        // change what you buy at the store)
+        let prepOnly = [
             "diced", "sliced", "chopped", "minced", "grated", "shredded",
-            "cubed", "crushed", "ground", "melted", "softened", "toasted",
-            "roasted", "peeled", "deseeded", "julienned", "halved",
-            "quartered", "torn", "roughly chopped", "finely chopped",
-            "finely diced", "thinly sliced", "freshly grated",
-            "freshly cracked", "freshly squeezed", "freshly ground",
+            "cubed", "crushed", "melted", "softened", "toasted",
+            "peeled", "deseeded", "julienned", "halved", "quartered",
+            "torn", "crumbled", "mashed", "pureed", "zested",
+            "roughly", "finely", "thinly", "freshly",
         ]
-        for word in prepWords {
-            s = s.replacingOccurrences(of: word, with: "")
+        let words = s.components(separatedBy: .whitespaces)
+        let filtered = words.filter { word in
+            !prepOnly.contains(word)
         }
+        s = filtered.joined(separator: " ")
 
-        // Strip freshness / style qualifiers
-        let qualifiers = [
-            "fresh ", "frozen ", "dried ", "canned ", "unsalted ",
-            "salted ", "whole ", "boneless ", "skinless ",
-            "boneless skinless ", "extra virgin ", "large ", "small ",
-            "medium ", "ripe ", "firm ", "soft ",
+        // Strip "fresh" ONLY for items where fresh is the default
+        // (fresh mozzarella = mozzarella, fresh basil = basil)
+        // But KEEP "dried" because dried oregano ≠ fresh oregano
+        let freshDefault = [
+            "fresh mozzarella", "fresh basil", "fresh parsley",
+            "fresh cilantro", "fresh mint", "fresh thyme",
+            "fresh rosemary", "fresh sage", "fresh dill",
+            "fresh ginger", "fresh chives",
         ]
-        for q in qualifiers {
-            if s.hasPrefix(q) { s = String(s.dropFirst(q.count)) }
+        for term in freshDefault {
+            let stripped = term.replacingOccurrences(of: "fresh ", with: "")
+            if s == stripped || s == term {
+                s = stripped
+            }
         }
 
         // Clean up whitespace
         s = s.components(separatedBy: .whitespaces)
             .filter { !$0.isEmpty }
             .joined(separator: " ")
-            .trimmingCharacters(in: .whitespaces)
 
         return s
     }
