@@ -31,11 +31,21 @@ struct CookingModeView: View {
                 HStack {
                     Button {
                         timer?.invalidate()
+                        UIApplication.shared.isIdleTimerDisabled = false
                         dismiss()
                     } label: {
                         Image(systemName: "xmark")
                             .font(.headline)
                             .foregroundStyle(.white)
+                            .frame(width: 36, height: 36)
+                            .background(Circle().fill(.white.opacity(0.1)))
+                    }
+
+                    // Timer sound picker
+                    Button { showSoundPicker = true } label: {
+                        Image(systemName: "speaker.wave.2")
+                            .font(.system(size: 14))
+                            .foregroundStyle(.white.opacity(0.6))
                             .frame(width: 36, height: 36)
                             .background(Circle().fill(.white.opacity(0.1)))
                     }

@@ -25,6 +25,8 @@ struct SettingsView: View {
     @State private var showResetMealsAlert = false
     @State private var showUsernameSheet = false
     @State private var showDeleteAccountSheet = false
+    @State private var showFamilyProfiles = false
+    @State private var showTimerSounds = false
     @State private var isExporting = false
     @State private var exportShareItem: ExportShareItem?
     private var supabase = SupabaseManager.shared
@@ -147,6 +149,58 @@ struct SettingsView: View {
                     }
                     .pickerStyle(.segmented)
                     .listRowBackground(Color(hex: 0x1A1A1A))
+                }
+
+                // Pro Features
+                Section("Pro Features") {
+                    if subscriptions.canShareFamily {
+                        Button {
+                            showFamilyProfiles = true
+                        } label: {
+                            HStack {
+                                Label("Family Profiles", systemImage: "person.2")
+                                    .foregroundStyle(.white)
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.caption)
+                                    .foregroundStyle(.white.opacity(0.3))
+                            }
+                        }
+                        .listRowBackground(Color(hex: 0x1A1A1A))
+                    }
+
+                    Button {
+                        showTimerSounds = true
+                    } label: {
+                        HStack {
+                            Label("Timer Sound", systemImage: "speaker.wave.2")
+                                .foregroundStyle(.white)
+                            Spacer()
+                            Text(UserDefaults.standard.string(forKey: "cookMode_timerSound")?.capitalized ?? "Chime")
+                                .font(.caption)
+                                .foregroundStyle(.gray)
+                            Image(systemName: "chevron.right")
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.3))
+                        }
+                    }
+                    .listRowBackground(Color(hex: 0x1A1A1A))
+
+                    if !subscriptions.canShareFamily {
+                        Button {
+                            showPaywall = true
+                        } label: {
+                            HStack {
+                                Label("Upgrade to Pro", systemImage: "sparkles")
+                                    .foregroundStyle(Color(hex: 0xFF6B35))
+                                Spacer()
+                                Text("Family, Nutrition, Smart Plans")
+                                    .font(.caption)
+                                    .foregroundStyle(.gray)
+                            }
+                        }
+                        .listRowBackground(Color(hex: 0x1A1A1A))
+                    }
                 }
 
                 // App
@@ -309,6 +363,13 @@ struct SettingsView: View {
                 DeleteAccountSheet()
                     .environment(store)
                     .environment(subscriptions)
+            }
+            .sheet(isPresented: $showFamilyProfiles) {
+                FamilyProfilesView()
+                    .environment(store)
+            }
+            .sheet(isPresented: $showTimerSounds) {
+                TimerSoundPicker()
             }
             .sheet(item: $exportShareItem) { item in
                 ShareSheet(items: [item.url])

@@ -19,6 +19,7 @@ struct MealPrepView: View {
     @State private var showClearWeekAlert = false
     @State private var showClearAllAlert = false
     @State private var showPantrySheet = false
+    @State private var showNutritionGoals = false
     @State private var selectedPrepMode: MealPrepMode = .balanced
 
     /// Monday of the week containing selectedDate.
@@ -68,6 +69,35 @@ struct MealPrepView: View {
                 weekSelector
                 mealSlots
                 weeklySummary
+
+                // Nutrition Goals button (Pro)
+                if subscriptions.canTrackNutrition {
+                    Button {
+                        showNutritionGoals = true
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "target")
+                                .font(.system(size: 18))
+                                .foregroundStyle(Color(hex: 0xFF6B35))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Nutrition Goals")
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundStyle(.white)
+                                Text("Track calories & macros against your targets")
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(.gray)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 13))
+                                .foregroundStyle(.white.opacity(0.3))
+                        }
+                        .padding(16)
+                        .background(RoundedRectangle(cornerRadius: 14).fill(Color(hex: 0x1A1A1A)))
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, 16)
+                }
                 if !isVisibleWeekPast {
                     generateButtons
                     clearButtons
@@ -90,6 +120,10 @@ struct MealPrepView: View {
             PantryView()
                 .environment(store)
                 .environment(subscriptions)
+        }
+        .sheet(isPresented: $showNutritionGoals) {
+            NutritionGoalsView()
+                .environment(store)
         }
         .fullScreenCover(item: $selectedRecipeDetail) { recipe in
             RecipeDetailView(recipe: recipe)
