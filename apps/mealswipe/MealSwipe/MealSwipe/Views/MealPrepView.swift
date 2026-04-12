@@ -289,6 +289,26 @@ struct MealPrepView: View {
             }
         }
         .padding(.horizontal, 16)
+        .gesture(
+            DragGesture(minimumDistance: 50)
+                .onEnded { value in
+                    if value.translation.width < -50 && canGoForward {
+                        // Swipe left → next week
+                        Haptics.light()
+                        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                            let nextWeekStart = RecipeStore.weekStart(for: Calendar.current.date(byAdding: .weekOfYear, value: 1, to: visibleWeekStart) ?? selectedDate)
+                            selectedDate = nextWeekStart
+                        }
+                    } else if value.translation.width > 50 && canGoBack {
+                        // Swipe right → previous week
+                        Haptics.light()
+                        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                            let prevWeekStart = RecipeStore.weekStart(for: Calendar.current.date(byAdding: .weekOfYear, value: -1, to: visibleWeekStart) ?? selectedDate)
+                            selectedDate = prevWeekStart
+                        }
+                    }
+                }
+        )
     }
 
     private func dayPill(date: Date, weekdayLabel: String) -> some View {
