@@ -950,35 +950,81 @@ final class RecipeStore {
     /// the filter reduces a typical 7-day list by ~30% to ~50% and
     /// focuses the list on what the user actually needs to buy.
     func generateGroceryList(for weekStart: Date) -> [GroceryItem] {
-        var combined: [String: (amount: String, unit: String, category: GroceryCategory)] = [:]
+        var combined: [String: (amount: String, unit: String, category: GroceryCategory, displayName: String)] = [:]
 
         for date in Self.datesInWeek(containing: weekStart) {
             let plan = self.plan(for: date)
             for recipeID in plan.allRecipeIDs {
                 guard let recipe = allRecipes.first(where: { $0.id == recipeID }) else { continue }
                 for ingredient in recipe.ingredients {
-                    // Skip static pantry staples (salt, pepper, oil...)
-                    // AND anything the user explicitly marked as
-                    // already in their pantry.
                     if hasOnHand(ingredient.name) { continue }
-                    let key = ingredient.name.lowercased()
+                    let key = Self.normalizeGroceryName(ingredient.name)
+                    let display = key.capitalized
                     if combined[key] == nil {
-                        combined[key] = (ingredient.amount, ingredient.unit, ingredient.groceryCategory)
+                        combined[key] = (ingredient.amount, ingredient.unit, ingredient.groceryCategory, display)
                     } else {
                         let existing = combined[key]!
                         if let existingNum = Double(existing.amount), let newNum = Double(ingredient.amount),
                            existing.unit == ingredient.unit {
-                            combined[key] = ("\(Int(existingNum + newNum))", existing.unit, existing.category)
+                            combined[key] = ("\(Int(existingNum + newNum))", existing.unit, existing.category, display)
                         }
                     }
                 }
             }
         }
 
-        return combined.map { key, value in
-            GroceryItem(name: key, amount: value.amount, unit: value.unit, category: value.category)
+        return combined.map { _, value in
+            GroceryItem(name: value.displayName, amount: value.amount, unit: value.unit, category: value.category)
         }
         .sorted { $0.name < $1.name }
+    }
+
+    /// Normalize ingredient names for grocery list grouping.
+    /// Strips prep methods (diced, sliced, grated, etc.), freshness
+    /// qualifiers (fresh, frozen), and style modifiers (unsalted,
+    /// softened) so "Fresh Mozzarella, Cubed" and "Mozzarella, Shredded"
+    /// both become "mozzarella".
+    static func normalizeGroceryName(_ name: String) -> String {
+        var s = name.lowercased()
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+
+        // Remove everything after a comma (prep instructions)
+        if let commaIdx = s.firstIndex(of: ",") {
+            s = String(s[s.startIndex..<commaIdx])
+                .trimmingCharacters(in: .whitespaces)
+        }
+
+        // Strip prep method words
+        let prepWords = [
+            "diced", "sliced", "chopped", "minced", "grated", "shredded",
+            "cubed", "crushed", "ground", "melted", "softened", "toasted",
+            "roasted", "peeled", "deseeded", "julienned", "halved",
+            "quartered", "torn", "roughly chopped", "finely chopped",
+            "finely diced", "thinly sliced", "freshly grated",
+            "freshly cracked", "freshly squeezed", "freshly ground",
+        ]
+        for word in prepWords {
+            s = s.replacingOccurrences(of: word, with: "")
+        }
+
+        // Strip freshness / style qualifiers
+        let qualifiers = [
+            "fresh ", "frozen ", "dried ", "canned ", "unsalted ",
+            "salted ", "whole ", "boneless ", "skinless ",
+            "boneless skinless ", "extra virgin ", "large ", "small ",
+            "medium ", "ripe ", "firm ", "soft ",
+        ]
+        for q in qualifiers {
+            if s.hasPrefix(q) { s = String(s.dropFirst(q.count)) }
+        }
+
+        // Clean up whitespace
+        s = s.components(separatedBy: .whitespaces)
+            .filter { !$0.isEmpty }
+            .joined(separator: " ")
+            .trimmingCharacters(in: .whitespaces)
+
+        return s
     }
 
     private func persistMealPlan() {
