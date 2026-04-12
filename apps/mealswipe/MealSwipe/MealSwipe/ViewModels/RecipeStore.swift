@@ -1067,10 +1067,9 @@ final class RecipeStore {
 
         // Map derived products to the whole ingredient you actually buy
         // Map derived products → the whole item you buy at the store.
-        // ONLY for cases where the derived product literally comes from
-        // the whole item (juice/zest from fruit, yolks from eggs).
-        // Processed products (coconut milk, chicken stock, tomato paste)
-        // are NOT mapped — they're separate store purchases.
+        // ONLY for citrus juice/zest (you squeeze lemons) and egg parts.
+        // NOT: tomato juice (buy carton), pomegranate juice (buy bottle),
+        // ginger juice (niche product), coconut milk/cream (buy can).
         let wholeItemMap: [String: String] = [
             "lemon juice": "lemons",
             "lemon zest": "lemons",
@@ -1078,12 +1077,21 @@ final class RecipeStore {
             "lime zest": "limes",
             "orange juice": "oranges",
             "orange zest": "oranges",
+            "key lime juice": "limes",
             "garlic cloves": "garlic",
             "garlic clove": "garlic",
             "egg yolks": "eggs",
             "egg yolk": "eggs",
             "egg whites": "eggs",
             "egg white": "eggs",
+            "large egg": "eggs",
+            "large eggs": "eggs",
+            "hard-boiled egg": "eggs",
+            "hard-boiled eggs": "eggs",
+            "soft-boiled egg": "eggs",
+            "soft-boiled eggs": "eggs",
+            "fried egg": "eggs",
+            "fried eggs": "eggs",
         ]
 
         // Clean up whitespace
@@ -1094,6 +1102,27 @@ final class RecipeStore {
         // Apply whole-item mapping
         if let mapped = wholeItemMap[s] {
             s = mapped
+        }
+
+        // Normalize singular/plural — simple English rules
+        // "carrots" → "carrot", "tomatoes" → "tomato", "potatoes" → "potato"
+        // Skip short words and words that don't end in s
+        if s.count > 4 && s.hasSuffix("s") && !s.hasSuffix("ss") {
+            // Don't depluralize words that are naturally plural or end in s
+            let keepPlural: Set<String> = [
+                "hummus", "couscous", "grits", "oats", "lentils", "greens",
+                "noodles", "sprouts", "herbs", "spices", "capers", "olives",
+                "chives", "lemons", "limes", "oranges", "eggs", "crumbs",
+            ]
+            if !keepPlural.contains(s) {
+                if s.hasSuffix("oes") {
+                    s = String(s.dropLast(2))  // tomatoes → tomato
+                } else if s.hasSuffix("ies") {
+                    s = String(s.dropLast(3)) + "y"  // berries → berry
+                } else {
+                    s = String(s.dropLast())  // carrots → carrot
+                }
+            }
         }
 
         return s
