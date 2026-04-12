@@ -636,15 +636,15 @@ final class SupabaseManager {
         }
 
         if hourlyPostCount >= maxPostsPerHour {
-            log.notice("Post blocked — hourly limit (\(maxPostsPerHour)/hr)")
+            log.notice("Post blocked — hourly limit (10/hr)")
             return false
         }
         if dailyPostCount >= maxPostsPerDay {
-            log.notice("Post blocked — daily limit (\(maxPostsPerDay)/day)")
+            log.notice("Post blocked — daily limit (30/day)")
             return false
         }
         if monthlyPostCount >= maxPostsPerMonth {
-            log.notice("Post blocked — monthly limit (\(maxPostsPerMonth)/mo)")
+            log.notice("Post blocked — monthly limit (200/mo)")
             return false
         }
         return true
@@ -660,7 +660,7 @@ final class SupabaseManager {
     func createPost(recipeID: String, recipeName: String, caption: String, photoData: Data?) async -> CommunityPost? {
         if let last = lastPostTime, Date().timeIntervalSince(last) < postCooldown { return nil }
         guard checkRateLimits() else {
-            log.notice("Post blocked — hourly rate limit (\(maxPostsPerHour)/hr)")
+            log.notice("Post blocked — hourly rate limit (10/hr)")
             return nil
         }
         guard let uid = try? await client.auth.session.user.id else { return nil }

@@ -5,10 +5,18 @@ struct MealPrepView: View {
     @Environment(SubscriptionManager.self) private var subscriptions
     @State private var showPaywall = false
 
-    /// The currently selected date. Drives every meal slot card, the
-    /// weekly summary, the grocery list, and the generate-plan button.
-    /// Defaults to today so the first launch lands on the current day.
-    @State private var selectedDate: Date = Date()
+    /// The currently selected date. Defaults to today, but if today is
+    /// the last day of the week (Sunday), auto-advance to next Monday
+    /// so the user lands on a plannable week.
+    @State private var selectedDate: Date = {
+        let today = Date()
+        let weekday = Calendar.current.component(.weekday, from: today)
+        // If Sunday (weekday=1), advance to tomorrow (Monday)
+        if weekday == 1, let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: today) {
+            return tomorrow
+        }
+        return today
+    }()
 
     @State private var showRecipePicker = false
     @State private var pickingSlot: MealSlot = .breakfast
@@ -275,14 +283,12 @@ struct MealPrepView: View {
     // MARK: - Day selector — one pill per day with real date
 
     private var weekSelector: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(Array(visibleWeekDates.enumerated()), id: \.offset) { idx, date in
-                    dayPill(date: date, weekdayLabel: weekdaySymbols[idx])
-                }
+        HStack(spacing: 6) {
+            ForEach(Array(visibleWeekDates.enumerated()), id: \.offset) { idx, date in
+                dayPill(date: date, weekdayLabel: weekdaySymbols[idx])
             }
-            .padding(.horizontal, 16)
         }
+        .padding(.horizontal, 16)
     }
 
     private func dayPill(date: Date, weekdayLabel: String) -> some View {
@@ -309,7 +315,8 @@ struct MealPrepView: View {
                     .font(.system(size: 10))
                     .foregroundStyle(isSelected ? .white.opacity(0.85) : Color(hex: 0x666666))
             }
-            .frame(width: 52, height: 68)
+            .frame(maxWidth: .infinity)
+            .frame(height: 68)
             .background(
                 ZStack {
                     (isSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x1A1A1A))
@@ -454,14 +461,43 @@ struct MealPrepView: View {
 
     // MARK: - Buttons
 
+    @State private var planBreakfast = false
+    @State private var planLunch = false
+    @State private var planDinner = true
+
+    private var selectedSlots: Set<MealSlot> {
+        var s = Set<MealSlot>()
+        if planBreakfast { s.insert(.breakfast) }
+        if planLunch { s.insert(.lunch) }
+        if planDinner { s.insert(.dinner) }
+        return s
+    }
+
     private var generateButtons: some View {
         VStack(spacing: 12) {
-            // Prep mode picker — horizontal scroll of mode chips
+            // Meal selector — pick which meals to plan
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Which meals?")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white)
+                HStack(spacing: 10) {
+                    mealToggle("🌅 Breakfast", isOn: $planBreakfast)
+                    mealToggle("☀️ Lunch", isOn: $planLunch)
+                    mealToggle("🌙 Dinner", isOn: $planDinner)
+                }
+            }
+            .padding(.horizontal, 16)
+
+            // Prep mode picker
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(MealPrepMode.allCases) { mode in
                         Button {
                             Haptics.light()
+                            if mode.isPro && !subscriptions.canUseSmartPlans {
+                                showPaywall = true
+                                return
+                            }
                             withAnimation(.spring(response: 0.3)) {
                                 selectedPrepMode = mode
                             }
@@ -470,6 +506,14 @@ struct MealPrepView: View {
                                 Text(mode.emoji).font(.system(size: 13))
                                 Text(mode.displayName)
                                     .font(.system(size: 12, weight: .semibold))
+                                if mode.isPro {
+                                    Text("PRO")
+                                        .font(.system(size: 8, weight: .bold))
+                                        .foregroundStyle(.black)
+                                        .padding(.horizontal, 4)
+                                        .padding(.vertical, 1)
+                                        .background(Capsule().fill(Color(hex: 0xFFB347)))
+                                }
                             }
                             .padding(.horizontal, 12)
                             .padding(.vertical, 8)
@@ -483,52 +527,31 @@ struct MealPrepView: View {
                 .padding(.horizontal, 16)
             }
 
-            // Mode description
             Text(selectedPrepMode.description)
                 .font(.caption)
                 .foregroundStyle(Color(hex: 0x888888))
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
 
-            // Generate menu — pick which meal slots to fill
-            Menu {
-                Button {
-                    if subscriptions.canAccessMealPrep {
-                        Haptics.medium()
-                        withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
-                            store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: [.dinner], mode: selectedPrepMode)
-                        }
-                    } else { showPaywall = true }
-                } label: {
-                    Label("Dinners only (7 meals)", systemImage: "moon.stars")
-                }
-                Button {
-                    if subscriptions.canAccessMealPrep {
-                        Haptics.medium()
-                        withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
-                            store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: [.lunch, .dinner], mode: selectedPrepMode)
-                        }
-                    } else { showPaywall = true }
-                } label: {
-                    Label("Lunch + dinner (14 meals)", systemImage: "sun.and.horizon")
-                }
-                Button {
-                    if subscriptions.canAccessMealPrep {
-                        Haptics.medium()
-                        withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
-                            store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: [.breakfast, .lunch, .dinner], mode: selectedPrepMode)
-                        }
-                    } else { showPaywall = true }
-                } label: {
-                    Label("Every meal (21 meals)", systemImage: "fork.knife")
+            // Generate button
+            Button {
+                if subscriptions.canAccessMealPrep {
+                    guard !selectedSlots.isEmpty else { return }
+                    Haptics.medium()
+                    withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
+                        store.generateWeeklyPlan(weekStart: visibleWeekStart, slots: selectedSlots, mode: selectedPrepMode)
+                    }
+                } else {
+                    showPaywall = true
                 }
             } label: {
                 HStack {
                     Image(systemName: "sparkles")
-                    Text("Generate Plan")
+                    let count = selectedSlots.count * 7
+                    Text("Generate \(count) Meals")
                         .fontWeight(.semibold)
                     if !subscriptions.canAccessMealPrep {
-                        Text("PRO")
+                        Text("PLUS")
                             .font(.system(size: 10, weight: .bold))
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
@@ -538,10 +561,11 @@ struct MealPrepView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
-                .background(Color(hex: 0xFF6B35))
+                .background(selectedSlots.isEmpty ? Color(hex: 0x2A2A2A) : Color(hex: 0xFF6B35))
                 .foregroundStyle(.white)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
             }
+            .disabled(selectedSlots.isEmpty)
 
             Button {
                 if subscriptions.canAccessMealPrep {
@@ -579,6 +603,28 @@ struct MealPrepView: View {
     }
 
     // MARK: - Clear buttons (this week / all) + Pantry entry point
+
+    private func mealToggle(_ label: String, isOn: Binding<Bool>) -> some View {
+        Button {
+            Haptics.light()
+            isOn.wrappedValue.toggle()
+        } label: {
+            Text(label)
+                .font(.system(size: 13, weight: .semibold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 10)
+                .background(
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(isOn.wrappedValue ? Color(hex: 0xFF6B35).opacity(0.2) : Color(hex: 0x1A1A1A))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 10)
+                                .strokeBorder(isOn.wrappedValue ? Color(hex: 0xFF6B35) : Color.white.opacity(0.08), lineWidth: 1)
+                        )
+                )
+                .foregroundStyle(isOn.wrappedValue ? Color(hex: 0xFF6B35) : Color(hex: 0x888888))
+        }
+        .buttonStyle(.plain)
+    }
 
     private var clearButtons: some View {
         VStack(spacing: 10) {
