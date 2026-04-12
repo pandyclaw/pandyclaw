@@ -1,4 +1,5 @@
 import SwiftUI
+import BackgroundTasks
 
 @main
 struct MealSwipeApp: App {
@@ -14,8 +15,29 @@ struct MealSwipeApp: App {
     /// lawsuit that the user was warned and affirmatively accepted the risks.
     @AppStorage("hasAcknowledgedSafety") private var hasAcknowledgedSafety = false
 
+    static let bgTaskID = "com.pandyclaw.MealSwipe.catalogSync"
+
     init() {
         configureTabBarAppearance()
+        registerBackgroundTasks()
+    }
+
+    private func registerBackgroundTasks() {
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.bgTaskID, using: nil) { task in
+            guard let bgTask = task as? BGAppRefreshTask else { return }
+            Task { @MainActor in
+                await RecipeStore().syncCatalog()
+                bgTask.setTaskCompleted(success: true)
+            }
+            scheduleNextSync()
+        }
+        scheduleNextSync()
+    }
+
+    private func scheduleNextSync() {
+        let request = BGAppRefreshTaskRequest(identifier: Self.bgTaskID)
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 4 * 3600) // every 4 hours
+        try? BGTaskScheduler.shared.submit(request)
     }
 
     private func configureTabBarAppearance() {

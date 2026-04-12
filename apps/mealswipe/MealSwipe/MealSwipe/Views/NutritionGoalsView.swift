@@ -9,6 +9,10 @@ struct NutritionGoalsView: View {
     @AppStorage("nutritionGoal_protein") private var goalProtein = 50
     @AppStorage("nutritionGoal_carbs") private var goalCarbs = 250
     @AppStorage("nutritionGoal_fat") private var goalFat = 65
+    @AppStorage("healthKit_enabled") private var healthKitEnabled = false
+
+    @State private var todaySteps: Int = 0
+    @State private var todayActiveCal: Int = 0
 
     private var todayPlan: DayPlan {
         store.plan(for: Date())
@@ -52,8 +56,12 @@ struct NutritionGoalsView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 24) {
                         todaySection
+                        if healthKitEnabled {
+                            calorieBalanceSection
+                        }
                         weekSection
                         goalsSection
+                        healthKitToggle
                         Color.clear.frame(height: 40)
                     }
                     .padding(.horizontal, 16)
@@ -223,6 +231,118 @@ struct NutritionGoalsView: View {
                     .foregroundStyle(Color(hex: 0xFF6B35))
             }
         }
+    }
+
+    // MARK: - Calorie Balance (HealthKit)
+
+    private var calorieBalanceSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Calorie Balance")
+                .font(.system(size: 18, weight: .bold))
+                .foregroundStyle(.white)
+
+            HStack(spacing: 0) {
+                VStack(spacing: 4) {
+                    Image(systemName: "fork.knife")
+                        .font(.system(size: 18))
+                        .foregroundStyle(Color(hex: 0xFF6B35))
+                    Text("\(todayNutrition.calories)")
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(.white)
+                    Text("Eaten")
+                        .font(.system(size: 11))
+                        .foregroundStyle(.gray)
+                }
+                .frame(maxWidth: .infinity)
+
+                VStack(spacing: 4) {
+                    Image(systemName: "minus")
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(.gray)
+                }
+                .frame(width: 30)
+
+                VStack(spacing: 4) {
+                    Image(systemName: "flame.fill")
+                        .font(.system(size: 18))
+                        .foregroundStyle(.orange)
+                    Text("\(todayActiveCal)")
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(.white)
+                    Text("Burned")
+                        .font(.system(size: 11))
+                        .foregroundStyle(.gray)
+                }
+                .frame(maxWidth: .infinity)
+
+                VStack(spacing: 4) {
+                    Image(systemName: "equal")
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(.gray)
+                }
+                .frame(width: 30)
+
+                let net = todayNutrition.calories - todayActiveCal
+                VStack(spacing: 4) {
+                    Image(systemName: net > 0 ? "arrow.up.circle" : "arrow.down.circle")
+                        .font(.system(size: 18))
+                        .foregroundStyle(net > goalCalories ? .red : .green)
+                    Text("\(abs(net))")
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(.white)
+                    Text("Net")
+                        .font(.system(size: 11))
+                        .foregroundStyle(.gray)
+                }
+                .frame(maxWidth: .infinity)
+            }
+
+            HStack(spacing: 6) {
+                Image(systemName: "figure.walk")
+                    .font(.system(size: 12))
+                Text("\(todaySteps) steps today")
+                    .font(.system(size: 12))
+            }
+            .foregroundStyle(.gray)
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 16).fill(Color(hex: 0x141414)))
+        .task {
+            todaySteps = await HealthKitManager.shared.todaySteps()
+            todayActiveCal = await HealthKitManager.shared.todayActiveCalories()
+        }
+    }
+
+    // MARK: - HealthKit Toggle
+
+    private var healthKitToggle: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Toggle(isOn: $healthKitEnabled) {
+                HStack(spacing: 10) {
+                    Image(systemName: "heart.fill")
+                        .foregroundStyle(.red)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Apple Health")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(.white)
+                        Text("Sync steps, calories burned, and nutrition data")
+                            .font(.system(size: 12))
+                            .foregroundStyle(.gray)
+                    }
+                }
+            }
+            .tint(Color(hex: 0xFF6B35))
+            .onChange(of: healthKitEnabled) { _, enabled in
+                if enabled {
+                    Task {
+                        let granted = await HealthKitManager.shared.requestAuthorization()
+                        if !granted { healthKitEnabled = false }
+                    }
+                }
+            }
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 16).fill(Color(hex: 0x141414)))
     }
 
     private func presetButton(_ label: String, cal: Int, pro: Int, carbs: Int, fat: Int) -> some View {
