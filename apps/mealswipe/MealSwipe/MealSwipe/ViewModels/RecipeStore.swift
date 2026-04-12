@@ -1104,6 +1104,58 @@ final class RecipeStore {
             s = mapped
         }
 
+        // Merge "X cheese" → "X" (cheddar cheese = cheddar)
+        if s.hasSuffix(" cheese") {
+            let base = String(s.dropLast(7))
+            let cheeses = ["cheddar", "feta", "mozzarella", "gruyere", "ricotta",
+                           "parmesan", "gouda", "brie", "manchego", "pecorino"]
+            if cheeses.contains(base) { s = base }
+        }
+
+        // Merge "ground X" → "X" for spices (ground cumin = cumin, same jar)
+        let groundSpices = ["cumin", "cinnamon", "coriander", "cardamom",
+                            "turmeric", "ginger", "nutmeg", "clove",
+                            "allspice", "fennel", "pepper"]
+        for spice in groundSpices {
+            if s == "ground \(spice)" { s = spice; break }
+        }
+
+        // Merge "X thread/seed" → "X" for spices
+        if s.hasSuffix(" thread") { // saffron thread → saffron
+            let base = String(s.dropLast(7))
+            if ["saffron"].contains(base) { s = base }
+        }
+        if s.hasSuffix(" seed") { // cumin seed → cumin
+            let base = String(s.dropLast(5))
+            if groundSpices.contains(base) { s = base }
+        }
+        if s.hasSuffix(" powder") { // turmeric powder → turmeric, garlic powder stays
+            let base = String(s.dropLast(7))
+            if ["turmeric", "cinnamon", "ginger", "cumin", "coriander"].contains(base) { s = base }
+        }
+
+        // "ripe X" → "X" (ripe avocado = avocado)
+        if s.hasPrefix("ripe ") { s = String(s.dropFirst(5)) }
+
+        // "cold X" / "warm X" → "X"
+        if s.hasPrefix("cold ") { s = String(s.dropFirst(5)) }
+        if s.hasPrefix("warm ") { s = String(s.dropFirst(5)) }
+
+        // Strip form suffixes — same item at the store
+        let formMap: [String: String] = [
+            "thyme sprig": "thyme", "rosemary sprig": "rosemary",
+            "cinnamon stick": "cinnamon", "vanilla pod": "vanilla",
+            "cardamom pod": "cardamom", "lemon wedge": "lemons",
+            "lime wedge": "limes", "orange peel": "oranges",
+            "lemon peel": "lemons", "walnut halve": "walnut",
+            "bay leaf": "bay leaf", "bay leave": "bay leaf",
+            "penne pasta": "penne", "orzo pasta": "orzo",
+            "plain yogurt": "yogurt", "yogurt plain": "yogurt",
+            "berbere spice blend": "berbere spice",
+            "saffron thread": "saffron",
+        ]
+        if let mapped = formMap[s] { s = mapped }
+
         // Normalize singular/plural — simple English rules
         // "carrots" → "carrot", "tomatoes" → "tomato", "potatoes" → "potato"
         // Skip short words and words that don't end in s
