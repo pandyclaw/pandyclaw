@@ -59,6 +59,12 @@ final class RecipeStore {
     var currentFeedRecipes: [Recipe] = []
     var currentIndex: Int = 0
 
+    /// IDs of recipes the user swiped left on, with timestamp.
+    /// Recipes won't reappear for 7 days after a left swipe.
+    @ObservationIgnored private var skippedRecipes: [String: Date] = [:]
+    private let skipCooldownDays = 7
+    private let skippedKey = "skippedRecipeIDs"
+
     /// Meal plans keyed by ISO date string ("yyyy-MM-dd"). A missing key
     /// means "no meals planned for that day". Storing by date (instead of
     /// the previous weekday-index array) lets the app keep multiple weeks
@@ -119,6 +125,7 @@ final class RecipeStore {
         loadSavedIDs()
         loadMealPlan()
         loadPantryInventory()
+        loadSkippedRecipes()
         loadFeedRecipes()
     }
 
@@ -313,6 +320,22 @@ final class RecipeStore {
         return result
     }
 
+    private func loadSkippedRecipes() {
+        guard let data = UserDefaults.standard.data(forKey: skippedKey),
+              let decoded = try? JSONDecoder().decode([String: Date].self, from: data)
+        else { return }
+        // Purge expired entries (older than cooldown)
+        let now = Date()
+        let cooldown = TimeInterval(skipCooldownDays * 86400)
+        skippedRecipes = decoded.filter { now.timeIntervalSince($0.value) <= cooldown }
+    }
+
+    private func persistSkippedRecipes() {
+        if let data = try? JSONEncoder().encode(skippedRecipes) {
+            UserDefaults.standard.set(data, forKey: skippedKey)
+        }
+    }
+
     private func loadSavedIDs() {
         if let arr = UserDefaults.standard.stringArray(forKey: savedKey) {
             savedRecipeIDs = Set(arr)
@@ -325,7 +348,13 @@ final class RecipeStore {
 
     func loadFeedRecipes() {
         guard !allRecipes.isEmpty else { return }
-        var pool = allRecipes
+        // Filter out recently skipped recipes (cooldown period)
+        let now = Date()
+        let cooldown = TimeInterval(skipCooldownDays * 86400)
+        var pool = allRecipes.filter { recipe in
+            guard let skipDate = skippedRecipes[recipe.id] else { return true }
+            return now.timeIntervalSince(skipDate) > cooldown
+        }
         if let mood = selectedMood { pool = pool.filter { $0.moodCategory == mood } }
         if let cuisine = selectedCuisine { pool = pool.filter { $0.cuisine == cuisine } }
         // Apply dietary filters
@@ -419,6 +448,9 @@ final class RecipeStore {
                 preferenceEngine.recordInteraction(recipe: recipe, type: .rightSwipe)
             } else {
                 preferenceEngine.recordInteraction(recipe: recipe, type: .leftSwipe)
+                // Record skip — recipe won't reappear for 7 days
+                skippedRecipes[recipe.id] = Date()
+                persistSkippedRecipes()
             }
         }
         currentIndex += 1
