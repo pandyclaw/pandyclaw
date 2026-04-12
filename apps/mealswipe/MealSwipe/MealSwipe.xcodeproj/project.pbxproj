@@ -146,6 +146,7 @@
 		BB000008 /* seed-community.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "seed-community.json"; sourceTree = "<group>"; };
 		BB000009 /* canonical-ingredients.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "canonical-ingredients.json"; sourceTree = "<group>"; };
 		BB000010 /* UserRank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRank.swift; sourceTree = "<group>"; };
+		BB000011 /* PostModerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostModerator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -212,6 +213,7 @@
 				A20003 /* RecipeStore.swift */,
 				BB000002 /* RecipeCacheManager.swift */,
 				BB000006 /* HealthKitManager.swift */,
+				BB000011 /* PostModerator.swift */,
 				A20020 /* SubscriptionManager.swift */,
 				A20028 /* PreferenceEngine.swift */,
 				A20029 /* Config.swift */,
@@ -408,6 +410,7 @@
 				BB100005 /* FamilyProfilesView.swift in Sources */,
 				BB100006 /* HealthKitManager.swift in Sources */,
 				BB100010 /* UserRank.swift in Sources */,
+				BB100011 /* PostModerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000011 /* PostModerator.swift */; };
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
