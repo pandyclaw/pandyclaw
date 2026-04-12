@@ -27,6 +27,10 @@ final class RecipeStore {
     var savedRecipeIDs: Set<String> = []
     var selectedMood: MoodCategory?
     var selectedCuisine: String? = nil
+    // Advanced Discover filters (Plus tier)
+    var maxCookTime: Int? = nil          // nil = no limit
+    var filterDifficulty: Int? = nil     // 1, 2, or 3; nil = any
+    var maxCalories: Int? = nil          // nil = no limit
     // Dietary preferences (persisted in UserDefaults)
     var prefVegetarian: Bool = UserDefaults.standard.bool(forKey: "pref_vegetarian") {
         didSet { UserDefaults.standard.set(prefVegetarian, forKey: "pref_vegetarian"); scheduleReload() }
@@ -330,6 +334,10 @@ final class RecipeStore {
         if prefGlutenFree { pool = pool.filter { $0.isSafe(avoiding: Set(["gluten"])) || $0.dietaryTags.contains("gluten-free") } }
         if prefDairyFree { pool = pool.filter { $0.isSafe(avoiding: Set(["dairy"])) || $0.dietaryTags.contains("dairy-free") } }
         if prefNutFree { pool = pool.filter { $0.isSafe(avoiding: Set(["peanut", "tree_nut"])) || $0.dietaryTags.contains("nut-free") } }
+        // Advanced filters (Plus)
+        if let max = maxCookTime { pool = pool.filter { $0.totalTime <= max } }
+        if let diff = filterDifficulty { pool = pool.filter { $0.difficulty == diff } }
+        if let max = maxCalories { pool = pool.filter { $0.calories <= max } }
         // No fallback — if filters leave empty pool, show empty state
         // rather than silently showing restricted recipes
         var shuffled: [Recipe]

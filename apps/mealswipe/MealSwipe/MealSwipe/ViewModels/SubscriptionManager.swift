@@ -159,12 +159,12 @@ final class SubscriptionManager {
 
     var canSwipe: Bool {
         resetIfNewDay()
-        return currentTier >= .pro || dailySwipeCount < Self.freeSwipeLimit
+        return currentTier >= .plus || dailySwipeCount < Self.freeSwipeLimit
     }
 
     var remainingSwipes: Int {
         resetIfNewDay()
-        if currentTier >= .pro { return 999 }
+        if currentTier >= .plus { return 999 }
         return max(0, Self.freeSwipeLimit - dailySwipeCount)
     }
 
@@ -186,11 +186,24 @@ final class SubscriptionManager {
     }
 
     // MARK: - Feature Gating
+    //
+    // Free:  Browse, search, 30 saves, 20 swipes/day, basic dietary filters
+    // Plus:  Unlimited saves & swipes, meal prep, grocery lists, advanced filters
+    // Pro:   Everything in Plus + taste profile, nutrition goals, smart plans,
+    //        cook mode voice, family sharing, early access
 
+    // Plus features
     var canAccessMealPrep: Bool { currentTier >= .plus }
     var canExportGroceryList: Bool { currentTier >= .plus }
+    var hasUnlimitedSwipes: Bool { currentTier >= .plus }
+    var canUseAdvancedFilters: Bool { currentTier >= .plus }
+
+    // Pro features
+    var canAccessTasteProfile: Bool { currentTier >= .pro }
     var canTrackNutrition: Bool { currentTier >= .pro }
-    var hasUnlimitedSwipes: Bool { currentTier >= .pro }
+    var canUseSmartPlans: Bool { currentTier >= .pro }
+    var canUseCookMode: Bool { currentTier >= .pro }
+    var canShareFamily: Bool { currentTier >= .pro }
 
     // MARK: - Product Helpers
 

@@ -68,8 +68,10 @@ struct MealPrepView: View {
                 weekSelector
                 mealSlots
                 weeklySummary
-                generateButtons
-                clearButtons
+                if !isVisibleWeekPast {
+                    generateButtons
+                    clearButtons
+                }
                 Color.clear.frame(height: 40)
             }
         }
@@ -123,6 +125,35 @@ struct MealPrepView: View {
 
     // MARK: - Week navigator (prev / this week / next)
 
+    /// True if the selected date is before today (read-only, no editing).
+    private var isSelectedDayPast: Bool {
+        Calendar.current.startOfDay(for: selectedDate) < Calendar.current.startOfDay(for: Date())
+    }
+
+    /// True if the visible week is entirely in the past.
+    private var isVisibleWeekPast: Bool {
+        guard let lastDay = visibleWeekDates.last else { return false }
+        return Calendar.current.startOfDay(for: lastDay) < Calendar.current.startOfDay(for: Date())
+    }
+
+    /// How far back/forward the user can navigate from this week.
+    private let maxWeeksBack = 1
+    private let maxWeeksForward = 2
+
+    private var canGoBack: Bool {
+        let cal = Calendar.current
+        let thisWeekStart = RecipeStore.weekStart(for: Date())
+        let diff = cal.dateComponents([.weekOfYear], from: thisWeekStart, to: visibleWeekStart).weekOfYear ?? 0
+        return diff > -maxWeeksBack
+    }
+
+    private var canGoForward: Bool {
+        let cal = Calendar.current
+        let thisWeekStart = RecipeStore.weekStart(for: Date())
+        let diff = cal.dateComponents([.weekOfYear], from: thisWeekStart, to: visibleWeekStart).weekOfYear ?? 0
+        return diff < maxWeeksForward
+    }
+
     private var weekNavigator: some View {
         HStack(spacing: 12) {
             Button {
@@ -135,10 +166,11 @@ struct MealPrepView: View {
             } label: {
                 Image(systemName: "chevron.left")
                     .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(canGoBack ? .white : .white.opacity(0.2))
                     .frame(width: 34, height: 34)
                     .background(Circle().fill(Color(hex: 0x1A1A1A)))
             }
+            .disabled(!canGoBack)
 
             VStack(spacing: 2) {
                 Text(weekLabel)
@@ -160,10 +192,11 @@ struct MealPrepView: View {
             } label: {
                 Image(systemName: "chevron.right")
                     .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(canGoForward ? .white : .white.opacity(0.2))
                     .frame(width: 34, height: 34)
                     .background(Circle().fill(Color(hex: 0x1A1A1A)))
             }
+            .disabled(!canGoForward)
         }
         .padding(.horizontal, 16)
     }
@@ -221,6 +254,7 @@ struct MealPrepView: View {
     private func dayPill(date: Date, weekdayLabel: String) -> some View {
         let isSelected = Calendar.current.isDate(date, inSameDayAs: selectedDate)
         let isToday = Calendar.current.isDateInToday(date)
+        let isPast = Calendar.current.startOfDay(for: date) < Calendar.current.startOfDay(for: Date())
         let plan = store.plan(for: date)
         let count = plan.allRecipeIDs.count
         let dayNumber = Calendar.current.component(.day, from: date)
@@ -252,9 +286,10 @@ struct MealPrepView: View {
                     }
                 }
             )
-            .foregroundStyle(isSelected ? .white : Color(hex: 0xAAAAAA))
+            .foregroundStyle(isSelected ? .white : (isPast ? Color(hex: 0x666666) : Color(hex: 0xAAAAAA)))
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .scaleEffect(isSelected ? 1.05 : 1.0)
+            .opacity(isPast && !isSelected ? 0.7 : 1.0)
         }
     }
 
@@ -280,7 +315,7 @@ struct MealPrepView: View {
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(Color(hex: 0x888888))
                 Spacer()
-                if recipe != nil {
+                if recipe != nil && !isSelectedDayPast {
                     Button {
                         store.removeFromMealPlan(date: selectedDate, slot: slot)
                     } label: {
@@ -318,7 +353,7 @@ struct MealPrepView: View {
                     .padding(.vertical, 10)
                 }
                 .buttonStyle(.plain)
-            } else {
+            } else if !isSelectedDayPast {
                 Button {
                     pickingSlot = slot
                     showRecipePicker = true

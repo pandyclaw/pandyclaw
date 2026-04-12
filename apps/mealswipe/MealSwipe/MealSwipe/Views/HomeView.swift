@@ -10,6 +10,8 @@ struct HomeView: View {
     @State private var selectedCuisine: String = "All"
     @State private var selectedRecipe: Recipe?
     @State private var showSettings = false
+    @State private var showTasteProfile = false
+    @State private var showSearch = false
     @State private var shuffledRecipes: [Recipe] = []
 
     private let cuisines: [(label: String, value: String)] = [
@@ -29,6 +31,7 @@ struct HomeView: View {
     var body: some View {
         let filtered = applyFilters(shuffledRecipes)
         let featured = Array(filtered.filter { $0.trending || $0.isNew }.prefix(8))
+        let tracker = RailDedup(initial: featured)
 
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: 24) {
@@ -51,6 +54,10 @@ struct HomeView: View {
                     .padding(.horizontal, 16)
                 }
 
+                // Taste profile card
+                TasteProfileCard { showTasteProfile = true }
+                    .environment(store)
+
                 // Featured carousel — trending & new recipes
                 if !featured.isEmpty {
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -69,7 +76,7 @@ struct HomeView: View {
                 }
 
                 // Time-contextual meal rail — breakfast/lunch/dinner
-                timeContextualRail(filtered)
+                timeContextualRail(filtered, tracker: tracker)
 
                 // Pantry picks — highest-intent rail, what you can actually make
                 pantryRail
@@ -78,30 +85,30 @@ struct HomeView: View {
                     title: "Quick tonight",
                     subtitle: "Ready in 30 min or less",
                     icon: "bolt.fill",
-                    recipes: filtered.filter { $0.totalTime <= 30 }
+                    recipes: tracker.dedup(filtered.filter { $0.totalTime <= 30 })
                 )
                 rail(
                     title: "Top rated",
                     subtitle: "Community favorites",
                     icon: "star.fill",
-                    recipes: filtered.filter { $0.rating >= 4.5 }
+                    recipes: tracker.dedup(filtered.filter { $0.rating >= 4.5 })
                 )
                 rail(
                     title: "New this week",
                     subtitle: "Fresh additions",
                     icon: "sparkles",
-                    recipes: filtered.filter { $0.isNew }
+                    recipes: tracker.dedup(filtered.filter { $0.isNew })
                 )
                 rail(
                     title: "Something lighter",
                     subtitle: "Desserts, snacks & drinks",
                     icon: "leaf",
-                    recipes: filtered.filter {
+                    recipes: tracker.dedup(filtered.filter {
                         $0.effectiveMealType == .dessert ||
                         $0.effectiveMealType == .snack ||
                         $0.effectiveMealType == .appetizer ||
                         $0.effectiveMealType == .drink
-                    }
+                    })
                 )
                 Color.clear.frame(height: 80)
             }
@@ -111,6 +118,16 @@ struct HomeView: View {
         .background(Color(hex: 0x0F0F0F))
         .fullScreenCover(item: $selectedRecipe) { recipe in
             RecipeDetailView(recipe: recipe)
+                .environment(store)
+                .environment(subscriptions)
+        }
+        .sheet(isPresented: $showSearch) {
+            SearchView()
+                .environment(store)
+                .environment(subscriptions)
+        }
+        .sheet(isPresented: $showTasteProfile) {
+            TasteProfileView()
                 .environment(store)
                 .environment(subscriptions)
         }
@@ -160,6 +177,18 @@ struct HomeView: View {
             }
             Spacer()
             Button {
+                showSearch = true
+            } label: {
+                Circle()
+                    .fill(Color(hex: 0x2A2A2A))
+                    .frame(width: 40, height: 40)
+                    .overlay(
+                        Image(systemName: "magnifyingglass")
+                            .foregroundStyle(.gray)
+                    )
+            }
+            .buttonStyle(.plain)
+            Button {
                 showSettings = true
             } label: {
                 Circle()
@@ -188,57 +217,33 @@ struct HomeView: View {
     // MARK: - Cuisine strip
 
     private var cuisineStrip: some View {
-        HStack(spacing: 10) {
-            // "For You" pinned — always visible
-            let forYouSelected = selectedCuisine == "All"
-            Button {
-                Haptics.light()
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
-                    selectedCuisine = "All"
-                }
-            } label: {
-                Text("✨ For You")
-                    .font(.system(size: 14, weight: forYouSelected ? .semibold : .medium))
-                    .lineLimit(1)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 9)
-                    .background(
-                        Capsule()
-                            .fill(forYouSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A))
-                    )
-                    .foregroundStyle(forYouSelected ? .white : Color(hex: 0xAAAAAA))
-            }
-
-            // Cuisine chips scroll independently
-            ScrollView(.horizontal) {
-                HStack(spacing: 10) {
-                    ForEach(cuisines.dropFirst(), id: \.value) { cuisine in
-                        let isSelected = selectedCuisine == cuisine.value
-                        Button {
-                            Haptics.light()
-                            withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
-                                selectedCuisine = cuisine.value
-                            }
-                        } label: {
-                            Text(cuisine.label)
-                                .font(.system(size: 14, weight: isSelected ? .semibold : .medium))
-                                .lineLimit(1)
-                                .padding(.horizontal, 16)
-                                .padding(.vertical, 9)
-                                .background(
-                                    Capsule()
-                                        .fill(isSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A))
-                                )
-                                .foregroundStyle(isSelected ? .white : Color(hex: 0xAAAAAA))
+        ScrollView(.horizontal) {
+            HStack(spacing: 10) {
+                ForEach(cuisines, id: \.value) { cuisine in
+                    let isSelected = selectedCuisine == cuisine.value
+                    Button {
+                        Haptics.light()
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
+                            selectedCuisine = cuisine.value
                         }
+                    } label: {
+                        Text(cuisine.label)
+                            .font(.system(size: 14, weight: isSelected ? .semibold : .medium))
+                            .lineLimit(1)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 9)
+                            .background(
+                                Capsule()
+                                    .fill(isSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A))
+                            )
+                            .foregroundStyle(isSelected ? .white : Color(hex: 0xAAAAAA))
                     }
                 }
-                .padding(.trailing, 16)
-                .padding(.vertical, 2)
             }
-            .scrollIndicators(.hidden)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 2)
         }
-        .padding(.leading, 16)
+        .scrollIndicators(.hidden)
     }
 
     /// Single-pass dietary + cuisine filter applied to all rails.
@@ -261,7 +266,7 @@ struct HomeView: View {
     /// primary way the new MealType axis becomes discoverable without
     /// the user needing to open Search and tap a filter.
     @ViewBuilder
-    private func timeContextualRail(_ filtered: [Recipe]) -> some View {
+    private func timeContextualRail(_ filtered: [Recipe], tracker: RailDedup) -> some View {
         let hour = Calendar.current.component(.hour, from: Date())
         switch hour {
         case 5..<11:
@@ -269,28 +274,28 @@ struct HomeView: View {
                 title: "\(MealType.breakfast.emoji) Breakfast ideas",
                 subtitle: "Start your day right",
                 icon: "sun.and.horizon",
-                recipes: filtered.filter { $0.effectiveMealType == .breakfast || $0.effectiveMealType == .brunch }
+                recipes: tracker.dedup(filtered.filter { $0.effectiveMealType == .breakfast || $0.effectiveMealType == .brunch })
             )
         case 11..<14:
             rail(
                 title: "\(MealType.lunch.emoji) Lunch picks",
                 subtitle: "Midday meals and salads",
                 icon: "takeoutbag.and.cup.and.straw",
-                recipes: filtered.filter { $0.effectiveMealType == .lunch }
+                recipes: tracker.dedup(filtered.filter { $0.effectiveMealType == .lunch })
             )
         case 14..<17:
             rail(
                 title: "\(MealType.brunch.emoji) Afternoon snack",
                 subtitle: "Something to tide you over",
                 icon: "popcorn",
-                recipes: filtered.filter { $0.effectiveMealType == .snack || $0.effectiveMealType == .appetizer }
+                recipes: tracker.dedup(filtered.filter { $0.effectiveMealType == .snack || $0.effectiveMealType == .appetizer })
             )
         default:
             rail(
                 title: "\(MealType.dinner.emoji) Dinner tonight",
                 subtitle: "What's cooking?",
                 icon: "fork.knife",
-                recipes: filtered.filter { $0.effectiveMealType == .dinner }
+                recipes: tracker.dedup(filtered.filter { $0.effectiveMealType == .dinner })
             )
         }
     }
@@ -492,6 +497,26 @@ struct HomeRailCard: View {
             .frame(width: cardWidth)
         }
         .buttonStyle(.plain)
+    }
+}
+
+// MARK: - Color Hex Extension
+
+// MARK: - Rail Dedup Tracker
+
+/// Tracks which recipe IDs have already been shown in a higher rail
+/// so the same recipe doesn't appear multiple times on the home feed.
+private class RailDedup {
+    var usedIDs: Set<String>
+
+    init(initial: [Recipe]) {
+        usedIDs = Set(initial.map(\.id))
+    }
+
+    func dedup(_ recipes: [Recipe]) -> [Recipe] {
+        let result = recipes.filter { !usedIDs.contains($0.id) }
+        usedIDs.formUnion(result.prefix(12).map(\.id))
+        return result
     }
 }
 

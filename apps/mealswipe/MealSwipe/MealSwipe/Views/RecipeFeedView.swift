@@ -4,7 +4,6 @@ struct RecipeFeedView: View {
     @Environment(RecipeStore.self) private var store
     @Environment(SubscriptionManager.self) private var subscriptions
     @State private var selectedRecipe: Recipe?
-    @State private var showDetail = false
     @State private var showPaywall = false
     @State private var showTonight = false
     @State private var showFilters = false
@@ -83,7 +82,6 @@ struct RecipeFeedView: View {
                     CardStackView(
                         onTapCard: { recipe in
                             selectedRecipe = recipe
-                            showDetail = true
                         },
                         onSwipe: {
                             Haptics.medium()
@@ -193,12 +191,10 @@ struct RecipeFeedView: View {
                 .environment(store)
                 .environment(subscriptions)
         }
-        .fullScreenCover(isPresented: $showDetail) {
-            if let recipe = selectedRecipe {
-                RecipeDetailView(recipe: recipe)
-                    .environment(store)
-                    .environment(subscriptions)
-            }
+        .fullScreenCover(item: $selectedRecipe) { recipe in
+            RecipeDetailView(recipe: recipe)
+                .environment(store)
+                .environment(subscriptions)
         }
         .sheet(isPresented: $showPaywall) {
             PaywallView()
@@ -302,6 +298,10 @@ struct DiscoverFilterSheet: View {
                         Haptics.light()
                         store.selectMood(nil)
                         store.selectCuisine(nil)
+                        store.maxCookTime = nil
+                        store.filterDifficulty = nil
+                        store.maxCalories = nil
+                        store.loadFeedRecipes()
                     }
                     .foregroundStyle(Color(hex: 0xFF6B35))
                 }
@@ -409,7 +409,7 @@ struct DiscoverFilterSheet: View {
         .buttonStyle(.plain)
     }
 
-    // MARK: Premium
+    // MARK: Premium — Advanced Filters
 
     private var premiumSection: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -426,26 +426,198 @@ struct DiscoverFilterSheet: View {
                 }
             }
 
-            lockedFilterRow(icon: "clock", title: "Max cook time", detail: "Find meals that fit your schedule")
-            lockedFilterRow(icon: "chart.bar.fill", title: "Difficulty level", detail: "Easy, medium, or challenging")
-            lockedFilterRow(icon: "leaf.fill", title: "Dietary preferences", detail: "Vegan, gluten-free, keto, and more")
-            lockedFilterRow(icon: "flame.fill", title: "Calorie range", detail: "Match your nutrition goals")
+            if isPremium {
+                // Max cook time
+                cookTimeFilter
+                // Difficulty
+                difficultyFilter
+                // Dietary (mirrors Settings prefs)
+                dietaryFilter
+                // Calorie range
+                calorieFilter
+            } else {
+                lockedFilterRow(icon: "clock", title: "Max cook time", detail: "Find meals that fit your schedule")
+                lockedFilterRow(icon: "chart.bar.fill", title: "Difficulty level", detail: "Easy, medium, or challenging")
+                lockedFilterRow(icon: "leaf.fill", title: "Dietary preferences", detail: "Vegan, gluten-free, keto, and more")
+                lockedFilterRow(icon: "flame.fill", title: "Calorie range", detail: "Match your nutrition goals")
+            }
+        }
+    }
+
+    // Cook time picker
+    private var cookTimeFilter: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            filterLabel(icon: "clock", title: "Max cook time",
+                        value: store.maxCookTime.map { "\($0) min" } ?? "Any")
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    timeChip(nil, label: "Any")
+                    timeChip(15, label: "15 min")
+                    timeChip(30, label: "30 min")
+                    timeChip(45, label: "45 min")
+                    timeChip(60, label: "1 hr")
+                    timeChip(90, label: "1.5 hr")
+                }
+            }
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color(hex: 0x141414)))
+    }
+
+    private func timeChip(_ value: Int?, label: String) -> some View {
+        let selected = store.maxCookTime == value
+        return Button {
+            Haptics.light()
+            store.maxCookTime = value
+            store.loadFeedRecipes()
+        } label: {
+            Text(label)
+                .font(.system(size: 13, weight: .semibold))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(Capsule().fill(selected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A)))
+                .foregroundStyle(selected ? .white : Color(hex: 0xAAAAAA))
+        }
+        .buttonStyle(.plain)
+    }
+
+    // Difficulty picker
+    private var difficultyFilter: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            filterLabel(icon: "chart.bar.fill", title: "Difficulty",
+                        value: store.filterDifficulty.map { ["", "Easy", "Medium", "Hard"][$0] } ?? "Any")
+            HStack(spacing: 8) {
+                difficultyChip(nil, label: "Any")
+                difficultyChip(1, label: "Easy")
+                difficultyChip(2, label: "Medium")
+                difficultyChip(3, label: "Hard")
+            }
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color(hex: 0x141414)))
+    }
+
+    private func difficultyChip(_ value: Int?, label: String) -> some View {
+        let selected = store.filterDifficulty == value
+        return Button {
+            Haptics.light()
+            store.filterDifficulty = value
+            store.loadFeedRecipes()
+        } label: {
+            Text(label)
+                .font(.system(size: 13, weight: .semibold))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(Capsule().fill(selected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A)))
+                .foregroundStyle(selected ? .white : Color(hex: 0xAAAAAA))
+        }
+        .buttonStyle(.plain)
+    }
+
+    // Dietary toggles
+    private var dietaryFilter: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            filterLabel(icon: "leaf.fill", title: "Dietary preferences", value: "")
+            VStack(spacing: 0) {
+                dietaryToggle("Vegetarian", isOn: Binding(
+                    get: { store.prefVegetarian },
+                    set: { store.prefVegetarian = $0 }
+                ))
+                dietaryToggle("Vegan", isOn: Binding(
+                    get: { store.prefVegan },
+                    set: { store.prefVegan = $0 }
+                ))
+                dietaryToggle("Gluten-Free", isOn: Binding(
+                    get: { store.prefGlutenFree },
+                    set: { store.prefGlutenFree = $0 }
+                ))
+                dietaryToggle("Dairy-Free", isOn: Binding(
+                    get: { store.prefDairyFree },
+                    set: { store.prefDairyFree = $0 }
+                ))
+                dietaryToggle("Nut-Free", isOn: Binding(
+                    get: { store.prefNutFree },
+                    set: { store.prefNutFree = $0 }
+                ))
+            }
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color(hex: 0x141414)))
+    }
+
+    private func dietaryToggle(_ label: String, isOn: Binding<Bool>) -> some View {
+        Toggle(isOn: isOn) {
+            Text(label)
+                .font(.system(size: 14, weight: .medium))
+                .foregroundStyle(.white)
+        }
+        .tint(Color(hex: 0xFF6B35))
+        .padding(.vertical, 6)
+    }
+
+    // Calorie range
+    private var calorieFilter: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            filterLabel(icon: "flame.fill", title: "Max calories",
+                        value: store.maxCalories.map { "\($0) cal" } ?? "Any")
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    calorieChip(nil, label: "Any")
+                    calorieChip(300, label: "300")
+                    calorieChip(500, label: "500")
+                    calorieChip(700, label: "700")
+                    calorieChip(1000, label: "1000")
+                }
+            }
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color(hex: 0x141414)))
+    }
+
+    private func calorieChip(_ value: Int?, label: String) -> some View {
+        let selected = store.maxCalories == value
+        return Button {
+            Haptics.light()
+            store.maxCalories = value
+            store.loadFeedRecipes()
+        } label: {
+            Text(label)
+                .font(.system(size: 13, weight: .semibold))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(Capsule().fill(selected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A)))
+                .foregroundStyle(selected ? .white : Color(hex: 0xAAAAAA))
+        }
+        .buttonStyle(.plain)
+    }
+
+    // Shared helpers
+    private func filterLabel(icon: String, title: String, value: String) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon)
+                .font(.system(size: 14))
+                .foregroundStyle(Color(hex: 0xFF6B35))
+            Text(title)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(.white)
+            Spacer()
+            if !value.isEmpty {
+                Text(value)
+                    .font(.system(size: 13))
+                    .foregroundStyle(Color(hex: 0xFF6B35))
+            }
         }
     }
 
     private func lockedFilterRow(icon: String, title: String, detail: String) -> some View {
         Button {
             Haptics.medium()
-            if isPremium {
-                // TODO(next session): premium filters UI
-            } else {
-                onRequestPaywall()
-            }
+            onRequestPaywall()
         } label: {
             HStack(spacing: 14) {
                 Image(systemName: icon)
                     .font(.system(size: 16))
-                    .foregroundStyle(isPremium ? Color(hex: 0xFF6B35) : Color(hex: 0x888888))
+                    .foregroundStyle(Color(hex: 0x888888))
                     .frame(width: 36, height: 36)
                     .background(Circle().fill(Color(hex: 0x1A1A1A)))
 
@@ -460,15 +632,9 @@ struct DiscoverFilterSheet: View {
 
                 Spacer()
 
-                if isPremium {
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.4))
-                } else {
-                    Image(systemName: "lock.fill")
-                        .font(.system(size: 13))
-                        .foregroundStyle(Color(hex: 0xFFB347))
-                }
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Color(hex: 0xFFB347))
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)

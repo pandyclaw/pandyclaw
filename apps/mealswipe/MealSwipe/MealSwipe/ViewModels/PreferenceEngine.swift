@@ -46,7 +46,13 @@ final class PreferenceEngine {
         load()
     }
 
-    var hasEnoughData: Bool { totalInteractions >= 10 }
+    /// Only count saves, cooks, and right-swipes as meaningful interactions.
+    /// Browsing/viewing/skipping shouldn't build the taste profile.
+    var meaningfulInteractions: Int {
+        let saves = cuisineScores.values.filter { $0 > 0.6 }.count
+        return max(saves, totalInteractions / 3)
+    }
+    var hasEnoughData: Bool { meaningfulInteractions >= 10 }
 
     // MARK: - Recording
 
@@ -102,6 +108,42 @@ final class PreferenceEngine {
         guard !recipes.isEmpty else { return [] }
         let scored = recipes.map { ($0, score(recipe: $0)) }
         return scored.sorted { $0.1 > $1.1 }.prefix(count).map { $0.0 }
+    }
+
+    // MARK: - Taste Profile
+
+    /// Top cuisines sorted by affinity score.
+    var topCuisines: [(cuisine: String, score: Double)] {
+        cuisineScores.sorted { $0.value > $1.value }
+            .filter { $0.value > 0.5 }
+            .prefix(5)
+            .map { ($0.key, $0.value) }
+    }
+
+    /// Dominant mood (highest score).
+    var dominantMood: String? {
+        moodScores.max(by: { $0.value < $1.value })?.key
+    }
+
+    /// Mood breakdown as percentages.
+    var moodBreakdown: [(mood: String, pct: Int)] {
+        let total = moodScores.values.reduce(0, +)
+        guard total > 0 else { return [] }
+        return moodScores.sorted { $0.value > $1.value }
+            .map { ($0.key, Int($0.value / total * 100)) }
+    }
+
+    /// Adventurousness: 1-10 based on how many distinct cuisines score above average.
+    var adventurenessScore: Int {
+        let aboveAvg = cuisineScores.values.filter { $0 > 0.5 }.count
+        return min(10, max(1, aboveAvg))
+    }
+
+    /// One-line summary for the compact card.
+    var summaryLine: String {
+        let top = topCuisines.first?.cuisine ?? "food"
+        let mood = dominantMood?.lowercased() ?? "tasty"
+        return "\(top) lover · \(mood) food fan"
     }
 
     // MARK: - Cold start

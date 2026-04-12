@@ -378,7 +378,7 @@ struct RecipeDetailView: View {
             Text("Per serving (serves \(recipe.servings))")
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.5))
-            Text("Nutrition values are estimates for guidance only. Actual values vary by portion size, ingredients, and preparation method.")
+            Text("Nutrition values are estimates based on standard ingredient data and may vary by portion size, brand, and preparation. Not a substitute for professional dietary advice.")
                 .font(.system(size: 10))
                 .foregroundStyle(.white.opacity(0.3))
                 .fixedSize(horizontal: false, vertical: true)
