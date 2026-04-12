@@ -115,7 +115,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "beef broth"
+        "name": "beef broth",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -769,7 +770,8 @@
       {
         "amount": "1",
         "unit": "liter",
-        "name": "warm chicken or vegetable broth"
+        "name": "warm chicken or vegetable broth",
+        "note": "store-bought"
       },
       {
         "amount": "60",
@@ -1136,12 +1138,14 @@
       {
         "amount": "800",
         "unit": "ml",
-        "name": "beef broth"
+        "name": "beef broth",
+        "note": "store-bought"
       },
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       }
     ],
     "steps": [
@@ -1314,7 +1318,8 @@
       {
         "amount": "100",
         "unit": "ml",
-        "name": "San Marzano tomato sauce"
+        "name": "San Marzano tomato sauce",
+        "note": "store-bought"
       },
       {
         "amount": "150",
@@ -1401,7 +1406,8 @@
       {
         "amount": "500",
         "unit": "g",
-        "name": "mascarpone cheese"
+        "name": "mascarpone cheese",
+        "note": "store-bought"
       },
       {
         "amount": "4",
@@ -2514,7 +2520,8 @@
       {
         "amount": "500",
         "unit": "g",
-        "name": "ricotta"
+        "name": "ricotta",
+        "note": "store-bought, or make from whole milk, vinegar, and salt"
       },
       {
         "amount": "300",
@@ -2616,7 +2623,8 @@
       {
         "amount": "1.4",
         "unit": "cup",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -3257,7 +3265,8 @@
       {
         "amount": "500",
         "unit": "ml",
-        "name": "dashi stock, cooled"
+        "name": "dashi stock, cooled",
+        "note": "instant dashi powder mixed with water, or make from kombu and bonito"
       },
       {
         "amount": "8",
@@ -3448,12 +3457,14 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "white or red miso paste"
+        "name": "white or red miso paste",
+        "note": "store-bought (refrigerated section)"
       },
       {
         "amount": "600",
         "unit": "ml",
-        "name": "pork or chicken broth"
+        "name": "pork or chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -4019,7 +4030,8 @@
       {
         "amount": "1.2",
         "unit": "cup",
-        "name": "tempura batter mix"
+        "name": "tempura batter mix",
+        "note": "store-bought mix, or make from flour, cornstarch, and ice water"
       },
       {
         "amount": "1",
@@ -4383,7 +4395,8 @@
       {
         "amount": "800",
         "unit": "ml",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "3",
@@ -5213,7 +5226,8 @@
       {
         "amount": "250",
         "unit": "g",
-        "name": "cream cheese, softened"
+        "name": "cream cheese, softened",
+        "note": "store-bought"
       },
       {
         "amount": "3",
@@ -5313,12 +5327,14 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "white miso paste"
+        "name": "white miso paste",
+        "note": "store-bought (refrigerated section)"
       },
       {
         "amount": "800",
         "unit": "ml",
-        "name": "dashi stock"
+        "name": "dashi stock",
+        "note": "instant dashi powder mixed with water, or make from kombu and bonito"
       },
       {
         "amount": "150",
@@ -6709,7 +6725,8 @@
       {
         "amount": "100",
         "unit": "g",
-        "name": "cream cheese"
+        "name": "cream cheese",
+        "note": "store-bought"
       },
       {
         "amount": "1.2",
@@ -7149,7 +7166,8 @@
       {
         "amount": "1.5",
         "unit": "liters",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "3",
@@ -7433,7 +7451,8 @@
       {
         "amount": "1.5",
         "unit": "liters",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -7889,7 +7908,8 @@
       {
         "amount": "500",
         "unit": "ml",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -8351,7 +8371,8 @@
       {
         "amount": "1.2",
         "unit": "cup",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "100",
@@ -8532,7 +8553,8 @@
       {
         "amount": "800",
         "unit": "ml",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -9083,7 +9105,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "sesame paste or peanut butter"
+        "name": "sesame paste or peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -9548,7 +9571,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -9648,7 +9672,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -9732,7 +9757,8 @@
       {
         "amount": "2",
         "unit": "liters",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "200",
@@ -9833,7 +9859,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -10117,7 +10144,8 @@
       {
         "amount": "1",
         "unit": "tbsp",
-        "name": "sesame paste or peanut butter"
+        "name": "sesame paste or peanut butter",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -10291,7 +10319,8 @@
       {
         "amount": "4",
         "unit": "tbsp",
-        "name": "sesame paste or tahini"
+        "name": "sesame paste or tahini",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -10395,7 +10424,8 @@
       {
         "amount": "800",
         "unit": "ml",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "100",
@@ -10671,7 +10701,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -10869,7 +10900,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -11146,7 +11178,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "oyster sauce or mushroom sauce"
+        "name": "oyster sauce or mushroom sauce",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -11693,7 +11726,8 @@
       {
         "amount": "800",
         "unit": "ml",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -11771,7 +11805,8 @@
       {
         "amount": "1",
         "unit": "liter",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "3",
@@ -13688,7 +13723,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "2",
@@ -15615,7 +15651,8 @@
       {
         "amount": "350",
         "unit": "g",
-        "name": "pizza dough (butter-enriched)"
+        "name": "pizza dough (butter-enriched)",
+        "note": "store-bought, or make from flour, yeast, olive oil, salt, and water"
       },
       {
         "amount": "400",
@@ -15982,7 +16019,8 @@
       {
         "amount": "900",
         "unit": "g",
-        "name": "cream cheese, room temperature"
+        "name": "cream cheese, room temperature",
+        "note": "store-bought"
       },
       {
         "amount": "200",
@@ -16366,7 +16404,8 @@
       {
         "amount": "1.2",
         "unit": "cup",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -16912,7 +16951,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "beef broth"
+        "name": "beef broth",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -16998,7 +17038,8 @@
       {
         "amount": "2",
         "unit": "cans",
-        "name": "sweetened condensed milk"
+        "name": "sweetened condensed milk",
+        "note": "canned"
       },
       {
         "amount": "200",
@@ -17381,7 +17422,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -17827,7 +17869,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "3",
@@ -17916,7 +17959,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "400",
@@ -18109,7 +18153,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "3",
@@ -18290,7 +18335,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "4",
@@ -18480,7 +18526,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "3",
@@ -18668,12 +18715,14 @@
       {
         "amount": "1.2",
         "unit": "cup",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "2",
@@ -18768,7 +18817,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -18852,7 +18902,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "3",
@@ -19135,7 +19186,8 @@
       {
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "150",
@@ -19319,7 +19371,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "3",
@@ -19516,7 +19569,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -19702,7 +19756,8 @@
       {
         "amount": "800",
         "unit": "ml",
-        "name": "fish or vegetable broth"
+        "name": "fish or vegetable broth",
+        "note": "store-bought"
       },
       {
         "amount": "200",
@@ -19802,7 +19857,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "2",
@@ -19980,7 +20036,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "4",
@@ -20178,7 +20235,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -20361,7 +20419,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "3",
@@ -20459,7 +20518,8 @@
       {
         "amount": "200",
         "unit": "ml",
-        "name": "coconut cream"
+        "name": "coconut cream",
+        "note": "canned"
       },
       {
         "amount": "2",
@@ -20554,7 +20614,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "amount": "3",
@@ -20649,7 +20710,8 @@
       {
         "amount": "150",
         "unit": "g",
-        "name": "coconut cream and sugar"
+        "name": "coconut cream and sugar",
+        "note": "canned"
       },
       {
         "amount": "50",
@@ -21007,7 +21069,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "tahini"
+        "name": "tahini",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -21193,7 +21256,8 @@
       {
         "amount": "4",
         "unit": "tbsp",
-        "name": "tahini"
+        "name": "tahini",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -22400,7 +22464,8 @@
       {
         "amount": "1",
         "unit": "liter",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -23405,7 +23470,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "tahini"
+        "name": "tahini",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -23973,7 +24039,8 @@
       {
         "amount": "4",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -24075,7 +24142,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -24440,7 +24508,8 @@
       {
         "amount": "4",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -24542,7 +24611,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -24996,7 +25066,8 @@
       {
         "amount": "4",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -25088,7 +25159,8 @@
       {
         "amount": "600",
         "unit": "ml",
-        "name": "cold beef broth"
+        "name": "cold beef broth",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -25279,7 +25351,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "doenjang and gochujang"
+        "name": "doenjang and gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "4",
@@ -25928,7 +26001,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -26129,7 +26203,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "1.2",
@@ -26305,7 +26380,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -26501,7 +26577,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -26593,7 +26670,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -26795,7 +26873,8 @@
         "id": "i_ec96b2",
         "amount": "1",
         "unit": "cup",
-        "name": "rouille and baguette to serve"
+        "name": "rouille and baguette to serve",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -27180,7 +27259,8 @@
         "id": "i_3358f5",
         "amount": "1",
         "unit": "cup",
-        "name": "1L beef stock"
+        "name": "1L beef stock",
+        "note": "store-bought"
       },
       {
         "id": "i_2b9989",
@@ -27570,7 +27650,8 @@
         "id": "i_d84dca",
         "amount": "1",
         "unit": "cup",
-        "name": "1L chicken stock"
+        "name": "1L chicken stock",
+        "note": "store-bought"
       },
       {
         "id": "i_c775d5",
@@ -30032,7 +30113,8 @@
         "id": "i0_8c46e",
         "amount": "1",
         "unit": "whole",
-        "name": "Vietnamese baguette"
+        "name": "Vietnamese baguette",
+        "note": "store-bought"
       },
       {
         "id": "i1_fbf05",
@@ -30313,7 +30395,8 @@
         "id": "i7_bcade",
         "amount": "2",
         "unit": "tbsp",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -31119,7 +31202,8 @@
         "id": "i3_02551",
         "amount": "1",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "id": "i4_58854",
@@ -31227,7 +31311,8 @@
         "id": "i1_2bf09",
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i2_90ac7",
@@ -32196,7 +32281,8 @@
         "id": "i4_5defb",
         "amount": "750",
         "unit": "ml",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "id": "i5_ceada",
@@ -32546,7 +32632,8 @@
         "id": "i2_93ab3",
         "amount": "1",
         "unit": "liter",
-        "name": "pork or chicken broth"
+        "name": "pork or chicken broth",
+        "note": "store-bought"
       },
       {
         "id": "i3_ebae3",
@@ -32792,7 +32879,8 @@
         "id": "i3_fe540",
         "amount": "3",
         "unit": "tbsp",
-        "name": "coconut cream"
+        "name": "coconut cream",
+        "note": "canned"
       },
       {
         "id": "i4_aa638",
@@ -33035,7 +33123,8 @@
         "id": "i4_e0699",
         "amount": "1",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "id": "i5_1e681",
@@ -33730,7 +33819,8 @@
         "id": "i1_d8bea",
         "amount": "1",
         "unit": "liter",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "id": "i2_b3075",
@@ -34110,7 +34200,8 @@
         "id": "i7_13584",
         "amount": "1",
         "unit": "whole",
-        "name": "Vietnamese baguette"
+        "name": "Vietnamese baguette",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -34531,7 +34622,8 @@
         "id": "i0_72d4c",
         "amount": "1",
         "unit": "whole",
-        "name": "Vietnamese baguette"
+        "name": "Vietnamese baguette",
+        "note": "store-bought"
       },
       {
         "id": "i1_f5247",
@@ -34892,7 +34984,8 @@
         "id": "i0_d9c2b",
         "amount": "1",
         "unit": "whole",
-        "name": "Vietnamese baguette"
+        "name": "Vietnamese baguette",
+        "note": "store-bought"
       },
       {
         "id": "i1_c860c",
@@ -35246,7 +35339,8 @@
         "id": "i1_f0f8b",
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i2_e474b",
@@ -35483,7 +35577,8 @@
         "id": "i3_41a00",
         "amount": "1",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "id": "i4_7cec7",
@@ -36788,7 +36883,8 @@
         "id": "i6_c3c71",
         "amount": "1",
         "unit": "whole",
-        "name": "Vietnamese baguette"
+        "name": "Vietnamese baguette",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -37242,7 +37338,8 @@
         "id": "i7_cbc5c",
         "amount": "2",
         "unit": "tbsp",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -37333,7 +37430,8 @@
         "id": "i2_5f6f4",
         "amount": "1",
         "unit": "liter",
-        "name": "seafood or chicken broth"
+        "name": "seafood or chicken broth",
+        "note": "store-bought"
       },
       {
         "id": "i3_b8144",
@@ -37466,7 +37564,8 @@
         "id": "i4_36b50",
         "amount": "750",
         "unit": "ml",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "id": "i5_2dc72",
@@ -37891,7 +37990,8 @@
         "id": "i0_c41eb",
         "amount": "1",
         "unit": "whole",
-        "name": "Vietnamese baguette"
+        "name": "Vietnamese baguette",
+        "note": "store-bought"
       },
       {
         "id": "i1_67d38",
@@ -38150,7 +38250,8 @@
         "id": "i4_98b50",
         "amount": "1",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "id": "i5_5f881",
@@ -38276,7 +38377,8 @@
         "id": "i7_5a578",
         "amount": "1",
         "unit": "whole",
-        "name": "Vietnamese baguette"
+        "name": "Vietnamese baguette",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -38725,7 +38827,8 @@
         "id": "i3_66427",
         "amount": "1",
         "unit": "cup",
-        "name": "evaporated milk"
+        "name": "evaporated milk",
+        "note": "canned"
       },
       {
         "id": "i4_d55b9",
@@ -39326,13 +39429,15 @@
         "id": "i5_4dd78",
         "amount": "1",
         "unit": "cup",
-        "name": "evaporated milk"
+        "name": "evaporated milk",
+        "note": "canned"
       },
       {
         "id": "i6_a2f78",
         "amount": "4",
         "unit": "cups",
-        "name": "beef broth"
+        "name": "beef broth",
+        "note": "store-bought"
       },
       {
         "id": "i7_b7b24",
@@ -39426,13 +39531,15 @@
         "id": "i2_e8e05",
         "amount": "1",
         "unit": "can",
-        "name": "evaporated milk (400ml)"
+        "name": "evaporated milk (400ml)",
+        "note": "canned"
       },
       {
         "id": "i3_ddfc6",
         "amount": "1",
         "unit": "can",
-        "name": "sweetened condensed milk (400g)"
+        "name": "sweetened condensed milk (400g)",
+        "note": "canned"
       },
       {
         "id": "i4_2b132",
@@ -39662,7 +39769,8 @@
         "id": "i3_87f98",
         "amount": "100",
         "unit": "ml",
-        "name": "evaporated milk"
+        "name": "evaporated milk",
+        "note": "canned"
       },
       {
         "id": "i4_4c04c",
@@ -40138,7 +40246,8 @@
         "id": "i5_c08f7",
         "amount": "50",
         "unit": "ml",
-        "name": "fish stock, chilled"
+        "name": "fish stock, chilled",
+        "note": "store-bought, or make with fish bones and aromatics"
       },
       {
         "id": "i6_f9aee",
@@ -40850,7 +40959,8 @@
         "id": "i6_e8687",
         "amount": "1",
         "unit": "cup",
-        "name": "evaporated milk"
+        "name": "evaporated milk",
+        "note": "canned"
       },
       {
         "id": "i7_306fa",
@@ -41189,7 +41299,8 @@
         "id": "i5_dffb6",
         "amount": "2",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "id": "i6_6ec9d",
@@ -42001,7 +42112,8 @@
         "id": "i5_9b792",
         "amount": "1",
         "unit": "cup",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "id": "i6_cd5a4",
@@ -42123,7 +42235,8 @@
         "id": "i6_f896b",
         "amount": "4",
         "unit": "cups",
-        "name": "fish stock"
+        "name": "fish stock",
+        "note": "store-bought, or make with fish bones and aromatics"
       },
       {
         "id": "i7_5a1b8",
@@ -42590,7 +42703,8 @@
         "id": "i7_1ebf1",
         "amount": "2",
         "unit": "cups",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -42815,7 +42929,8 @@
         "id": "i5_37425",
         "amount": "1",
         "unit": "cup",
-        "name": "beef broth"
+        "name": "beef broth",
+        "note": "store-bought"
       },
       {
         "id": "i6_08c97",
@@ -44707,7 +44822,8 @@
         "id": "i3_e19fc",
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "id": "i4_0aeae",
@@ -46094,7 +46210,8 @@
         "id": "i4_638ff",
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "id": "i5_4a61a",
@@ -46213,7 +46330,8 @@
         "id": "i4_e81c7",
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "id": "i5_3f23f",
@@ -47989,7 +48107,8 @@
         "id": "i4_520ba",
         "amount": "1",
         "unit": "L",
-        "name": "fish stock, hot"
+        "name": "fish stock, hot",
+        "note": "store-bought, or make with fish bones and aromatics"
       },
       {
         "id": "i5_21705",
@@ -48104,7 +48223,8 @@
         "id": "i3_c9da0",
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "id": "i4_dcda5",
@@ -49192,7 +49312,8 @@
         "id": "i3_e89b6",
         "amount": "800",
         "unit": "ml",
-        "name": "fish stock, hot"
+        "name": "fish stock, hot",
+        "note": "store-bought, or make with fish bones and aromatics"
       },
       {
         "id": "i4_b2f71",
@@ -50746,7 +50867,8 @@
         "id": "i7_8ac44",
         "amount": "500",
         "unit": "ml",
-        "name": "fish stock"
+        "name": "fish stock",
+        "note": "store-bought, or make with fish bones and aromatics"
       }
     ],
     "steps": [
@@ -51508,7 +51630,8 @@
         "id": "i2_ca4ac",
         "amount": "4",
         "unit": "cups",
-        "name": "fish stock, hot"
+        "name": "fish stock, hot",
+        "note": "store-bought, or make with fish bones and aromatics"
       },
       {
         "id": "i3_0d792",
@@ -51638,7 +51761,8 @@
         "id": "i3_49e6d",
         "amount": "200",
         "unit": "ml",
-        "name": "fish stock"
+        "name": "fish stock",
+        "note": "store-bought, or make with fish bones and aromatics"
       },
       {
         "id": "i4_9ca9f",
@@ -51872,7 +51996,8 @@
         "id": "i7_dcb86",
         "amount": "1.5",
         "unit": "L",
-        "name": "fish stock"
+        "name": "fish stock",
+        "note": "store-bought, or make with fish bones and aromatics"
       }
     ],
     "steps": [
@@ -52077,7 +52202,8 @@
         "id": "i3_bc186",
         "amount": "1",
         "unit": "L",
-        "name": "chicken or vegetable broth"
+        "name": "chicken or vegetable broth",
+        "note": "store-bought"
       },
       {
         "id": "i4_f2b96",
@@ -52386,7 +52512,8 @@
         "id": "i4_e030e",
         "amount": "200",
         "unit": "ml",
-        "name": "fish stock"
+        "name": "fish stock",
+        "note": "store-bought, or make with fish bones and aromatics"
       },
       {
         "id": "i5_67be9",
@@ -52831,7 +52958,8 @@
         "id": "i1_82143",
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i2_ab4d0",
@@ -52950,13 +53078,15 @@
         "id": "i1_7c79b",
         "amount": "1",
         "unit": "tbsp",
-        "name": "cream cheese"
+        "name": "cream cheese",
+        "note": "store-bought"
       },
       {
         "id": "i2_2681b",
         "amount": "500",
         "unit": "ml",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "id": "i3_217f3",
@@ -53283,7 +53413,8 @@
         "id": "i2_925ac",
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i3_8747c",
@@ -53504,7 +53635,8 @@
         "id": "i0_0b158",
         "amount": "1",
         "unit": "can",
-        "name": "sweetened condensed milk (395g)"
+        "name": "sweetened condensed milk (395g)",
+        "note": "canned"
       },
       {
         "id": "i1_d3fc1",
@@ -53642,7 +53774,8 @@
         "id": "i7_7b9a8",
         "amount": "200",
         "unit": "ml",
-        "name": "tomato sauce"
+        "name": "tomato sauce",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -53738,7 +53871,8 @@
         "id": "i3_51c6c",
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i4_51e99",
@@ -55709,7 +55843,8 @@
         "id": "i3_faec6",
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i4_71383",
@@ -55929,7 +56064,8 @@
         "id": "i2_99885",
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i3_7f7e5",
@@ -56162,7 +56298,8 @@
         "id": "i1_18a5f",
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i2_0f403",
@@ -56883,7 +57020,8 @@
         "id": "i0_791f0",
         "amount": "1",
         "unit": "can",
-        "name": "sweetened condensed milk (395g)"
+        "name": "sweetened condensed milk (395g)",
+        "note": "canned"
       },
       {
         "id": "i1_b5221",
@@ -57932,7 +58070,8 @@
         "id": "i5_37fe9",
         "amount": "200",
         "unit": "ml",
-        "name": "chicken broth, warm"
+        "name": "chicken broth, warm",
+        "note": "store-bought"
       },
       {
         "id": "i6_8992c",
@@ -58138,7 +58277,8 @@
         "id": "i1_3e6d9",
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i2_60522",
@@ -58968,7 +59108,8 @@
         "id": "i2_a6211",
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i3_e5b1d",
@@ -59086,7 +59227,8 @@
         "id": "i2_03ab3",
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i3_c55ba",
@@ -60332,7 +60474,8 @@
         "id": "i6_d3542",
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i7_f1b87",
@@ -60660,7 +60803,8 @@
         "id": "i1_2225e",
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i2_c6cbb",
@@ -60904,13 +61048,15 @@
         "id": "i5_c8624",
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "id": "i6_9ecdf",
         "amount": "1",
         "unit": "L",
-        "name": "fish or vegetable stock"
+        "name": "fish or vegetable stock",
+        "note": "store-bought"
       },
       {
         "id": "i7_82c3b",
@@ -61547,7 +61693,8 @@
         "id": "i2_d3d56",
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk, for soaking"
+        "name": "coconut milk, for soaking",
+        "note": "canned"
       },
       {
         "id": "i3_c4f29",
@@ -61630,7 +61777,8 @@
         "id": "i1_3d794",
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i2_40725",
@@ -61855,7 +62003,8 @@
         "id": "i2_4a637",
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i3_0b087",
@@ -62654,7 +62803,8 @@
         "id": "i2_28266",
         "amount": "200",
         "unit": "ml",
-        "name": "warm beef broth"
+        "name": "warm beef broth",
+        "note": "store-bought"
       },
       {
         "id": "i3_88886",
@@ -62791,7 +62941,8 @@
         "id": "i5_d2299",
         "amount": "500",
         "unit": "ml",
-        "name": "beef broth"
+        "name": "beef broth",
+        "note": "store-bought"
       },
       {
         "id": "i6_dbc1d",
@@ -63002,13 +63153,15 @@
         "id": "i3_c200f",
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "id": "i4_dbc4e",
         "amount": "500",
         "unit": "ml",
-        "name": "beef broth"
+        "name": "beef broth",
+        "note": "store-bought"
       },
       {
         "id": "i5_a8f4e",
@@ -64408,13 +64561,15 @@
         "id": "i5_07c6d",
         "amount": "500",
         "unit": "ml",
-        "name": "beef broth"
+        "name": "beef broth",
+        "note": "store-bought"
       },
       {
         "id": "i6_0c3cb",
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "id": "i7_dac56",
@@ -64623,7 +64778,8 @@
         "id": "i1_5eacf",
         "amount": "100",
         "unit": "g",
-        "name": "cream cheese"
+        "name": "cream cheese",
+        "note": "store-bought"
       },
       {
         "id": "i2_19409",
@@ -65200,7 +65356,8 @@
         "id": "i1_7c0bb",
         "amount": "1",
         "unit": "liter",
-        "name": "vegetable or fish stock"
+        "name": "vegetable or fish stock",
+        "note": "store-bought, or make with fish bones and aromatics"
       },
       {
         "id": "i2_2a432",
@@ -65813,7 +65970,8 @@
         "id": "i6_d5dc7",
         "amount": "1",
         "unit": "liter",
-        "name": "rich beef broth"
+        "name": "rich beef broth",
+        "note": "store-bought"
       },
       {
         "id": "i7_1e9c8",
@@ -66398,7 +66556,8 @@
         "id": "i5_151dc",
         "amount": "1",
         "unit": "liter",
-        "name": "beef or vegetable stock"
+        "name": "beef or vegetable stock",
+        "note": "store-bought"
       },
       {
         "id": "i6_1480c",
@@ -67051,7 +67210,8 @@
         "id": "i0_bc261",
         "amount": "1.5",
         "unit": "L",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "id": "i1_943d0",
@@ -67519,7 +67679,8 @@
         "id": "i1_bcf7c",
         "amount": "200",
         "unit": "g",
-        "name": "ricotta or anthotyros cheese"
+        "name": "ricotta or anthotyros cheese",
+        "note": "store-bought, or make from whole milk, vinegar, and salt"
       },
       {
         "id": "i2_db613",
@@ -68235,7 +68396,8 @@
         "id": "i6_8e222",
         "amount": "2",
         "unit": "L",
-        "name": "lamb or chicken broth"
+        "name": "lamb or chicken broth",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -69990,7 +70152,8 @@
         "id": "i4_6d753",
         "amount": "1.5",
         "unit": "L",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "id": "i5_cf138",
@@ -70892,7 +71055,8 @@
         "id": "i7_55eb0",
         "amount": "500",
         "unit": "ml",
-        "name": "beef broth"
+        "name": "beef broth",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -71596,7 +71760,8 @@
         "id": "i5_69381",
         "amount": "300",
         "unit": "ml",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "id": "i6_c52e8",
@@ -72283,7 +72448,8 @@
         "id": "i3_ded25",
         "amount": "300",
         "unit": "ml",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "id": "i4_954c8",
@@ -73547,7 +73713,8 @@
         "id": "i4_614b7",
         "amount": "300",
         "unit": "ml",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "id": "i5_04730",
@@ -74216,7 +74383,8 @@
         "id": "i3_eb822",
         "amount": "300",
         "unit": "ml",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "id": "i4_3c322",
@@ -75771,7 +75939,8 @@
         "id": "i4_d42c4",
         "amount": "1",
         "unit": "litre",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "id": "i5_980ba",
@@ -75783,7 +75952,8 @@
         "id": "i6_30bf6",
         "amount": "200",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "id": "i7_4aef4",
@@ -76449,7 +76619,8 @@
         "id": "i1_24b75",
         "amount": "80",
         "unit": "ml",
-        "name": "tahini paste"
+        "name": "tahini paste",
+        "note": "store-bought"
       },
       {
         "id": "i2_324b8",
@@ -77193,7 +77364,8 @@
         "id": "i7_cb3af",
         "amount": "700",
         "unit": "ml",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -77295,7 +77467,8 @@
         "id": "i4_94cda",
         "amount": "2",
         "unit": "tbsp",
-        "name": "tahini"
+        "name": "tahini",
+        "note": "store-bought"
       },
       {
         "id": "i5_19554",
@@ -77872,7 +78045,8 @@
         "id": "i1_5bd68",
         "amount": "3",
         "unit": "tbsp",
-        "name": "tahini"
+        "name": "tahini",
+        "note": "store-bought"
       },
       {
         "id": "i2_bf462",
@@ -78240,7 +78414,8 @@
         "id": "i3_02537",
         "amount": "500",
         "unit": "ml",
-        "name": "hot water or chicken broth"
+        "name": "hot water or chicken broth",
+        "note": "store-bought"
       },
       {
         "id": "i4_8275e",
@@ -78341,7 +78516,8 @@
         "id": "i2_89cfb",
         "amount": "3",
         "unit": "tbsp",
-        "name": "tahini"
+        "name": "tahini",
+        "note": "store-bought"
       },
       {
         "id": "i3_53932",
@@ -79998,7 +80174,8 @@
         "id": "i4_3be04",
         "amount": "1",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "id": "i5_56ef2",
@@ -80102,7 +80279,8 @@
         "id": "i1_7d0cc",
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "id": "i2_caf6b",
@@ -80833,7 +81011,8 @@
         "id": "i4_872bc",
         "amount": "1",
         "unit": "liter",
-        "name": "vegetable broth"
+        "name": "vegetable broth",
+        "note": "store-bought"
       },
       {
         "id": "i5_0ef8d",
@@ -80946,7 +81125,8 @@
         "id": "i3_9fe1f",
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "id": "i4_c40a2",
@@ -81060,7 +81240,8 @@
         "id": "i2_77524",
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "id": "i3_1fc64",
@@ -81191,7 +81372,8 @@
       {
         "amount": "80",
         "unit": "g",
-        "name": "ricotta salata, grated"
+        "name": "ricotta salata, grated",
+        "note": "store-bought, or make from whole milk, vinegar, and salt"
       },
       {
         "amount": "3",
@@ -81503,7 +81685,8 @@
       {
         "amount": "1",
         "unit": "L",
-        "name": "vegetable stock, hot"
+        "name": "vegetable stock, hot",
+        "note": "store-bought"
       },
       {
         "amount": "1.2",
@@ -81718,7 +81901,8 @@
       {
         "amount": "300",
         "unit": "g",
-        "name": "ricotta"
+        "name": "ricotta",
+        "note": "store-bought, or make from whole milk, vinegar, and salt"
       },
       {
         "amount": "200",
@@ -81738,7 +81922,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "tomato sauce"
+        "name": "tomato sauce",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -82387,7 +82572,8 @@
       {
         "amount": "1",
         "unit": "L",
-        "name": "dashi stock"
+        "name": "dashi stock",
+        "note": "instant dashi powder mixed with water, or make from kombu and bonito"
       },
       {
         "amount": "3",
@@ -82620,7 +82806,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "dashi stock"
+        "name": "dashi stock",
+        "note": "instant dashi powder mixed with water, or make from kombu and bonito"
       },
       {
         "amount": "1",
@@ -82832,7 +83019,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "dashi stock"
+        "name": "dashi stock",
+        "note": "instant dashi powder mixed with water, or make from kombu and bonito"
       },
       {
         "amount": "1",
@@ -83060,7 +83248,8 @@
       {
         "amount": "1",
         "unit": "L",
-        "name": "rich chicken broth"
+        "name": "rich chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "4",
@@ -83495,7 +83684,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "200",
@@ -83620,7 +83810,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -83734,7 +83925,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "chicken broth"
+        "name": "chicken broth",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -84613,7 +84805,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -84705,7 +84898,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "evaporated milk"
+        "name": "evaporated milk",
+        "note": "canned"
       },
       {
         "amount": "4",
@@ -84730,7 +84924,8 @@
       {
         "amount": "1",
         "unit": "tsp",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       }
     ],
     "steps": [
@@ -85494,7 +85689,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -86792,7 +86988,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "beef broth"
+        "name": "beef broth",
+        "note": "store-bought"
       },
       {
         "amount": "3",
@@ -86897,7 +87094,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "amount": "1",
@@ -87009,7 +87207,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "beef broth"
+        "name": "beef broth",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -87772,7 +87971,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "coconut cream"
+        "name": "coconut cream",
+        "note": "canned"
       },
       {
         "amount": "1.3",
@@ -87887,7 +88087,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "2",
@@ -88326,7 +88527,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "2",
@@ -88553,7 +88755,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "2",
@@ -88669,7 +88872,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "1.2",
@@ -89546,7 +89750,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "rose harissa"
+        "name": "rose harissa",
+        "note": "store-bought, or make from dried chilies and spices"
       },
       {
         "amount": "2",
@@ -90111,7 +90316,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -90436,7 +90642,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -90546,7 +90753,8 @@
       {
         "amount": "1",
         "unit": "L",
-        "name": "cold beef broth"
+        "name": "cold beef broth",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -90893,7 +91101,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -91543,7 +91752,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -92650,7 +92860,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "tomato sauce"
+        "name": "tomato sauce",
+        "note": "store-bought"
       },
       {
         "amount": "60",
@@ -93783,7 +93994,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "tomato sauce"
+        "name": "tomato sauce",
+        "note": "store-bought"
       },
       {
         "amount": "200",
@@ -93889,7 +94101,8 @@
       {
         "amount": "1",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "amount": "1",
@@ -95678,7 +95891,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "amount": "3",
@@ -101984,7 +102198,8 @@
       {
         "amount": "1",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -102092,7 +102307,8 @@
       {
         "amount": "150",
         "unit": "g",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -102183,7 +102399,8 @@
       {
         "amount": "800",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "6",
@@ -102414,7 +102631,8 @@
       {
         "amount": "1.5",
         "unit": "L",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "3",
@@ -102522,7 +102740,8 @@
       {
         "amount": "200",
         "unit": "g",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -102630,7 +102849,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "4",
@@ -102765,7 +102985,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "2",
@@ -102853,7 +103074,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "200",
@@ -103098,7 +103320,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -103538,7 +103761,8 @@
       {
         "amount": "150",
         "unit": "g",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -103646,7 +103870,8 @@
       {
         "amount": "150",
         "unit": "g",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "500",
@@ -103856,7 +104081,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "2",
@@ -103966,7 +104192,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "6",
@@ -104845,7 +105072,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "200",
@@ -105166,7 +105394,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "1",
@@ -105266,7 +105495,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "1",
@@ -105503,7 +105733,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "4",
@@ -105599,7 +105830,8 @@
       {
         "amount": "500",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "100",
@@ -105709,7 +105941,8 @@
       {
         "amount": "400",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "200",
@@ -106164,7 +106397,8 @@
       {
         "amount": "300",
         "unit": "ml",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "100",
@@ -106382,7 +106616,8 @@
       {
         "amount": "1",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -106499,7 +106734,8 @@
         "id": "i_86367",
         "amount": "3",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "id": "i_e1e88",
@@ -106611,7 +106847,8 @@
         "id": "i_568d0",
         "amount": "2",
         "unit": "tbsp",
-        "name": "oyster sauce"
+        "name": "oyster sauce",
+        "note": "store-bought"
       },
       {
         "id": "i_60bda",
@@ -106817,7 +107054,8 @@
       {
         "amount": "24",
         "unit": "oz",
-        "name": "cream cheese"
+        "name": "cream cheese",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -107157,7 +107395,8 @@
       {
         "amount": "8",
         "unit": "oz",
-        "name": "cream cheese frosting"
+        "name": "cream cheese frosting",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -108246,7 +108485,8 @@
       {
         "amount": "250",
         "unit": "g",
-        "name": "mascarpone"
+        "name": "mascarpone",
+        "note": "store-bought"
       },
       {
         "amount": "200",
@@ -108439,7 +108679,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "ricotta cheese, drained"
+        "name": "ricotta cheese, drained",
+        "note": "store-bought, or make from whole milk, vinegar, and salt"
       },
       {
         "amount": "1",
@@ -108619,7 +108860,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "ricotta cheese"
+        "name": "ricotta cheese",
+        "note": "store-bought, or make from whole milk, vinegar, and salt"
       },
       {
         "amount": "1",
@@ -110779,7 +111021,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "3",
@@ -111905,12 +112148,14 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "1",
         "unit": "can",
-        "name": "evaporated milk"
+        "name": "evaporated milk",
+        "note": "canned"
       },
       {
         "amount": "4",
@@ -112018,12 +112263,14 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "evaporated milk"
+        "name": "evaporated milk",
+        "note": "canned"
       },
       {
         "amount": "1",
         "unit": "can",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "1",
@@ -112229,7 +112476,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "1",
@@ -112626,7 +112874,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "4",
@@ -112725,7 +112974,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "2",
@@ -112902,7 +113152,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "1",
@@ -112991,7 +113242,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "2",
@@ -113278,7 +113530,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "1/2",
@@ -114227,7 +114480,8 @@
       {
         "amount": "250",
         "unit": "g",
-        "name": "mascarpone"
+        "name": "mascarpone",
+        "note": "store-bought"
       },
       {
         "amount": "200",
@@ -114321,7 +114575,8 @@
       {
         "amount": "250",
         "unit": "g",
-        "name": "cream cheese"
+        "name": "cream cheese",
+        "note": "store-bought"
       },
       {
         "amount": "6",
@@ -114632,7 +114887,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "3",
@@ -114824,7 +115080,8 @@
       {
         "amount": "1/2",
         "unit": "cup",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "1/4",
@@ -115138,7 +115395,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "3",
@@ -115221,7 +115479,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "4",
@@ -115324,7 +115583,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "1/4",
@@ -115418,7 +115678,8 @@
       {
         "amount": "1.5",
         "unit": "cups",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "4",
@@ -116747,7 +117008,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -116860,7 +117122,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "1/2",
@@ -117851,7 +118114,8 @@
       {
         "amount": "8",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -118972,7 +119236,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "1",
@@ -119171,7 +119436,8 @@
       {
         "amount": "3/4",
         "unit": "cup",
-        "name": "ricotta cheese"
+        "name": "ricotta cheese",
+        "note": "store-bought, or make from whole milk, vinegar, and salt"
       },
       {
         "amount": "2",
@@ -119485,7 +119751,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "cream cheese"
+        "name": "cream cheese",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -119869,7 +120136,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -119965,7 +120233,8 @@
       {
         "amount": "6",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -121107,7 +121376,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -121204,7 +121474,8 @@
       {
         "amount": "1/4",
         "unit": "cup",
-        "name": "ricotta cheese"
+        "name": "ricotta cheese",
+        "note": "store-bought, or make from whole milk, vinegar, and salt"
       },
       {
         "amount": "1",
@@ -121296,7 +121567,8 @@
       {
         "amount": "1/2",
         "unit": "cup",
-        "name": "ricotta cheese"
+        "name": "ricotta cheese",
+        "note": "store-bought, or make from whole milk, vinegar, and salt"
       },
       {
         "amount": "2",
@@ -121971,7 +122243,8 @@
       {
         "amount": "1",
         "unit": "tbsp",
-        "name": "white miso paste"
+        "name": "white miso paste",
+        "note": "store-bought (refrigerated section)"
       },
       {
         "amount": "1",
@@ -122178,7 +122451,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "mascarpone"
+        "name": "mascarpone",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -122778,7 +123052,8 @@
       {
         "amount": "1/2",
         "unit": "cup",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "1/2",
@@ -123114,7 +123389,8 @@
       {
         "amount": "4",
         "unit": "oz",
-        "name": "cream cheese frosting"
+        "name": "cream cheese frosting",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -123297,7 +123573,8 @@
       {
         "amount": "1",
         "unit": "tbsp",
-        "name": "dashi stock"
+        "name": "dashi stock",
+        "note": "instant dashi powder mixed with water, or make from kombu and bonito"
       },
       {
         "amount": "1",
@@ -123793,7 +124070,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "sriracha"
+        "name": "sriracha",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -124170,7 +124448,8 @@
       {
         "amount": "5",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -124270,7 +124549,8 @@
       {
         "amount": "6",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "200",
@@ -124373,7 +124653,8 @@
       {
         "amount": "5",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "200",
@@ -124972,7 +125253,8 @@
       {
         "amount": "1/2",
         "unit": "cup",
-        "name": "cream cheese, cubed"
+        "name": "cream cheese, cubed",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -126233,7 +126515,8 @@
       {
         "amount": "200",
         "unit": "g",
-        "name": "cream cheese, cubed"
+        "name": "cream cheese, cubed",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -128047,7 +128330,8 @@
       {
         "amount": "1/2",
         "unit": "cup",
-        "name": "ricotta cheese"
+        "name": "ricotta cheese",
+        "note": "store-bought, or make from whole milk, vinegar, and salt"
       },
       {
         "amount": "2",
@@ -129663,7 +129947,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "tahini"
+        "name": "tahini",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -129862,7 +130147,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "tahini"
+        "name": "tahini",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -129964,7 +130250,8 @@
       {
         "amount": "8",
         "unit": "oz",
-        "name": "cream cheese"
+        "name": "cream cheese",
+        "note": "store-bought"
       },
       {
         "amount": "1/2",
@@ -130254,7 +130541,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "cream cheese, softened"
+        "name": "cream cheese, softened",
+        "note": "store-bought"
       },
       {
         "amount": "1/2",
@@ -131161,7 +131449,8 @@
       {
         "amount": "1/2",
         "unit": "cup",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "1/4",
@@ -131607,7 +131896,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "peanut butter, drizzled"
+        "name": "peanut butter, drizzled",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -131888,7 +132178,8 @@
       {
         "amount": "4",
         "unit": "oz",
-        "name": "cream cheese"
+        "name": "cream cheese",
+        "note": "store-bought"
       },
       {
         "amount": "1/4",
@@ -132093,7 +132384,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "1/2",
@@ -132193,12 +132485,14 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "white miso paste"
+        "name": "white miso paste",
+        "note": "store-bought (refrigerated section)"
       },
       {
         "amount": "1/4",
         "unit": "cup",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -132309,7 +132603,8 @@
       {
         "amount": "4",
         "unit": "oz",
-        "name": "cream cheese"
+        "name": "cream cheese",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -132397,7 +132692,8 @@
       {
         "amount": "1",
         "unit": "",
-        "name": "baguette"
+        "name": "baguette",
+        "note": "store-bought"
       },
       {
         "amount": "4",
@@ -132507,7 +132803,8 @@
       {
         "amount": "1",
         "unit": "",
-        "name": "baguette, sliced"
+        "name": "baguette, sliced",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -132604,7 +132901,8 @@
       {
         "amount": "1",
         "unit": "",
-        "name": "baguette, sliced"
+        "name": "baguette, sliced",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -132917,7 +133215,8 @@
       {
         "amount": "1",
         "unit": "tbsp",
-        "name": "sriracha sauce"
+        "name": "sriracha sauce",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -133136,7 +133435,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "cream cheese"
+        "name": "cream cheese",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -133248,7 +133548,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "cream cheese"
+        "name": "cream cheese",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -133565,7 +133866,8 @@
       {
         "amount": "1",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -134021,7 +134323,8 @@
       {
         "amount": "1",
         "unit": "tbsp",
-        "name": "sriracha"
+        "name": "sriracha",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -135141,7 +135444,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -135247,7 +135551,8 @@
       {
         "amount": "1/4",
         "unit": "cup",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -135277,7 +135582,8 @@
       {
         "amount": "1/2",
         "unit": "cup",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       }
     ],
     "steps": [
@@ -135663,7 +135969,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "1/2",
@@ -136944,7 +137251,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "1",
@@ -137108,7 +137416,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "condensed milk"
+        "name": "condensed milk",
+        "note": "canned"
       },
       {
         "amount": "1",
@@ -140112,7 +140421,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "harissa paste"
+        "name": "harissa paste",
+        "note": "store-bought, or make from dried chilies and spices"
       },
       {
         "amount": "2",
@@ -140201,7 +140511,8 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "white miso paste"
+        "name": "white miso paste",
+        "note": "store-bought (refrigerated section)"
       },
       {
         "amount": "2",
@@ -140560,7 +140871,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -140672,7 +140984,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -140777,7 +141090,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -140883,7 +141197,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1/2",
@@ -140989,7 +141304,8 @@
       {
         "amount": "3",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1/4",
@@ -141105,7 +141421,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "1/2",
@@ -141212,7 +141529,8 @@
       {
         "amount": "3",
         "unit": "cups",
-        "name": "vegetable stock"
+        "name": "vegetable stock",
+        "note": "store-bought"
       },
       {
         "amount": "1/4",
@@ -141302,7 +141620,8 @@
       {
         "amount": "1/4",
         "unit": "cup",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -141312,12 +141631,14 @@
       {
         "amount": "1",
         "unit": "tbsp",
-        "name": "sriracha"
+        "name": "sriracha",
+        "note": "store-bought"
       },
       {
         "amount": "1",
         "unit": "cup",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "1",
@@ -141534,7 +141855,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -141638,12 +141960,14 @@
       {
         "amount": "3",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "amount": "4",
         "unit": "cups",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -141770,12 +142094,14 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "amount": "1",
@@ -141863,7 +142189,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -141883,7 +142210,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "amount": "2",
@@ -142093,7 +142421,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "coconut cream"
+        "name": "coconut cream",
+        "note": "canned"
       },
       {
         "amount": "1",
@@ -142224,7 +142553,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -142427,7 +142757,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -142557,12 +142888,14 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "amount": "1",
@@ -142676,7 +143009,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -142769,7 +143103,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -142883,7 +143218,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -143222,7 +143558,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -143523,7 +143860,8 @@
       {
         "amount": "6",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -143643,7 +143981,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -143755,7 +144094,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -143765,7 +144105,8 @@
       {
         "amount": "1",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       }
     ],
     "steps": [
@@ -144056,7 +144397,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -144698,7 +145040,8 @@
       {
         "amount": "1/4",
         "unit": "cup",
-        "name": "tahini sauce"
+        "name": "tahini sauce",
+        "note": "store-bought"
       },
       {
         "amount": "1/4",
@@ -144899,7 +145242,8 @@
       {
         "amount": "3",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -145116,7 +145460,8 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "1",
@@ -145552,7 +145897,8 @@
       {
         "amount": "3",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1/4",
@@ -145750,7 +146096,8 @@
       {
         "amount": "8",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "8",
@@ -146120,12 +146467,14 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "dashi stock"
+        "name": "dashi stock",
+        "note": "instant dashi powder mixed with water, or make from kombu and bonito"
       },
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "white miso paste"
+        "name": "white miso paste",
+        "note": "store-bought (refrigerated section)"
       },
       {
         "amount": "150",
@@ -146235,7 +146584,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "200",
@@ -146467,7 +146817,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -146679,7 +147030,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -146791,12 +147143,14 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -146907,12 +147261,14 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -147020,12 +147376,14 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -147127,7 +147485,8 @@
       {
         "amount": "6",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "100",
@@ -147274,7 +147633,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "",
@@ -147569,7 +147929,8 @@
       {
         "amount": "8",
         "unit": "cups",
-        "name": "vegetable stock"
+        "name": "vegetable stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -147716,7 +148077,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -147834,7 +148196,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -147935,7 +148298,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "vegetable stock"
+        "name": "vegetable stock",
+        "note": "store-bought"
       },
       {
         "amount": "4",
@@ -148046,7 +148410,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -148056,7 +148421,8 @@
       {
         "amount": "4",
         "unit": "slices",
-        "name": "baguette, toasted"
+        "name": "baguette, toasted",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -148178,7 +148544,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "fish stock"
+        "name": "fish stock",
+        "note": "store-bought, or make with fish bones and aromatics"
       },
       {
         "amount": "2",
@@ -148290,7 +148657,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "fish stock"
+        "name": "fish stock",
+        "note": "store-bought, or make with fish bones and aromatics"
       },
       {
         "amount": "2",
@@ -148520,7 +148888,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "clam juice or fish stock"
+        "name": "clam juice or fish stock",
+        "note": "store-bought, or make with fish bones and aromatics"
       },
       {
         "amount": "1",
@@ -148639,7 +149008,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -148867,7 +149237,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -149076,7 +149447,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -149166,7 +149538,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -149298,7 +149671,8 @@
       {
         "amount": "2",
         "unit": "cups",
-        "name": "beef stock"
+        "name": "beef stock",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -149414,7 +149788,8 @@
       {
         "amount": "1/4",
         "unit": "",
-        "name": "baguette, stale"
+        "name": "baguette, stale",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -149501,7 +149876,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "200",
@@ -149703,7 +150079,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -150028,7 +150405,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "vegetable stock"
+        "name": "vegetable stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -150048,7 +150426,8 @@
       {
         "amount": "1",
         "unit": "tbsp",
-        "name": "tomato paste"
+        "name": "tomato paste",
+        "note": "store-bought (tube or can)"
       },
       {
         "amount": "1",
@@ -150142,12 +150521,14 @@
       {
         "amount": "1",
         "unit": "can",
-        "name": "coconut milk"
+        "name": "coconut milk",
+        "note": "canned"
       },
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -151192,7 +151573,8 @@
       {
         "amount": "1/4",
         "unit": "cup",
-        "name": "tahini"
+        "name": "tahini",
+        "note": "store-bought"
       }
     ],
     "steps": [
@@ -151299,7 +151681,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "tahini dressing"
+        "name": "tahini dressing",
+        "note": "store-bought"
       },
       {
         "amount": "1/4",
@@ -151401,7 +151784,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "harissa dressing"
+        "name": "harissa dressing",
+        "note": "store-bought, or make from dried chilies and spices"
       },
       {
         "amount": "2",
@@ -151518,7 +151902,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "gochujang"
+        "name": "gochujang",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -151961,7 +152346,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "tahini dressing"
+        "name": "tahini dressing",
+        "note": "store-bought"
       },
       {
         "amount": "1/4",
@@ -154909,7 +155295,8 @@
       {
         "amount": "1",
         "unit": "cup",
-        "name": "ricotta cheese"
+        "name": "ricotta cheese",
+        "note": "store-bought, or make from whole milk, vinegar, and salt"
       },
       {
         "amount": "1",
@@ -155845,7 +156232,8 @@
       {
         "amount": "4",
         "unit": "cups",
-        "name": "chicken stock"
+        "name": "chicken stock",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -156320,7 +156708,8 @@
       {
         "amount": "4",
         "unit": "tbsp",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -156409,7 +156798,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -156796,7 +157186,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "cream cheese, softened"
+        "name": "cream cheese, softened",
+        "note": "store-bought"
       },
       {
         "amount": "1",
@@ -156890,7 +157281,8 @@
       {
         "amount": "2",
         "unit": "tbsp",
-        "name": "peanut butter"
+        "name": "peanut butter",
+        "note": "store-bought"
       },
       {
         "amount": "2",
@@ -157676,7 +158068,8 @@
       {
         "amount": "8",
         "unit": "oz",
-        "name": "cream cheese"
+        "name": "cream cheese",
+        "note": "store-bought"
       },
       {
         "amount": "1/4",
