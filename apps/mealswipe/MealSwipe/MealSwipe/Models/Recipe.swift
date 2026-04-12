@@ -142,6 +142,7 @@ enum MealType: String, Codable, CaseIterable, Identifiable, Hashable {
 /// macros, budget minimizes unique ingredients, etc.
 enum MealPrepMode: String, CaseIterable, Identifiable, Hashable {
     case balanced = "Balanced"
+    case smart = "Smart"
     case batchCook = "Batch Cook"
     case healthy = "Healthy"
     case budget = "Budget"
@@ -152,9 +153,12 @@ enum MealPrepMode: String, CaseIterable, Identifiable, Hashable {
 
     var displayName: String { rawValue }
 
+    var isPro: Bool { self == .smart }
+
     var description: String {
         switch self {
         case .balanced: return "A mix of cuisines and moods across the week"
+        case .smart: return "Personalized picks based on your taste profile"
         case .batchCook: return "Cook 2-3 big recipes, portion for the whole week"
         case .healthy: return "Under 500 cal per meal, high protein, lots of veg"
         case .budget: return "Minimize unique ingredients — fewer items to buy"
@@ -166,6 +170,7 @@ enum MealPrepMode: String, CaseIterable, Identifiable, Hashable {
     var icon: String {
         switch self {
         case .balanced: return "scale.3d"
+        case .smart: return "brain.head.profile"
         case .batchCook: return "square.stack.3d.up"
         case .healthy: return "heart.circle"
         case .budget: return "dollarsign.circle"
@@ -177,6 +182,7 @@ enum MealPrepMode: String, CaseIterable, Identifiable, Hashable {
     var emoji: String {
         switch self {
         case .balanced: return "⚖️"
+        case .smart: return "🧠"
         case .batchCook: return "🍱"
         case .healthy: return "💪"
         case .budget: return "💰"

@@ -1,11 +1,13 @@
 import SwiftUI
 import UserNotifications
+import AVFoundation
 
 struct CookingModeView: View {
     @Environment(\.dismiss) private var dismiss
     let recipe: Recipe
 
     @State private var currentStep = 0
+    @State private var showSoundPicker = false
     @State private var timerSeconds: Int = 0
     @State private var timerRunning = false
     @State private var timerSet = false
@@ -179,6 +181,7 @@ struct CookingModeView: View {
                     Button {
                         if isLastStep {
                             timer?.invalidate()
+                            UIApplication.shared.isIdleTimerDisabled = false
                             dismiss()
                         } else {
                             withAnimation {
@@ -215,6 +218,17 @@ struct CookingModeView: View {
                 .padding(.bottom, 40)
             }
         }
+        .onAppear {
+            // Keep screen on while cooking
+            UIApplication.shared.isIdleTimerDisabled = true
+        }
+        .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
+            timer?.invalidate()
+        }
+        .sheet(isPresented: $showSoundPicker) {
+            TimerSoundPicker()
+        }
     }
 
     private var timerFormatted: String {
@@ -241,6 +255,7 @@ struct CookingModeView: View {
                     if timerSeconds == 0 {
                         timer?.invalidate()
                         timerRunning = false
+                        playTimerSound()
                         fireDoneNotification()
                     }
                 }
@@ -265,5 +280,98 @@ struct CookingModeView: View {
         content.sound = .default
         let req = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false))
         UNUserNotificationCenter.current().add(req, withCompletionHandler: nil)
+    }
+
+    // MARK: - Cook Mode Enhancements
+
+    /// Play the selected timer sound when a step timer completes.
+    private func playTimerSound() {
+        let soundName = UserDefaults.standard.string(forKey: "cookMode_timerSound") ?? "chime"
+        let soundMap: [String: SystemSoundID] = [
+            "chime": 1025,     // gentle chime
+            "bell": 1013,      // bell
+            "alert": 1005,     // alert tone
+            "ding": 1057,      // ding
+            "ping": 1016,      // ping
+        ]
+        let soundID = soundMap[soundName] ?? 1025
+        AudioServicesPlaySystemSound(soundID)
+        // Also haptic
+        Haptics.heavy()
+    }
+}
+
+// MARK: - Timer Sound Picker (Pro)
+
+enum TimerSound: String, CaseIterable, Identifiable {
+    case chime = "chime"
+    case bell = "bell"
+    case alert = "alert"
+    case ding = "ding"
+    case ping = "ping"
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .chime: return "Gentle Chime"
+        case .bell: return "Bell"
+        case .alert: return "Alert"
+        case .ding: return "Ding"
+        case .ping: return "Ping"
+        }
+    }
+
+    var systemSoundID: SystemSoundID {
+        switch self {
+        case .chime: return 1025
+        case .bell: return 1013
+        case .alert: return 1005
+        case .ding: return 1057
+        case .ping: return 1016
+        }
+    }
+}
+
+struct TimerSoundPicker: View {
+    @AppStorage("cookMode_timerSound") private var selected = "chime"
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                Color(hex: 0x0A0A0A).ignoresSafeArea()
+                List {
+                    ForEach(TimerSound.allCases) { sound in
+                        Button {
+                            selected = sound.rawValue
+                            AudioServicesPlaySystemSound(sound.systemSoundID)
+                        } label: {
+                            HStack {
+                                Text(sound.displayName)
+                                    .foregroundStyle(.white)
+                                Spacer()
+                                if selected == sound.rawValue {
+                                    Image(systemName: "checkmark")
+                                        .foregroundStyle(Color(hex: 0xFF6B35))
+                                }
+                            }
+                        }
+                        .listRowBackground(Color(hex: 0x141414))
+                    }
+                }
+                .scrollContentBackground(.hidden)
+            }
+            .navigationTitle("Timer Sound")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }
+                        .foregroundStyle(Color(hex: 0xFF6B35))
+                }
+            }
+            .toolbarColorScheme(.dark, for: .navigationBar)
+        }
+        .preferredColorScheme(.dark)
     }
 }

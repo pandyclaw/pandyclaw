@@ -529,6 +529,13 @@ final class RecipeStore {
         switch mode {
         case .balanced:
             pool = basePool.shuffled()
+        case .smart:
+            // Rank by taste profile score — top-scoring recipes first,
+            // with slight randomness so plans aren't identical each week
+            pool = basePool
+                .map { ($0, preferenceEngine.score(recipe: $0) + Double.random(in: 0...0.15)) }
+                .sorted { $0.1 > $1.1 }
+                .map { $0.0 }
         case .batchCook:
             pool = basePool
                 .filter { $0.servings >= 4 }
