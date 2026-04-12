@@ -429,6 +429,13 @@ struct MealPrepView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
                 }
+            } else {
+                // Past date, no recipe — show empty state
+                Text("No meal planned")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Color(hex: 0x444444))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
             }
         }
         .background(Color(hex: 0x1A1A1A))
