@@ -97,11 +97,11 @@ final class PreferenceEngine {
 
         let noise = Double.random(in: 0...1)
 
-        return cuisineScore * 0.30
-             + moodScore * 0.20
-             + ingredientScore * 0.30
+        return cuisineScore * 0.25
+             + moodScore * 0.15
+             + ingredientScore * 0.20
              + timeMatch * 0.10
-             + noise * 0.10
+             + noise * 0.30  // 30% randomness ensures variety each session
     }
 
     func recommend(from recipes: [Recipe], count: Int) -> [Recipe] {

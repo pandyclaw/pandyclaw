@@ -540,15 +540,23 @@ final class RecipeStore {
         let dates = Self.datesInWeek(containing: weekStart).filter { $0 >= today }
         guard !dates.isEmpty else { return }
 
+        // Collect IDs already used in recent meal plans (avoid repeats across weeks)
         var usedIDs = Set<String>()
+        let recentWeeks = [-1, 0, 1] // last week, this week, next week
+        for offset in recentWeeks {
+            if let ws = Calendar.current.date(byAdding: .weekOfYear, value: offset, to: weekStart) {
+                for date in Self.datesInWeek(containing: ws) {
+                    let plan = self.plan(for: date)
+                    usedIDs.formUnion(plan.allRecipeIDs)
+                }
+            }
+        }
         var usedCuisines = Set<String>()
 
         func pick(from pool: [Recipe]) -> Recipe? {
             pool.first { !usedIDs.contains($0.id) }
         }
 
-        /// Filter pool to recipes appropriate for a meal slot.
-        /// Breakfast slot gets breakfast/brunch recipes, dinner gets dinner/appetizer, etc.
         func slotFiltered(_ pool: [Recipe], for slot: MealSlot) -> [Recipe] {
             let validTypes: Set<MealType>
             switch slot {
@@ -557,12 +565,16 @@ final class RecipeStore {
             case .dinner: validTypes = [.dinner, .appetizer]
             }
             let filtered = pool.filter { validTypes.contains($0.effectiveMealType) }
-            // Fall back to full pool if nothing matches (small catalogs)
             return filtered.isEmpty ? pool : filtered
         }
 
-        // Apply cuisine and mood filters first
-        var basePool = allRecipes
+        // Filter out skipped recipes + apply cuisine/mood filters
+        let now = Date()
+        let cooldown = TimeInterval(skipCooldownDays * 86400)
+        var basePool = allRecipes.filter { recipe in
+            guard let skipDate = skippedRecipes[recipe.id] else { return true }
+            return now.timeIntervalSince(skipDate) > cooldown
+        }
         if let cuisine { basePool = basePool.filter { $0.cuisine == cuisine } }
         if let mood { basePool = basePool.filter { $0.moodCategory == mood } }
 
@@ -1263,7 +1275,13 @@ final class RecipeStore {
     // MARK: - Tonight Mode
 
     func tonightSuggestions(hunger: String, time: Int) -> [Recipe] {
-        var pool = allRecipes
+        // Filter out skipped recipes
+        let now = Date()
+        let cooldown = TimeInterval(skipCooldownDays * 86400)
+        var pool = allRecipes.filter { recipe in
+            guard let skipDate = skippedRecipes[recipe.id] else { return true }
+            return now.timeIntervalSince(skipDate) > cooldown
+        }
 
         // Dietary filters (respect user prefs)
         if prefVegan { pool = pool.filter { $0.dietaryTags.contains("vegan") } }
