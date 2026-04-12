@@ -350,6 +350,7 @@ struct PostCookView: View {
         // skip the check entirely.
         if let data = photoData {
             Task {
+                // Layer 1: On-device Vision check (free, instant)
                 let result = await FoodPhotoValidator.validate(data)
                 if case .rejected(let reason) = result {
                     await MainActor.run {
@@ -359,8 +360,19 @@ struct PostCookView: View {
                     }
                     return
                 }
-                // Photo passed — continue with the normal flow on the
-                // main actor.
+                // Layer 2: GPT-4o-mini vision check (catches what Vision misses)
+                if let image = UIImage(data: data) {
+                    let modResult = await PostModerator.shared.moderate(image: image, caption: caption)
+                    if !modResult.approved {
+                        await MainActor.run {
+                            submissionError = modResult.reason ?? "Photo not approved."
+                            isSubmitting = false
+                            Haptics.medium()
+                        }
+                        return
+                    }
+                }
+                // Photo passed both checks — continue
                 await MainActor.run {
                     switch source {
                     case .catalog: postCatalog()

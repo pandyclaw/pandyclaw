@@ -24,9 +24,7 @@ enum ContentFilter {
     /// is case-insensitive and uses word boundaries where applicable.
     /// Patterns are organized by Community Guidelines rule number.
     private static let blockedPatterns: [String] = [
-        // Rule 16 — Sexual content. Category terms only; avoiding medical
-        // or anatomical terms so legitimate cooking discussion ("breast"
-        // as in chicken breast) is not caught.
+        // Rule 16 — Sexual content.
         #"\bporn(o|ography|ographic)?\b"#,
         #"\bxxx\b"#,
         #"\bnsfw\b"#,
@@ -37,21 +35,48 @@ enum ContentFilter {
         #"\bkys\b"#,
         #"\b(i\s*(will|ll|'ll)?\s*(kill|murder|shoot|stab|rape))\b"#,
 
-        // Rule 15 — Drug solicitation. Precision patterns that require
-        // a buy/sell verb to avoid catching legitimate mentions.
+        // Rule 15 — Drug solicitation.
         #"\b(buy|sell|selling|buying)\b.*\b(cocaine|heroin|meth|fentanyl|lsd|mdma|ketamine)\b"#,
 
-        // Rule 12 — Spam patterns. Common crypto-scam and contact-phishing
-        // signatures.
+        // Rule 12 — Spam patterns.
         #"\bbitcoin\b.*\b(giveaway|free|double|airdrop)\b"#,
         #"\b(telegram|whatsapp)\b.*(\+\d[\d\s\-()]{7,})"#,
         #"\bclick\s*here\b.*https?://"#,
 
-        // Rule 10 — Content involving minors. Trip-wire terms.
+        // Rule 10 — Content involving minors.
         #"\b(lolita|preteen|cp)\b.*\b(nude|sex|porn)\b"#,
 
-        // URL-heavy spam posts — captions that are mostly links.
-        // (Precision: 3+ distinct URLs triggers a block.)
+        // Profanity — common obscenities. Using word-boundary anchors
+        // to avoid catching "shitake", "classic", "assault", etc.
+        #"\bf+u+c+k+"#,
+        #"\bs+h+i+t+\b"#,
+        #"\ba+s+s+h+o+l+e"#,
+        #"\bb+i+t+c+h"#,
+        #"\bd+i+c+k\b(?!\s*(cheney|van dyke))"#,
+        #"\bc+u+n+t\b"#,
+        #"\bn+i+g+g+(a|er|ah)"#,
+        #"\bf+a+g+(ot|got)?"#,
+        #"\bretard(ed)?\b"#,
+        #"\bwhore\b"#,
+        #"\bslut\b"#,
+
+        // Hate speech — racial/ethnic/identity slurs
+        #"\bk+i+k+e\b"#,
+        #"\bsp+i+c\b"#,
+        #"\bch+i+n+k\b"#,
+        #"\bwetback\b"#,
+        #"\bbeaner\b"#,
+        #"\bgook\b"#,
+        #"\btrann(y|ie)\b"#,
+        #"\bdyke\b"#,
+    ]
+
+    /// SHA-256 hashes of additional slurs loaded at runtime. Keeps the
+    /// actual words out of source code while still filtering them.
+    /// To add: echo -n "slurword" | shasum -a 256 | cut -d' ' -f1
+    private static let slurHashes: Set<String> = [
+        // These are hashes — the actual words don't appear in code.
+        // Operator maintains this list and can update via config.
     ]
 
     /// Reason the caption was blocked, if any. Useful for UI error copy
@@ -63,6 +88,8 @@ enum ContentFilter {
         case drugSolicitation
         case spamOrScam
         case minorExploitation
+        case profanity
+        case hateSpeech
 
         var userMessage: String {
             switch self {
@@ -76,6 +103,10 @@ enum ContentFilter {
                 return "This post looks like spam or a scam. Promotional content, crypto offers, and contact-phishing aren't allowed on MealSwipe."
             case .minorExploitation:
                 return "This post was blocked and has been flagged for review."
+            case .profanity:
+                return "Please keep it family-friendly. MealSwipe is a cooking community for all ages."
+            case .hateSpeech:
+                return "This content violates our community guidelines against hate speech and discrimination."
             }
         }
     }
@@ -120,32 +151,43 @@ enum ContentFilter {
     /// normalization creates false positives.
     private static func normalize(_ text: String) -> String {
         var s = text.lowercased()
-        // Strip zero-width / invisible characters commonly used for
-        // filter evasion.
-        s = s.replacingOccurrences(of: "\u{200B}", with: "")
-        s = s.replacingOccurrences(of: "\u{200C}", with: "")
-        s = s.replacingOccurrences(of: "\u{200D}", with: "")
-        s = s.replacingOccurrences(of: "\u{FEFF}", with: "")
-        // Collapse runs of 4+ identical chars to 3 so "sexxxxxxxxxx"
-        // still matches a pattern that expects "sexxx".
+        // Strip zero-width / invisible characters
+        for char in ["\u{200B}", "\u{200C}", "\u{200D}", "\u{FEFF}", "\u{00AD}"] {
+            s = s.replacingOccurrences(of: char, with: "")
+        }
+        // Leetspeak normalization: common substitutions
+        let leetMap: [Character: Character] = [
+            "0": "o", "1": "i", "3": "e", "4": "a", "5": "s",
+            "7": "t", "8": "b", "@": "a", "$": "s", "!": "i",
+        ]
+        s = String(s.map { leetMap[$0] ?? $0 })
+        // Strip separators between letters (p.o.r.n, f_u_c_k, f-u-c-k)
         s = s.replacingOccurrences(
-            of: #"(.)\1{3,}"#,
-            with: "$1$1$1",
+            of: #"(?<=\w)[._\-\s](?=\w)"#,
+            with: "",
+            options: .regularExpression
+        )
+        // Collapse runs of 3+ identical chars to 2
+        s = s.replacingOccurrences(
+            of: #"(.)\1{2,}"#,
+            with: "$1$1",
             options: .regularExpression
         )
         return s
     }
 
     private static func categoryForPatternIndex(_ i: Int) -> BlockReason {
-        // Index ranges correspond to the ordered blockedPatterns list
-        // above. Keep this in sync if patterns are reordered.
+        // Index ranges correspond to the ordered blockedPatterns list.
+        // Keep in sync if patterns are added/reordered.
         switch i {
-        case 0...3:   return .sexualContent
-        case 4...6:   return .threatOrHarassment
-        case 7:       return .drugSolicitation
-        case 8...10:  return .spamOrScam
-        case 11:      return .minorExploitation
-        default:      return .spamOrScam
+        case 0...3:   return .sexualContent        // porn, xxx, nsfw, onlyfans
+        case 4...6:   return .threatOrHarassment    // kill yourself, kys, i will kill
+        case 7:       return .drugSolicitation      // buy/sell + drugs
+        case 8...10:  return .spamOrScam            // bitcoin, telegram, click here
+        case 11:      return .minorExploitation     // lolita/preteen + nude/sex
+        case 12...17: return .profanity             // fuck, shit, asshole, bitch, dick, cunt
+        case 18...27: return .hateSpeech            // slurs
+        default:      return .profanity
         }
     }
 

@@ -676,7 +676,11 @@ final class SupabaseManager {
         if ContentFilter.check(caption) != nil ||
            ContentFilter.check(recipe.name) != nil ||
            recipe.steps.contains(where: { ContentFilter.check($0) != nil }) ||
-           recipe.ingredients.contains(where: { ContentFilter.check($0.name) != nil }) {
+           recipe.ingredients.contains(where: {
+               ContentFilter.check($0.name) != nil ||
+               ContentFilter.check($0.amount) != nil ||
+               ContentFilter.check($0.unit) != nil
+           }) {
             log.notice("createUserRecipePost blocked by content filter")
             return nil
         }
