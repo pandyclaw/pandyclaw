@@ -1,10 +1,29 @@
 import Foundation
 import SwiftUI
+import os
+
+private let log = Logger(subsystem: "com.pandyclaw.MealSwipe", category: "store")
 
 @Observable
 final class RecipeStore {
     @ObservationIgnored var preferenceEngine = PreferenceEngine()
     var allRecipes: [Recipe] = []
+    /// Lightweight index for browsing/filtering. Populated from cache or server.
+    var allRecipeIndexes: [RecipeIndex] = []
+    /// True while the initial catalog sync is in progress.
+    var isSyncing: Bool = false
+    /// In-memory cache of fully loaded recipe details.
+    @ObservationIgnored private var detailCache: [String: Recipe] = [:]
+
+    /// True when recipe data is available from any source (bundled or server).
+    var hasRecipes: Bool {
+        !allRecipes.isEmpty || !allRecipeIndexes.isEmpty
+    }
+
+    /// Recipe count from whichever source is populated.
+    var recipeCount: Int {
+        allRecipeIndexes.isEmpty ? allRecipes.count : allRecipeIndexes.count
+    }
     var savedRecipeIDs: Set<String> = []
     var selectedMood: MoodCategory?
     var selectedCuisine: String? = nil
@@ -161,6 +180,133 @@ final class RecipeStore {
                 print("❌ Recipe decode FAILED: \(error)")
             }
         }
+    }
+
+    // MARK: - Server Sync
+
+    /// Sync the recipe catalog from Supabase. Called at app launch — runs
+    /// in parallel with onboarding so users never see a loading screen.
+    ///
+    /// Flow:
+    /// 1. Load cached index from disk (instant)
+    /// 2. Check server catalog version
+    /// 3. If server is newer, download full index and cache it
+    /// 4. If no cache and no server, fall back to bundled JSON
+    @MainActor
+    func syncCatalog() async {
+        let cache = RecipeCacheManager.shared
+
+        // 1. Load from disk cache (instant — no network needed)
+        if allRecipeIndexes.isEmpty, let cached = cache.loadIndex() {
+            allRecipeIndexes = applyWeeklyRotation(cached)
+            log.info("Loaded \(cached.count) recipes from disk cache")
+        }
+
+        // 2. Check server catalog version
+        isSyncing = true
+        defer { isSyncing = false }
+
+        let client = SupabaseManager.shared.client
+        let localVersion = cache.loadCatalogVersion()?.version ?? 0
+
+        do {
+            struct VersionRow: Decodable { let version: Int }
+            let row: VersionRow = try await client
+                .from("recipe_catalog_version")
+                .select("version")
+                .single()
+                .execute()
+                .value
+
+            if row.version > localVersion || allRecipeIndexes.isEmpty {
+                // 3. Download full index (lightweight columns only)
+                log.info("Catalog v\(row.version) > local v\(localVersion) — syncing...")
+                let indexes: [RecipeIndex] = try await client
+                    .from("recipes")
+                    .select("id,name,cuisine,mood_category,meal_type,prep_time,cook_time,difficulty,calories,servings,description,rating,rating_count,image_url,tags,dietary_tags,computed_allergens,computed_canonical_ids,allergen_coverage")
+                    .eq("is_active", value: true)
+                    .execute()
+                    .value
+
+                allRecipeIndexes = applyWeeklyRotation(indexes)
+                cache.saveIndex(indexes)
+                cache.saveCatalogVersion(row.version)
+                log.info("Synced \(indexes.count) recipes (catalog v\(row.version))")
+            } else {
+                log.info("Catalog up to date (v\(localVersion))")
+            }
+        } catch {
+            log.error("Catalog sync failed: \(error.localizedDescription, privacy: .private)")
+            // 4. If we still have nothing, fall back to bundled JSON
+            if allRecipeIndexes.isEmpty {
+                log.info("Falling back to bundled recipes.json")
+                loadRecipes()
+                // Build indexes from the bundled recipes
+                allRecipeIndexes = allRecipes.map { RecipeIndex(from: $0) }
+            }
+        }
+
+        // Pre-cache details for saved recipes so they work offline
+        await ensureSavedDetailsAreCached()
+    }
+
+    /// Fetch the full recipe detail (ingredients, steps, nutrition).
+    /// Checks in-memory cache → disk cache → server, in that order.
+    @MainActor
+    func fetchRecipeDetail(id: String) async -> Recipe? {
+        // 1. In-memory cache
+        if let cached = detailCache[id] { return cached }
+
+        // 2. Disk cache
+        if let disk = RecipeCacheManager.shared.loadDetail(id: id) {
+            detailCache[id] = disk
+            return disk
+        }
+
+        // 3. Check if it's in the bundled allRecipes (migration / fallback)
+        if let bundled = allRecipes.first(where: { $0.id == id }) {
+            detailCache[id] = bundled
+            RecipeCacheManager.shared.saveDetail(bundled)
+            return bundled
+        }
+
+        // 4. Fetch from Supabase
+        do {
+            let recipe: Recipe = try await SupabaseManager.shared.client
+                .from("recipes")
+                .select()
+                .eq("id", value: id)
+                .single()
+                .execute()
+                .value
+            detailCache[id] = recipe
+            RecipeCacheManager.shared.saveDetail(recipe)
+            return recipe
+        } catch {
+            log.error("fetchRecipeDetail failed for \(id): \(error.localizedDescription, privacy: .private)")
+            return nil
+        }
+    }
+
+    /// Pre-fetch full details for saved recipes so they're available offline.
+    private func ensureSavedDetailsAreCached() async {
+        for id in savedRecipeIDs {
+            if detailCache[id] != nil || RecipeCacheManager.shared.hasDetail(id: id) { continue }
+            _ = await fetchRecipeDetail(id: id)
+        }
+    }
+
+    /// Apply weekly rotation of isNew/trending flags to a set of indexes.
+    private func applyWeeklyRotation(_ indexes: [RecipeIndex]) -> [RecipeIndex] {
+        let week = Calendar.current.component(.weekOfYear, from: Date())
+        var result = indexes
+        for i in result.indices {
+            let h = abs(result[i].id.hashValue)
+            result[i].isNew = (h &+ week) % 30 == 0
+            let rBoost = result[i].rating >= 4.5 ? 10 : (result[i].rating >= 4.0 ? 5 : 0)
+            result[i].trending = (h &+ week &* 7) % max(1, 25 - rBoost) == 0
+        }
+        return result
     }
 
     private func loadSavedIDs() {

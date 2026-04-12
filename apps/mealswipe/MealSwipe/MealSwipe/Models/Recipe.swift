@@ -302,6 +302,17 @@ struct Recipe: Codable, Identifiable {
              description, rating, ratingCount, dietaryTags,
              photographerName, photographerURL, unsplashDownloadLocation,
              computedAllergens, computedCanonicalIDs, allergenCoverage
+        // Supabase snake_case aliases
+        case moodCategorySC = "mood_category"
+        case mealTypeSC = "meal_type"
+        case prepTimeSC = "prep_time"
+        case cookTimeSC = "cook_time"
+        case ratingCountSC = "rating_count"
+        case resolvedImageURLSC = "image_url"
+        case dietaryTagsSC = "dietary_tags"
+        case computedAllergensSC = "computed_allergens"
+        case computedCanonicalIDsSC = "computed_canonical_ids"
+        case allergenCoverageSC = "allergen_coverage"
     }
 
     init(from decoder: Decoder) throws {
@@ -309,32 +320,50 @@ struct Recipe: Codable, Identifiable {
         id = try c.decode(String.self, forKey: .id)
         name = try c.decode(String.self, forKey: .name)
         cuisine = try c.decode(String.self, forKey: .cuisine)
-        moodCategory = try c.decode(MoodCategory.self, forKey: .moodCategory)
-        mealType = try? c.decodeIfPresent(MealType.self, forKey: .mealType)
-        prepTime = try c.decode(Int.self, forKey: .prepTime)
-        cookTime = try c.decode(Int.self, forKey: .cookTime)
+        // Support both camelCase (bundled JSON) and snake_case (Supabase)
+        if let mood = try? c.decode(MoodCategory.self, forKey: .moodCategory) {
+            moodCategory = mood
+        } else if let mood = try? c.decode(MoodCategory.self, forKey: .moodCategorySC) {
+            moodCategory = mood
+        } else {
+            let raw = (try? c.decode(String.self, forKey: .moodCategory))
+                ?? (try? c.decode(String.self, forKey: .moodCategorySC)) ?? "Comforting"
+            moodCategory = MoodCategory(rawValue: raw) ?? .comforting
+        }
+        mealType = (try? c.decodeIfPresent(MealType.self, forKey: .mealType))
+            ?? (try? c.decodeIfPresent(MealType.self, forKey: .mealTypeSC))
+        prepTime = (try? c.decode(Int.self, forKey: .prepTime))
+            ?? (try? c.decode(Int.self, forKey: .prepTimeSC)) ?? 0
+        cookTime = (try? c.decode(Int.self, forKey: .cookTime))
+            ?? (try? c.decode(Int.self, forKey: .cookTimeSC)) ?? 0
         difficulty = try c.decode(Int.self, forKey: .difficulty)
         calories = try c.decode(Int.self, forKey: .calories)
         servings = try c.decode(Int.self, forKey: .servings)
         ingredients = try c.decode([Ingredient].self, forKey: .ingredients)
         steps = try c.decode([String].self, forKey: .steps)
-        tags = try c.decode([String].self, forKey: .tags)
-        imageName = try c.decode(String.self, forKey: .imageName)
-        unsplashQuery = try c.decode(String.self, forKey: .unsplashQuery)
-        resolvedImageURL = try c.decodeIfPresent(String.self, forKey: .resolvedImageURL)
+        tags = (try? c.decode([String].self, forKey: .tags)) ?? []
+        imageName = (try? c.decode(String.self, forKey: .imageName)) ?? ""
+        unsplashQuery = (try? c.decode(String.self, forKey: .unsplashQuery)) ?? ""
+        resolvedImageURL = (try? c.decodeIfPresent(String.self, forKey: .resolvedImageURL))
+            ?? (try? c.decodeIfPresent(String.self, forKey: .resolvedImageURLSC))
         nutrition = try c.decode(Nutrition.self, forKey: .nutrition)
         trending = (try? c.decode(Bool.self, forKey: .trending)) ?? false
         isNew = (try? c.decode(Bool.self, forKey: .isNew)) ?? false
         description = try c.decode(String.self, forKey: .description)
         rating = try c.decode(Double.self, forKey: .rating)
-        ratingCount = (try? c.decode(Int.self, forKey: .ratingCount)) ?? 0
-        dietaryTags = (try? c.decode([String].self, forKey: .dietaryTags)) ?? []
+        ratingCount = (try? c.decode(Int.self, forKey: .ratingCount))
+            ?? (try? c.decode(Int.self, forKey: .ratingCountSC)) ?? 0
+        dietaryTags = (try? c.decode([String].self, forKey: .dietaryTags))
+            ?? (try? c.decode([String].self, forKey: .dietaryTagsSC)) ?? []
         photographerName = try c.decodeIfPresent(String.self, forKey: .photographerName)
         photographerURL = try c.decodeIfPresent(String.self, forKey: .photographerURL)
         unsplashDownloadLocation = try c.decodeIfPresent(String.self, forKey: .unsplashDownloadLocation)
-        computedAllergens = (try? c.decode([String].self, forKey: .computedAllergens)) ?? []
-        computedCanonicalIDs = (try? c.decode([String].self, forKey: .computedCanonicalIDs)) ?? []
-        allergenCoverage = try? c.decode(AllergenCoverage.self, forKey: .allergenCoverage)
+        computedAllergens = (try? c.decode([String].self, forKey: .computedAllergens))
+            ?? (try? c.decode([String].self, forKey: .computedAllergensSC)) ?? []
+        computedCanonicalIDs = (try? c.decode([String].self, forKey: .computedCanonicalIDs))
+            ?? (try? c.decode([String].self, forKey: .computedCanonicalIDsSC)) ?? []
+        allergenCoverage = (try? c.decode(AllergenCoverage.self, forKey: .allergenCoverage))
+            ?? (try? c.decode(AllergenCoverage.self, forKey: .allergenCoverageSC))
     }
 
     // MARK: - Display convenience

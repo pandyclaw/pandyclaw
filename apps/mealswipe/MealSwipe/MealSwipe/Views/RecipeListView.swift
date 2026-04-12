@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct RecipeListView: View {
+    @Environment(RecipeStore.self) private var store
+    @Environment(SubscriptionManager.self) private var subscriptions
     let title: String
     let recipes: [Recipe]
     @State private var selectedRecipe: Recipe?

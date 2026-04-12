@@ -59,11 +59,13 @@ struct HomeView: View {
                                 FeaturedHeroCard(recipe: recipe) {
                                     selectedRecipe = recipe
                                 }
-                                .frame(width: UIScreen.main.bounds.width - 32)
+                                .containerRelativeFrame(.horizontal)
                             }
                         }
-                        .padding(.horizontal, 16)
+                        .scrollTargetLayout()
                     }
+                    .scrollTargetBehavior(.viewAligned)
+                    .contentMargins(.horizontal, 16)
                 }
 
                 // Time-contextual meal rail — breakfast/lunch/dinner
@@ -186,33 +188,57 @@ struct HomeView: View {
     // MARK: - Cuisine strip
 
     private var cuisineStrip: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 10) {
-                ForEach(cuisines, id: \.value) { cuisine in
-                    let isSelected = selectedCuisine == cuisine.value
-                    Button {
-                        Haptics.light()
-                        withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
-                            selectedCuisine = cuisine.value
+        HStack(spacing: 10) {
+            // "For You" pinned — always visible
+            let forYouSelected = selectedCuisine == "All"
+            Button {
+                Haptics.light()
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
+                    selectedCuisine = "All"
+                }
+            } label: {
+                Text("✨ For You")
+                    .font(.system(size: 14, weight: forYouSelected ? .semibold : .medium))
+                    .lineLimit(1)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 9)
+                    .background(
+                        Capsule()
+                            .fill(forYouSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A))
+                    )
+                    .foregroundStyle(forYouSelected ? .white : Color(hex: 0xAAAAAA))
+            }
+
+            // Cuisine chips scroll independently
+            ScrollView(.horizontal) {
+                HStack(spacing: 10) {
+                    ForEach(cuisines.dropFirst(), id: \.value) { cuisine in
+                        let isSelected = selectedCuisine == cuisine.value
+                        Button {
+                            Haptics.light()
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
+                                selectedCuisine = cuisine.value
+                            }
+                        } label: {
+                            Text(cuisine.label)
+                                .font(.system(size: 14, weight: isSelected ? .semibold : .medium))
+                                .lineLimit(1)
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 9)
+                                .background(
+                                    Capsule()
+                                        .fill(isSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A))
+                                )
+                                .foregroundStyle(isSelected ? .white : Color(hex: 0xAAAAAA))
                         }
-                    } label: {
-                        Text(cuisine.label)
-                            .font(.system(size: 14, weight: isSelected ? .semibold : .medium))
-                            .lineLimit(1)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 9)
-                            .background(
-                                Capsule()
-                                    .fill(isSelected ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A))
-                            )
-                            .foregroundStyle(isSelected ? .white : Color(hex: 0xAAAAAA))
                     }
                 }
+                .padding(.trailing, 16)
+                .padding(.vertical, 2)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 2)
+            .scrollIndicators(.hidden)
         }
-        .scrollIndicators(.hidden)
+        .padding(.leading, 16)
     }
 
     /// Single-pass dietary + cuisine filter applied to all rails.
@@ -379,7 +405,6 @@ struct FeaturedHeroCard: View {
             }
             .frame(height: 200)
             .clipShape(RoundedRectangle(cornerRadius: 16))
-            .padding(.horizontal, 16)
         }
         .buttonStyle(.plain)
     }

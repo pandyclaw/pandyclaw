@@ -121,10 +121,17 @@ struct MealSwipeApp: App {
                         .zIndex(1)
                 }
             }
+            .task {
+                // Start catalog sync immediately — runs in parallel with
+                // onboarding so recipes download while user picks prefs.
+                await store.syncCatalog()
+            }
             .onAppear {
-                // Poll for recipes to be loaded, then hide splash
+                // Poll for recipes to be loaded, then hide splash.
+                // Checks both allRecipes (bundled fallback) and
+                // allRecipeIndexes (server-synced) — whichever loads first.
                 func checkLoaded() {
-                    if !store.allRecipes.isEmpty {
+                    if !store.allRecipes.isEmpty || !store.allRecipeIndexes.isEmpty {
                         withAnimation(.easeOut(duration: 0.35)) {
                             showSplash = false
                         }
@@ -134,10 +141,10 @@ struct MealSwipeApp: App {
                         }
                     }
                 }
-                // Start checking after a brief delay, with a hard timeout
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                     checkLoaded()
                 }
+                // Hard timeout — don't block forever if both sources fail
                 DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) {
                     if showSplash {
                         withAnimation(.easeOut(duration: 0.35)) {
