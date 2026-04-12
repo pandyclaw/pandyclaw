@@ -76,7 +76,7 @@ struct CookingModeView: View {
                 // Top bar
                 HStack {
                     Button {
-                        timer?.invalidate()
+                        timerTick?.invalidate(); timerTick = nil
                         UIApplication.shared.isIdleTimerDisabled = false
                         dismiss()
                     } label: {
@@ -245,7 +245,7 @@ struct CookingModeView: View {
 
                     Button {
                         if isLastStep {
-                            timer?.invalidate()
+                            timerTick?.invalidate(); timerTick = nil
                             UIApplication.shared.isIdleTimerDisabled = false
                             dismiss()
                         } else {

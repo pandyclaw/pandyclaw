@@ -476,94 +476,106 @@ struct MealPrepView: View {
     }
 
     private var generateButtons: some View {
-        VStack(spacing: 12) {
-            // Meal selector — pick which meals to plan
-            VStack(alignment: .leading, spacing: 10) {
-                Text("Which meals?")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(.white)
-                HStack(spacing: 10) {
-                    mealToggle("🌅 Breakfast", isOn: $planBreakfast)
-                    mealToggle("☀️ Lunch", isOn: $planLunch)
-                    mealToggle("🌙 Dinner", isOn: $planDinner)
-                }
-            }
-            .padding(.horizontal, 16)
-
-            // Cuisine filter
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Cuisine")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(.white)
-                ScrollView(.horizontal, showsIndicators: false) {
+        VStack(spacing: 16) {
+            // All options in one card
+            VStack(alignment: .leading, spacing: 14) {
+                // Meals row
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Meals")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(.gray)
                     HStack(spacing: 8) {
-                        cuisineChip(nil, label: "Any")
-                        ForEach(["Italian","Mexican","Japanese","Indian","Thai","Chinese","Korean","French","Mediterranean","American"], id: \.self) { c in
-                            cuisineChip(c, label: c)
+                        mealToggle("🌅 Breakfast", isOn: $planBreakfast)
+                        mealToggle("☀️ Lunch", isOn: $planLunch)
+                        mealToggle("🌙 Dinner", isOn: $planDinner)
+                    }
+                }
+
+                Divider().overlay(Color(hex: 0x2A2A2A))
+
+                // Cuisine row — horizontal scroll
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Cuisine")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(.gray)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            cuisineChip(nil, label: "Any")
+                            ForEach(["Italian","Mexican","Japanese","Indian","Thai","Chinese","Korean","French","Mediterranean","American"], id: \.self) { c in
+                                cuisineChip(c, label: c)
+                            }
                         }
                     }
                 }
-            }
-            .padding(.horizontal, 16)
 
-            // Mood filter
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Mood")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(.white)
-                HStack(spacing: 8) {
-                    moodChip(nil, label: "Any", emoji: "🎲")
-                    ForEach(MoodCategory.allCases) { mood in
-                        moodChip(mood, label: mood.rawValue, emoji: mood.emoji)
+                Divider().overlay(Color(hex: 0x2A2A2A))
+
+                // Mood row — horizontal scroll
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Mood")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(.gray)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            moodChip(nil, label: "Any", emoji: "🎲")
+                            ForEach(MoodCategory.allCases) { mood in
+                                moodChip(mood, label: mood.rawValue, emoji: mood.emoji)
+                            }
+                        }
                     }
                 }
-            }
-            .padding(.horizontal, 16)
 
-            // Prep mode picker
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(MealPrepMode.allCases) { mode in
-                        Button {
-                            Haptics.light()
-                            if mode.isPro && !subscriptions.canUseSmartPlans {
-                                showPaywall = true
-                                return
-                            }
-                            withAnimation(.spring(response: 0.3)) {
-                                selectedPrepMode = mode
-                            }
-                        } label: {
-                            HStack(spacing: 5) {
-                                Text(mode.emoji).font(.system(size: 13))
-                                Text(mode.displayName)
-                                    .font(.system(size: 12, weight: .semibold))
-                                if mode.isPro {
-                                    Text("PRO")
-                                        .font(.system(size: 8, weight: .bold))
-                                        .foregroundStyle(.black)
-                                        .padding(.horizontal, 4)
-                                        .padding(.vertical, 1)
-                                        .background(Capsule().fill(Color(hex: 0xFFB347)))
+                Divider().overlay(Color(hex: 0x2A2A2A))
+
+                // Mode row — horizontal scroll
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Style")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(.gray)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            ForEach(MealPrepMode.allCases) { mode in
+                                Button {
+                                    Haptics.light()
+                                    if mode.isPro && !subscriptions.canUseSmartPlans {
+                                        showPaywall = true
+                                        return
+                                    }
+                                    withAnimation(.spring(response: 0.3)) {
+                                        selectedPrepMode = mode
+                                    }
+                                } label: {
+                                    HStack(spacing: 4) {
+                                        Text(mode.emoji).font(.system(size: 11))
+                                        Text(mode.displayName)
+                                            .font(.system(size: 11, weight: .semibold))
+                                        if mode.isPro {
+                                            Text("PRO")
+                                                .font(.system(size: 7, weight: .bold))
+                                                .foregroundStyle(.black)
+                                                .padding(.horizontal, 3)
+                                                .padding(.vertical, 1)
+                                                .background(Capsule().fill(Color(hex: 0xFFB347)))
+                                        }
+                                    }
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 6)
+                                    .background(
+                                        Capsule().fill(selectedPrepMode == mode ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A))
+                                    )
+                                    .foregroundStyle(selectedPrepMode == mode ? .white : Color(hex: 0xAAAAAA))
                                 }
                             }
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 8)
-                            .background(
-                                Capsule().fill(selectedPrepMode == mode ? Color(hex: 0xFF6B35) : Color(hex: 0x2A2A2A))
-                            )
-                            .foregroundStyle(selectedPrepMode == mode ? .white : Color(hex: 0xAAAAAA))
                         }
                     }
+                    Text(selectedPrepMode.description)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Color(hex: 0x666666))
                 }
-                .padding(.horizontal, 16)
             }
-
-            Text(selectedPrepMode.description)
-                .font(.caption)
-                .foregroundStyle(Color(hex: 0x888888))
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 16)
+            .padding(16)
+            .background(RoundedRectangle(cornerRadius: 14).fill(Color(hex: 0x141414)))
+            .padding(.horizontal, 16)
 
             // Generate button
             Button {
