@@ -129,14 +129,14 @@ struct ReferralView: View {
                                 .font(.system(size: 15, weight: .bold))
                                 .foregroundStyle(.white)
 
-                            tierRow("🤝", "First Share", "1 referral", "You + friend get 1 week Plus", referralCount >= 1)
+                            tierRow("🤝", "First Share", "1 referral", "You + friend get 2 weeks Plus", referralCount >= 1)
                             tierRow("🍳", "Home Cook", "5 referrals", "1 month Plus", referralCount >= 5)
                             tierRow("⭐", "Head Chef", "10 referrals", "1 month Pro", referralCount >= 10)
                             tierRow("🏆", "Executive Chef", "25 referrals", "3 months Pro", referralCount >= 25)
                             tierRow("🎓", "Certified Chef", "50 referrals", "6 months Pro", referralCount >= 50)
                             tierRow("👑", "Michelin Star", "100 referrals", "Lifetime Pro", referralCount >= 100)
 
-                        Text("Both you and your friend get 1 week Plus on their first verified referral! Friends must save 5+ recipes AND generate a meal plan or post to community within 30 days.")
+                        Text("Both you and your friend get 2 weeks Plus free! Friends must save 3+ recipes AND generate a meal plan or post to community within 14 days to count toward higher tiers.")
                             .font(.system(size: 11))
                             .foregroundStyle(.gray)
                             .padding(.top, 4)
@@ -262,7 +262,7 @@ struct ReferralView: View {
             case 25...:  return ("pro", 3, 0)
             case 10...:  return ("pro", 1, 0)
             case 5...:   return ("plus", 1, 0)
-            case 1...:   return ("plus", 0, 1)  // 1 week — both referrer and friend
+            case 1...:   return ("plus", 0, 2)  // 2 weeks — both referrer and friend
             default:     return ("", 0, 0)
             }
         }()

@@ -310,13 +310,15 @@
     "j0k1l2m3-n4o5-6789-jklm-n01234567909": "https://images.unsplash.com/photo-1562685108-b463727dc8a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTc1ODV8MHwxfHNlYXJjaHwxfHxNb3VsZXMlMjBNYXJpbmklQzMlQThyZXMlMjBmb29kJTIwcGhvdG9ncmFwaHl8ZW58MXwyfHx8MTc3NjAzODc0MXww&ixlib=rb-4.1.0&q=80&w=1080",
     "j0k1l2m3-n4o5-6789-jklm-n01234567910": "https://images.unsplash.com/photo-1603072994876-7d6dcc81dd07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjMwNDh8MHwxfHNlYXJjaHwxfHxUYXJ0ZSUyMEZsYW1iJUMzJUE5ZSUyMEZyZW5jaCUyMGRpc2h8ZW58MXwyfHx8MTc3NjAzODc3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
     "j0k1l2m3-n4o5-6789-jklm-n01234567911": "__AI_FALLBACK__j0k1l2m3-n4o5-6789-jklm-n01234567911",
-    "j0k1l2m3-n4o5-6789-jklm-n01234567912": "__AI_FALLBACK__j0k1l2m3-n4o5-6789-jklm-n01234567912"
+    "j0k1l2m3-n4o5-6789-jklm-n01234567912": "__AI_FALLBACK__j0k1l2m3-n4o5-6789-jklm-n01234567912",
+    "j0k1l2m3-n4o5-6789-jklm-n01234567913": "__AI_FALLBACK__j0k1l2m3-n4o5-6789-jklm-n01234567913",
+    "j0k1l2m3-n4o5-6789-jklm-n01234567914": "__AI_FALLBACK__j0k1l2m3-n4o5-6789-jklm-n01234567914"
   },
   "stats": {
     "kept_original": 167,
     "found_unsplash": 68,
     "found_pexels": 0,
-    "ai_fallback": 76,
+    "ai_fallback": 78,
     "no_photo": 0
   }
 }
