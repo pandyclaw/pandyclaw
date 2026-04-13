@@ -149,21 +149,29 @@ final class SubscriptionManager {
             return
         }
 
-        // Apply the referral tier — only upgrade, never downgrade
+        // Only apply referral reward if user has NO active paid subscription.
+        // Paid subscribers already have the features — referral progress tracks
+        // but doesn't stack. When their subscription lapses, the referral
+        // reward kicks in automatically.
+        let hasPaidSubscription = !purchasedProductIDs.isEmpty
+        if hasPaidSubscription {
+            // If they earned Lifetime Pro, let them know they can cancel
+            if rewardTier == "lifetime_pro" {
+                print("⚙️ Referral: Lifetime Pro earned — user can cancel paid subscription")
+            }
+            return
+        }
+
         switch rewardTier {
         case "pro":
-            if currentTier < .pro {
-                currentTier = .pro
-                print("⚙️ Referral reward: Pro tier (expires \(expiryDate))")
-            }
+            currentTier = .pro
+            print("⚙️ Referral reward: Pro tier (expires \(expiryDate))")
         case "plus":
-            if currentTier < .plus {
-                currentTier = .plus
-                print("⚙️ Referral reward: Plus tier (expires \(expiryDate))")
-            }
+            currentTier = .plus
+            print("⚙️ Referral reward: Plus tier (expires \(expiryDate))")
         case "lifetime_pro":
             currentTier = .pro
-            print("⚙️ Referral reward: Lifetime Pro")
+            print("⚙️ Referral reward: Lifetime Pro — never expires")
         default:
             break
         }
