@@ -129,14 +129,14 @@ struct ReferralView: View {
                                 .font(.system(size: 15, weight: .bold))
                                 .foregroundStyle(.white)
 
-                            tierRow("🧪", "Taste Tester", "3 referrals", "1 week Plus", referralCount >= 3)
+                            tierRow("🤝", "First Share", "1 referral", "You + friend get 1 week Plus", referralCount >= 1)
                             tierRow("🍳", "Home Cook", "5 referrals", "1 month Plus", referralCount >= 5)
                             tierRow("⭐", "Head Chef", "10 referrals", "1 month Pro", referralCount >= 10)
                             tierRow("🏆", "Executive Chef", "25 referrals", "3 months Pro", referralCount >= 25)
                             tierRow("🎓", "Certified Chef", "50 referrals", "6 months Pro", referralCount >= 50)
                             tierRow("👑", "Michelin Star", "100 referrals", "Lifetime Pro", referralCount >= 100)
 
-                        Text("Friends must save 5+ recipes AND generate a meal plan or post to community within 30 days to count.")
+                        Text("Both you and your friend get 1 week Plus on their first verified referral! Friends must save 5+ recipes AND generate a meal plan or post to community within 30 days.")
                             .font(.system(size: 11))
                             .foregroundStyle(.gray)
                             .padding(.top, 4)
@@ -262,12 +262,28 @@ struct ReferralView: View {
             case 25...:  return ("pro", 3, 0)
             case 10...:  return ("pro", 1, 0)
             case 5...:   return ("plus", 1, 0)
-            case 3...:   return ("plus", 0, 1)  // 1 week
+            case 1...:   return ("plus", 0, 1)  // 1 week — both referrer and friend
             default:     return ("", 0, 0)
             }
         }()
 
         guard !tier.isEmpty else { return }
+
+        // Each tier milestone only triggers once — highest tier wins
+        let milestoneKey: String = {
+            switch count {
+            case 100...: return "referralClaimed_100"
+            case 50...:  return "referralClaimed_50"
+            case 25...:  return "referralClaimed_25"
+            case 10...:  return "referralClaimed_10"
+            case 5...:   return "referralClaimed_5"
+            case 1...:   return "referralClaimed_1"
+            default:     return ""
+            }
+        }()
+        guard !milestoneKey.isEmpty else { return }
+        if UserDefaults.standard.bool(forKey: milestoneKey) { return }
+        UserDefaults.standard.set(true, forKey: milestoneKey)
 
         if tier == "lifetime_pro" {
             defaults.set("lifetime_pro", forKey: "referralRewardTier")
