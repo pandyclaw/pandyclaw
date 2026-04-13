@@ -22,6 +22,10 @@ final class SubscriptionManager {
     var products: [Product] = []
     var purchasedProductIDs: Set<String> = []
     var currentTier: SubscriptionTier = .free
+    /// Message to show user about referral/subscription overlap
+    var referralMessage: String? = nil
+    /// Triggers the Lifetime Pro celebration
+    var showLifetimeProCelebration: Bool = false
     var dailySwipeCount: Int = 0
     private let swipeCountKey = "dailySwipeCount"
     private let swipeDateKey = "swipeCountDate"
@@ -149,29 +153,31 @@ final class SubscriptionManager {
             return
         }
 
-        // Only apply referral reward if user has NO active paid subscription.
-        // Paid subscribers already have the features — referral progress tracks
-        // but doesn't stack. When their subscription lapses, the referral
-        // reward kicks in automatically.
-        let hasPaidSubscription = !purchasedProductIDs.isEmpty
-        if hasPaidSubscription {
-            // If they earned Lifetime Pro, let them know they can cancel
-            if rewardTier == "lifetime_pro" {
-                print("⚙️ Referral: Lifetime Pro earned — user can cancel paid subscription")
-            }
-            return
-        }
-
+        // Referral rewards can UPGRADE beyond paid tier.
+        // Plus subscriber + Pro referral = Pro (suggest downgrading subscription).
+        // Pro subscriber + Pro referral = no change (already Pro).
+        // Any subscriber + Lifetime Pro = Pro forever (suggest cancelling subscription).
         switch rewardTier {
         case "pro":
-            currentTier = .pro
-            print("⚙️ Referral reward: Pro tier (expires \(expiryDate))")
+            if currentTier < .pro {
+                currentTier = .pro
+                print("⚙️ Referral reward: Pro tier (expires \(expiryDate))")
+                if !purchasedProductIDs.isEmpty {
+                    referralMessage = "Your referrals earned you Pro! You can downgrade your subscription to save money."
+                }
+            }
         case "plus":
-            currentTier = .plus
-            print("⚙️ Referral reward: Plus tier (expires \(expiryDate))")
+            if currentTier < .plus {
+                currentTier = .plus
+                print("⚙️ Referral reward: Plus tier (expires \(expiryDate))")
+            }
         case "lifetime_pro":
             currentTier = .pro
             print("⚙️ Referral reward: Lifetime Pro — never expires")
+            if !purchasedProductIDs.isEmpty {
+                referralMessage = "You earned Lifetime Pro! Cancel your subscription — you'll never lose access."
+            }
+            showLifetimeProCelebration = true
         default:
             break
         }

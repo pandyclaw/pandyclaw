@@ -12,6 +12,7 @@ struct ReferralView: View {
     @State private var nextTierAt = 1
     @State private var loaded = false
     @State private var showShareSheet = false
+    @State private var showCelebration = false
 
     private var shareText: String {
         "I've been using MealSwipe to discover amazing recipes — 10K+ dishes with smart meal planning! Join me: https://mealswipe.app/r/?ref=\(myCode)"
@@ -163,6 +164,54 @@ struct ReferralView: View {
             .sheet(isPresented: $showShareSheet) {
                 ShareSheet(items: [shareText, shareURL])
             }
+            .fullScreenCover(isPresented: $showCelebration) {
+                ZStack {
+                    Color.black.ignoresSafeArea()
+                    VStack(spacing: 24) {
+                        Text("👑")
+                            .font(.system(size: 80))
+                        Text("MICHELIN STAR")
+                            .font(.system(size: 32, weight: .black))
+                            .foregroundStyle(
+                                LinearGradient(colors: [Color(hex: 0xFFD700), Color(hex: 0xFF6B35)],
+                                               startPoint: .leading, endPoint: .trailing)
+                            )
+                        Text("Lifetime Pro — Unlocked Forever")
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundStyle(.white)
+                        Text("100 friends joined MealSwipe because of you.\nYou'll never pay for Pro. Ever.")
+                            .font(.system(size: 15))
+                            .foregroundStyle(.gray)
+                            .multilineTextAlignment(.center)
+
+                        if !SubscriptionManager().purchasedProductIDs.isEmpty {
+                            Text("💡 You have an active subscription — you can cancel it now.\nYour Lifetime Pro is permanent.")
+                                .font(.system(size: 13))
+                                .foregroundStyle(Color(hex: 0xFFB347))
+                                .multilineTextAlignment(.center)
+                                .padding(.top, 8)
+                        }
+
+                        Button {
+                            showCelebration = false
+                        } label: {
+                            Text("Claim My Crown")
+                                .font(.system(size: 17, weight: .bold))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 16)
+                                .background(
+                                    LinearGradient(colors: [Color(hex: 0xFFD700), Color(hex: 0xFF6B35)],
+                                                   startPoint: .leading, endPoint: .trailing)
+                                )
+                                .foregroundStyle(.black)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                        }
+                        .padding(.horizontal, 40)
+                        .padding(.top, 16)
+                    }
+                    .padding(32)
+                }
+            }
             .task {
                 if !loaded {
                     await loadReferralData()
@@ -258,6 +307,10 @@ struct ReferralView: View {
 
                 // Apply reward to subscription if earned
                 applyReward(count: referralCount)
+                if referralCount >= 100 && !UserDefaults.standard.bool(forKey: "celebratedLifetimePro") {
+                    showCelebration = true
+                    UserDefaults.standard.set(true, forKey: "celebratedLifetimePro")
+                }
             }
         } catch {
             // If Supabase call fails (no waitlist entry), just show defaults
