@@ -199,6 +199,41 @@ struct ReferralView: View {
         .padding(.vertical, 4)
     }
 
+    /// Convert referral count to actual subscription reward
+    private func applyReward(count: Int) {
+        let defaults = UserDefaults.standard
+        let cal = Calendar.current
+
+        let (tier, months): (String, Int) = {
+            switch count {
+            case 100...: return ("lifetime_pro", 0)
+            case 50...:  return ("pro", 12)
+            case 25...:  return ("pro", 6)
+            case 10...:  return ("pro", 3)
+            case 5...:   return ("plus", 2)
+            case 3...:   return ("pro", 1)
+            case 1...:   return ("plus", 0) // 1 week
+            default:     return ("", 0)
+            }
+        }()
+
+        guard !tier.isEmpty else { return }
+
+        if tier == "lifetime_pro" {
+            defaults.set("lifetime_pro", forKey: "referralRewardTier")
+            defaults.set(Date.distantFuture, forKey: "referralRewardExpiry")
+        } else {
+            let expiry: Date
+            if count >= 1 && count < 3 {
+                expiry = cal.date(byAdding: .weekOfYear, value: 1, to: Date()) ?? Date()
+            } else {
+                expiry = cal.date(byAdding: .month, value: months, to: Date()) ?? Date()
+            }
+            defaults.set(tier, forKey: "referralRewardTier")
+            defaults.set(expiry, forKey: "referralRewardExpiry")
+        }
+    }
+
     private func loadReferralData() async {
         // Generate code on first use if needed
         if myCode.isEmpty {
@@ -220,6 +255,9 @@ struct ReferralView: View {
                 currentTier = data["tier_name"] as? String ?? "Newcomer"
                 currentReward = data["reward"] as? String ?? "None yet"
                 nextTierAt = data["next_tier_at"] as? Int ?? 1
+
+                // Apply reward to subscription if earned
+                applyReward(count: referralCount)
             }
         } catch {
             // If Supabase call fails (no waitlist entry), just show defaults

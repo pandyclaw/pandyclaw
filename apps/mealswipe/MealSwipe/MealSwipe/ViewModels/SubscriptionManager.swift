@@ -130,6 +130,43 @@ final class SubscriptionManager {
             currentTier = .pro
         }
         #endif
+
+        // Referral reward override
+        applyReferralRewardIfNeeded()
+    }
+
+    /// Check if user has an active referral reward and apply tier override.
+    /// Reads from UserDefaults where the referral system stores the reward.
+    func applyReferralRewardIfNeeded() {
+        guard let rewardTier = UserDefaults.standard.string(forKey: "referralRewardTier"),
+              let expiryDate = UserDefaults.standard.object(forKey: "referralRewardExpiry") as? Date
+        else { return }
+
+        // Check if reward has expired
+        if Date() > expiryDate {
+            UserDefaults.standard.removeObject(forKey: "referralRewardTier")
+            UserDefaults.standard.removeObject(forKey: "referralRewardExpiry")
+            return
+        }
+
+        // Apply the referral tier — only upgrade, never downgrade
+        switch rewardTier {
+        case "pro":
+            if currentTier < .pro {
+                currentTier = .pro
+                print("⚙️ Referral reward: Pro tier (expires \(expiryDate))")
+            }
+        case "plus":
+            if currentTier < .plus {
+                currentTier = .plus
+                print("⚙️ Referral reward: Plus tier (expires \(expiryDate))")
+            }
+        case "lifetime_pro":
+            currentTier = .pro
+            print("⚙️ Referral reward: Lifetime Pro")
+        default:
+            break
+        }
     }
 
     func listenForTransactions() async {
