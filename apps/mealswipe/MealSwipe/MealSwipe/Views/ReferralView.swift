@@ -129,12 +129,11 @@ struct ReferralView: View {
                                 .font(.system(size: 15, weight: .bold))
                                 .foregroundStyle(.white)
 
-                            tierRow("🧪", "Taste Tester", "1 referral", "1 week Plus", referralCount >= 1)
-                            tierRow("🔥", "Rising Cook", "3 referrals", "1 month Pro", referralCount >= 3)
-                            tierRow("🍳", "Home Cook", "5 referrals", "2 months Plus", referralCount >= 5)
-                            tierRow("⭐", "Head Chef", "10 referrals", "3 months Pro", referralCount >= 10)
-                            tierRow("🏆", "Executive Chef", "25 referrals", "6 months Pro", referralCount >= 25)
-                            tierRow("🎓", "Certified Chef", "50 referrals", "1 year Pro", referralCount >= 50)
+                            tierRow("🧪", "Taste Tester", "3 referrals", "1 week Plus", referralCount >= 3)
+                            tierRow("🍳", "Home Cook", "5 referrals", "1 month Plus", referralCount >= 5)
+                            tierRow("⭐", "Head Chef", "10 referrals", "1 month Pro", referralCount >= 10)
+                            tierRow("🏆", "Executive Chef", "25 referrals", "3 months Pro", referralCount >= 25)
+                            tierRow("🎓", "Certified Chef", "50 referrals", "6 months Pro", referralCount >= 50)
                             tierRow("👑", "Michelin Star", "100 referrals", "Lifetime Pro", referralCount >= 100)
 
                         Text("Friends must save 5+ recipes AND generate a meal plan or post to community within 30 days to count.")
@@ -248,21 +247,23 @@ struct ReferralView: View {
         .padding(.vertical, 4)
     }
 
-    /// Convert referral count to actual subscription reward
+    /// Convert referral count to actual subscription reward.
+    /// Apple can't auto-cancel subscriptions — we can only suggest.
+    /// When referral reward expires, user falls back to their paid tier
+    /// (Plus/Pro) or free if no subscription.
     private func applyReward(count: Int) {
         let defaults = UserDefaults.standard
         let cal = Calendar.current
 
-        let (tier, months): (String, Int) = {
+        let (tier, months, weeks): (String, Int, Int) = {
             switch count {
-            case 100...: return ("lifetime_pro", 0)
-            case 50...:  return ("pro", 12)
-            case 25...:  return ("pro", 6)
-            case 10...:  return ("pro", 3)
-            case 5...:   return ("plus", 2)
-            case 3...:   return ("pro", 1)
-            case 1...:   return ("plus", 0) // 1 week
-            default:     return ("", 0)
+            case 100...: return ("lifetime_pro", 0, 0)
+            case 50...:  return ("pro", 6, 0)
+            case 25...:  return ("pro", 3, 0)
+            case 10...:  return ("pro", 1, 0)
+            case 5...:   return ("plus", 1, 0)
+            case 3...:   return ("plus", 0, 1)  // 1 week
+            default:     return ("", 0, 0)
             }
         }()
 
@@ -273,8 +274,8 @@ struct ReferralView: View {
             defaults.set(Date.distantFuture, forKey: "referralRewardExpiry")
         } else {
             let expiry: Date
-            if count >= 1 && count < 3 {
-                expiry = cal.date(byAdding: .weekOfYear, value: 1, to: Date()) ?? Date()
+            if weeks > 0 {
+                expiry = cal.date(byAdding: .weekOfYear, value: weeks, to: Date()) ?? Date()
             } else {
                 expiry = cal.date(byAdding: .month, value: months, to: Date()) ?? Date()
             }

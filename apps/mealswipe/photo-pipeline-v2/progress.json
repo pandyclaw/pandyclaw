@@ -301,13 +301,20 @@
     "j0k1l2m3-n4o5-6789-jklm-n01234567900": "https://www.themealdb.com/images/media/meals/ryspuw1511786688.jpg",
     "j0k1l2m3-n4o5-6789-jklm-n01234567901": "https://images.unsplash.com/photo-1604909052583-bb464043e050?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjMwNDh8MHwxfHNlYXJjaHwxfHxTYWxhZGUlMjBOaSVDMyVBN29pc2UlMjBGcmVuY2glMjBkaXNofGVufDF8Mnx8fDE3NzYwMzgzOTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
     "j0k1l2m3-n4o5-6789-jklm-n01234567902": "https://images.unsplash.com/photo-1692742245738-f42241e02108?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjMwNTF8MHwxfHNlYXJjaHwxfHxNYWdyZXQlMjBkZSUyMENhbmFyZCUyMEZyZW5jaCUyMGRpc2h8ZW58MXwyfHx8MTc3NjAzODQyMXww&ixlib=rb-4.1.0&q=80&w=1080",
-    "j0k1l2m3-n4o5-6789-jklm-n01234567903": "https://www.themealdb.com/images/media/meals/uryqru1511798039.jpg"
+    "j0k1l2m3-n4o5-6789-jklm-n01234567903": "https://www.themealdb.com/images/media/meals/uryqru1511798039.jpg",
+    "j0k1l2m3-n4o5-6789-jklm-n01234567904": "__AI_FALLBACK__j0k1l2m3-n4o5-6789-jklm-n01234567904",
+    "j0k1l2m3-n4o5-6789-jklm-n01234567905": "__AI_FALLBACK__j0k1l2m3-n4o5-6789-jklm-n01234567905",
+    "j0k1l2m3-n4o5-6789-jklm-n01234567906": "https://images.unsplash.com/photo-1645453014403-4ad5170a386c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjMwNTF8MHwxfHNlYXJjaHwxfHxHcmF0aW4lMjBEYXVwaGlub2lzJTIwRnJlbmNoJTIwZGlzaHxlbnwxfDJ8fHwxNzc2MDM4NzExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "j0k1l2m3-n4o5-6789-jklm-n01234567907": "https://www.themealdb.com/images/media/meals/nlxald1764112200.jpg",
+    "j0k1l2m3-n4o5-6789-jklm-n01234567908": "https://images.unsplash.com/photo-1676471755539-d99326272d53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjMwNTN8MHwxfHNlYXJjaHwxfHxTdGVhayUyMEZyaXRlcyUyMGZvb2QlMjBwaG90b2dyYXBoeXxlbnwxfDJ8fHwxNzc2MDM4NzI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "j0k1l2m3-n4o5-6789-jklm-n01234567909": "https://images.unsplash.com/photo-1562685108-b463727dc8a6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTc1ODV8MHwxfHNlYXJjaHwxfHxNb3VsZXMlMjBNYXJpbmklQzMlQThyZXMlMjBmb29kJTIwcGhvdG9ncmFwaHl8ZW58MXwyfHx8MTc3NjAzODc0MXww&ixlib=rb-4.1.0&q=80&w=1080",
+    "j0k1l2m3-n4o5-6789-jklm-n01234567910": "https://images.unsplash.com/photo-1603072994876-7d6dcc81dd07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MjMwNDh8MHwxfHNlYXJjaHwxfHxUYXJ0ZSUyMEZsYW1iJUMzJUE5ZSUyMEZyZW5jaCUyMGRpc2h8ZW58MXwyfHx8MTc3NjAzODc3M3ww&ixlib=rb-4.1.0&q=80&w=1080"
   },
   "stats": {
-    "kept_original": 166,
-    "found_unsplash": 64,
+    "kept_original": 167,
+    "found_unsplash": 68,
     "found_pexels": 0,
-    "ai_fallback": 72,
+    "ai_fallback": 74,
     "no_photo": 0
   }
 }

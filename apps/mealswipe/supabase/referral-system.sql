@@ -126,12 +126,11 @@ BEGIN
         END,
         'reward', CASE
             WHEN w.referral_count >= 100 THEN 'Lifetime Pro'
-            WHEN w.referral_count >= 50 THEN '1 year Pro'
-            WHEN w.referral_count >= 25 THEN '6 months Pro'
-            WHEN w.referral_count >= 10 THEN '3 months Pro'
-            WHEN w.referral_count >= 5 THEN '2 months Plus'
-            WHEN w.referral_count >= 3 THEN '1 month Pro'
-            WHEN w.referral_count >= 1 THEN '1 week Plus'
+            WHEN w.referral_count >= 50 THEN '6 months Pro'
+            WHEN w.referral_count >= 25 THEN '3 months Pro'
+            WHEN w.referral_count >= 10 THEN '1 month Pro'
+            WHEN w.referral_count >= 5 THEN '1 month Plus'
+            WHEN w.referral_count >= 3 THEN '1 week Plus'
             ELSE 'None yet'
         END,
         'next_tier_at', CASE
@@ -141,8 +140,7 @@ BEGIN
             WHEN w.referral_count >= 10 THEN 25
             WHEN w.referral_count >= 5 THEN 10
             WHEN w.referral_count >= 3 THEN 5
-            WHEN w.referral_count >= 1 THEN 3
-            ELSE 1
+            ELSE 3
         END
     ) INTO result
     FROM waitlist w
