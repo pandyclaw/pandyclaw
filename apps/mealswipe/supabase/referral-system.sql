@@ -109,8 +109,8 @@ BEGIN
             WHEN w.referral_count >= 50 THEN 'certified_chef'
             WHEN w.referral_count >= 25 THEN 'executive_chef'
             WHEN w.referral_count >= 10 THEN 'head_chef'
-            WHEN w.referral_count >= 5 THEN 'sous_chef'
-            WHEN w.referral_count >= 3 THEN 'home_cook'
+            WHEN w.referral_count >= 5 THEN 'home_cook'
+            WHEN w.referral_count >= 3 THEN 'rising_cook'
             WHEN w.referral_count >= 1 THEN 'taste_tester'
             ELSE 'none'
         END,
@@ -119,19 +119,19 @@ BEGIN
             WHEN w.referral_count >= 50 THEN 'Certified Chef'
             WHEN w.referral_count >= 25 THEN 'Executive Chef'
             WHEN w.referral_count >= 10 THEN 'Head Chef'
-            WHEN w.referral_count >= 5 THEN 'Sous Chef'
-            WHEN w.referral_count >= 3 THEN 'Home Cook'
+            WHEN w.referral_count >= 5 THEN 'Home Cook'
+            WHEN w.referral_count >= 3 THEN 'Rising Cook'
             WHEN w.referral_count >= 1 THEN 'Taste Tester'
             ELSE 'Newcomer'
         END,
         'reward', CASE
-            WHEN w.referral_count >= 100 THEN 'Lifetime Pro'  -- Michelin Star
-            WHEN w.referral_count >= 50 THEN '1 year Pro'    -- Certified Chef
+            WHEN w.referral_count >= 100 THEN 'Lifetime Pro'
+            WHEN w.referral_count >= 50 THEN '1 year Pro'
             WHEN w.referral_count >= 25 THEN '6 months Pro'
-            WHEN w.referral_count >= 10 THEN '2 months Pro'
-            WHEN w.referral_count >= 5 THEN '1 month Pro'
-            WHEN w.referral_count >= 3 THEN '2 weeks Plus'
-            WHEN w.referral_count >= 1 THEN 'Early access'
+            WHEN w.referral_count >= 10 THEN '3 months Pro'
+            WHEN w.referral_count >= 5 THEN '2 months Plus'
+            WHEN w.referral_count >= 3 THEN '1 month Pro'
+            WHEN w.referral_count >= 1 THEN '1 week Plus'
             ELSE 'None yet'
         END,
         'next_tier_at', CASE

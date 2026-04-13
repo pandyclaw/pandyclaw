@@ -128,13 +128,18 @@ struct ReferralView: View {
                                 .font(.system(size: 15, weight: .bold))
                                 .foregroundStyle(.white)
 
-                            tierRow("🧪", "Taste Tester", "1 referral", "Early access", referralCount >= 1)
-                            tierRow("🍳", "Home Cook", "3 referrals", "2 weeks Plus", referralCount >= 3)
-                            tierRow("👨‍🍳", "Sous Chef", "5 referrals", "1 month Pro", referralCount >= 5)
-                            tierRow("⭐", "Head Chef", "10 referrals", "2 months Pro", referralCount >= 10)
+                            tierRow("🧪", "Taste Tester", "1 referral", "1 week Plus", referralCount >= 1)
+                            tierRow("🔥", "Rising Cook", "3 referrals", "1 month Pro", referralCount >= 3)
+                            tierRow("🍳", "Home Cook", "5 referrals", "2 months Plus", referralCount >= 5)
+                            tierRow("⭐", "Head Chef", "10 referrals", "3 months Pro", referralCount >= 10)
                             tierRow("🏆", "Executive Chef", "25 referrals", "6 months Pro", referralCount >= 25)
                             tierRow("🎓", "Certified Chef", "50 referrals", "1 year Pro", referralCount >= 50)
                             tierRow("👑", "Michelin Star", "100 referrals", "Lifetime Pro", referralCount >= 100)
+
+                        Text("Friends must save 5+ recipes AND generate a meal plan or post to community within 30 days to count.")
+                            .font(.system(size: 11))
+                            .foregroundStyle(.gray)
+                            .padding(.top, 4)
                         }
                         .padding(16)
                         .background(RoundedRectangle(cornerRadius: 16).fill(Color(hex: 0x141414)))
