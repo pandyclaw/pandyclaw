@@ -9,15 +9,15 @@ Building at the intersection of quantitative finance and software engineering.
 
 **[Options Lab](https://options-lab-phi.vercel.app)** — Interactive options pricing dashboard. Black-Scholes, Greeks heatmaps, 7-strategy builder, thinkorswim-style risk profile. *Next.js, TypeScript* · [GitHub](https://github.com/pandyclaw/options-lab)
 
-**[EDGAR Analyzer](https://github.com/pandyclaw/edgar-analyzer)** — SEC filing research tool. Multi-year trends, insider trading (Form 4), DuPont decomposition, Piotroski F-score, Altman Z-score, revenue segmentation, comparison heatmaps. *Python, DuckDB* · [GitHub](https://github.com/pandyclaw/edgar-analyzer)
+**[EDGAR Analyzer](https://anthonyshi.com/projects/edgar)** — SEC filing research tool. Multi-year trends, insider trading, DuPont decomposition, Piotroski F-score, Altman Z-score, revenue segmentation. *Python, TypeScript, DuckDB* · [GitHub](https://github.com/pandyclaw/edgar-analyzer)
+
+**[Market Mosaic](https://market-mosaic-beta.vercel.app)** — S&P 500 heatmap. Finviz-style treemap with 70+ stocks across 11 sectors, sized by market cap, colored by performance. *Next.js, D3.js* · [GitHub](https://github.com/pandyclaw/market-mosaic)
+
+**[Roast My Portfolio](https://roast-my-portfolio-three.vercel.app)** — Enter your holdings, get a brutally honest AI roast. HHI scoring, sector overlap detection, technically accurate comedy. *Next.js, Claude API* · [GitHub](https://github.com/pandyclaw/roast-my-portfolio)
 
 **[Quant Portfolio](https://github.com/pandyclaw/quant-portfolio)** — 35+ systematic strategies across 5 asset classes. Walk-forward validated with permutation testing. Honest results including failures. *Python, DuckDB, Polars*
 
-**[Macro Pulse](https://github.com/pandyclaw/macro-pulse)** — FRED data pipeline with DuckDB. Regime classification via yield curve, unemployment, and manufacturing signals. *Python, SQL*
-
 **[MealSwipe](https://github.com/pandyclaw/MealSwipe)** — Recipe discovery app with Tinder-style swiping. Live on the App Store. *SwiftUI, iOS 17*
-
-**[Glow](https://github.com/pandyclaw/Glow)** — 3D emoji particle animations for iMessage. Live on the App Store. *SceneKit, Metal*
 
 ### Also building
 
